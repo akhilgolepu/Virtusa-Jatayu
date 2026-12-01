@@ -125,7 +125,8 @@ def create_corpus_router(recordings_dir: Path, transcriber, lexicon: Lexicon) ->
     router = APIRouter(prefix="/api/corpus")
 
     @router.get("/prompts")
-    def list_prompts(status: Literal["todo", "review", "all"] = "all", part: int | None = None, parts: int = 3):
+    def list_prompts(status: Literal["todo", "review", "all"] = "all", part: int | None = None, parts: int = 3,
+                     split: Literal["dev", "test"] | None = None):
         current = store.prompt_status()
         want = {"todo": {"todo", "rerecord"}, "review": {"review"}}.get(status)
         prompts = store.prompts()
@@ -133,7 +134,8 @@ def create_corpus_router(recordings_dir: Path, transcriber, lexicon: Lexicon) ->
             raise HTTPException(422, f"part must be between 1 and {parts}")
         mine = assign_parts(prompts, parts) if part is not None else {}
         return [{**p, "status": current[pid]} for pid, p in prompts.items()
-                if (want is None or current[pid] in want) and (part is None or mine[pid] == part)]
+                if (want is None or current[pid] in want) and (part is None or mine[pid] == part)
+                and (split is None or p.get("split") == split)]
 
     @router.post("/recordings")
     def upload(prompt_id: str = Form(...), condition: str = Form("unspecified"), audio: UploadFile = File(...)):

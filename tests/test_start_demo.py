@@ -9,6 +9,8 @@ def _all_pass(monkeypatch, **fail):
                  "check_audit"):
         monkeypatch.setattr(start_demo, name, lambda n=name: {"pass": n not in fail, "detail": fail.get(n, "ok")})
     monkeypatch.setattr(start_demo, "check_port", lambda port: {"pass": True, "detail": "free"})
+    monkeypatch.setattr(start_demo, "check_remote", lambda: {"pass": "check_remote" not in fail,
+                                                             "detail": fail.get("check_remote", "ok")})
 
 
 def test_a_failing_check_stops_the_demo(monkeypatch, capsys):

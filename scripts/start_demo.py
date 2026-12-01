@@ -11,6 +11,8 @@ Pre-flight (every item must pass; any FAIL prints in capitals and exits 1 withou
   voice    the read-back voice speaks a test sentence — network blocked
   audit    the demo database's hash chain verifies (if the database exists)
   port     the port is free on 127.0.0.1
+  remote   (round 14) the remote recording server and any tunnel (cloudflared, ngrok) are NOT running: a demo never runs
+           with a tunnel open
 The server binds to 127.0.0.1 only. The LLM itself is not loaded here (it loads on the first hybrid utterance); its file
 is checked, and scripts/setup_check.py remains the full G0 check that also runs it."""
 from __future__ import annotations
@@ -129,6 +131,55 @@ def check_audit() -> dict:
             f"CHAIN BROKEN at seq {v.first_bad_seq}: {v.reason}"}
 
 
+TUNNELS = ("cloudflared", "ngrok")
+REMOTE_PORT = 8020
+
+
+def _processes() -> list[tuple[int, list[str]]]:
+    """(pid, argv) of every Linux process, plus Windows-side tunnel processes seen from WSL (tasklist.exe)."""
+    out = []
+    for d in Path("/proc").iterdir():
+        if d.name.isdigit() and int(d.name) != os.getpid():
+            try:
+                argv = (d / "cmdline").read_bytes().split(b"\0")
+            except OSError:
+                continue
+            argv = [a.decode(errors="replace") for a in argv if a]
+            if argv:
+                out.append((int(d.name), argv))
+    if shutil.which("tasklist.exe"):
+        try:
+            listing = subprocess.run(["tasklist.exe", "/FO", "CSV", "/NH"], capture_output=True, text=True, timeout=8).stdout
+            for line in listing.splitlines():
+                cells = [c.strip('"') for c in line.split('","')]
+                if len(cells) > 1 and cells[0].lower().removesuffix(".exe") in TUNNELS:
+                    out.append((int(cells[1]) if cells[1].isdigit() else -1, [f"windows:{cells[0]}"]))
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return out
+
+
+def remote_offenders(procs) -> list[str]:
+    """Processes that mean the remote recording server or a tunnel is up."""
+    found = []
+    for pid, argv in procs:
+        names = [Path(a.replace("windows:", "")).name.lower().removesuffix(".exe") for a in argv[:1]]
+        if any(n in TUNNELS for n in names):
+            found.append(f"tunnel {names[0]} (pid {pid})")
+        elif any("remote_record_server" in a for a in argv) and not any("pytest" in a for a in argv[:2]):
+            found.append(f"remote recording server (pid {pid})")
+    return found
+
+
+def check_remote(procs=None) -> dict:
+    found = remote_offenders(_processes() if procs is None else procs)
+    with socket.socket() as s:
+        if s.connect_ex(("127.0.0.1", REMOTE_PORT)) == 0:
+            found.append(f"something listens on 127.0.0.1:{REMOTE_PORT} (the remote recording port)")
+    return {"pass": not found, "detail": "no remote recording server or tunnel running" if not found else
+            "REMOTE COLLECTION IS OPEN — stop it before a demo: " + "; ".join(found)}
+
+
 def check_port(port: int) -> dict:
     with socket.socket() as s:
         free = s.connect_ex(("127.0.0.1", port)) != 0
@@ -138,7 +189,8 @@ def check_port(port: int) -> dict:
 def preflight(port: int) -> dict:
     results = {}
     plan = [("gpu", check_gpu), ("models", check_models), ("config", check_config), ("offline", check_offline_env),
-            ("asr", check_asr), ("voice", check_voice), ("audit", check_audit), ("port", lambda: check_port(port))]
+            ("asr", check_asr), ("voice", check_voice), ("audit", check_audit), ("port", lambda: check_port(port)),
+            ("remote", check_remote)]
     for name, fn in plan:
         try:
             if name in ("asr", "voice"):

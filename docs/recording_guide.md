@@ -1,4 +1,8 @@
-# Recording guide — three speakers
+# Recording guide — three speakers (dev sentences, in person)
+
+> **Round 14:** test speakers must be disjoint from dev speakers. The three in-person speakers (S01-S03) now record
+> **dev sentences only**: 20 each. The sealed test sentences are collected remotely from other speakers (S04 onward):
+> see `docs/remote_collection.md`. The import refuses a speaker in both splits.
 
 **Synthetic sentences only:** every sentence is an invented medication or procedure note, with no real patient. The
 voices you record are personal data. They stay on this laptop, under an anonymous code, never a name.
@@ -9,16 +13,16 @@ voices you record are personal data. They stay on this laptop, under an anonymou
   **dev** set; 40 are Hinglish.
 - **Printable sheets for three speakers:** `data/recordings/recording_sheets.md`. Rebuild them with
   `python -m scripts.recording_sheets`.
-  - The split is balanced: each part has 80 sentences (60 test, 20 dev), 13-14 Hinglish, and every recording condition.
-  - The file is git-ignored. **Do not commit, share or post it.** Read the test sentences aloud, but never use them to
-    tune anything.
+  - The split is balanced: each part has 20 dev sentences (3-4 Hinglish) across the recording conditions. The
+    sheets are built with `--split dev`, the default since round 14.
+  - The file is git-ignored. **Do not commit, share or post it.**
 - **The `/record` page** shows each speaker the same sentences in the same order as their sheet.
 
 | Speaker | Code | Part | Page | Sentences |
 |---|---|---|---|---|
-| Person 1 | S01 | 1 | `http://localhost:8000/record?part=1&parts=3` | 80 |
-| Person 2 | S02 | 2 | `http://localhost:8000/record?part=2&parts=3` | 80 |
-| Person 3 | S03 | 3 | `http://localhost:8000/record?part=3&parts=3` | 80 |
+| Person 1 | S01 | 1 | `http://localhost:8000/record?part=1&parts=3&split=dev` | 20 |
+| Person 2 | S02 | 2 | `http://localhost:8000/record?part=2&parts=3&split=dev` | 20 |
+| Person 3 | S03 | 3 | `http://localhost:8000/record?part=3&parts=3&split=dev` | 20 |
 
 Keep a private note of which person has which code, off this laptop and out of the repository. The code is the only
 thing stored with the audio.
@@ -31,7 +35,7 @@ thing stored with the audio.
    side. The microphone needs `localhost`, not an IP address.
 3. Use the same microphone for all three speakers if you can, and note which one it was.
 
-## Recording (per speaker, about 30 minutes)
+## Recording (per speaker, about 8 minutes)
 
 1. Open your part's page from the table above. The top line says "Part N of 3".
 2. Read the condition shown, and set it up as well as you can:
@@ -51,8 +55,7 @@ thing stored with the audio.
      said;
    - you read it right and the recogniser simply misheard: just press **Enter**, and the take is kept.
 
-   **Test sentences** show no check: they are sealed ("Test take saved, sealed"). Listen back if unsure, and press R
-   to redo.
+   With `&split=dev` no test sentence appears on these pages: the sealed test sentences are recorded remotely.
 5. Tick each sentence on your sheet as you go. You can stop and come back: the page resumes at your first unrecorded
    sentence.
 

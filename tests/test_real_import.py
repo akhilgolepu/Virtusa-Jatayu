@@ -104,8 +104,13 @@ def test_import_from_the_record_page(tmp_path):
                       "status": "rerecord" if i == 2 else "ok"})
     (rec / "prompts.jsonl").write_text("".join(json.dumps(p) + "\n" for p in prompts))
     (rec / "manifest.jsonl").write_text("".join(json.dumps(t) + "\n" for t in takes))
-    assert import_recordings("S01", root) == {"dev": 1, "test": 1}
+    # round 14: one speaker never has clips in both splits — the dev take is stored, the test take refused loudly
+    with pytest.raises(ValueError, match="disjoint"):
+        import_recordings("S01", root)
     assert [r["prompt_id"] for r in load_real("dev", root)] == ["p0"]
     with pytest.raises(PermissionError):
         load_real("test", root)
-    assert import_recordings("S01", root) == {"dev": 0, "test": 0}
+    assert not (root / "real" / "test" / "manifest.jsonl").exists()
+    with pytest.raises(ValueError, match="disjoint"):  # re-running: dev is a no-op, test still refused
+        import_recordings("S01", root)
+    assert len(load_real("dev", root)) == 1

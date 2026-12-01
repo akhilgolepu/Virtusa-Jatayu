@@ -22,7 +22,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--parts", type=int, default=3)
     ap.add_argument("--root", type=Path, default=config.DATA_DIR)
+    ap.add_argument("--split", choices=["dev", "test", "all"], default="dev",
+                    help="round 14: in-person speakers (S01-S03) read dev only; test is collected remotely (S04+)")
     args = ap.parse_args(argv)
+    only = None if args.split == "all" else args.split
     store = CorpusStore(args.root / "recordings")
     prompts = store.prompts()
     part = assign_parts(prompts, args.parts)
@@ -31,13 +34,15 @@ def main(argv: list[str] | None = None) -> int:
          "**Do not commit, share or post this file.** Most sentences belong to the sealed test set: read them aloud, "
          "never use them to tune anything. All content is synthetic; no real patient.", "",
          "How to record: `docs/recording_guide.md`. Each speaker opens `http://localhost:8000/record?part=N&parts="
-         f"{args.parts}` and reads **their part only**, in this order (the page shows the same order).", "",
+         f"{args.parts}" + (f"&split={only}" if only else "") + "` and reads **their part only**, in this order "
+         "(the page shows the same order).", "",
          "Conditions: " + "; ".join(f"**{k}** = {v}" for k, v in CONDITIONS.items()) + ".", ""]
     for k in range(1, args.parts + 1):
-        mine = [p for pid, p in prompts.items() if part[pid] == k]
+        mine = [p for pid, p in prompts.items() if part[pid] == k and (only is None or p.get("split") == only)]
         c = Counter(p.get("split") for p in mine)
         L += [f"## Part {k} — speaker S0{k} ({len(mine)} sentences)", "",
-              f"Open `http://localhost:8000/record?part={k}&parts={args.parts}`. Afterwards: "
+              f"Open `http://localhost:8000/record?part={k}&parts={args.parts}" + (f"&split={only}" if only else "")
+              + "`. Afterwards: "
               f"`python -m scripts.import_real --from-recordings --speaker S0{k} --part {k} --parts {args.parts}`.", "",
               "| # | Condition | Lang | Sentence | Done |", "|---|---|---|---|---|"]
         L += [f"| {i} | {p.get('condition_hint', '')} | {p.get('lang', '')} | {p['text']} | ☐ |"
