@@ -58,8 +58,9 @@ def write_sheet(root: Path, speaker: str) -> Path:
     prompts = CorpusStore(root / "recordings").prompts()
     d = ri.remote_dir(root)
     sheet = d / f"sheet_{speaker}.txt"
-    lines = [f"Scribe108 recording sheet ({speaker}). Record each sentence as its own file, named 01, 02, ... "
-             "(m4a or mp3 from the phone's voice recorder), then share the folder.", ""]
+    lines = [f"Scribe108 recording sheet ({speaker}, {len(inv['prompt_ids'])} sentences). Your link shows these one at "
+             "a time. Only if the link does not work: record each sentence as its own file, named 01, 02, ... (m4a or "
+             "mp3 from the phone's voice recorder), and share the folder. Do not forward this list.", ""]
     lines += [f"{k:02d}. {prompts[pid]['text']}" for k, pid in enumerate(inv["prompt_ids"], 1)]
     sheet.write_text("\n".join(lines) + "\n", encoding="utf-8")
     (d / f"refs_{speaker}.tsv").write_text("".join(f"<folder>/{k:02d}.m4a\t{pid}\n"
@@ -70,6 +71,9 @@ def write_sheet(root: Path, speaker: str) -> Path:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--n", type=int, help="number of new invites (speakers)")
+    ap.add_argument("--split", choices=["test", "dev"], default="test", help="test: S04 onward; dev: S01-S03")
+    ap.add_argument("--min-coverage", type=int, default=2,
+                    help="speakers per prompt at least (evaluator target 2; 1 only when that is a stated choice)")
     ap.add_argument("--per-speaker", type=int, default=30)
     ap.add_argument("--hours", type=float, default=72)
     ap.add_argument("--seed", type=int, default=14)
@@ -93,21 +97,22 @@ def main(argv: list[str] | None = None) -> int:
     from jatayu.corpus import CorpusStore
 
     prompts = list(CorpusStore(args.root / "recordings").prompts().values())
-    made = ri.create(args.root, prompts, args.n, args.per_speaker, args.hours, args.seed)
+    made = ri.create(args.root, prompts, args.n, args.per_speaker, args.hours, args.seed, args.split,
+                     args.min_coverage)
     links = ri.remote_dir(args.root) / "invite_links.txt"
     base = args.base_url.rstrip("/")
     with open(links, "a", encoding="utf-8") as fh:
         for token, inv in made:
             fh.write(f"{inv['speaker']}\t{base}/r/{token}\texpires {inv['expires']}\n")
-    tests = {p["prompt_id"] for p in prompts if p.get("split") == "test"}
+    tests = {p["prompt_id"] for p in prompts if p.get("split") == args.split}
     cover = {pid: 0 for pid in tests}
     for i in ri.load(args.root):
-        if not i["revoked"]:
+        if not i["revoked"] and i["split"] == args.split:
             for pid in i["prompt_ids"]:
                 cover[pid] = cover.get(pid, 0) + 1
     print(f"created {len(made)} invite(s): {', '.join(inv['speaker'] for _, inv in made)}; "
           f"{len(made[0][1]['prompt_ids'])} prompts each; expire in {args.hours:g} h")
-    print(f"test prompts covered: min {min(cover.values())} / max {max(cover.values())} speakers per prompt "
+    print(f"{args.split} prompts covered: min {min(cover.values())} / max {max(cover.values())} speakers per prompt "
           f"({len(tests)} prompts)")
     print(f"links (secret; delete after sending): {links}")
     return 0

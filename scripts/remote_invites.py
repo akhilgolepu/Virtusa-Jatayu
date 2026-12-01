@@ -106,15 +106,20 @@ def _spread(prompts: list[dict], seed: int) -> list[dict]:
     return [k[-1] for k in sorted(keyed, key=lambda k: k[:3])]
 
 
-def assign(prompts: list[dict], n_speakers: int, per_speaker: int = 30, seed: int = 14) -> list[list[str]]:
+def assign(prompts: list[dict], n_speakers: int, per_speaker: int = 30, seed: int = 14,
+           min_coverage: int = 2) -> list[list[str]]:
     """n_speakers lists of prompt ids: contiguous blocks of a balanced cyclic order, so every prompt is covered by at
-    least 2 speakers (needs n_speakers * per_speaker >= 2 * len(prompts)) and no speaker gets a prompt twice."""
+    least min_coverage speakers (needs n_speakers * per_speaker >= min_coverage * len(prompts)) and no speaker gets a
+    prompt twice. The evaluator's target is 2; 1 is allowed only when asked for explicitly (--min-coverage 1)."""
     if not prompts:
         raise ValueError("no prompts to assign")
+    if min_coverage < 1:
+        raise ValueError("min_coverage must be at least 1")
     m = min(per_speaker, len(prompts))
-    if n_speakers * m < 2 * len(prompts):
-        need = -(-2 * len(prompts) // m)
-        raise ValueError(f"{n_speakers} speakers x {m} prompts cannot cover {len(prompts)} prompts twice: "
+    if n_speakers * m < min_coverage * len(prompts):
+        need = -(-min_coverage * len(prompts) // m)
+        times = "twice" if min_coverage == 2 else f"{min_coverage} time(s)"
+        raise ValueError(f"{n_speakers} speakers x {m} prompts cannot cover {len(prompts)} prompts {times}: "
                          f"use at least {need} speakers (or more prompts each)")
     order = _spread(prompts, seed)
     L = len(order)
@@ -136,33 +141,53 @@ def dev_speakers(root: Path) -> set[str]:
     return set(RESERVED_DEV_SPEAKERS) | on_disk
 
 
-def create(root: Path, prompts: list[dict], n: int, per_speaker: int = 30, hours: float = 72, seed: int = 14) -> list[tuple[str, dict]]:
-    """n new invites for the TEST split. Returns [(token, invite)]; the tokens are not stored, only their hashes."""
-    if is_closed(root):
+def create(root: Path, prompts: list[dict], n: int, per_speaker: int = 30, hours: float = 72, seed: int = 14,
+           split: str = "test", min_coverage: int = 2) -> list[tuple[str, dict]]:
+    """n new invites for one split. Returns [(token, invite)]; the tokens are not stored, only their hashes.
+    Test invites get S04 onward (never a dev speaker); dev invites get the reserved dev ids S01-S03 not yet used.
+    A speaker never gets both splits."""
+    if split not in ("test", "dev"):
+        raise ValueError("split must be test or dev")
+    if split == "test" and is_closed(root):
         raise PermissionError("the collection is closed")
-    tests = [p for p in prompts if p.get("split") == "test"]
-    blocks = assign(tests, n, per_speaker, seed)
+    chosen = [p for p in prompts if p.get("split") == split]
+    blocks = assign(chosen, n, per_speaker, seed, min_coverage)
     made: list[tuple[str, dict]] = []
 
     def add(invites: list[dict]) -> None:
-        taken = used_speakers(root) | {i["speaker"] for i in invites}
-        k = FIRST_REMOTE
+        if split == "test":
+            taken = used_speakers(root) | {i["speaker"] for i in invites}
+            free = (f"S{k:02d}" for k in range(FIRST_REMOTE, 1000) if f"S{k:02d}" not in taken)
+        else:  # dev: the reserved in-person/dev ids, unless already used by a dev invite or any clip
+            used = {i["speaker"] for i in invites} | {s for s in used_speakers(root) if s not in RESERVED_DEV_SPEAKERS}
+            used |= _speakers_with_clips(root)
+            pool = [s for s in RESERVED_DEV_SPEAKERS if s not in used]
+            if len(pool) < len(blocks):
+                raise ValueError(f"only {len(pool)} dev speaker id(s) left of {RESERVED_DEV_SPEAKERS}")
+            free = iter(pool)
         for block in blocks:
-            while f"S{k:02d}" in taken:
-                k += 1
-            speaker = f"S{k:02d}"
-            taken.add(speaker)
+            speaker = next(free)
             token = secrets.token_urlsafe(TOKEN_BYTES)
             created = now()
-            inv = {"token_sha256": token_hash(token), "speaker": speaker, "split": "test", "prompt_ids": block,
+            inv = {"token_sha256": token_hash(token), "speaker": speaker, "split": split, "prompt_ids": block,
                    "created": created.isoformat(), "expires": (created + timedelta(hours=hours)).isoformat(),
                    "revoked": False, "consented_at": None, "meta": {}}
             invites.append(inv)
             made.append((token, inv))
 
     update(root, add)
-    assert not ({inv["speaker"] for _, inv in made} & dev_speakers(root)), "a test speaker is also a dev speaker"
+    if split == "test":
+        assert not ({inv["speaker"] for _, inv in made} & dev_speakers(root)), "a test speaker is also a dev speaker"
     return made
+
+
+def _speakers_with_clips(root: Path) -> set[str]:
+    out = set()
+    for s in ("dev", "test"):
+        f = Path(root) / "real" / s / "manifest.jsonl"
+        if f.exists():
+            out |= {json.loads(l)["speaker"] for l in f.read_text().splitlines() if l.strip()}
+    return out
 
 
 def revoke(root: Path, who: str) -> int:

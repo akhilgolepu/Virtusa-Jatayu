@@ -316,7 +316,7 @@ def test_phone_recorder_files_import_with_the_same_conversion_and_manifest(tmp_p
     root = _root(tmp_path)
     _, inv = _invite(root)[0]
     sheet = write_sheet(root, inv["speaker"]).read_text().splitlines()
-    assert sheet[2].startswith("01. synthetic test sentence") and len(sheet) == 2 + 6
+    assert sheet[2].startswith("01. synthetic test sentence") and len(sheet) == 2 + 6 and "6 sentences" in sheet[0]
     assert len((root / "remote" / f"refs_{inv['speaker']}.tsv").read_text().splitlines()) == 6
     shared = tmp_path / "shared"
     shared.mkdir()
@@ -363,3 +363,18 @@ def test_start_demo_never_starts_the_remote_server_or_a_tunnel():
     assert "remote_record_server" not in launcher and "cloudflared" not in launcher and "ngrok" not in launcher
     py = (root / "scripts" / "start_demo.py").read_text()
     assert "scripts.remote_record_server" not in py and "Popen([\"cloudflared" not in py  # it only looks for them
+
+
+def test_three_people_can_cover_everything_with_dev_and_test_kept_apart(tmp_path):
+    """The user's 3-person plan: one dev reader (S01) and two test readers (S04, S05), each prompt read once."""
+    root = _root(tmp_path, dev_speakers=())
+    (dev_tok, dev_inv), = ri.create(root, _prompts(root), 1, 3, split="dev", min_coverage=1)
+    test = ri.create(root, _prompts(root), 2, 6, min_coverage=1)
+    assert dev_inv["speaker"] == "S01" and dev_inv["split"] == "dev" and sorted(dev_inv["prompt_ids"]) == ["d0", "d1", "d2"]
+    assert [inv["speaker"] for _, inv in test] == ["S04", "S05"]
+    covered = [pid for _, inv in test for pid in inv["prompt_ids"]]
+    assert sorted(covered) == sorted(f"t{i:02d}" for i in range(12))  # every test prompt exactly once
+    with pytest.raises(ValueError, match="cannot cover"):
+        ri.create(root, _prompts(root), 2, 6)  # the default still demands 2 speakers per prompt
+    c = TestClient(create_remote_app(root, min_interval_s=0))
+    assert c.get(f"/r/{dev_tok}/prompts").json()["total"] == 3
