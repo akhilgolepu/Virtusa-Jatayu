@@ -320,6 +320,24 @@ def test_a_deletion_request_removes_that_speakers_clips(env, clips):
     assert _rows(root) == [] and c.get(f"/r/{token}").status_code == 404
 
 
+def test_a_mistaken_take_can_be_set_aside_and_the_sentence_comes_back(env, clips):
+    from scripts.make_invites import discard_clip
+    root, c, token, inv = env
+    first, second = inv["prompt_ids"][:2]
+    assert _post(c, token, first, clips["webm"], "audio/webm").status_code == 200
+    assert _post(c, token, second, clips["webm2"], "audio/webm").status_code == 200
+    with pytest.raises(ValueError):
+        discard_clip(root, inv["speaker"], 3)
+    assert discard_clip(root, inv["speaker"], 1) == first  # the first submitted clip, not the latest
+    assert [r["prompt_id"] for r in _rows(root)] == [second]
+    sha = (root / "real" / "test" / "manifest.sha256").read_text().splitlines()
+    assert len(sha) == 1 and _rows(root)[0]["sha256"] in sha[0]
+    assert len(list((root / "remote" / "discarded").glob("*.wav"))) == 1  # moved aside, not deleted
+    j = c.get(f"/r/{token}/prompts").json()
+    assert j["prompts"][0]["prompt_id"] == first and j["done"] == 1  # the page asks for it again
+    assert _post(c, token, first, clips["webm"], "audio/webm").status_code == 200
+
+
 # ---- fallback: phone voice-recorder files ------------------------------------------------------------------------
 def test_phone_recorder_files_import_with_the_same_conversion_and_manifest(tmp_path, clips):
     from scripts.import_real import import_clips, main

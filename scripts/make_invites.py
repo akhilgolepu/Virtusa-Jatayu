@@ -2,6 +2,8 @@
 python -m scripts.make_invites --revoke S05            (or --revoke <token>)
 python -m scripts.make_invites --delete S05            (a deletion request: revoke, then remove that speaker's clips)
 python -m scripts.make_invites --sheet S05             (fallback: that speaker's numbered sentences for a phone recorder)
+python -m scripts.make_invites --discard S04:63         (a wrong take submitted by mistake: set aside that speaker's 63rd clip,
+                                                        so the page asks for that sentence again)
 [--root data]
 
 Creates invites for remote recording of the sealed TEST prompts (evaluator round 14). Each invite is an unguessable token
@@ -47,6 +49,39 @@ def delete_speaker(root: Path, speaker: str) -> int:
     return len(mine)
 
 
+def discard_clip(root: Path, speaker: str, n: int) -> str:
+    """A wrong take submitted by mistake: set aside the speaker's n-th submitted clip (1-based, in submit order, which is
+    the page's sentence number) so the page asks for that sentence again. The audio is moved, not deleted, to
+    <root>/remote/discarded/ (git-ignored) and logged in discarded.jsonl without its text; it is never played or read.
+    Refused once the collection is closed. Returns the prompt id that is open again."""
+    from datetime import datetime
+
+    from scripts.import_real import _locked, _rows, test_is_closed
+
+    if test_is_closed(root):
+        raise PermissionError("the collection is closed and its manifest frozen: tell the evaluator instead")
+    inv = next((i for i in ri.load(root) if i["speaker"] == speaker), None)
+    if inv is None:
+        raise ValueError(f"no invite for {speaker}")
+    base = root / "real" / inv["split"]
+    with _locked(base):
+        rows = _rows(base / "manifest.jsonl")
+        mine = [r for r in rows if r["speaker"] == speaker]
+        if not 1 <= n <= len(mine):
+            raise ValueError(f"{speaker} has {len(mine)} clip(s); there is no clip {n}")
+        row = mine[n - 1]
+        out = ri.remote_dir(root) / "discarded"
+        out.mkdir(parents=True, exist_ok=True)
+        (base / row["path"]).replace(out / f"{speaker}_{row['sha256'][:8]}.wav")
+        keep = [r for r in rows if r is not row]
+        (base / "manifest.jsonl").write_text("".join(json.dumps(r) + "\n" for r in keep), encoding="utf-8")
+        (base / "manifest.sha256").write_text("".join(f"{r['sha256']}  {r['path']}\n" for r in keep), encoding="utf-8")
+        with open(out / "discarded.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"speaker": speaker, "split": inv["split"], "n": n, "prompt_id": row.get("prompt_id"),
+                                 "sha256": row["sha256"], "at": datetime.now().astimezone().isoformat()}) + "\n")
+    return row.get("prompt_id")
+
+
 def write_sheet(root: Path, speaker: str) -> Path:
     """The phone-recorder fallback: the speaker's sentences numbered 01..NN, and a refs.tsv to fill with file paths.
     Written to <root>/remote/ (git-ignored), never printed."""
@@ -81,10 +116,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--revoke")
     ap.add_argument("--delete")
     ap.add_argument("--sheet")
+    ap.add_argument("--discard", metavar="SPEAKER:N", help="set aside that speaker's N-th submitted clip")
     ap.add_argument("--root", type=Path, default=config.DATA_DIR)
     args = ap.parse_args(argv)
     if args.revoke:
         print(f"revoked {ri.revoke(args.root, args.revoke)} invite(s)")
+        return 0
+    if args.discard:
+        speaker, _, n = args.discard.partition(":")
+        pid = discard_clip(args.root, speaker, int(n))
+        print(f"{speaker}: clip {n} set aside (prompt {pid}); reload the page and that sentence comes back")
         return 0
     if args.sheet:
         print(f"written (secret, do not commit): {write_sheet(args.root, args.sheet)} and refs_{args.sheet}.tsv")

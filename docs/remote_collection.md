@@ -65,7 +65,13 @@ python -m scripts.make_invites --n 12 --base-url https://<random>.trycloudflare.
 python -m scripts.collection_status          # counts only: per speaker (state, clips/assigned), per prompt
 python -m scripts.make_invites --revoke S07  # stop one link (or --revoke <token>)
 python -m scripts.make_invites --delete S07  # a deletion request: revoke + remove that speaker's clips (before closing)
+python -m scripts.make_invites --discard S07:12  # a wrong take submitted by mistake: set aside S07's 12th clip
 ```
+
+**A wrong take submitted by mistake:** the page refuses a second take of a submitted sentence. `--discard SPEAKER:N`
+takes that speaker's N-th submitted clip (the page's sentence number) out of the manifest. The audio is moved to
+`data/remote/discarded/`, not deleted, and is never played. The speaker reloads the page: that sentence comes first
+again. This works only before closing.
 
 **Sealed:** no speech recognition runs on these clips, and nothing shows a transcript or result. Do not play or open
 them.
