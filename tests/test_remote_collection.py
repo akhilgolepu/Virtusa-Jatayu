@@ -216,6 +216,17 @@ def test_uploads_are_rate_limited_per_token(tmp_path, clips):
     assert _post(c, b, inv_b["prompt_ids"][1], clips["webm2"], "audio/webm").status_code == 200  # another token is not slowed
 
 
+def test_hourly_cap_is_per_token_and_above_a_full_invite(tmp_path, clips):
+    import inspect
+    assert inspect.signature(create_remote_app).parameters["max_per_hour"].default >= 2 * 90  # a 90-sentence list fits
+    root = _root(tmp_path)
+    (a, inv_a), (b, inv_b), *_ = _invite(root)
+    c = TestClient(create_remote_app(root, min_interval_s=0, max_per_hour=1))
+    assert _post(c, a, inv_a["prompt_ids"][0], clips["webm"], "audio/webm").status_code == 200
+    assert _post(c, a, inv_a["prompt_ids"][1], clips["webm2"], "audio/webm").status_code == 429
+    assert _post(c, b, inv_b["prompt_ids"][0], clips["webm2"], "audio/webm").status_code == 200
+
+
 def test_concurrent_uploads_never_lose_or_double_a_clip(env, clips):
     root, c, token, inv = env
     results = {}

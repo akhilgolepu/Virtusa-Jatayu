@@ -83,7 +83,9 @@ class Guard:
         await self.app(scope, receive, send_with_headers)
 
 
-def create_remote_app(root: Path = config.DATA_DIR, *, min_interval_s: float = 1.5, max_per_hour: int = 60):
+def create_remote_app(root: Path = config.DATA_DIR, *, min_interval_s: float = 1.5, max_per_hour: int = 240):
+    # max_per_hour: upload attempts per token per hour. An invite holds up to 90 sentences (plus resubmits), so the
+    # cap must sit well above that; a token can never store more than its assigned prompts anyway (409 after one each).
     from jatayu.corpus import CorpusStore
     from scripts import import_real
     from scripts import remote_invites as ri
@@ -340,6 +342,7 @@ $("submit").onclick = async () => {
     const r = await fetch(base + "/upload", { method: "POST", body: f });
     const j = await r.json().catch(() => ({}));
     if (r.ok || r.status === 409) { queue.shift(); doneCount += 1; show(); }
+    else if (r.status === 429) { $("err").textContent = "Too many uploads in a short time. Your take is kept: wait a few seconds, then press Submit again."; }
     else { $("err").textContent = (j.detail || "Upload failed") + ". Please retake."; }
   } catch (e) { $("err").textContent = "Network problem. Please try Submit again."; }
   $("submit").disabled = false; $("retake").disabled = false;
@@ -352,12 +355,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=PORT)
     ap.add_argument("--root", type=Path, default=config.DATA_DIR)
+    ap.add_argument("--max-per-hour", type=int, default=240, help="upload attempts per link per hour")
     args = ap.parse_args(argv)
     import uvicorn
 
     print(f"remote recording server on http://127.0.0.1:{args.port} (root {args.root}); "
           f"expose it with: cloudflared tunnel --url http://127.0.0.1:{args.port}", flush=True)
-    uvicorn.run(create_remote_app(args.root), host="127.0.0.1", port=args.port, access_log=False,
+    uvicorn.run(create_remote_app(args.root, max_per_hour=args.max_per_hour), host="127.0.0.1", port=args.port, access_log=False,
                 log_level="warning", proxy_headers=False, server_header=False)
     return 0
 
