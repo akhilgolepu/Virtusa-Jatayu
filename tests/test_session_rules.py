@@ -178,3 +178,10 @@ def test_unread_spoken_time_is_flagged_not_silently_replaced(rules, text):
 def test_a_dose_after_at_is_not_a_time(rules):
     text = "adrenaline running at 1000 mcg"
     assert at._UNREAD_TIME.search(text) is None
+
+
+def test_a_repeated_procedure_merges_and_a_different_detail_does_not(rules):
+    first, again = _one(rules, "start CPR"), _one(rules, "CPR started")
+    assert at.merge_key(first, "start CPR") == at.merge_key(again, "CPR started") == ("procedure", "cpr", None, "")
+    a, b = "tourniquet applied to the left leg", "tourniquet applied to the right leg"
+    assert at.merge_key(_one(rules, a), a) != at.merge_key(_one(rules, b), b)
