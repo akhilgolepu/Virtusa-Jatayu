@@ -36,7 +36,10 @@ def _resource_for(sid: str, e: dict, lexicon) -> dict:
         res["subject"] = _subject(sid, e["patient"])
     record = json.loads(res["extension"][0]["valueString"])
     record["unconfirmed"] = e["unconfirmed"]
-    record["session"] = {"patient": e["patient"], "basis": e["basis"], "intent": e["intent"],
+    still = {f["code"] for f in e["flags"]}
+    resolved = [f["code"] for f in record["flags"] if f["code"] not in still]
+    record["flags"] = e["flags"]  # what still applies after review; the chain keeps the original row
+    record["session"] = {"resolved_by_review": resolved, "patient": e["patient"], "basis": e["basis"], "intent": e["intent"],
                          "time_source": e["time_source"], "segment": e["segment"]["index"],
                          "audio_samples": [e["segment"]["start_sample"], e["segment"]["end_sample"]],
                          "evidence_utterances": [x["utterance_id"] for x in e["evidence"]]}

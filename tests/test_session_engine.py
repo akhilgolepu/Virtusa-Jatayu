@@ -9,6 +9,7 @@ import wave
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
+from pypdf import PdfReader
 
 from jatayu.api import create_app
 from jatayu.asr import AsrResult
@@ -304,6 +305,8 @@ def test_per_patient_json_pdf_and_timeline_are_labelled_unconfirmed(tmp_path):
     assert len(prov["session"]["evidence_utterances"]) == 1
     pdf = c.get(f"/api/sessions/{sid}/patients/P2/note.pdf")
     assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+    text = " ".join(page.extract_text() for page in PdfReader(io.BytesIO(pdf.content)).pages)
+    assert "UNCONFIRMED" in text and "GIVEN" in text and "DRAFT" not in text
     assert c.get(f"/api/sessions/{sid}/timeline.pdf").content[:4] == b"%PDF"
     assert c.get(f"/api/sessions/{sid}/patients/P9/bundle").status_code == 404
 
@@ -319,6 +322,7 @@ def test_ordered_only_is_never_exported_as_administered(tmp_path):
     b = c.get(f"/api/sessions/{sid}/patients/P1/bundle").json()
     (med,) = [x["resource"] for x in b["entry"] if x["resource"]["resourceType"] != "Communication"]
     assert med["status"] == "in-progress"
+    assert json.loads(med["extension"][0]["valueString"])["session"]["intent"] == "ordered"
 
 
 def test_export_blocked_while_a_required_field_is_empty(tmp_path):

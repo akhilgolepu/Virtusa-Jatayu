@@ -22,7 +22,7 @@ def test_lexicon_endpoint(client):
 
 
 @pytest.mark.skipif(not DIST.exists(), reason="frontend not built")
-@pytest.mark.parametrize("path", ["/", "/incidents", "/audit", "/record", "/incidents/abc"])
+@pytest.mark.parametrize("path", ["/", "/incidents", "/audit", "/record", "/incidents/abc", "/session", "/session/abc"])
 def test_spa_routes_serve_the_built_app_offline(client, path):
     r = client.get(path)
     assert r.status_code == 200 and '<div id="app">' in r.text

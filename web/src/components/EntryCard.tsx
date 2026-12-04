@@ -24,8 +24,9 @@ function Field({ label, value, user }: { label: string; value: string; user?: bo
   );
 }
 
-export function EntryCard({ incident, state, n, lexicon, onChange }: {
+export function EntryCard({ incident, state, n, lexicon, onChange, blocked }: {
   incident: string; state: EntryState; n: number; lexicon: Lexicon | null; onChange: () => void;
+  blocked?: string; // hands-free review: patient not assigned or intent unclear
 }) {
   const e = state.entry;
   const [editing, setEditing] = useState(false);
@@ -181,10 +182,11 @@ export function EntryCard({ incident, state, n, lexicon, onChange }: {
         )}
         {!settled && (
           <button class="btn btn-primary" onClick={startConfirm} data-state={busy === "confirm" ? "loading" : undefined}
-                  disabled={busy !== "" || editing || missing.length > 0} title={missing.length ? "a required field is empty" : undefined}>
+                  disabled={busy !== "" || editing || missing.length > 0 || !!blocked} title={blocked || (missing.length ? "a required field is empty" : undefined)}>
             Confirm
           </button>
         )}
+        {!settled && blocked && <span class="label">{blocked}</span>}
         <span class="label">history: {state.history.length} row{state.history.length === 1 ? "" : "s"}</span>
       </div>
       <audio ref={audio} preload="none" />

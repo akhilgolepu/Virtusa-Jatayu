@@ -422,12 +422,12 @@ class SessionEngine:
             history = [x for p, x in rt.history if a.patient is None or p == a.patient]
             e = self.validator([e], history)[0]
             intent, iflags = at.intent(e, text)
-            key, pos = at.merge_key(e), at.anchor(e)
+            key, pos = at.merge_key(e, text), at.anchor(e)
             dec = at.merge_decision(key, a.patient, a.basis, idx, pos, t_start, rt.priors, all_mentions,
                                     rt.settings.merge_s)
             extra = list(a.flags) + iflags + at.time_flags(e, t_start, text)
             if dec and dec[0] == "duplicate":
-                extra.append(at.duplicate_flag(dec[1]))
+                extra.append(at.duplicate_flag(dec[1], "drug" if e.kind == "medication" else "procedure"))
             e = e.model_copy(update={"flags": list(e.flags) + extra})
             m = {"patient": a.patient, "basis": a.basis, "intent": intent, "seg": idx, "pos": pos,
                  "key": list(key) if key else None, "segment_time": t_start.isoformat(),

@@ -83,6 +83,11 @@ footer.shell { padding-bottom: var(--space-8); font-size: var(--text-xs); color:
 .btn-ghost:hover { background: var(--color-paper-2); color: var(--color-ink); }
 kbd { font: 400 var(--text-xs) var(--font-mono); padding: 1px 6px; border-radius: 6px; border: 1px solid currentColor; opacity: 0.7; }
 
+.btn-big { font-size: var(--text-lg); padding: var(--space-5) var(--space-10); }
+select.input.select-small { width: auto; padding: var(--space-2); font-size: var(--text-sm); }
+.review-item { display: grid; gap: var(--space-2); padding-left: var(--space-3); border-left: 3px solid var(--color-rule); min-width: 0; }
+.review-item[data-attention="true"] { border-left-color: var(--color-amber); }
+
 /* ---------- segmented control ---------- */
 .seg { display: inline-flex; padding: 3px; border-radius: var(--radius-pill); background: var(--color-paper-3); }
 .seg button {

@@ -1,0 +1,54 @@
+// Client for hands-free incident mode (round 16).
+import { ApiError, type Entry, type Flag } from "../api";
+
+export type Consent = { version: string; text: string; retention_options: string[]; chunk_seconds: number };
+export type Status = {
+  session_id: string; chunks: number; next_index: number; received_s: number; processed_s: number; backlog_s: number;
+  max_backlog_s: number; beam: number; segments: number; ended: boolean; finished: boolean;
+  alerts?: { entry_id: string; patient: string | null; codes: string[]; drug: string | null }[];
+};
+export type Clip = { start_sample: number | null; end_sample: number | null; transcript: string | null };
+export type SessionEntry = {
+  entry: Entry; status: "draft" | "edited" | "confirmed" | "rejected"; history: number[]; unknown: string[];
+  missing_required: string[]; patient: string | null; basis: "explicit" | "carry_over" | "unassigned" | "reviewer";
+  intent: "ordered" | "given" | "unclear"; time: string | null; time_source: "spoken" | "recording_clock" | "user";
+  flags: Flag[]; attention: string[]; unconfirmed: boolean; segment: Clip & { index: number; utterance_id: string };
+  evidence: (Clip & { utterance_id: string; intent: string })[];
+};
+export type SessionView = {
+  session_id: string; started_at: string; ended: boolean;
+  settings: { carry_over_s: number; merge_s: number; retention: string; silent_dose_alert: boolean };
+  patients: { patient: string; label: string; entries: SessionEntry[] }[]; unassigned: SessionEntry[];
+  segments: (Clip & { index: number; start_time: string; entry_ids: string[]; merged_into: string[] })[];
+  audio_deleted: boolean; review_complete: boolean; status: Status | null; alerts: NonNullable<Status["alerts"]>;
+};
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(path, init);
+  const body = r.headers.get("content-type")?.includes("json") ? await r.json() : await r.text();
+  if (!r.ok) throw new ApiError(r.status, (body as { detail?: unknown })?.detail ?? body);
+  return body as T;
+}
+const json = (body: unknown): RequestInit => ({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+export const sessions = {
+  consent: () => call<Consent>("/api/sessions/consent"),
+  list: () => call<{ id: string; label: string | null; started_at: string }[]>("/api/sessions"),
+  start: (body: { retention: string; silent_dose_alert: boolean; started_at: string }) =>
+    call<{ session_id: string; chunk_seconds: number }>("/api/sessions", json({ consent: true, ...body })),
+  chunk: (sid: string, index: number, wav: Blob, startedAt: string, partial: boolean) => {
+    const f = new FormData();
+    f.append("audio", wav, `chunk_${index}.wav`);
+    f.append("started_at", startedAt);
+    f.append("partial", String(partial));
+    return call<{ next_index: number }>(`/api/sessions/${sid}/chunks/${index}`, { method: "POST", body: f });
+  },
+  end: (sid: string) => call<Status>(`/api/sessions/${sid}/end`, { method: "POST" }),
+  status: (sid: string) => call<Status>(`/api/sessions/${sid}/status`),
+  view: (sid: string) => call<SessionView>(`/api/sessions/${sid}`),
+  assign: (sid: string, eid: string, patient: string) => call(`/api/sessions/${sid}/entries/${eid}/patient`, json({ patient })),
+  intent: (sid: string, eid: string, intent: string) => call(`/api/sessions/${sid}/entries/${eid}/intent`, json({ intent })),
+  retention: (sid: string, retention: string) => call(`/api/sessions/${sid}/retention`, json({ retention })),
+  reviewComplete: (sid: string) => call<{ audio_deleted: number }>(`/api/sessions/${sid}/review_complete`, { method: "POST" }),
+  audio: (sid: string, c: Clip) => `/api/sessions/${sid}/audio?start=${c.start_sample}&end=${c.end_sample}`,
+};

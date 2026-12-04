@@ -18,7 +18,7 @@ Intent
   given (given, gave, pushed, administered, started, went in, is in). No cue, or two cues equally near: unclear.
 
 Repeats (closed-loop orders)
-  Same patient, drug, dose, unit and route said within `merge_s` (default 20 s) are merged into the earlier entry,
+  Same patient, drug, dose, unit and route (a procedure: same name, detail, side and body site) said within `merge_s` (default 20 s) are merged into the earlier entry,
   keeping both utterances as evidence; the merged intent is given if either was given. Precedence:
     - the merge key includes the patient;
     - a tag naming a different patient between the two utterances prevents the merge;
@@ -186,8 +186,21 @@ class Prior:
     pos: int
 
 
-def merge_key(entry: Entry) -> tuple | None:
-    if entry.kind != "medication" or entry.drug.value is None:
+_SITE = re.compile(r"\b(left|right|arm|leg|chest|neck|thigh|groin|wrist|ankle|hand|foot|head|hip)\b", re.I)
+
+
+def merge_key(entry: Entry, text: str = "") -> tuple | None:
+    if entry.kind == "procedure":
+        if entry.procedure.value is None:
+            return None
+        region = entry_region(entry) or (0, len(text))
+        starts = [0] + [m.end() for m in _SENT.finditer(text) if m.end() <= region[0]]
+        ends = [m.start() for m in _SENT.finditer(text) if m.start() >= region[1]] + [len(text)]
+        sites = sorted({w.lower() for w in _SITE.findall(text[starts[-1]:ends[0]])})
+        detail = entry.detail.value if entry.detail is not None else None
+        # the side and body site said in the sentence: a left-leg and a right-leg tourniquet are never merged
+        return ("procedure", entry.procedure.value, detail, " ".join(sites))
+    if entry.drug.value is None:
         return None
     return (entry.drug.value, entry.dose_value.value, entry.dose_unit.value, entry.route.value)
 
@@ -211,9 +224,9 @@ def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: in
     return None
 
 
-def duplicate_flag(other_id: str) -> Flag:
-    return Flag(code="possible_duplicate", field="drug", severity="high",
-                message=f"The same drug, dose and route was said within {MERGE_S:g} s for another or an unclear "
+def duplicate_flag(other_id: str, field: str = "drug") -> Flag:
+    return Flag(code="possible_duplicate", field=field, severity="high",
+                message=f"The same thing (drug, dose and route, or procedure) was said within {MERGE_S:g} s for another or an unclear "
                         f"patient (entry {other_id[:8]}): one dose or two?")
 
 

@@ -75,6 +75,11 @@ def _entry_row(n: int, res: dict) -> list:
                          for f in prov["flags"]) or "—"
     review = prov.get("review_status", "draft")
     status_text = f"<b>{review.upper()}</b>"
+    session = prov.get("session")
+    if session:  # hands-free session (round 16): unconfirmed until reviewed; intent and patient basis shown
+        shown = review.upper() if review in ("confirmed", "rejected") else "UNCONFIRMED"
+        status_text = (f'<b>{shown}</b><br/><font size="7">{session["intent"].upper()}<br/>'
+                       f'patient: {(session["basis"] or "unassigned").replace("_", "-")}</font>')
     if res["status"] == "not-done":  # never shown as an administration (see output/fhir.py NOT_DONE)
         what = "READING" if (status_reason(res) or "").startswith("A reading") else "NOT GIVEN"
         status_text = f'<font color="#da291c"><b>{what}</b></font><br/>{review}'
@@ -104,7 +109,9 @@ def render_note(incident: dict, bundle: dict, rows: list[AuditRow], verify: Veri
                    Spacer(1, 6 * mm), _label("Entries")]
     head = [_label(h) for h in ("#", "Time", "Drug / procedure", "Dose", "Route", "Status", "Flags")]
     entries = [_entry_row(i + 1, res) for i, res in enumerate(clinical(bundle))]
-    story += [_ledger([head, *entries], [8 * mm, 12 * mm, 44 * mm, 22 * mm, 18 * mm, 22 * mm, 48 * mm]),
+    wide = any(provenance(r).get("session") for r in clinical(bundle))  # "UNCONFIRMED" needs a wider status column
+    widths = [8, 12, 38, 22, 18, 28, 48] if wide else [8, 12, 44, 22, 18, 22, 48]
+    story += [_ledger([head, *entries], [w * mm for w in widths]),
               Spacer(1, 6 * mm), _label("Record history (append-only)")]
     hist_head = [_label(h) for h in ("Seq", "Event", "Time", "Entry hash")]
     hist = [[Paragraph(str(r.seq), MONO), Paragraph(r.event_type, BODY), Paragraph(_t(r.ts), MONO),

@@ -5,6 +5,8 @@ import { Capture } from "./screens/Capture";
 import { Incidents } from "./screens/Incidents";
 import { Audit } from "./screens/Audit";
 import { Record } from "./screens/Record";
+import { Session } from "./screens/Session";
+import { Review } from "./screens/Review";
 
 type Theme = "dark" | "light";
 
@@ -16,7 +18,7 @@ function readTheme(): Theme {
   return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
-const NAV: [string, string][] = [["/", "Capture"], ["/incidents", "Incidents"], ["/audit", "Audit"], ["/record", "Record"]];
+const NAV: [string, string][] = [["/", "Capture"], ["/session", "Hands-free"], ["/incidents", "Incidents"], ["/audit", "Audit"], ["/record", "Record"]];
 
 export function App() {
   const path = usePath();
@@ -33,6 +35,7 @@ export function App() {
   let screen;
   if (section === "/incidents") screen = <Incidents id={path.split("/")[2]} />;
   else if (section === "/audit") screen = <Audit />;
+  else if (section === "/session") screen = path.split("/")[2] ? <Review id={path.split("/")[2]} /> : <Session />;
   else if (section === "/record") screen = <Record />;
   else screen = <Capture />;
 
