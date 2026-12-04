@@ -1,0 +1,74 @@
+{
+  "r15-rtf-gpu": {
+    "hardware": {
+      "device": "cuda",
+      "compute_type": "int8_float16",
+      "cpu": "Intel(R) Core(TM) i5-14400F",
+      "logical_cpus": 16,
+      "gpu": "NVIDIA GeForce RTX 5060, 621.47",
+      "ctranslate2": "4.8.4",
+      "asr_model": "faster-whisper-small.en",
+      "extractor": "rules",
+      "python": "3.12.13"
+    },
+    "cold": {
+      "n": 20,
+      "rtf_end_to_end_p50": 0.5936,
+      "rtf_end_to_end_p95": 0.9563,
+      "rtf_asr_p50": 0.0956,
+      "rtf_asr_p95": 0.148,
+      "end_to_end_s_p50": 1.9105,
+      "end_to_end_s_p95": 2.0478,
+      "asr_s_p50": 0.3185,
+      "asr_s_p95": 0.4377
+    },
+    "warm": {
+      "n": 60,
+      "rtf_end_to_end_p50": 0.0898,
+      "rtf_end_to_end_p95": 0.1308,
+      "rtf_asr_p50": 0.0736,
+      "rtf_asr_p95": 0.1091,
+      "end_to_end_s_p50": 0.2908,
+      "end_to_end_s_p95": 0.5017,
+      "asr_s_p50": 0.2412,
+      "asr_s_p95": 0.4469
+    },
+    "commit": "ce4dafb"
+  },
+  "r15-rtf-cpu": {
+    "hardware": {
+      "device": "cpu",
+      "compute_type": "int8",
+      "cpu": "Intel(R) Core(TM) i5-14400F",
+      "logical_cpus": 16,
+      "gpu": null,
+      "ctranslate2": "4.8.4",
+      "asr_model": "faster-whisper-small.en",
+      "extractor": "rules",
+      "python": "3.12.13"
+    },
+    "cold": {
+      "n": 20,
+      "rtf_end_to_end_p50": 0.7648,
+      "rtf_end_to_end_p95": 1.1873,
+      "rtf_asr_p50": 0.5484,
+      "rtf_asr_p95": 0.8031,
+      "end_to_end_s_p50": 2.5258,
+      "end_to_end_s_p95": 2.9709,
+      "asr_s_p50": 1.8373,
+      "asr_s_p95": 2.2281
+    },
+    "warm": {
+      "n": 60,
+      "rtf_end_to_end_p50": 0.5629,
+      "rtf_end_to_end_p95": 0.7929,
+      "rtf_asr_p50": 0.548,
+      "rtf_asr_p95": 0.7708,
+      "end_to_end_s_p50": 1.7627,
+      "end_to_end_s_p95": 2.3398,
+      "asr_s_p50": 1.7082,
+      "asr_s_p95": 2.2794
+    },
+    "commit": "ce4dafb-dirty"
+  }
+}
