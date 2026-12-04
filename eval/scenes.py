@@ -254,6 +254,10 @@ def score(scene: dict, view: dict) -> dict:
     for gid, extra in dup_of.items():
         for i in extra:
             p = preds[i]
+            if gid in found:  # why the repeat stayed a second entry
+                first = preds[found[gid]]
+                diffs = [f for f in ("patient", *FIELDS) if p[f] != first[f]]
+                c["unmerged_why_" + ("_".join(diffs) or "same_key_outside_window_or_patient_between")] += 1
             if p["patient"] and p["patient"] != golds[gid]["patient"]:
                 c[f"wrong_patient_extra_{'flagged' if p['flagged'] else 'unflagged'}"] += 1
 
