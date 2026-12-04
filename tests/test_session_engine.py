@@ -377,3 +377,16 @@ def test_a_segmenter_restarted_after_a_segment_cuts_where_the_uninterrupted_one_
     full = cut(0)
     assert len(full) == len(TEXTS)
     assert cut(full[after][1]) == full[after + 1:]
+
+
+def test_v1_endpoints_never_export_a_session_as_one_patient_or_add_to_it(tmp_path):
+    _, c, _ = make(tmp_path)
+    sid = run_session(c)
+    assert c.get(f"/api/incidents/{sid}").json()["hands_free"] is True
+    for path in ("bundle", "note.pdf"):
+        r = c.get(f"/api/incidents/{sid}/{path}")
+        assert r.status_code == 409 and r.json()["detail"]["session"] is True
+    assert c.post("/api/utterances", data={"incident_id": sid, "text": "aspirin 300 mg PO"}).status_code == 409
+    other = c.post("/api/incidents", json={}).json()["id"]
+    assert c.get(f"/api/incidents/{other}").json()["hands_free"] is False
+    assert c.get(f"/api/incidents/{other}/bundle").status_code == 200

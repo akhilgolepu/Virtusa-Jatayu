@@ -10,6 +10,14 @@ function Timeline({ id }: { id: string }) {
   const [s, setS] = useState<IncidentState | null>(null);
   useEffect(() => { api.incident(id).then(setS).catch(() => setS(null)); }, [id]);
   if (!s) return <p class="muted">Loading…</p>;
+  if (s.hands_free) return ( // never shown or exported as one patient's record
+    <div class="stack">
+      <a class="label" {...link("/incidents")}>← all incidents</a>
+      <h1>{s.label || "Hands-free session"}</h1>
+      <p class="muted">A hands-free session can hold several patients. It is reviewed and exported per patient.</p>
+      <div class="row"><a class="btn btn-primary" {...link(`/session/${s.id}`)}>Open the review</a></div>
+    </div>
+  );
   const items = [...s.entries].sort((a, b) => (a.entry.time.value ?? "").localeCompare(b.entry.time.value ?? ""));
   return (
     <div class="stack">

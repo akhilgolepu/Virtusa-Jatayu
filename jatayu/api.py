@@ -57,8 +57,8 @@ class ConfirmIn(BaseModel):
     expected: dict[str, int] = {}  # entry_id -> history seq the medic was looking at
 
 
-def _state_json(inc: dict, state) -> dict:
-    return {**inc, "utterances": state.utterances,
+def _state_json(inc: dict, state, hands_free: bool = False) -> dict:
+    return {**inc, "hands_free": hands_free, "utterances": state.utterances,
             "entries": [{"entry": s.entry.model_dump(mode="json"), "status": s.status, "history": s.history,
                          "utterance_id": s.utterance_id, "acknowledged": s.acknowledged, "unknown": s.unknown,
                          "missing_required": [] if s.status == "rejected" else unresolved(s.entry, s.unknown)}
@@ -144,12 +144,14 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
     @app.get("/api/incidents/{incident_id}")
     def get_incident(incident_id: str):
         inc = _incident(incident_id)
-        return _state_json(inc, incident_state(audit, incident_id))
+        return _state_json(inc, incident_state(audit, incident_id), is_session(audit, incident_id))
 
     @app.post("/api/utterances", response_model=PipelineResult)
     def create_utterance(incident_id: str = Form(...), text: str | None = Form(None),
                          audio: UploadFile | None = File(None), extractor: str = Form(config.DEFAULT_EXTRACTOR)):
         _incident(incident_id)
+        if is_session(audit, incident_id):  # its entries would have no patient and never appear in review
+            raise HTTPException(409, "this is a hands-free session: record through the Hands-free screen")
         if audio is None and (text is None or not text.strip()):
             raise HTTPException(422, "give text or audio")
         if extractor in config.EXPERIMENTAL_EXTRACTORS and extractor not in extractors:
@@ -279,6 +281,9 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
     def _bundle(incident_id: str) -> dict:
         """The incident's FHIR-lite bundle, schema-validated. The JSON endpoint and the PDF both use this one."""
         inc = _incident(incident_id)
+        if is_session(audit, incident_id):  # one record here would mix patients
+            raise HTTPException(409, {"session": True, "message": "a hands-free session is exported per patient "
+                                      f"(/api/sessions/{incident_id}) and as a timeline"})
         state = incident_state(audit, incident_id)
         blocked = blocking_entries(state)
         if blocked:  # round 15: no export while a required field is empty and not marked unknown

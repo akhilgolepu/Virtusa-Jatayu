@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { api, ApiError, type Entry, type Extractor, type Incident, type IncidentState, type Lexicon, type PipelineResult } from "../api";
 import { EntryCard } from "../components/EntryCard";
 import { Transcript } from "../components/Transcript";
+import { link } from "../router";
 
 const KEY = "jatayu-incident";
 const fmt = (ms: number) => {
@@ -105,7 +106,8 @@ export function Capture() {
         <div class="card stack">
           <div class="row spread">
             <span class="label">Incident</span>
-            {state && (state.entries.some((s) => (s.missing_required ?? []).length > 0)
+            {state?.hands_free ? <a class="label" {...link(`/session/${state.id}`)}>Hands-free session: review it per patient ↗</a>
+              : state && (state.entries.some((s) => (s.missing_required ?? []).length > 0)
               // round 15: export is blocked while a required field is empty and not marked unknown
               ? <span class="label" title="enter each required field or mark it unknown" data-reason="missing_required">PDF blocked: required field empty</span>
               : <a class="label" href={api.pdf(state.id)} target="_blank" rel="noopener">PDF note ↗</a>)}
@@ -171,7 +173,8 @@ export function Capture() {
         </div>
         {!state && <p class="muted">Start a new incident, then speak or type what was given. Each entry appears here for review.</p>}
         {state && !entries.length && <p class="muted">Nothing recorded yet. Press Space and say, for example, “gave 0.3 milligrams of adrenaline IM”.</p>}
-        {[...entries].reverse().map((s) => (
+        {state?.hands_free && <p class="muted">This is a hands-free session. Review it per patient on its own screen.</p>}
+        {!state?.hands_free && [...entries].reverse().map((s) => (
           <EntryCard key={s.entry.id + s.history.length} incident={state!.id} state={s} n={entries.indexOf(s) + 1} lexicon={lexicon} onChange={() => refresh()} />
         ))}
       </section>

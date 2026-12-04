@@ -16,7 +16,7 @@ export type EntryState = {
   unknown: string[]; missing_required: string[]; // round 15: required fields marked "unknown" / still empty and unmarked
 };
 export type Incident = { id: string; label: string | null; started_at: string };
-export type IncidentState = Incident & { utterances: Utterance[]; entries: EntryState[] };
+export type IncidentState = Incident & { utterances: Utterance[]; entries: EntryState[]; hands_free: boolean };
 export type PipelineResult = {
   utterance: { id: string; raw_transcript: string; capture_time: string };
   entries: Entry[]; warnings: string[]; asr: { latency_s: number; device: string } | null;
