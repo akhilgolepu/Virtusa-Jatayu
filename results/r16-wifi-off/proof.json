@@ -1,0 +1,96 @@
+{
+  "pass": true,
+  "namespace": {
+    "links": [
+      "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00"
+    ],
+    "routes_v4": [],
+    "routes_v6": []
+  },
+  "asr_device": "cuda",
+  "steps": [
+    {
+      "step": "health",
+      "status": 200,
+      "s": 0.004
+    },
+    {
+      "step": "start session (consent)",
+      "status": 200,
+      "s": 0.028
+    },
+    {
+      "step": "chunk 0",
+      "status": 200,
+      "s": 0.126
+    },
+    {
+      "step": "chunk 1",
+      "status": 200,
+      "s": 0.078
+    },
+    {
+      "step": "chunk 2",
+      "status": 200,
+      "s": 0.05
+    },
+    {
+      "step": "end session",
+      "status": 200,
+      "s": 0.013
+    },
+    {
+      "step": "review view",
+      "status": 200,
+      "s": 0.003
+    },
+    {
+      "step": "segment audio",
+      "status": 200,
+      "s": 0.003
+    },
+    {
+      "step": "incident timeline PDF",
+      "status": 200,
+      "s": 0.01
+    },
+    {
+      "step": "patient bundle",
+      "status": 200,
+      "s": 0.004
+    },
+    {
+      "step": "patient PDF",
+      "status": 200,
+      "s": 0.015
+    },
+    {
+      "step": "audit chain verify",
+      "status": 200,
+      "s": 0.001
+    }
+  ],
+  "flow": "session",
+  "speech_transcript_entries": 6,
+  "flow_socket_events": 2,
+  "flow_outbound_attempts": 0,
+  "snmp_delta_during_flow": {
+    "OutNoRoutes": 0,
+    "OutRequests": 227,
+    "ActiveOpens": 1,
+    "OutDatagrams": 0
+  },
+  "control": {
+    "target": "1.1.1.1:443",
+    "result": "failed: OSError: [Errno 101] Network is unreachable",
+    "hook_logged": true,
+    "out_no_routes_delta": 1
+  },
+  "pdf_bytes": 4180,
+  "chain": {
+    "ok": true,
+    "checked": 19,
+    "first_bad_seq": null,
+    "reason": null
+  }
+}

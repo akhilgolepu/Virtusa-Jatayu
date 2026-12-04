@@ -1,0 +1,4 @@
+{"t": 1796388619.469, "event": "socket.getaddrinfo", "address": "127.0.0.1"}
+{"t": 1796388619.469, "event": "socket.connect", "address": "127.0.0.1:39085"}
+{"t": 1796388624.392, "event": "socket.getaddrinfo", "address": "1.1.1.1"}
+{"t": 1796388624.392, "event": "socket.connect", "address": "1.1.1.1:443"}

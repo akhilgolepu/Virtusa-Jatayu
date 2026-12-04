@@ -1,0 +1,115 @@
+{
+ "label": "DEV (synthetic scenes)",
+ "commit": "eec22b2",
+ "device": "cuda",
+ "scenes_concatenated": [
+  "dev-sc01",
+  "dev-sc02",
+  "dev-sc03",
+  "dev-sc04",
+  "dev-sc05",
+  "dev-sc06",
+  "dev-sc07",
+  "dev-sc08",
+  "dev-sc09",
+  "dev-sc10",
+  "dev-sc11",
+  "dev-sc12",
+  "dev-sc13",
+  "dev-sc14",
+  "dev-sc15",
+  "dev-sc16",
+  "dev-sc17",
+  "dev-sc18",
+  "dev-sc19"
+ ],
+ "minutes": 60.0,
+ "audio_s": 3600.0,
+ "process_s": 145.1,
+ "rtf": 0.0403,
+ "max_lag_s": 2.34,
+ "final_lag_s": 1.77,
+ "chunk_process_p95_s": 1.74,
+ "rtf_first_half": 0.0388,
+ "rtf_second_half": 0.0418,
+ "beam_switches": 0,
+ "segments": 506,
+ "entries": 172,
+ "peak_rss_mb": 1297,
+ "rss_mb_start": 1256,
+ "rss_mb_end": 1293,
+ "gpu_mb_before_load": 636,
+ "gpu_mb_max": 1074,
+ "memory_samples": [
+  {
+   "chunk": -1,
+   "rss_mb": 1256,
+   "gpu_mb": 1074
+  },
+  {
+   "chunk": 9,
+   "rss_mb": 1286,
+   "gpu_mb": 1048
+  },
+  {
+   "chunk": 19,
+   "rss_mb": 1288,
+   "gpu_mb": 1057
+  },
+  {
+   "chunk": 29,
+   "rss_mb": 1290,
+   "gpu_mb": 1048
+  },
+  {
+   "chunk": 39,
+   "rss_mb": 1290,
+   "gpu_mb": 1048
+  },
+  {
+   "chunk": 49,
+   "rss_mb": 1290,
+   "gpu_mb": 1052
+  },
+  {
+   "chunk": 59,
+   "rss_mb": 1291,
+   "gpu_mb": 1048
+  },
+  {
+   "chunk": 69,
+   "rss_mb": 1292,
+   "gpu_mb": 1057
+  },
+  {
+   "chunk": 79,
+   "rss_mb": 1292,
+   "gpu_mb": 1052
+  },
+  {
+   "chunk": 89,
+   "rss_mb": 1292,
+   "gpu_mb": 1052
+  },
+  {
+   "chunk": 99,
+   "rss_mb": 1292,
+   "gpu_mb": 1052
+  },
+  {
+   "chunk": 109,
+   "rss_mb": 1292,
+   "gpu_mb": 1054
+  },
+  {
+   "chunk": 119,
+   "rss_mb": 1293,
+   "gpu_mb": 1059
+  }
+ ],
+ "review_view_s": 0.03,
+ "chain_verify_s": 0.01,
+ "chain_rows": 629,
+ "chain_ok": true,
+ "audio_disk_mb": 115.2
+}

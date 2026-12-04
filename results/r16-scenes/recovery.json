@@ -1,0 +1,69 @@
+{
+ "label": "DEV (synthetic scenes)",
+ "commit": "eec22b2",
+ "scene": "dev-sc04",
+ "signal": "SIGKILL",
+ "uninterrupted_vs_uninterrupted": {
+  "bounds_identical": true,
+  "transcripts_differing": 0,
+  "entries_identical": true
+ },
+ "runs": [
+  {
+   "kill": "segment",
+   "at": 2,
+   "child_returncode": -9,
+   "chunks_stored_before_restart": 1,
+   "all_audio_identical": true,
+   "segment_bounds_identical": true,
+   "transcripts_differing": 0,
+   "entries_identical": true,
+   "segments": "41/41",
+   "entries": "9/9",
+   "duplicate_segment_index": false,
+   "chain_ok": true
+  },
+  {
+   "kill": "segment",
+   "at": 9,
+   "child_returncode": -9,
+   "chunks_stored_before_restart": 3,
+   "all_audio_identical": true,
+   "segment_bounds_identical": true,
+   "transcripts_differing": 0,
+   "entries_identical": true,
+   "segments": "41/41",
+   "entries": "9/9",
+   "duplicate_segment_index": false,
+   "chain_ok": true
+  },
+  {
+   "kill": "segment",
+   "at": 17,
+   "child_returncode": -9,
+   "chunks_stored_before_restart": 4,
+   "all_audio_identical": true,
+   "segment_bounds_identical": true,
+   "transcripts_differing": 0,
+   "entries_identical": true,
+   "segments": "41/41",
+   "entries": "9/9",
+   "duplicate_segment_index": false,
+   "chain_ok": true
+  },
+  {
+   "kill": "chunk_unlogged",
+   "at": 3,
+   "child_returncode": -9,
+   "chunks_stored_before_restart": 3,
+   "all_audio_identical": true,
+   "segment_bounds_identical": true,
+   "transcripts_differing": 0,
+   "entries_identical": true,
+   "segments": "41/41",
+   "entries": "9/9",
+   "duplicate_segment_index": false,
+   "chain_ok": true
+  }
+ ]
+}
