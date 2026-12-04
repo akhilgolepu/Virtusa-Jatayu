@@ -1,0 +1,171 @@
+"""The review view of a hands-free session (round 16, items 5, 8, 9): one timeline per patient, folded from the chain.
+
+Every entry links to its audio segment (sample range, so the review screen can play it) and the exact transcript it
+was read from. Merged repeats are evidence of the entry they were merged into. Reviewer actions (assign a patient, set
+the intent, edit, mark unknown, confirm, reject) are appended rows; the view folds them in order.
+
+Effective values:
+  patient   the reviewer's assignment, else the one from the transcript (explicit or carry-over), else unassigned;
+  intent    the reviewer's choice, else given if any utterance said given, else ordered if any ordered, else unclear;
+  time      a spoken time if there is one, else the recording-clock time of the first utterance that said "given",
+            else of the entry's own utterance.
+Confirm is blocked (session check) while the patient is unassigned or the intent unclear; the required-field gate and
+the high-flag ticks apply as everywhere."""
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from datetime import datetime
+
+from jatayu.audit import AuditLog
+from jatayu.incident import ENTRY, incident_state
+from jatayu.models import Entry
+from jatayu.required import unresolved
+from jatayu.session import attribution as at
+
+RESOLVED_BY_REVIEW = {"patient": {"patient_unassigned", "patient_unclear"}, "intent": {"intent_unclear"}}
+ATTENTION = {"low_asr_confidence", "possible_duplicate", "patient_unassigned", "patient_unclear", "intent_unclear",
+             "time_mismatch", "time_unclear"}
+DOSE_ALERTS = {"dose_out_of_range", "possible_mg_mcg_confusion"}
+
+
+def is_session(audit: AuditLog, sid: str) -> bool:
+    return any(json.loads(r.payload_json).get("type") == "session_start" for r in audit.rows(sid)[:1])
+
+
+def session_view(audit: AuditLog, sid: str) -> dict:
+    rows = audit.rows(sid)
+    state = incident_state(audit, sid)
+    start, end, settings_events, chunks, segments, events = None, None, [], [], [], []
+    meta: dict[str, dict] = {}
+    evidence: dict[str, list[dict]] = defaultdict(list)
+    review: dict[str, dict] = defaultdict(dict)
+    mentions = []
+    for r in rows:
+        p = json.loads(r.payload_json)
+        kind = p.get("type")
+        if r.event_type == "draft" and "session" in p:
+            s, utt = p["session"], p["utterance"]
+            segments.append({**s["segment"], "utterance_id": utt["id"], "transcript": utt["raw_transcript"],
+                             "seq": r.seq, "entry_ids": [e["id"] for e in p["entries"]],
+                             "merged_into": [m["into"] for m in p.get("merged", [])]})
+            mentions += s.get("mentions", [])
+            meta.update(s["entries"])
+            for m in p.get("merged", []):
+                evidence[m["into"]].append({"utterance_id": utt["id"], "segment": s["segment"]["index"],
+                                            "segment_time": m["segment_time"], "intent": m["intent"],
+                                            "patient": m["patient"], "basis": m["basis"], "entry": m["entry"]})
+        elif r.event_type != "edit":
+            continue
+        elif kind == "session_start":
+            start = p
+        elif kind == "session_end":
+            end = p
+        elif kind == "chunk":
+            chunks.append({k: p[k] for k in ("index", "sha256", "samples", "sample_offset", "started_at", "partial")})
+        elif kind == "assign_patient":
+            review[p["entry_id"]]["patient"] = p["patient"]
+        elif kind == "set_intent":
+            review[p["entry_id"]]["intent"] = p["intent"]
+        elif kind in ("asr_mode", "retention", "review_complete", "audio_deleted", "session_processed"):
+            events.append({"seq": r.seq, **p})
+    if start is None:
+        raise KeyError(sid)
+    seg_by_index = {s["index"]: s for s in segments}
+    entries = []
+    for eid, s in state.entries.items():
+        m = meta.get(eid)
+        if m is None:
+            continue
+        ev = evidence.get(eid, [])
+        rv = review.get(eid, {})
+        patient = rv.get("patient", m["patient"])
+        basis = "reviewer" if "patient" in rv else m["basis"]
+        own = {"segment_time": m["segment_time"], "intent": m["intent"], "segment": m["seg"]}
+        intent = rv.get("intent") or at.merged_intent([own["intent"]] + [x["intent"] for x in ev])
+        stated = s.entry.time.value.isoformat() if s.entry.time is not None and s.entry.time.value else None
+        if m["time_source"] == "spoken":
+            t, tsrc = stated, "spoken"
+        else:
+            given = [x for x in [own] + ev if x["intent"] == "given"]
+            t, tsrc = (given or [own])[0]["segment_time"], "recording_clock"
+        if s.entry.time is not None and s.entry.time.source == "user":
+            t, tsrc = stated, "user"
+        drop = (RESOLVED_BY_REVIEW["patient"] if "patient" in rv else set()) | \
+               (RESOLVED_BY_REVIEW["intent"] if "intent" in rv else set())
+        flags = [f.model_dump() for f in s.entry.flags if f.code not in drop]
+        seg = seg_by_index.get(m["seg"], {})
+        attention = [f["code"] for f in flags if f["severity"] in ("high", "medium") or f["code"] in ATTENTION]
+        if patient is None and "patient_unassigned" not in attention:
+            attention.append("patient_unassigned")
+        if intent == "unclear" and "intent_unclear" not in attention:
+            attention.append("intent_unclear")
+        entries.append({
+            "entry": s.entry.model_dump(mode="json"), "status": s.status, "history": s.history,
+            "unknown": s.unknown, "missing_required": [] if s.status == "rejected" else unresolved(s.entry, s.unknown),
+            "patient": patient, "basis": basis, "intent": intent, "time": t, "time_source": tsrc, "flags": flags,
+            "attention": attention, "unconfirmed": s.status != "confirmed",
+            "segment": {"index": m["seg"], "start_sample": seg.get("start_sample"), "end_sample": seg.get("end_sample"),
+                        "start_time": seg.get("start_time"), "transcript": seg.get("transcript"),
+                        "utterance_id": s.utterance_id},
+            "evidence": [{k: x[k] for k in ("utterance_id", "segment", "segment_time", "intent", "patient", "basis")}
+                         | {"transcript": seg_by_index.get(x["segment"], {}).get("transcript"),
+                            "start_sample": seg_by_index.get(x["segment"], {}).get("start_sample"),
+                            "end_sample": seg_by_index.get(x["segment"], {}).get("end_sample")} for x in ev],
+        })
+    named = sorted({m["patient"] for m in mentions} | {e["patient"] for e in entries if e["patient"]},
+                   key=lambda p: int(p[1:]))
+    by_patient = {p: [] for p in named}
+    unassigned = []
+    for e in entries:
+        (by_patient[e["patient"]] if e["patient"] else unassigned).append(e)
+    order = lambda e: (e["status"] in ("confirmed", "rejected"), not e["attention"], e["time"] or "")  # noqa: E731
+    for lst in [*by_patient.values(), unassigned]:
+        lst.sort(key=order)
+    retention = start["settings"]["retention"]
+    for e in events:
+        if e.get("type") == "retention":
+            retention = e["retention"]
+    return {"session_id": sid, "started_at": start["started_at"], "ended": end is not None,
+            "settings": {**start["settings"], "retention": retention}, "consent": start.get("consent"),
+            "chunks": chunks, "segments": segments, "events": events,
+            "patients": [{"patient": p, "label": f"Unidentified patient {p[1:]}", "entries": by_patient[p]} for p in named],
+            "unassigned": unassigned,
+            "audio_deleted": any(e.get("type") == "audio_deleted" for e in events),
+            "review_complete": any(e.get("type") == "review_complete" for e in events)}
+
+
+def confirm_blockers(view: dict, entry_ids: list[str]) -> list[dict]:
+    out = []
+    for e in [*[x for p in view["patients"] for x in p["entries"]], *view["unassigned"]]:
+        if e["entry"]["id"] not in entry_ids:
+            continue
+        if e["patient"] is None:
+            out.append({"entry_id": e["entry"]["id"], "code": "patient_unassigned",
+                        "message": "assign a patient before confirming (never assigned automatically)"})
+        if e["intent"] == "unclear":
+            out.append({"entry_id": e["entry"]["id"], "code": "intent_unclear",
+                        "message": "set whether it was ordered or given before confirming"})
+    return out
+
+
+def entry_for_output(e: dict) -> Entry:
+    """The entry as exported: its effective time (a recording-clock time of the 'given' utterance, if merged)."""
+    entry = ENTRY.validate_python(e["entry"])
+    if e["time"] and entry.time is not None and e["time_source"] == "recording_clock":
+        t = datetime.fromisoformat(e["time"])
+        entry = entry.model_copy(update={"time": entry.time.model_copy(update={"value": t})})
+    return entry
+
+
+def alerts(view: dict) -> list[dict]:
+    """The optional silent on-screen alert: dangerous-dose flags only, when the session enabled it (off by default)."""
+    if not view["settings"].get("silent_dose_alert"):
+        return []
+    out = []
+    for e in [*[x for p in view["patients"] for x in p["entries"]], *view["unassigned"]]:
+        codes = [f["code"] for f in e["flags"] if f["code"] in DOSE_ALERTS]
+        if codes:
+            out.append({"entry_id": e["entry"]["id"], "patient": e["patient"], "codes": codes,
+                        "drug": (e["entry"].get("drug") or {}).get("value")})
+    return out

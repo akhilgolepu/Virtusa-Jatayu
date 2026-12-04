@@ -86,6 +86,9 @@ def incident_state(audit: AuditLog, incident_id: str) -> IncidentState:
             s = state.entries[payload["entry_id"]]  # an explicit "unknown" for empty required fields (round 15)
             s.unknown = sorted(set(s.unknown) | set(payload.get("fields", [])))
             s.history.append(row.seq)
+        elif row.event_type == "edit" and payload.get("type") in ("assign_patient", "set_intent") \
+                and payload.get("entry_id") in state.entries:
+            state.entries[payload["entry_id"]].history.append(row.seq)  # hands-free review (round 16): the view folds it
         elif row.event_type == "edit" and payload.get("entry_id") in state.entries:
             s = state.entries[payload["entry_id"]]
             s.entry = ENTRY.validate_python(payload["entry"])

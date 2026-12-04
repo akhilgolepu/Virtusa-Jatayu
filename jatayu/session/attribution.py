@@ -1,0 +1,225 @@
+"""Hands-free incident mode (round 16): patients, intent, repeats and time, from what the crew said.
+
+Pure functions over transcripts and entries, so every rule is unit-tested on its own. Nothing is guessed silently:
+an unclear patient, intent or time is flagged for review and never filled in.
+
+Patients
+  P1..Pn are created when the crew says "patient one/two/three" ("patient 2", "patient number two", "second patient";
+  aliases "patient A" = P1, "patient B" = P2, capital letters only, so "patient a bit pale" is not a tag).
+  An entry is attributed:
+    explicit     a tag earlier in the same segment (the latest one before the entry), or right after it with
+                 "for/to/on patient X" ("adrenaline 1 mg IM for patient two");
+    carry_over   no such tag: the most recent tag before this segment, if it is at most `window_s` old (default 60 s).
+                 A new tag always replaces the previous one (a tag resets carry-over);
+    unassigned   otherwise, or "both/all/each patients" in the segment. Never assigned automatically.
+
+Intent
+  The cue word nearest to the entry in its sentence: ordered (give, draw up, prepare, push, administer, start) or
+  given (given, gave, pushed, administered, started, went in, is in). No cue, or two cues equally near: unclear.
+
+Repeats (closed-loop orders)
+  Same patient, drug, dose, unit and route said within `merge_s` (default 20 s) are merged into the earlier entry,
+  keeping both utterances as evidence; the merged intent is given if either was given. Precedence:
+    - the merge key includes the patient;
+    - a tag naming a different patient between the two utterances prevents the merge;
+    - if the patient is ambiguous (either entry unassigned, or the later one only carried over while the earlier
+      belongs to another patient), both entries are kept and the later one is flagged possible_duplicate.
+
+Time
+  An entry's time is its segment's recording-clock time unless a time is spoken. A spoken time more than 60 s after
+  the segment, or more than 2 h before it, is flagged time_mismatch. A spoken time the extractor does not read
+("at 0930", "eight o'clock") is flagged time_unclear."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from typing import Literal
+
+from jatayu.models import Entry, Flag
+
+Basis = Literal["explicit", "carry_over", "unassigned"]
+Intent = Literal["ordered", "given", "unclear"]
+WINDOW_S = 60.0
+MERGE_S = 20.0
+
+_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "first": 1, "second": 2, "third": 3,
+        **{str(i): i for i in range(1, 10)}}
+_TAG = re.compile(r"\bpatient\s+(?:number\s+|no\.?\s*)?(one|two|three|four|five|six|[1-9])\b", re.I)
+_TAG_ALIAS = re.compile(r"\b[Pp]atient\s+([AB])\b")
+_TAG_ORD = re.compile(r"\b(first|second|third)\s+patient\b", re.I)
+_MANY = re.compile(r"\b(both|all|each|every)\s+(?:of\s+the\s+|the\s+)?patients\b", re.I)
+_FOR = re.compile(r"\b(for|to|on|into)\s*$", re.I)
+_GIVEN = re.compile(r"\b(given|gave|pushed|administered|started|went in|is in|has been given|injected)\b", re.I)
+_ORDER = re.compile(r"\b(give|draw\s+up|drawing\s+up|prepare|push|administer|start|let'?s\s+give)\b", re.I)
+_SENT = re.compile(r"[.?!;]")
+# spoken clock times the extractor does not read: flagged, never silently replaced by the recording clock
+_UNREAD_TIME = re.compile(
+    r"\bat\s+(?:[01]\d|2[0-3])[0-5]\d\b(?!\s*(?:mg|mcg|ml|micrograms?|milligrams?|units?))"
+    r"|\b(?:[01]\d|2[0-3])[0-5]\d\s+hours\b"
+    r"|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\s+o'?\s?clock\b"
+    r"|\b(?:half|quarter)\s+(?:past|to)\s+\w+\b", re.I)
+
+
+@dataclass(frozen=True)
+class Mention:
+    patient: str  # "P1"
+    seg: int  # segment index
+    pos: int  # character position in that segment's transcript
+    end: int
+    time: datetime
+
+
+def find_mentions(text: str, seg: int, seg_time: datetime, words: list[dict] | None = None) -> list[Mention]:
+    """Patient tags in one segment's transcript, in order. The time comes from the word timing when known."""
+    found = []
+    for rx, key in ((_TAG, lambda m: _NUM[m.group(1).lower()]), (_TAG_ORD, lambda m: _NUM[m.group(1).lower()]),
+                    (_TAG_ALIAS, lambda m: {"A": 1, "B": 2}[m.group(1)])):
+        for m in rx.finditer(text):
+            found.append((m.start(), m.end(), f"P{key(m)}"))
+    out = []
+    for start, end, p in sorted(set(found)):
+        w = next((w for w in words or [] if w.get("start_char", -1) <= start < w.get("end_char", -1) + 1), None)
+        t = seg_time + timedelta(seconds=w["start_s"]) if w and "start_s" in w else seg_time
+        out.append(Mention(p, seg, start, end, t))
+    return out
+
+
+@dataclass
+class Attribution:
+    patient: str | None
+    basis: Basis
+    mention: Mention | None = None
+    flags: list[Flag] = field(default_factory=list)
+
+
+def entry_region(entry: Entry) -> tuple[int, int] | None:
+    """The span covering every field of the entry that the transcript supports."""
+    spans = [f.span for f in (getattr(entry, n, None) for n in ("drug", "procedure", "dose_value", "dose_unit", "route",
+                                                                 "time", "detail")) if f is not None and f.span]
+    return (min(s[0] for s in spans), max(s[1] for s in spans)) if spans else None
+
+
+def anchor(entry: Entry) -> int:
+    f = entry.drug if entry.kind == "medication" else entry.procedure
+    if f.span:
+        return f.span[0]
+    region = entry_region(entry)
+    return region[0] if region else 0
+
+
+def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[Mention], seg_time: datetime,
+              window_s: float = WINDOW_S) -> Attribution:
+    pos = anchor(entry)
+    if _MANY.search(text):
+        return Attribution(None, "unassigned", None, [Flag(
+            code="patient_unclear", field=None, severity="medium",
+            message="Said for more than one patient: assign it in review.")])
+    before = [m for m in seg_mentions if m.end <= pos]
+    if before:
+        return Attribution(before[-1].patient, "explicit", before[-1])
+    region = entry_region(entry) or (pos, pos)
+    after = [m for m in seg_mentions if m.pos >= region[1] and _FOR.search(text[region[1]:m.pos])
+             and m.pos - region[1] <= 25]
+    if after:
+        return Attribution(after[0].patient, "explicit", after[0])
+    if prior:
+        last = prior[-1]
+        if (seg_time - last.time).total_seconds() <= window_s:
+            return Attribution(last.patient, "carry_over", last)
+    return Attribution(None, "unassigned", None, [Flag(
+        code="patient_unassigned", field=None, severity="medium",
+        message=f"No patient named in the last {window_s:g} s: assign it in review (never assigned automatically).")])
+
+
+def intent(entry: Entry, text: str) -> tuple[Intent, list[Flag]]:
+    region = entry_region(entry)
+    if region is None:
+        return "unclear", [_intent_flag()]
+    starts = [0] + [m.end() for m in _SENT.finditer(text) if m.end() <= region[0]]
+    ends = [m.start() for m in _SENT.finditer(text) if m.start() >= region[1]]
+    s0, s1 = starts[-1], (ends[0] if ends else len(text))
+    best: list[tuple[int, str]] = []
+    for rx, kind in ((_GIVEN, "given"), (_ORDER, "ordered")):
+        for m in rx.finditer(text, s0, s1):
+            if region[0] <= m.start() < region[1]:
+                d = 0
+            else:
+                d = region[0] - m.end() if m.end() <= region[0] else m.start() - region[1]
+            best.append((max(d, 0), kind))
+    if not best:
+        return "unclear", [_intent_flag()]
+    best.sort()
+    if len(best) > 1 and best[0][0] == best[1][0] and best[0][1] != best[1][1]:
+        return "unclear", [_intent_flag()]
+    return best[0][1], []  # type: ignore[return-value]
+
+
+def _intent_flag() -> Flag:
+    return Flag(code="intent_unclear", field=None, severity="medium",
+                message="Not clear whether this was ordered or given: set it in review.")
+
+
+def time_flags(entry: Entry, seg_time: datetime, text: str = "") -> list[Flag]:
+    t = entry.time
+    if t is None or t.span is None or t.value is None:
+        if _UNREAD_TIME.search(text):
+            return [Flag(code="time_unclear", field="time", severity="medium",
+                         message="A time seems to have been said but was not read: the recording clock is shown, check it.")]
+        return []
+    d = (t.value - seg_time).total_seconds()
+    if d > 60 or d < -7200:
+        return [Flag(code="time_mismatch", field="time", severity="medium",
+                     message=f"Spoken time differs from the recording clock by {abs(d) / 60:.0f} min: check it.")]
+    return []
+
+
+@dataclass
+class Prior:
+    """An earlier standing entry, as the merge rule sees it."""
+    entry_id: str
+    patient: str | None
+    basis: Basis
+    key: tuple  # (drug, dose value, unit, route)
+    time: datetime  # its segment's recording-clock time
+    seg: int
+    pos: int
+
+
+def merge_key(entry: Entry) -> tuple | None:
+    if entry.kind != "medication" or entry.drug.value is None:
+        return None
+    return (entry.drug.value, entry.dose_value.value, entry.dose_unit.value, entry.route.value)
+
+
+def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: int, pos: int, seg_time: datetime,
+                   priors: list[Prior], mentions: list[Mention], merge_s: float = MERGE_S) -> tuple[str, str] | None:
+    """("merge", prior id) | ("duplicate", prior id) | None, for a new entry against earlier standing entries."""
+    if key is None:
+        return None
+    for p in sorted(priors, key=lambda p: (p.seg, p.pos), reverse=True):
+        if p.key != key or not 0 <= (seg_time - p.time).total_seconds() <= merge_s or (p.seg, p.pos) >= (seg, pos):
+            continue
+        between = [m for m in mentions if (p.seg, p.pos) < (m.seg, m.pos) < (seg, pos)]
+        if any(m.patient != p.patient for m in between):  # a different (or newly named) patient in between
+            return ("duplicate", p.entry_id) if basis != "explicit" else None
+        if patient is not None and p.patient is not None:
+            if patient == p.patient:
+                return ("merge", p.entry_id)
+            return ("duplicate", p.entry_id) if basis != "explicit" else None
+        return ("duplicate", p.entry_id)  # either one unassigned: ambiguous
+    return None
+
+
+def duplicate_flag(other_id: str) -> Flag:
+    return Flag(code="possible_duplicate", field="drug", severity="high",
+                message=f"The same drug, dose and route was said within {MERGE_S:g} s for another or an unclear "
+                        f"patient (entry {other_id[:8]}): one dose or two?")
+
+
+def merged_intent(intents: list[Intent]) -> Intent:
+    if "given" in intents:
+        return "given"
+    if "ordered" in intents:
+        return "ordered"
+    return "unclear"

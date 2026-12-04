@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import threading
+from contextlib import asynccontextmanager
 from dataclasses import asdict
 from importlib import resources
 from pathlib import Path
@@ -28,6 +29,9 @@ from jatayu.lexicon import Lexicon
 from jatayu.pipeline import Pipeline, PipelineResult
 from jatayu.readback import readback_text, synthesize_entry
 from jatayu.required import MARKABLE, describe, empty_required, unresolved
+from jatayu.session.engine import SessionEngine
+from jatayu.session.router import create_session_router
+from jatayu.session.view import confirm_blockers, is_session, session_view
 from jatayu.validate import validate_all
 
 
@@ -78,12 +82,13 @@ class ManagedTranscriber:
     def device(self) -> str:
         return self.inner.device
 
-    def transcribe(self, samples):
-        return self.manager.get("asr").transcribe(samples)
+    def transcribe(self, samples, **kw):
+        return self.manager.get("asr").transcribe(samples, **kw)
 
 
 def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None = None,
-               audio_dir: Path = config.AUDIO_DIR, recordings_dir: Path = config.DATA_DIR / "recordings") -> FastAPI:
+               audio_dir: Path = config.AUDIO_DIR, recordings_dir: Path = config.DATA_DIR / "recordings",
+               session_background: bool = True) -> FastAPI:
     lexicon = Lexicon.load()
     audit = AuditLog(db_path)
     transcriber = transcriber or Transcriber(lexicon=lexicon)  # model loads lazily on first audio request
@@ -108,8 +113,19 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
             raise HTTPException(404, "unknown incident")
         return inc
 
-    app = FastAPI(title="Scribe108", description=config.DISCLAIMER)
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        # after a crash or restart: finish processing any session with audio left (on server start, not on import)
+        sessions.resume()
+        yield
+
+    app = FastAPI(title="Scribe108", description=config.DISCLAIMER, lifespan=lifespan)
     app.include_router(create_corpus_router(recordings_dir, transcriber, lexicon))
+    # Hands-free incident mode (round 16): the same ASR, rules extractor and validators, one worker thread.
+    sessions = SessionEngine(audit, incidents, asr, lexicon, rules, pipeline.validator, audio_dir,
+                             background=session_background)
+    app.state.session_engine = sessions
+    app.include_router(create_session_router(sessions, audit, incidents, lexicon, device, write_lock))
 
     @app.get("/api/health")
     def health():
@@ -198,6 +214,11 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
         if missing_required:  # round 15: an empty required field needs a value (edit) or an explicit "unknown"
             raise HTTPException(409, {"missing_required": missing_required,
                                       "message": "a required field is empty: enter it or mark it unknown"})
+        if is_session(audit, incident_id):  # round 16: a patient must be assigned and the intent set (never guessed)
+            session_blocks = confirm_blockers(session_view(audit, incident_id), body.entry_ids)
+            if session_blocks:
+                raise HTTPException(409, {"session": session_blocks,
+                                          "message": "assign the patient and set ordered/given before confirming"})
         unack = [{"entry_id": eid, "code": f.code, "message": f.message}
                  for eid in body.entry_ids for f in state.entries[eid].entry.flags
                  if f.severity == "high" and f.code not in body.acknowledged]

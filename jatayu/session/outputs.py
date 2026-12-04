@@ -1,0 +1,133 @@
+"""Outputs of a hands-free session (round 16, item 9): JSON (FHIR-lite) and PDF per patient, plus an incident timeline.
+
+Per patient: the patient's entries only, subject "Unidentified patient N" (identifier <session id>#PN). Each resource's
+provenance carries the attribution (patient, basis), the intent, the time source, the audio segment and the evidence
+utterances, and `unconfirmed: true` until a reviewer confirms it; the PDF prints UNCONFIRMED. An entry only ever
+ORDERED (never said as given) stays FHIR status in-progress even when confirmed: the export never claims an
+administration that was not stated. Unassigned entries are in no patient's record: the timeline PDF lists them, and
+every per-patient export says how many there are.
+
+The required-field gate (round 15) applies: an export is refused while an entry in it has an empty required field
+not marked unknown."""
+from __future__ import annotations
+
+import io
+import json
+from datetime import datetime
+from xml.sax.saxutils import escape
+
+from jatayu.output.fhir import PATIENT_SYSTEM, _canonical, _communication, _meta, _resource, validate_bundle
+from jatayu.session.view import entry_for_output
+
+FHIR_STATUS = {"confirmed": "completed", "rejected": "entered-in-error"}
+
+
+def _subject(sid: str, patient: str) -> dict:
+    return {"identifier": {"system": PATIENT_SYSTEM, "value": f"{sid}#{patient}"},
+            "display": f"Unidentified patient {patient[1:]}"}
+
+
+def _resource_for(sid: str, e: dict, lexicon) -> dict:
+    status = FHIR_STATUS.get(e["status"], "in-progress")
+    if status == "completed" and e["intent"] == "ordered":
+        status = "in-progress"  # ordered, never stated as given: not written as an administration
+    res = _resource(entry_for_output(e), lexicon, sid, status, e["segment"]["utterance_id"], e["status"], e["unknown"])
+    if e["patient"]:
+        res["subject"] = _subject(sid, e["patient"])
+    record = json.loads(res["extension"][0]["valueString"])
+    record["unconfirmed"] = e["unconfirmed"]
+    record["session"] = {"patient": e["patient"], "basis": e["basis"], "intent": e["intent"],
+                         "time_source": e["time_source"], "segment": e["segment"]["index"],
+                         "audio_samples": [e["segment"]["start_sample"], e["segment"]["end_sample"]],
+                         "evidence_utterances": [x["utterance_id"] for x in e["evidence"]]}
+    res["extension"][0]["valueString"] = _canonical(record)
+    return res
+
+
+def patient_bundle(view: dict, patient: str, lexicon, device: str) -> dict:
+    p = next((x for x in view["patients"] if x["patient"] == patient), None)
+    if p is None:
+        raise KeyError(patient)
+    sid = view["session_id"]
+    entries = p["entries"]
+    utt_ids = {e["segment"]["utterance_id"] for e in entries} | {x["utterance_id"] for e in entries for x in e["evidence"]}
+    comms = [_communication(sid, s["utterance_id"], s["transcript"], s["start_time"])
+             for s in view["segments"] if s["utterance_id"] in utt_ids]
+    bundle = {"resourceType": "Bundle", "type": "collection",
+              "identifier": {"system": "urn:jatayu:incident", "value": f"{sid}#{patient}"},
+              "timestamp": view["started_at"], "meta": _meta(device),
+              "entry": [{"resource": _resource_for(sid, e, lexicon)} for e in sorted(entries, key=lambda e: e["time"] or "")]
+              + [{"resource": c} for c in comms]}
+    validate_bundle(bundle)
+    return bundle
+
+
+def blocked(entries: list[dict]) -> list[dict]:
+    from jatayu.required import describe
+
+    return [{"entry_id": e["entry"]["id"], "fields": e["missing_required"],
+             "message": f"enter or mark unknown: {describe(e['missing_required'])}"} for e in entries if e["missing_required"]]
+
+
+def patient_pdf(view: dict, patient: str, bundle: dict, rows, verify, device: str) -> bytes:
+    from jatayu.output.pdf import render_note
+
+    n_unassigned = len(view["unassigned"])
+    label = f"Unidentified patient {patient[1:]} · hands-free session"
+    if n_unassigned:
+        label += f" · {n_unassigned} unassigned entr{'y' if n_unassigned == 1 else 'ies'} not in this record (see timeline)"
+    inc = {"id": f"{view['session_id']}#{patient}", "label": label, "started_at": view["started_at"], "device": device}
+    return render_note(inc, bundle, rows, verify)
+
+
+def timeline_pdf(view: dict, verify, device: str) -> bytes:
+    """Every entry of the incident in time order, with its patient, basis, intent and review status."""
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.lib.units import mm
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    from jatayu.config import DISCLAIMER
+
+    ss = getSampleStyleSheet()
+    body, small = ss["BodyText"], ss["BodyText"].clone("small", fontSize=7, leading=8.5)
+    all_entries = [*[e for p in view["patients"] for e in p["entries"]], *view["unassigned"]]
+    all_entries.sort(key=lambda e: e["time"] or "")
+
+    def t(s):
+        return datetime.fromisoformat(s).strftime("%H:%M:%S") if s else "—"
+
+    head = ["TIME", "PATIENT", "ENTRY", "INTENT", "STATUS", "FLAGS"]
+    rows = [[Paragraph(f"<b>{h}</b>", small) for h in head]]
+    for e in all_entries:
+        x = e["entry"]
+        if x["kind"] == "medication":
+            unit = x["dose_unit"]["value"] or ""
+            dose = "" if x["dose_value"]["value"] is None else f" {x['dose_value']['value']:g} {unit}"
+            what = f"{x['drug']['value'] or 'drug unknown'}{dose} {x['route']['value'] or ''}"
+        else:
+            what = x["procedure"]["value"] or "procedure"
+        who = f"{e['patient']} ({e['basis'].replace('_', '-')})" if e["patient"] else "<b>UNASSIGNED</b>"
+        status = "CONFIRMED" if e["status"] == "confirmed" else "REJECTED" if e["status"] == "rejected" else "UNCONFIRMED"
+        rows.append([Paragraph(f"{t(e['time'])}<br/>{e['time_source'].replace('_', ' ')}", small), Paragraph(who, small),
+                     Paragraph(escape(what) + (f"<br/>+{len(e['evidence'])} repeat(s) merged" if e["evidence"] else ""), small),
+                     Paragraph(e["intent"].upper(), small), Paragraph(f"<b>{status}</b>", small),
+                     Paragraph(", ".join(sorted(set(e["attention"]))) or "—", small)])
+    table = Table(rows, colWidths=[20 * mm, 24 * mm, 52 * mm, 18 * mm, 22 * mm, 38 * mm], repeatRows=1)
+    table.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#c8c4bd")),
+                               ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                               ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#efece6"))]))
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=14 * mm,
+                            bottomMargin=16 * mm, title=f"Scribe108 incident timeline {view['session_id'][:8]}",
+                            author="Scribe108")
+    story = [Paragraph("<b>Scribe108 · incident timeline (hands-free session)</b>", ss["Title"]),
+             Paragraph(f"Session {view['session_id']} · started {escape(view['started_at'])} · device {escape(device)} · "
+                       f"{len(view['patients'])} patient(s) · {len(view['unassigned'])} unassigned · "
+                       f"carry-over window {view['settings']['carry_over_s']:g} s", body),
+             Paragraph("Every entry is UNCONFIRMED until a reviewer confirms it. Unassigned entries belong to no "
+                       "patient record until a reviewer assigns them.", body), Spacer(1, 4 * mm), table,
+             Spacer(1, 4 * mm), Paragraph(f"Chain verified: {verify.ok} ({verify.checked} rows). {escape(DISCLAIMER)}", small)]
+    doc.build(story)
+    return buf.getvalue()

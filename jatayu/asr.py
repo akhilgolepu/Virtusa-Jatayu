@@ -142,11 +142,12 @@ class Transcriber:
         self._model = WhisperModel(str(self.model_dir), device=self.device, compute_type=self.compute_type)
         return self._model
 
-    def transcribe(self, samples: np.ndarray) -> AsrResult:
+    def transcribe(self, samples: np.ndarray, beam_size: int | None = None) -> AsrResult:
+        """beam_size overrides the configured beam for this call only (hands-free mode degrades it when behind)."""
         model = self._load()
         t0 = time.perf_counter()
         segments, info = model.transcribe(
-            samples, language="en", beam_size=self.beam_size, vad_filter=self.vad_filter,
+            samples, language="en", beam_size=beam_size or self.beam_size, vad_filter=self.vad_filter,
             initial_prompt=self.initial_prompt if self.use_prompt else None, condition_on_previous_text=False,
             hotwords=self.hotword_text, word_timestamps=self.word_confidence,
         )
@@ -170,5 +171,6 @@ def _word_offsets(text: str, segments) -> list[dict]:
             if at < 0:
                 continue
             cursor = at + len(word)
-            out.append({"word": word, "start_char": at, "end_char": cursor, "p": round(float(w.probability), 4)})
+            out.append({"word": word, "start_char": at, "end_char": cursor, "p": round(float(w.probability), 4),
+                        "start_s": round(float(w.start), 3), "end_s": round(float(w.end), 3)})
     return out

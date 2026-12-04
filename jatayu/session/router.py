@@ -1,0 +1,249 @@
+"""HTTP API of hands-free incident mode (round 16).
+
+  GET  /api/sessions/consent                         the notice shown before Start
+  POST /api/sessions                                 Start (consent required); settings: carry-over, merge window,
+                                                     retention, silent dose alert
+  GET  /api/sessions                                 hands-free sessions
+  POST /api/sessions/{sid}/chunks/{index}            one numbered audio chunk (stored, hashed, logged, then queued)
+  POST /api/sessions/{sid}/end                       End
+  GET  /api/sessions/{sid}/status                    received / processed / backlog / beam (+ silent alerts if on)
+  GET  /api/sessions/{sid}                           the review view: per-patient timelines, unassigned, segments
+  GET  /api/sessions/{sid}/audio?start=&end=         the audio of a sample range (a segment), WAV
+  POST /api/sessions/{sid}/entries/{eid}/patient     reviewer assigns a patient (P1..P9)
+  POST /api/sessions/{sid}/entries/{eid}/intent      reviewer sets ordered / given
+  POST /api/sessions/{sid}/retention                 keep | delete_after_review
+  POST /api/sessions/{sid}/review_complete           every entry confirmed or rejected; deletes the audio if the
+                                                     retention says so (the chain keeps every hash)
+  GET  /api/sessions/{sid}/patients/{P}/bundle       FHIR-lite JSON of one patient
+  GET  /api/sessions/{sid}/patients/{P}/note.pdf     PDF of one patient
+  GET  /api/sessions/{sid}/timeline.pdf              the whole incident in time order
+
+Edit, mark unknown, reject and confirm use the incident endpoints (a session is an incident); confirm also applies the
+session check (patient assigned, intent set)."""
+from __future__ import annotations
+
+import re
+import threading
+from datetime import datetime
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi.responses import Response
+from pydantic import BaseModel
+
+from jatayu.audit import AuditLog
+from jatayu.incident import incident_state
+from jatayu.session import outputs
+from jatayu.session.engine import CHUNK_S, CONSENT_TEXT, CONSENT_VERSION, RETENTION, SessionEngine, SessionError, Settings
+from jatayu.session.view import alerts, is_session, session_view
+
+_PATIENT = re.compile(r"^P[1-9]$")
+
+
+class StartIn(BaseModel):
+    consent: bool = False
+    label: str | None = None
+    carry_over_s: float = 60.0
+    merge_s: float = 20.0
+    retention: str = "keep"
+    silent_dose_alert: bool = False
+    started_at: str | None = None  # device time of the first sample (ISO 8601); default: server time now
+
+
+class PatientIn(BaseModel):
+    patient: str
+
+
+class IntentIn(BaseModel):
+    intent: str
+
+
+class RetentionIn(BaseModel):
+    retention: str
+
+
+def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lexicon, device: str,
+                          write_lock: threading.Lock) -> APIRouter:
+    r = APIRouter(prefix="/api/sessions")
+
+    def _err(exc: SessionError):
+        return HTTPException(exc.status, exc.detail)
+
+    def _view(sid: str) -> dict:
+        if incidents.get(sid) is None or not is_session(audit, sid):
+            raise HTTPException(404, "unknown session")
+        return session_view(audit, sid)
+
+    def _entry(view: dict, eid: str) -> dict:
+        for e in [*[x for p in view["patients"] for x in p["entries"]], *view["unassigned"]]:
+            if e["entry"]["id"] == eid:
+                return e
+        raise HTTPException(404, "unknown entry")
+
+    @r.get("/consent")
+    def consent():
+        return {"version": CONSENT_VERSION, "text": CONSENT_TEXT, "retention_options": list(RETENTION),
+                "chunk_seconds": CHUNK_S}
+
+    @r.post("")
+    def start(body: StartIn):
+        if not (0 < body.carry_over_s <= 600 and 0 < body.merge_s <= 120):
+            raise HTTPException(422, "carry_over_s must be in (0, 600] and merge_s in (0, 120]")
+        try:
+            t0 = datetime.fromisoformat(body.started_at) if body.started_at else None
+            if t0 is not None and t0.tzinfo is None:
+                t0 = t0.astimezone()
+            return engine.start(consent=body.consent, label=body.label, started_at=t0,
+                                settings=Settings(body.carry_over_s, body.merge_s, body.retention, body.silent_dose_alert))
+        except SessionError as exc:
+            raise _err(exc) from exc
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @r.get("")
+    def list_sessions():
+        return [inc for inc in incidents.list() if is_session(audit, inc["id"])]
+
+    @r.post("/{sid}/chunks/{index}")
+    def chunk(sid: str, index: int, audio: UploadFile = File(...), started_at: str | None = Form(None),
+              partial: bool = Form(False)):
+        if incidents.get(sid) is None:
+            raise HTTPException(404, "unknown session")
+        try:
+            t = datetime.fromisoformat(started_at) if started_at else None
+            if t is not None and t.tzinfo is None:
+                t = t.astimezone()
+            return engine.add_chunk(sid, index, audio.file.read(), t, partial)
+        except SessionError as exc:
+            raise _err(exc) from exc
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+
+    @r.post("/{sid}/end")
+    def end(sid: str):
+        if incidents.get(sid) is None:
+            raise HTTPException(404, "unknown session")
+        try:
+            return engine.end(sid)
+        except SessionError as exc:
+            raise _err(exc) from exc
+
+    @r.get("/{sid}/status")
+    def status(sid: str):
+        if incidents.get(sid) is None:
+            raise HTTPException(404, "unknown session")
+        try:
+            st = engine.status(sid)
+        except SessionError as exc:
+            raise _err(exc) from exc
+        return {**st, "alerts": alerts(session_view(audit, sid))}
+
+    @r.get("/{sid}")
+    def view(sid: str):
+        v = _view(sid)
+        try:
+            v["status"] = engine.status(sid)
+        except SessionError:
+            v["status"] = None
+        v["alerts"] = alerts(v)
+        return v
+
+    @r.get("/{sid}/audio")
+    def audio(sid: str, start: int, end: int):
+        _view(sid)
+        if not 0 <= start < end or end - start > 16000 * 120:
+            raise HTTPException(422, "give 0 <= start < end, at most 120 s")
+        try:
+            return Response(engine.segment_audio(sid, start, end), media_type="audio/wav")
+        except SessionError as exc:
+            raise _err(exc) from exc
+
+    def _review_write(sid: str, eid: str, payload: dict):
+        with write_lock:
+            e = _entry(_view(sid), eid)
+            if e["status"] in ("confirmed", "rejected"):
+                raise HTTPException(409, f"the entry is already {e['status']}")
+            seq = incident_state(audit, sid).entries[eid].history[-1]
+            row = audit.append("edit", sid, {**payload, "entry_id": eid}, supersedes_seq=seq)
+        return {"seq": row.seq}
+
+    @r.post("/{sid}/entries/{eid}/patient")
+    def assign_patient(sid: str, eid: str, body: PatientIn):
+        if not _PATIENT.match(body.patient):
+            raise HTTPException(422, "patient must be P1..P9")
+        return _review_write(sid, eid, {"type": "assign_patient", "patient": body.patient})
+
+    @r.post("/{sid}/entries/{eid}/intent")
+    def set_intent(sid: str, eid: str, body: IntentIn):
+        if body.intent not in ("ordered", "given"):
+            raise HTTPException(422, "intent must be ordered or given")
+        return _review_write(sid, eid, {"type": "set_intent", "intent": body.intent})
+
+    @r.post("/{sid}/retention")
+    def retention(sid: str, body: RetentionIn):
+        v = _view(sid)
+        if body.retention not in RETENTION:
+            raise HTTPException(422, f"retention must be one of {list(RETENTION)}")
+        if v["audio_deleted"]:
+            raise HTTPException(409, "the audio is already deleted")
+        row = audit.append("edit", sid, {"type": "retention", "retention": body.retention})
+        return {"seq": row.seq, "retention": body.retention}
+
+    @r.post("/{sid}/review_complete")
+    def review_complete(sid: str):
+        with write_lock:
+            v = _view(sid)
+            if not v["ended"]:
+                raise HTTPException(409, "end the session first")
+            st = engine.status(sid)
+            if not st["finished"]:
+                raise HTTPException(409, "the session is still being processed")
+            open_ = [e["entry"]["id"] for p in v["patients"] for e in p["entries"] if e["status"] not in ("confirmed", "rejected")]
+            open_ += [e["entry"]["id"] for e in v["unassigned"] if e["status"] != "rejected"]
+            if open_:
+                raise HTTPException(409, {"unreviewed": open_,
+                                          "message": "confirm or reject every entry (unassigned ones too) first"})
+            row = audit.append("edit", sid, {"type": "review_complete", "retention": v["settings"]["retention"]})
+            deleted = []
+            if v["settings"]["retention"] == "delete_after_review" and not v["audio_deleted"]:
+                for c in engine.runtime(sid).chunks:
+                    path = engine.audio_root / c.path
+                    if path.exists():
+                        path.unlink()
+                        deleted.append({"index": c.index, "sha256": c.sha256})
+                audit.append("edit", sid, {"type": "audio_deleted", "chunks": deleted,
+                                           "note": "audio files deleted after review; each chunk's SHA-256 stays in "
+                                                   "the chain (chunk rows and this row)"})
+        return {"seq": row.seq, "audio_deleted": len(deleted)}
+
+    def _patient_entries(v: dict, patient: str) -> list[dict]:
+        p = next((x for x in v["patients"] if x["patient"] == patient), None)
+        if p is None:
+            raise HTTPException(404, "unknown patient")
+        return p["entries"]
+
+    def _patient_bundle(sid: str, patient: str) -> tuple[dict, dict]:
+        v = _view(sid)
+        blocked = outputs.blocked([e for e in _patient_entries(v, patient) if e["status"] != "rejected"])
+        if blocked:
+            raise HTTPException(409, {"missing_required": blocked,
+                                      "message": "export blocked: a required field is empty; enter it or mark it unknown"})
+        return v, outputs.patient_bundle(v, patient, lexicon, device)
+
+    @r.get("/{sid}/patients/{patient}/bundle")
+    def patient_bundle(sid: str, patient: str):
+        return _patient_bundle(sid, patient)[1]
+
+    @r.get("/{sid}/patients/{patient}/note.pdf")
+    def patient_pdf(sid: str, patient: str):
+        v, bundle = _patient_bundle(sid, patient)
+        pdf = outputs.patient_pdf(v, patient, bundle, audit.rows(sid), audit.verify(), device)
+        return Response(pdf, media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="scribe108-{sid[:8]}-{patient}.pdf"'})
+
+    @r.get("/{sid}/timeline.pdf")
+    def timeline(sid: str):
+        pdf = outputs.timeline_pdf(_view(sid), audit.verify(), device)
+        return Response(pdf, media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="scribe108-{sid[:8]}-timeline.pdf"'})
+
+    return r

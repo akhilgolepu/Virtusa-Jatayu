@@ -1,0 +1,488 @@
+"""Hands-free incident session engine (round 16, milestones 1 and 2).
+
+A session is an incident recorded continuously from Start (at the scene) to End (at the hospital).
+
+Capture (item 1): the client sends 16 kHz mono audio in numbered 30 s chunks. Each chunk is written to disk (fsync),
+hashed (SHA-256) and logged in the hash chain BEFORE any processing. Chain events are `edit` rows whose payload type is
+session_start / chunk / session_end / asr_mode / assign_patient / set_intent / retention / review_complete /
+audio_deleted, as reject and mark_unknown already are: the chain's three event types are unchanged. A chunk index can
+be re-sent: the same audio is accepted once (idempotent); different audio for a stored index, or a gap, is refused.
+
+Processing (items 2-7): one worker thread drains a queue. Chunks are fed in order to the voice segmenter; each closed
+segment is transcribed (the same faster-whisper model and settings), extracted with the existing rules extractor and
+validators, attributed to a patient, given an intent, checked against recent entries for a closed-loop repeat, and
+written as one `draft` chain row (transcript, standing entries, merged evidence, session metadata). A segment with no
+clinical content is still written: its transcript stays, with no entry.
+
+Real time (item 3): backlog = audio received but not yet processed. Above `degrade_s` (default 30 s, one chunk) the beam
+drops from 5 to 1; below `restore_s` (default 10 s) it returns. Each switch is a chain event. Audio is never dropped.
+
+Recovery: everything needed is in the chain and on disk. After a crash, `resume()` rebuilds each session's state from
+its chain rows (segments written, patient mentions, standing entries) and re-feeds audio from the end of the last
+written segment, so no audio is lost and no segment is written twice.
+
+Clock (item 2): recording-clock time of a sample = the device time the client stamped on its chunk (`started_at`, the
+time of the chunk's first sample) + the sample's offset in the chunk / 16000. With no stamp, the session's start time +
+the sample's position in the whole recording. A wrong device time shifts every recording-clock time by the same amount;
+spoken times are compared with it and a mismatch is flagged (time_mismatch)."""
+from __future__ import annotations
+
+import io
+import json
+import logging
+import os
+import queue
+import threading
+import time
+import wave
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+
+from jatayu.audio import decode_to_16k
+from jatayu.audit import AuditLog, sha256_hex
+from jatayu.models import Entry, Utterance
+from jatayu.output.fhir import to_bundle, validate_bundle
+from jatayu.session import attribution as at
+from jatayu.session.segmenter import RATE, StreamSegmenter
+
+log = logging.getLogger(__name__)
+CHUNK_S = 30
+CONSENT_VERSION = "2026-12-04"
+CONSENT_TEXT = ("Hands-free mode records everything said from Start until End. The audio and transcript stay on this "
+                "device and are used only to draft the patient record for review. Nothing is sent anywhere.")
+RETENTION = ("keep", "delete_after_review")
+SESSION_EVENTS = {"session_start", "chunk", "session_end", "asr_mode", "assign_patient", "set_intent", "retention",
+                  "review_complete", "audio_deleted"}
+
+
+class SessionError(Exception):
+    def __init__(self, status: int, detail):
+        super().__init__(str(detail))
+        self.status, self.detail = status, detail
+
+
+@dataclass
+class Settings:
+    carry_over_s: float = at.WINDOW_S
+    merge_s: float = at.MERGE_S
+    retention: str = "keep"
+    silent_dose_alert: bool = False
+
+    def as_dict(self) -> dict:
+        return {"carry_over_s": self.carry_over_s, "merge_s": self.merge_s, "retention": self.retention,
+                "silent_dose_alert": self.silent_dose_alert}
+
+
+@dataclass
+class Chunk:
+    index: int
+    sha256: str
+    samples: int
+    offset: int  # global sample position of its first sample
+    started_at: datetime
+    path: str
+
+
+@dataclass
+class Runtime:
+    """In-memory processing state of one session; everything here can be rebuilt from the chain."""
+    sid: str
+    started_at: datetime
+    settings: Settings
+    chunks: list[Chunk] = field(default_factory=list)
+    ended: bool = False
+    fed_chunks: int = 0  # chunks fully fed to the segmenter
+    seg_count: int = 0
+    processed_upto: int = 0  # global sample position up to which audio has been processed
+    segmenter: StreamSegmenter | None = None
+    mentions: list[at.Mention] = field(default_factory=list)
+    priors: list[at.Prior] = field(default_factory=list)
+    history: list[tuple[str | None, Entry]] = field(default_factory=list)  # (patient, entry) of standing entries
+    beam: int = 5
+    max_backlog_s: float = 0.0
+    finished: bool = False  # ended and everything processed
+    timings: list[dict] = field(default_factory=list)
+
+    @property
+    def received(self) -> int:
+        return sum(c.samples for c in self.chunks)
+
+    def backlog_s(self) -> float:
+        return max(0.0, (self.received - self.processed_upto) / RATE)
+
+    def time_at(self, sample: int) -> datetime:
+        for c in reversed(self.chunks):
+            if c.offset <= sample:
+                return c.started_at + timedelta(seconds=(sample - c.offset) / RATE)
+        return self.started_at + timedelta(seconds=sample / RATE)
+
+
+def _wav16(samples_i16: np.ndarray) -> bytes:
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(samples_i16.tobytes())  # noqa: E702
+    return buf.getvalue()
+
+
+def _read_wav(path: Path) -> np.ndarray:
+    with wave.open(str(path)) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float32) / 32768.0
+
+
+def _parse_time(s: str | None, default: datetime) -> datetime:
+    if not s:
+        return default
+    t = datetime.fromisoformat(s)
+    return t if t.tzinfo else t.astimezone()
+
+
+class SessionEngine:
+    def __init__(self, audit: AuditLog, incidents, transcriber, lexicon, extractor, validator: Callable,
+                 audio_root: Path, *, degrade_s: float = CHUNK_S, restore_s: float = 10.0, background: bool = True,
+                 segmenter_kwargs: dict | None = None):
+        self.audit, self.incidents, self.transcriber = audit, incidents, transcriber
+        self.lexicon, self.extractor, self.validator = lexicon, extractor, validator
+        self.audio_root = Path(audio_root)
+        self.degrade_s, self.restore_s = degrade_s, restore_s
+        self.background = background
+        self.segmenter_kwargs = segmenter_kwargs or {}
+        self.runtimes: dict[str, Runtime] = {}
+        self.lock = threading.RLock()  # guards runtimes and chunk ingest
+        self.work: queue.Queue[str] = queue.Queue()
+        self.busy: set[str] = set()
+        self.idle = threading.Condition(self.lock)
+        self._thread: threading.Thread | None = None
+        self.on_segment: Callable[[str, dict], None] | None = None  # test/eval hook
+
+    # ---- capture --------------------------------------------------------------------------------------------------
+    def start(self, *, consent: bool, settings: Settings | None = None, label: str | None = None,
+              started_at: datetime | None = None) -> dict:
+        if not consent:
+            raise SessionError(403, "the consent notice must be acknowledged before recording")
+        settings = settings or Settings()
+        if settings.retention not in RETENTION:
+            raise SessionError(422, f"retention must be one of {RETENTION}")
+        inc = self.incidents.create(label or "Hands-free session")
+        t0 = started_at or datetime.now().astimezone()
+        self.audit.append("edit", inc["id"], {
+            "type": "session_start", "session_id": inc["id"], "started_at": t0.isoformat(),
+            "clock_source": "device clock stamped on each chunk (time of its first sample) + sample offset / 16000; "
+                            "without a stamp: session start + position in the recording",
+            "settings": settings.as_dict(), "consent": {"version": CONSENT_VERSION, "text": CONSENT_TEXT,
+                                                        "acknowledged": True}})
+        with self.lock:
+            self.runtimes[inc["id"]] = Runtime(inc["id"], t0, settings)
+        return {"session_id": inc["id"], "started_at": t0.isoformat(), "settings": settings.as_dict(),
+                "chunk_seconds": CHUNK_S}
+
+    def chunk_dir(self, sid: str) -> Path:
+        return self.audio_root / "sessions" / sid
+
+    def add_chunk(self, sid: str, index: int, audio: bytes, started_at: datetime | None = None,
+                  partial: bool = False) -> dict:
+        """Store, hash and log one chunk, then queue it. Same index + same audio again: accepted once."""
+        rt = self.runtime(sid)
+        samples, _ = decode_to_16k(audio)
+        pcm = np.clip(samples * 32768.0, -32768, 32767).astype("<i2")
+        wav = _wav16(pcm)
+        sha = sha256_hex(wav)
+        with self.lock:
+            if index < len(rt.chunks):
+                if rt.chunks[index].sha256 == sha:
+                    return {"index": index, "sha256": sha, "duplicate": True, "next_index": len(rt.chunks)}
+                raise SessionError(409, f"chunk {index} is already stored with different audio")
+            if rt.ended:
+                raise SessionError(409, "the session has ended")
+            if index != len(rt.chunks):
+                raise SessionError(409, {"message": "chunks must arrive in order", "next_index": len(rt.chunks)})
+            if len(pcm) == 0:
+                raise SessionError(422, "empty chunk")
+            offset = rt.received
+            stamp = started_at or (rt.started_at + timedelta(seconds=offset / RATE))
+            d = self.chunk_dir(sid)
+            d.mkdir(parents=True, exist_ok=True)
+            path = d / f"chunk_{index:05d}.wav"
+            tmp = path.with_suffix(".tmp")
+            with open(tmp, "wb") as fh:  # written and synced to disk before it is logged or processed
+                fh.write(wav)
+                fh.flush()
+                os.fsync(fh.fileno())
+            tmp.replace(path)
+            self.audit.append("edit", sid, {"type": "chunk", "index": index, "sha256": sha, "samples": int(len(pcm)),
+                                            "sample_offset": offset, "started_at": stamp.isoformat(),
+                                            "received_at": datetime.now().astimezone().isoformat(),
+                                            "path": str(path.relative_to(self.audio_root)), "partial": partial},
+                              audio_sha256=sha)
+            rt.chunks.append(Chunk(index, sha, int(len(pcm)), offset, stamp, str(path.relative_to(self.audio_root))))
+            rt.max_backlog_s = max(rt.max_backlog_s, rt.backlog_s())
+        self._schedule(sid)
+        return {"index": index, "sha256": sha, "duplicate": False, "next_index": len(rt.chunks)}
+
+    def end(self, sid: str) -> dict:
+        rt = self.runtime(sid)
+        with self.lock:
+            if not rt.ended:
+                self.audit.append("edit", sid, {"type": "session_end", "ended_at": datetime.now().astimezone().isoformat(),
+                                                "chunks": len(rt.chunks), "samples": rt.received})
+                rt.ended = True
+        self._schedule(sid)
+        return self.status(sid)
+
+    # ---- runtime ----------------------------------------------------------------------------------------------------
+    def runtime(self, sid: str) -> Runtime:
+        with self.lock:
+            rt = self.runtimes.get(sid)
+            if rt is None:
+                rt = self._rebuild(sid)
+                self.runtimes[sid] = rt
+            return rt
+
+    def _rebuild(self, sid: str) -> Runtime:
+        """The runtime of a session from its chain rows (after a restart or crash)."""
+        rows = self.audit.rows(sid)
+        start = next((json.loads(r.payload_json) for r in rows if '"session_start"' in r.payload_json
+                      and json.loads(r.payload_json).get("type") == "session_start"), None)
+        if start is None:
+            raise SessionError(404, "not a hands-free session")
+        rt = Runtime(sid, datetime.fromisoformat(start["started_at"]), Settings(**start["settings"]))
+        for r in rows:
+            p = json.loads(r.payload_json)
+            kind = p.get("type")
+            if r.event_type == "edit" and kind == "chunk":
+                rt.chunks.append(Chunk(p["index"], p["sha256"], p["samples"], p["sample_offset"],
+                                       datetime.fromisoformat(p["started_at"]), p["path"]))
+            elif r.event_type == "edit" and kind == "session_end":
+                rt.ended = True
+            elif r.event_type == "edit" and kind == "asr_mode":
+                rt.beam = p["beam"]
+            elif r.event_type == "draft" and "session" in p:
+                s = p["session"]
+                rt.seg_count = max(rt.seg_count, s["segment"]["index"] + 1)
+                rt.processed_upto = max(rt.processed_upto, s["segment"]["end_sample"])
+                rt.mentions += [at.Mention(m["patient"], m["seg"], m["pos"], m["end"], datetime.fromisoformat(m["time"]))
+                                for m in s.get("mentions", [])]
+                from jatayu.incident import ENTRY
+
+                for raw in p["entries"]:
+                    e = ENTRY.validate_python(raw)
+                    m = s["entries"][e.id]
+                    rt.priors.append(at.Prior(e.id, m["patient"], m["basis"], tuple(m["key"]) if m["key"] else None,
+                                              datetime.fromisoformat(m["segment_time"]), m["seg"], m["pos"]))
+                    rt.history.append((m["patient"], e))
+            elif r.event_type == "edit" and kind == "session_processed":
+                rt.processed_upto = max(rt.processed_upto, p["upto_sample"])
+        rt.finished = False
+        if rt.ended and rt.processed_upto >= rt.received:
+            rt.finished = True
+        return rt
+
+    def resume(self) -> list[str]:
+        """After a restart: queue every session that still has audio to process."""
+        sids = []
+        for inc in self.incidents.list():
+            try:
+                rt = self.runtime(inc["id"])
+            except SessionError:
+                continue
+            if not rt.finished:
+                self._schedule(inc["id"])
+                sids.append(inc["id"])
+        return sids
+
+    # ---- processing -------------------------------------------------------------------------------------------------
+    def _schedule(self, sid: str) -> None:
+        if not self.background:
+            self.process(sid)
+            return
+        with self.lock:
+            self.busy.add(sid)
+        self.work.put(sid)
+        if self._thread is None or not self._thread.is_alive():
+            self._thread = threading.Thread(target=self._loop, name="session-worker", daemon=True)
+            self._thread.start()
+
+    def _loop(self) -> None:
+        while True:
+            sid = self.work.get()
+            try:
+                self.process(sid)
+            except Exception:  # keep the worker alive; the session can be resumed
+                log.exception("session %s: processing failed", sid)
+            finally:
+                with self.lock:
+                    if self.work.empty() or sid not in list(self.work.queue):
+                        self.busy.discard(sid)
+                    self.idle.notify_all()
+
+    def wait_idle(self, sid: str, timeout: float = 600) -> bool:
+        deadline = time.monotonic() + timeout
+        with self.lock:
+            while sid in self.busy:
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    return False
+                self.idle.wait(left)
+        return True
+
+    def process(self, sid: str) -> None:
+        """Feed every stored chunk not yet fed, write each closed segment, flush at the end."""
+        rt = self.runtime(sid)
+        if rt.finished:
+            return
+        if rt.segmenter is None:
+            rt.segmenter = StreamSegmenter(start_sample=rt.processed_upto, **self.segmenter_kwargs)
+            # re-feed from the end of the last written segment (after a restart, part of a chunk may be pending)
+            rt.fed_chunks = 0
+            for c in rt.chunks:
+                if c.offset + c.samples <= rt.processed_upto:
+                    rt.fed_chunks += 1
+                else:
+                    break
+            if rt.fed_chunks < len(rt.chunks):
+                c = rt.chunks[rt.fed_chunks]
+                skip = max(0, rt.processed_upto - c.offset)
+                t0 = time.perf_counter()
+                samples = _read_wav(self.audio_root / c.path)[skip:]
+                for seg in rt.segmenter.feed(samples):
+                    self._segment(rt, seg)
+                rt.fed_chunks += 1
+                self._chunk_done(rt, c, time.perf_counter() - t0)
+        while True:
+            with self.lock:
+                if rt.fed_chunks >= len(rt.chunks):
+                    break
+                c = rt.chunks[rt.fed_chunks]
+            t0 = time.perf_counter()
+            for seg in rt.segmenter.feed(_read_wav(self.audio_root / c.path)):
+                self._segment(rt, seg)
+            rt.fed_chunks += 1
+            self._chunk_done(rt, c, time.perf_counter() - t0)
+        with self.lock:
+            done_feeding = rt.ended and rt.fed_chunks >= len(rt.chunks)
+        if done_feeding and not rt.finished:
+            for seg in rt.segmenter.flush():
+                self._segment(rt, seg)
+            rt.processed_upto = rt.received
+            self.audit.append("edit", sid, {"type": "session_processed", "upto_sample": rt.received,
+                                            "segments": rt.seg_count, "max_backlog_s": round(rt.max_backlog_s, 2)})
+            rt.finished = True
+
+    def _chunk_done(self, rt: Runtime, c: Chunk, seconds: float) -> None:
+        rt.processed_upto = max(rt.processed_upto, min(rt.segmenter.buf_start, c.offset + c.samples))
+        rt.timings.append({"chunk": c.index, "audio_s": c.samples / RATE, "process_s": round(seconds, 4),
+                           "backlog_s": round(rt.backlog_s(), 2)})
+        self._adjust_beam(rt)
+
+    def _adjust_beam(self, rt: Runtime) -> None:
+        b = rt.backlog_s()
+        rt.max_backlog_s = max(rt.max_backlog_s, b)
+        new = 1 if b > self.degrade_s else 5 if b < self.restore_s else rt.beam
+        if new != rt.beam:
+            self.audit.append("edit", rt.sid, {"type": "asr_mode", "beam": new, "backlog_s": round(b, 2),
+                                               "reason": "behind real time: beam 5 -> 1" if new == 1 else "caught up: beam 1 -> 5"})
+            rt.beam = new
+
+    def _transcribe(self, samples: np.ndarray, beam: int):
+        try:
+            return self.transcriber.transcribe(samples, beam_size=beam)
+        except TypeError:  # a transcriber without the per-call beam (tests): same settings
+            return self.transcriber.transcribe(samples)
+
+    def _segment(self, rt: Runtime, seg) -> None:
+        from jatayu.asr_confidence import flag_low_confidence
+
+        t_start = rt.time_at(seg.start)
+        t_end = rt.time_at(seg.end)
+        idx = rt.seg_count
+        asr = self._transcribe(seg.samples, rt.beam)
+        text = asr.text
+        pcm = np.clip(seg.samples * 32768.0, -32768, 32767).astype("<i2")
+        seg_sha = sha256_hex(_wav16(pcm))
+        utt = Utterance(incident_id=rt.sid, capture_time=t_start, raw_transcript=text, audio_sha256=seg_sha)
+        if text.strip():
+            if hasattr(self.extractor, "extract_with_warnings"):
+                entries, _ = self.extractor.extract_with_warnings(text, t_start)
+            else:
+                entries = self.extractor.extract(text, t_start)
+        else:
+            entries = []
+        words = getattr(asr, "words", None) or []
+        if words:
+            entries = flag_low_confidence(entries, words)
+        mentions = at.find_mentions(text, idx, t_start, words)
+        prior_mentions = list(rt.mentions)
+        all_mentions = prior_mentions + mentions
+        standing, merged, meta = [], [], {}
+        for e in entries:
+            a = at.attribute(e, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s)
+            history = [x for p, x in rt.history if a.patient is None or p == a.patient]
+            e = self.validator([e], history)[0]
+            intent, iflags = at.intent(e, text)
+            key, pos = at.merge_key(e), at.anchor(e)
+            dec = at.merge_decision(key, a.patient, a.basis, idx, pos, t_start, rt.priors, all_mentions,
+                                    rt.settings.merge_s)
+            extra = list(a.flags) + iflags + at.time_flags(e, t_start, text)
+            if dec and dec[0] == "duplicate":
+                extra.append(at.duplicate_flag(dec[1]))
+            e = e.model_copy(update={"flags": list(e.flags) + extra})
+            m = {"patient": a.patient, "basis": a.basis, "intent": intent, "seg": idx, "pos": pos,
+                 "key": list(key) if key else None, "segment_time": t_start.isoformat(),
+                 "time_source": "spoken" if (e.time is not None and e.time.span is not None) else "recording_clock",
+                 "mention": None if a.mention is None else {"patient": a.mention.patient, "seg": a.mention.seg,
+                                                            "time": a.mention.time.isoformat()}}
+            if dec and dec[0] == "merge":
+                merged.append({"into": dec[1], "entry": e.model_dump(mode="json"), **m})
+                continue
+            standing.append(e)
+            meta[e.id] = m
+            rt.priors.append(at.Prior(e.id, a.patient, a.basis, key, t_start, idx, pos))
+            rt.history.append((a.patient, e))
+        bundle = to_bundle(utt, standing, self.lexicon)
+        validate_bundle(bundle)
+        session = {"segment": {"index": idx, "start_sample": seg.start, "end_sample": seg.end,
+                               "start_time": t_start.isoformat(), "end_time": t_end.isoformat(),
+                               "chunks": [c.index for c in rt.chunks if c.offset < seg.end and c.offset + c.samples > seg.start],
+                               "beam": rt.beam, "asr_latency_s": round(getattr(asr, "latency_s", 0.0), 4)},
+                   "mentions": [{"patient": m.patient, "seg": m.seg, "pos": m.pos, "end": m.end, "time": m.time.isoformat()}
+                                for m in mentions],
+                   "entries": meta}
+        payload = {"type": "draft", "utterance": utt.model_dump(mode="json"),
+                   "entries": [e.model_dump(mode="json") for e in standing], "bundle": bundle, "session": session,
+                   "merged": merged}
+        self.audit.append("draft", rt.sid, payload, transcript=text, audio_sha256=seg_sha)
+        rt.mentions += mentions
+        rt.seg_count += 1
+        rt.processed_upto = max(rt.processed_upto, seg.end)
+        if self.on_segment:
+            self.on_segment(rt.sid, payload)
+
+    # ---- status -----------------------------------------------------------------------------------------------------
+    def status(self, sid: str) -> dict:
+        rt = self.runtime(sid)
+        return {"session_id": sid, "started_at": rt.started_at.isoformat(), "settings": rt.settings.as_dict(),
+                "chunks": len(rt.chunks), "next_index": len(rt.chunks), "received_s": round(rt.received / RATE, 2),
+                "processed_s": round(min(rt.processed_upto, rt.received) / RATE, 2), "backlog_s": round(rt.backlog_s(), 2),
+                "max_backlog_s": round(rt.max_backlog_s, 2), "beam": rt.beam, "segments": rt.seg_count,
+                "ended": rt.ended, "finished": rt.finished}
+
+    def segment_audio(self, sid: str, start: int, end: int) -> bytes:
+        rt = self.runtime(sid)
+        parts = []
+        for c in rt.chunks:
+            lo, hi = max(start, c.offset), min(end, c.offset + c.samples)
+            if lo >= hi:
+                continue
+            path = self.audio_root / c.path
+            if not path.exists():
+                raise SessionError(410, "the audio was deleted after review (its hashes are kept in the chain)")
+            parts.append(_read_wav(path)[lo - c.offset:hi - c.offset])
+        pcm = np.clip(np.concatenate(parts) * 32768.0, -32768, 32767).astype("<i2") if parts else np.zeros(0, "<i2")
+        return _wav16(pcm)
+
+
+def chunk_paths(engine: SessionEngine, sid: str) -> Sequence[Path]:
+    return [engine.audio_root / c.path for c in engine.runtime(sid).chunks]
