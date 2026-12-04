@@ -50,6 +50,7 @@ class EntryState:
     status: str = "draft"  # draft | edited | confirmed | rejected
     history: list[int] = field(default_factory=list)
     acknowledged: list[str] = field(default_factory=list)
+    unknown: list[str] = field(default_factory=list)  # required fields the responder marked "unknown" (round 15)
 
 
 @dataclass
@@ -81,11 +82,17 @@ def incident_state(audit: AuditLog, incident_id: str) -> IncidentState:
             s = state.entries[payload["entry_id"]]  # stored as an edit row: the chain schema allows draft/edit/confirm
             s.status = "rejected"
             s.history.append(row.seq)
+        elif row.event_type == "edit" and payload.get("type") == "mark_unknown" and payload.get("entry_id") in state.entries:
+            s = state.entries[payload["entry_id"]]  # an explicit "unknown" for empty required fields (round 15)
+            s.unknown = sorted(set(s.unknown) | set(payload.get("fields", [])))
+            s.history.append(row.seq)
         elif row.event_type == "edit" and payload.get("entry_id") in state.entries:
             s = state.entries[payload["entry_id"]]
             s.entry = ENTRY.validate_python(payload["entry"])
             s.status = "edited"
             s.history.append(row.seq)
+            filled = {n for n in s.unknown if (getattr(s.entry, n, None) is not None and getattr(s.entry, n).value is not None)}
+            s.unknown = [n for n in s.unknown if n not in filled]  # a value entered later replaces "unknown"
         elif row.event_type == "confirm":
             for eid in payload.get("entry_ids", []):
                 if eid in state.entries:

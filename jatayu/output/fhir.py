@@ -59,6 +59,9 @@ def _prov(entry: Entry, names: tuple[str, ...], utterance_id: str | None = None,
     return [{"url": "urn:jatayu:provenance", "valueString": _canonical(record)}]
 
 
+UNKNOWN_DRUG = "unknown (marked by responder)"
+
+
 def _medication(e: MedicationEntry, lexicon: Lexicon, status: str = "in-progress",
                 utterance_id: str | None = None, review_status: str = "draft") -> dict:
     res = {
@@ -66,8 +69,10 @@ def _medication(e: MedicationEntry, lexicon: Lexicon, status: str = "in-progress
         "status": status,
         "subject": {},  # filled by _resource
         # a drug not in the lexicon keeps its spoken name and has no code (it carries drug_not_in_lexicon)
-        "medicationCodeableConcept": {"text": e.drug.value, **({"coding": [{"system": ATC, "code": lexicon.drug(e.drug.value).atc}]}
-                                                               if lexicon.has_drug(e.drug.value) else {})},
+        # a drug marked "unknown" by the responder (round 15) has no name and no code; provenance lists it
+        "medicationCodeableConcept": {"text": e.drug.value or UNKNOWN_DRUG,
+                                      **({"coding": [{"system": ATC, "code": lexicon.drug(e.drug.value).atc}]}
+                                         if e.drug.value and lexicon.has_drug(e.drug.value) else {})},
         "effectiveDateTime": e.time.value.isoformat(),
     }
     dosage = {}
@@ -98,11 +103,15 @@ def _procedure(e: ProcedureEntry, lexicon: Lexicon, status: str = "in-progress",
 
 
 def _resource(e: Entry, lexicon: Lexicon, incident_id: str, status: str = "in-progress",
-              utterance_id: str | None = None, review_status: str = "draft") -> dict:
+              utterance_id: str | None = None, review_status: str = "draft", unknown: tuple[str, ...] | list[str] = ()) -> dict:
     build = _medication if isinstance(e, MedicationEntry) else _procedure
     status, reason = _status(e, status)
     res = build(e, lexicon, status, utterance_id, review_status)
     res["subject"] = subject(incident_id)
+    if unknown:  # round 15: required fields the responder explicitly marked "unknown" (not silently empty)
+        record = json.loads(res["extension"][0]["valueString"])
+        record["unknown_fields"] = sorted(unknown)
+        res["extension"][0]["valueString"] = _canonical(record)
     if reason:  # R4: MedicationAdministration.statusReason is a list, Procedure.statusReason a single concept
         res["statusReason"] = [{"text": reason}] if isinstance(e, MedicationEntry) else {"text": reason}
     return res
@@ -138,7 +147,7 @@ def to_bundle(utterance: Utterance, entries: list[Entry], lexicon: Lexicon) -> d
 
 def to_incident_bundle(incident: dict, items: list[tuple[Entry, str, str]], utterances: list[dict],
                        lexicon: Lexicon) -> dict:
-    """items: (entry, status, utterance_id). Clinical resources first, then one Communication per utterance; spans in
+    """items: (entry, status, utterance_id) or (entry, status, utterance_id, unknown_fields). Clinical resources first, then one Communication per utterance; spans in
     each resource's provenance index into the transcript of the utterance it names."""
     fhir_status = {"confirmed": "completed", "rejected": "entered-in-error"}
     inc = incident["id"]
@@ -148,8 +157,9 @@ def to_incident_bundle(incident: dict, items: list[tuple[Entry, str, str]], utte
         "identifier": {"system": "urn:jatayu:incident", "value": inc},
         "timestamp": incident["started_at"],
         "meta": _meta(incident.get("device", "unknown")),
-        "entry": [{"resource": _resource(e, lexicon, inc, fhir_status.get(status, "in-progress"), utt, status)}
-                  for e, status, utt in items]
+        "entry": [{"resource": _resource(e, lexicon, inc, fhir_status.get(status, "in-progress"), utt, status,
+                                         *(rest[:1]))}
+                  for e, status, utt, *rest in items]
         + [{"resource": _communication(inc, u["id"], u["transcript"], u["capture_time"])} for u in utterances],
     }
 

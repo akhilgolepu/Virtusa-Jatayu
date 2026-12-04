@@ -52,6 +52,11 @@ def test_confirm_requires_acknowledging_high_flags(client, tmp_path):
     inc = client.post("/api/incidents", json={}).json()["id"]
     entry = _say(client, inc, "gave aspirin")["entries"][0]          # no dose -> high field_missing flag
     before = _rows(tmp_path)
+    r = client.post(f"/api/incidents/{inc}/confirm", json={"entry_ids": [entry["id"]], "acknowledged": ["field_missing"]})
+    assert r.status_code == 409 and r.json()["detail"]["missing_required"][0]["fields"] == ["dose_value", "dose_unit", "route"]
+    assert _rows(tmp_path) == before  # round 15: a tick alone is not enough for an empty required field
+    client.post(f"/api/incidents/{inc}/entries/{entry['id']}/unknown", json={"fields": ["dose_value", "dose_unit", "route"]})
+    before = _rows(tmp_path)
     r = client.post(f"/api/incidents/{inc}/confirm", json={"entry_ids": [entry["id"]], "acknowledged": []})
     assert r.status_code == 409 and r.json()["detail"]["unacknowledged"][0]["code"] == "field_missing"
     assert _rows(tmp_path) == before

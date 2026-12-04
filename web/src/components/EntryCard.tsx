@@ -8,6 +8,10 @@ const UNIT_WORDS: Record<string, string> = {
   puffs: "puffs", drops: "drops", mmol: "millimoles", mEq: "milliequivalents",
 };
 
+// Round 15: required fields. An empty one blocks confirm and export until it is entered (Edit) or marked unknown.
+const REQ_LABEL: Record<string, string> = { drug: "Drug", dose_value: "Dose", dose_unit: "Unit", route: "Route", time: "Time", procedure: "Procedure" };
+const MARKABLE = ["drug", "dose_value", "dose_unit", "route"];
+
 const fmtTime = (iso: string | null) =>
   iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—";
 
@@ -26,7 +30,7 @@ export function EntryCard({ incident, state, n, lexicon, onChange }: {
   const e = state.entry;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Entry>(e);
-  const [busy, setBusy] = useState<"" | "save" | "confirm" | "play" | "reject">("");
+  const [busy, setBusy] = useState<"" | "save" | "confirm" | "play" | "reject" | "unknown">("");
   const [error, setError] = useState("");
   const [ack, setAck] = useState<string[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -37,6 +41,9 @@ export function EntryCard({ incident, state, n, lexicon, onChange }: {
   const confirmed = state.status === "confirmed";
   const rejected = state.status === "rejected";
   const settled = confirmed || rejected;
+  const missing = state.missing_required ?? [];
+  const unknown = state.unknown ?? [];
+  const shown = (name: string, v: string) => (unknown.includes(name) ? "unknown (marked)" : v);
 
   const title = e.kind === "medication" ? e.drug.value ?? "Unknown drug" : e.procedure.value ?? "Procedure";
   const drugInfo = e.kind === "medication" ? lexicon?.drugs.find((d) => d.name === e.drug.value) : undefined;
@@ -58,9 +65,17 @@ export function EntryCard({ incident, state, n, lexicon, onChange }: {
     try { await api.confirm(incident, [e.id], acknowledged, { [e.id]: state.history[state.history.length - 1] }); dialog.current?.close(); onChange(); }
     catch (err) {
       const stale = err instanceof ApiError && JSON.stringify(err.detail).includes("stale");
-      setError(stale ? "This entry changed since you opened it — reloading." : err instanceof ApiError && err.status === 409 ? "Acknowledge every check first." : "Could not confirm.");
+      const req = err instanceof ApiError && JSON.stringify(err.detail).includes("missing_required");
+      setError(stale ? "This entry changed since you opened it — reloading." : req ? "Enter each required field or mark it unknown first." : err instanceof ApiError && err.status === 409 ? "Acknowledge every check first." : "Could not confirm.");
       if (stale) onChange();
     }
+    finally { setBusy(""); }
+  }
+
+  async function markUnknown(field: string) {
+    setBusy("unknown"); setError("");
+    try { await api.markUnknown(incident, e.id, [field]); onChange(); }
+    catch { setError("Could not mark it unknown."); }
     finally { setBusy(""); }
   }
 
@@ -104,9 +119,9 @@ export function EntryCard({ incident, state, n, lexicon, onChange }: {
 
       {e.kind === "medication" && !editing && (
         <div class="fields">
-          <Field label="Dose" value={e.dose_value.value === null ? "not stated" : `${e.dose_value.value}`} user={e.dose_value.source === "user"} />
-          <Field label="Unit" value={e.dose_unit.value ? `${e.dose_unit.value} · ${UNIT_WORDS[e.dose_unit.value] ?? e.dose_unit.value}` : "not stated"} user={e.dose_unit.source === "user"} />
-          <Field label="Route" value={e.route.value ?? "not stated"} user={e.route.source === "user"} />
+          <Field label="Dose" value={e.dose_value.value === null ? shown("dose_value", "not stated") : `${e.dose_value.value}`} user={e.dose_value.source === "user"} />
+          <Field label="Unit" value={e.dose_unit.value ? `${e.dose_unit.value} · ${UNIT_WORDS[e.dose_unit.value] ?? e.dose_unit.value}` : shown("dose_unit", "not stated")} user={e.dose_unit.source === "user"} />
+          <Field label="Route" value={e.route.value ?? shown("route", "not stated")} user={e.route.source === "user"} />
           <Field label="Time" value={fmtTime(e.time.value)} user={e.time.source === "user"} />
         </div>
       )}
@@ -142,6 +157,18 @@ export function EntryCard({ incident, state, n, lexicon, onChange }: {
       )}
 
       <Flags flags={e.flags} />
+      {!settled && missing.length > 0 && (
+        <div class="banner required" data-tone="bad" role="note" aria-label="missing_required">
+          <b>Required before confirming:</b> enter {missing.map((m) => REQ_LABEL[m] ?? m).join(", ").toLowerCase()} with Edit, or
+          mark it unknown. Nothing is filled in for you.
+          <div class="row">
+            {missing.filter((m) => MARKABLE.includes(m)).map((m) => (
+              <button class="btn btn-ghost" key={m} onClick={() => markUnknown(m)} disabled={busy !== ""}
+                      data-state={busy === "unknown" ? "loading" : undefined}>Mark unknown: {REQ_LABEL[m] ?? m}</button>
+            ))}
+          </div>
+        </div>
+      )}
       {error && <p role="alert" class="banner" data-tone="bad">{error}</p>}
 
       <div class="row">
@@ -153,7 +180,8 @@ export function EntryCard({ incident, state, n, lexicon, onChange }: {
           <button class="btn btn-ghost" onClick={reject} data-state={busy === "reject" ? "loading" : undefined} disabled={busy !== ""}>Reject</button>
         )}
         {!settled && (
-          <button class="btn btn-primary" onClick={startConfirm} data-state={busy === "confirm" ? "loading" : undefined} disabled={busy !== "" || editing}>
+          <button class="btn btn-primary" onClick={startConfirm} data-state={busy === "confirm" ? "loading" : undefined}
+                  disabled={busy !== "" || editing || missing.length > 0} title={missing.length ? "a required field is empty" : undefined}>
             Confirm
           </button>
         )}

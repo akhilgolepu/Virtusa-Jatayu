@@ -105,7 +105,10 @@ export function Capture() {
         <div class="card stack">
           <div class="row spread">
             <span class="label">Incident</span>
-            {state && <a class="label" href={api.pdf(state.id)} target="_blank" rel="noopener">PDF note ↗</a>}
+            {state && (state.entries.some((s) => (s.missing_required ?? []).length > 0)
+              // round 15: export is blocked while a required field is empty and not marked unknown
+              ? <span class="label" title="enter each required field or mark it unknown" data-reason="missing_required">PDF blocked: required field empty</span>
+              : <a class="label" href={api.pdf(state.id)} target="_blank" rel="noopener">PDF note ↗</a>)}
           </div>
           <select class="input" value={current} onChange={(ev) => setCurrent((ev.target as HTMLSelectElement).value)} aria-label="Current incident">
             <option value="">— choose an incident —</option>

@@ -54,14 +54,18 @@ def _letters(s: str) -> str:
 def _entry_row(n: int, res: dict) -> list:
     """One table row, read from a FHIR-lite resource of the validated bundle (the PDF has no other source)."""
     prov = provenance(res)
+    unk = set(prov.get("unknown_fields", []))  # round 15: marked "unknown" by the responder, shown as such
     if res["resourceType"] == "MedicationAdministration":
-        item = escape(res["medicationCodeableConcept"]["text"])
+        name = res["medicationCodeableConcept"].get("text")
+        item = escape(name) if name else "<i>drug unknown (marked)</i>"
         heard = (prov.get("drug") or {}).get("raw")
-        if heard and _letters(heard) != _letters(res["medicationCodeableConcept"]["text"]):
+        if heard and _letters(heard) != _letters(name or ""):
             item += f'<br/><font size="7" color="#6b6863">heard “{escape(heard)}”</font>'  # never hidden (round 9)
         d = res.get("dosage", {})
-        dose = f"{d['dose']['value']:g} {d['dose'].get('unit', '?')}" if "dose" in d else "—"
-        route = d.get("route", {}).get("text", "—")
+        unit = d.get("dose", {}).get("unit") or ("unknown (marked)" if "dose_unit" in unk else "?")
+        dose = (f"{d['dose']['value']:g} {unit}" if "dose" in d
+                else "unknown (marked)" if "dose_value" in unk else "—")
+        route = d.get("route", {}).get("text") or ("unknown (marked)" if "route" in unk else "—")
         when = res["effectiveDateTime"]
     else:
         item = escape(res["code"]["text"] + "".join(f" ({n['text']})" for n in res.get("note", [])))
@@ -100,7 +104,7 @@ def render_note(incident: dict, bundle: dict, rows: list[AuditRow], verify: Veri
                    Spacer(1, 6 * mm), _label("Entries")]
     head = [_label(h) for h in ("#", "Time", "Drug / procedure", "Dose", "Route", "Status", "Flags")]
     entries = [_entry_row(i + 1, res) for i, res in enumerate(clinical(bundle))]
-    story += [_ledger([head, *entries], [8 * mm, 12 * mm, 44 * mm, 22 * mm, 14 * mm, 22 * mm, 52 * mm]),
+    story += [_ledger([head, *entries], [8 * mm, 12 * mm, 44 * mm, 22 * mm, 18 * mm, 22 * mm, 48 * mm]),
               Spacer(1, 6 * mm), _label("Record history (append-only)")]
     hist_head = [_label(h) for h in ("Seq", "Event", "Time", "Entry hash")]
     hist = [[Paragraph(str(r.seq), MONO), Paragraph(r.event_type, BODY), Paragraph(_t(r.ts), MONO),

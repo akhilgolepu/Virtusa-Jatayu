@@ -15,6 +15,14 @@ def client(tmp_path):
     return TestClient(create_app(db_path=tmp_path / "j.sqlite", audio_dir=tmp_path / "a", recordings_dir=tmp_path / "r"))
 
 
+def _resolve_required(client, inc):
+    """Round 15 gate: mark every empty required field "unknown" (as a responder would) so the incident can export."""
+    for s in client.get(f"/api/incidents/{inc}").json()["entries"]:
+        if s["missing_required"]:
+            assert client.post(f"/api/incidents/{inc}/entries/{s['entry']['id']}/unknown",
+                               json={"fields": s["missing_required"]}).status_code == 200
+
+
 @pytest.mark.parametrize("text,flag,reason", [
     ("patient allergic to morphine", "possible_not_given", "Not given"),
     ("did not give aspirin 300 mg", "possible_not_given", "Not given"),
@@ -25,6 +33,7 @@ def test_context_flagged_entry_is_not_done_after_confirm(client, text, flag, rea
     inc = client.post("/api/incidents", json={"label": "safety"}).json()["id"]
     [e] = client.post("/api/utterances", data={"incident_id": inc, "text": text, "extractor": "rules"}).json()["entries"]
     assert flag in [f["code"] for f in e["flags"]]
+    _resolve_required(client, inc)
     draft = client.get(f"/api/incidents/{inc}/bundle").json()["entry"][0]["resource"]
     assert draft["status"] == "not-done" and draft["statusReason"][0]["text"].startswith(reason)
     high = [f["code"] for f in e["flags"] if f["severity"] == "high"]

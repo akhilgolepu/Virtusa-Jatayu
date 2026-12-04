@@ -27,6 +27,7 @@ from jatayu.output.pdf import render_note
 from jatayu.lexicon import Lexicon
 from jatayu.pipeline import Pipeline, PipelineResult
 from jatayu.readback import readback_text, synthesize_entry
+from jatayu.required import MARKABLE, describe, empty_required, unresolved
 from jatayu.validate import validate_all
 
 
@@ -42,6 +43,10 @@ class RejectIn(BaseModel):
     reason: str | None = None
 
 
+class UnknownIn(BaseModel):
+    fields: list[str]
+
+
 class ConfirmIn(BaseModel):
     entry_ids: list[str]
     acknowledged: list[str] = []
@@ -51,8 +56,16 @@ class ConfirmIn(BaseModel):
 def _state_json(inc: dict, state) -> dict:
     return {**inc, "utterances": state.utterances,
             "entries": [{"entry": s.entry.model_dump(mode="json"), "status": s.status, "history": s.history,
-                         "utterance_id": s.utterance_id, "acknowledged": s.acknowledged}
+                         "utterance_id": s.utterance_id, "acknowledged": s.acknowledged, "unknown": s.unknown,
+                         "missing_required": [] if s.status == "rejected" else unresolved(s.entry, s.unknown)}
                         for s in state.entries.values()]}
+
+
+def blocking_entries(state) -> list[dict]:
+    """Standing entries with an empty required field not marked unknown (round 15 gate: blocks confirm and export)."""
+    return [{"entry_id": eid, "fields": miss, "message": f"enter or mark unknown: {describe(miss)}"}
+            for eid, s in state.entries.items() if s.status != "rejected"
+            for miss in [unresolved(s.entry, s.unknown)] if miss]
 
 
 class ManagedTranscriber:
@@ -181,6 +194,10 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
         if needs_dose:  # a concentration was said, not a dose: the responder must enter the dose (edit) first
             raise HTTPException(409, {"needs_dose": needs_dose,
                                       "message": "a concentration was recorded, not a dose: enter the dose given"})
+        missing_required = [b for b in blocking_entries(state) if b["entry_id"] in body.entry_ids]
+        if missing_required:  # round 15: an empty required field needs a value (edit) or an explicit "unknown"
+            raise HTTPException(409, {"missing_required": missing_required,
+                                      "message": "a required field is empty: enter it or mark it unknown"})
         unack = [{"entry_id": eid, "code": f.code, "message": f.message}
                  for eid in body.entry_ids for f in state.entries[eid].entry.flags
                  if f.severity == "high" and f.code not in body.acknowledged]
@@ -206,6 +223,27 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
     def readback_wav(incident_id: str, entry_id: str):
         return Response(synthesize_entry(_entry(incident_id, entry_id)), media_type="audio/wav")
 
+    @app.post("/api/incidents/{incident_id}/entries/{entry_id}/unknown")
+    def mark_unknown(incident_id: str, entry_id: str, body: UnknownIn):
+        """The responder states that an empty required field is unknown. Logged as its own chain event."""
+        _incident(incident_id)
+        with write_lock:
+            current = incident_state(audit, incident_id).entries.get(entry_id)
+            if current is None:
+                raise HTTPException(404, "unknown entry")
+            if current.status in ("confirmed", "rejected"):
+                raise HTTPException(409, f"the entry is already {current.status}")
+            fields = list(dict.fromkeys(body.fields))
+            bad = [f for f in fields if f not in MARKABLE[current.entry.kind]]
+            filled = [f for f in fields if f not in bad and f not in empty_required(current.entry)]
+            if not fields or bad or filled:
+                raise HTTPException(422, {"not_markable": bad, "has_value": filled,
+                                          "message": "only an empty drug, dose, unit or route can be marked unknown; "
+                                                     "edit or reject otherwise"})
+            row = audit.append("edit", incident_id, {"type": "mark_unknown", "entry_id": entry_id, "fields": fields},
+                               supersedes_seq=current.history[-1])
+        return {"seq": row.seq, "unknown": sorted(set(current.unknown) | set(fields))}
+
     @app.post("/api/incidents/{incident_id}/entries/{entry_id}/reject")
     def reject_entry(incident_id: str, entry_id: str, body: RejectIn):
         _incident(incident_id)
@@ -221,7 +259,11 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
         """The incident's FHIR-lite bundle, schema-validated. The JSON endpoint and the PDF both use this one."""
         inc = _incident(incident_id)
         state = incident_state(audit, incident_id)
-        items = [(s.entry, s.status, s.utterance_id) for s in state.entries.values()]
+        blocked = blocking_entries(state)
+        if blocked:  # round 15: no export while a required field is empty and not marked unknown
+            raise HTTPException(409, {"missing_required": blocked,
+                                      "message": "export blocked: a required field is empty; enter it or mark it unknown"})
+        items = [(s.entry, s.status, s.utterance_id, s.unknown) for s in state.entries.values()]
         bundle = to_incident_bundle({**inc, "device": device}, items, state.utterances, lexicon)
         validate_bundle(bundle)
         return bundle

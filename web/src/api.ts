@@ -11,7 +11,10 @@ export type Procedure = {
 };
 export type Entry = Medication | Procedure;
 export type Utterance = { id: string; transcript: string; capture_time: string; seq: number };
-export type EntryState = { entry: Entry; status: "draft" | "edited" | "confirmed" | "rejected"; history: number[]; utterance_id: string };
+export type EntryState = {
+  entry: Entry; status: "draft" | "edited" | "confirmed" | "rejected"; history: number[]; utterance_id: string;
+  unknown: string[]; missing_required: string[]; // round 15: required fields marked "unknown" / still empty and unmarked
+};
 export type Incident = { id: string; label: string | null; started_at: string };
 export type IncidentState = Incident & { utterances: Utterance[]; entries: EntryState[] };
 export type PipelineResult = {
@@ -60,6 +63,8 @@ export const api = {
     call<{ seq: number; entry: Entry }>(`/api/incidents/${incident}/entries/${entry.id}/edit`, json("POST", { entry })),
   confirm: (incident: string, entry_ids: string[], acknowledged: string[], expected: Record<string, number>) =>
     call<{ seq: number }>(`/api/incidents/${incident}/confirm`, json("POST", { entry_ids, acknowledged, expected })),
+  markUnknown: (incident: string, entry: string, fields: string[]) =>
+    call<{ seq: number; unknown: string[] }>(`/api/incidents/${incident}/entries/${entry}/unknown`, json("POST", { fields })),
   reject: (incident: string, entry: string, reason: string | null) =>
     call<{ seq: number }>(`/api/incidents/${incident}/entries/${entry}/reject`, json("POST", { reason })),
   audit: () => call<AuditRow[]>("/api/audit"),
