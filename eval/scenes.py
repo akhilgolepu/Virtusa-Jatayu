@@ -426,6 +426,7 @@ def long_session(root: Path, out: Path, minutes: int = 60) -> None:
 def _signature(view: dict) -> dict:
     entries = [*[x for p in view["patients"] for x in p["entries"]], *view["unassigned"]]
     return {"chunk_sha": [c["sha256"] for c in view["chunks"]],
+            "bounds": [(s["start_sample"], s["end_sample"]) for s in view["segments"]],
             "transcripts": [s["transcript"] for s in view["segments"]],
             "entries": sorted((e["patient"] or "-", e["entry"]["kind"],
                                (e["entry"].get("drug") or e["entry"].get("procedure"))["value"] or "-", e["intent"])
@@ -464,6 +465,12 @@ def recovery(root: Path, out: Path, scene: str = "dev-sc04") -> None:
     start = log_run(config.ROOT / "results", runner="eval.scenes", split="dev (synthetic scenes)", part="recovery")
     asr, _ = transcriber()
     ref = _signature(run_scene(scene, asr, root)["view"])
+    # the recogniser is not deterministic on garbled audio (v1 settings): how much two uninterrupted runs differ
+    again = _signature(run_scene(scene, asr, root)["view"])
+    control = {"bounds_identical": again["bounds"] == ref["bounds"],
+               "transcripts_differing": sum(a != b for a, b in zip(again["transcripts"], ref["transcripts"])),
+               "entries_identical": again["entries"] == ref["entries"]}
+    print("uninterrupted run vs uninterrupted run:", control, flush=True)
     audio = read_scene(scene, root)[1]
     results = []
     for mode, at in (("segment", 2), ("segment", 9), ("segment", 17), ("chunk_unlogged", 3)):
@@ -483,7 +490,8 @@ def recovery(root: Path, out: Path, scene: str = "dev-sc04") -> None:
             results.append({"kill": mode, "at": at, "child_returncode": child.returncode,
                             "chunks_stored_before_restart": st["next_index"],
                             "all_audio_identical": sig["chunk_sha"] == ref["chunk_sha"],
-                            "transcripts_identical": sig["transcripts"] == ref["transcripts"],
+                            "segment_bounds_identical": sig["bounds"] == ref["bounds"],
+                            "transcripts_differing": sum(a != b for a, b in zip(sig["transcripts"], ref["transcripts"])),
                             "entries_identical": sig["entries"] == ref["entries"],
                             "segments": f"{len(sig['transcripts'])}/{len(ref['transcripts'])}",
                             "entries": f"{len(sig['entries'])}/{len(ref['entries'])}",
@@ -493,7 +501,8 @@ def recovery(root: Path, out: Path, scene: str = "dev-sc04") -> None:
         finally:
             shutil.rmtree(work, ignore_errors=True)
     (out / "recovery.json").write_text(json.dumps({"label": "DEV (synthetic scenes)", "commit": start["commit"],
-                                                   "scene": scene, "signal": "SIGKILL", "runs": results}, indent=1))
+                                                   "scene": scene, "signal": "SIGKILL", "uninterrupted_vs_uninterrupted": control,
+                                                   "runs": results}, indent=1))
 
 
 def main(argv: list[str] | None = None) -> int:

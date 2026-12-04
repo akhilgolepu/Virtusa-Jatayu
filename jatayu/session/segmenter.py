@@ -48,26 +48,30 @@ class StreamSegmenter:
         return self._emit(final=True)
 
     def _emit(self, final: bool) -> list[Segment]:
+        """One segment per detector pass, then the buffer restarts at that segment's end. So what follows a segment
+        depends only on the audio after it and where the chunks end: a restart from the last written segment cuts
+        exactly where an uninterrupted run does."""
         from faster_whisper.vad import get_speech_timestamps
 
-        n = len(self.buf)
-        if n == 0 or (n < RATE // 2 and not final):
-            return []
-        regions = get_speech_timestamps(self.buf, self.opts) if n >= RATE // 10 else []
         out: list[Segment] = []
-        cut = None
-        for r in regions:
-            if not final and r["end"] > n - self.need_silence:
-                break  # still open: wait for more audio
+        while True:
+            n = len(self.buf)
+            if n == 0 or (n < RATE // 2 and not final):
+                return out
+            regions = get_speech_timestamps(self.buf, self.opts) if n >= RATE // 10 else []
+            if not regions or (not final and regions[0]["end"] > n - self.need_silence):
+                break  # nothing closed yet
+            r = regions[0]
             out.append(Segment(self.buf_start + r["start"], self.buf_start + r["end"], self.buf[r["start"]:r["end"]].copy()))
-            cut = r["end"]
+            self._drop(r["end"])
         if final:
-            cut = n
-        elif cut is None:
-            open_start = regions[0]["start"] if regions else None
-            keep_from = open_start if open_start is not None else max(0, n - RATE)  # trim silence, keep 1 s of context
-            cut = max(0, min(keep_from - RATE // 4, n - RATE)) if open_start is not None else keep_from
-            cut = max(cut, 0)
-        self.buf_start += cut
-        self.buf = self.buf[cut:]
+            self._drop(n)
+        elif regions:  # speech still open: keep it, with a little before it
+            self._drop(max(0, min(regions[0]["start"] - RATE // 4, n - RATE)))
+        else:  # silence: keep one second of context
+            self._drop(max(0, n - RATE))
         return out
+
+    def _drop(self, k: int) -> None:
+        self.buf_start += k
+        self.buf = self.buf[k:]

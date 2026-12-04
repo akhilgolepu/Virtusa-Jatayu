@@ -16,6 +16,7 @@ from jatayu.asr import AsrResult
 from jatayu.audit import sha256_hex
 from jatayu.audio import decode_to_16k
 from jatayu.session.engine import Runtime, Settings
+from jatayu.session.segmenter import StreamSegmenter
 
 RATE = 16000
 GAINS = [1.0, 0.75, 0.55, 0.4, 0.3]
@@ -360,3 +361,19 @@ def test_audio_retention_after_review_keeps_hashes(tmp_path, retention, kept):
     code = c.get(f"/api/sessions/{sid}/audio?start={seg['start_sample']}&end={seg['end_sample']}").status_code
     assert code == (200 if kept else 410)
     assert c.get("/api/audit/verify").json()["ok"]
+
+
+@pytest.mark.parametrize("after", [0, 1, 2, 3])
+def test_a_segmenter_restarted_after_a_segment_cuts_where_the_uninterrupted_one_does(after):
+    audio = _stream()
+
+    def cut(start):
+        seg = StreamSegmenter(start_sample=start)
+        out = []
+        for i in range(start // CHUNK, (len(audio) + CHUNK - 1) // CHUNK):
+            out += [(s.start, s.end) for s in seg.feed(audio[max(start, i * CHUNK):(i + 1) * CHUNK])]
+        return out + [(s.start, s.end) for s in seg.flush()]
+
+    full = cut(0)
+    assert len(full) == len(TEXTS)
+    assert cut(full[after][1]) == full[after + 1:]
