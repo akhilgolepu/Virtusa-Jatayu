@@ -135,7 +135,8 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
             st = engine.status(sid)
         except SessionError as exc:
             raise _err(exc) from exc
-        return {**st, "alerts": alerts(session_view(audit, sid))}
+        # the view folds every row: only build it during recording when the silent alert is on
+        return {**st, "alerts": alerts(session_view(audit, sid)) if st["settings"]["silent_dose_alert"] else []}
 
     @r.get("/{sid}")
     def view(sid: str):

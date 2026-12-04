@@ -113,7 +113,7 @@ def session_view(audit: AuditLog, sid: str) -> dict:
                             "start_sample": seg_by_index.get(x["segment"], {}).get("start_sample"),
                             "end_sample": seg_by_index.get(x["segment"], {}).get("end_sample")} for x in ev],
         })
-    named = sorted({m["patient"] for m in mentions} | {e["patient"] for e in entries if e["patient"]},
+    named = sorted({m["patient"] for m in mentions if m["patient"] != at.UNREAD} | {e["patient"] for e in entries if e["patient"]},
                    key=lambda p: int(p[1:]))
     by_patient = {p: [] for p in named}
     unassigned = []

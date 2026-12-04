@@ -129,9 +129,9 @@ def test_outside_merge_window_is_a_new_entry():
     assert at.merge_decision(KEY, "P1", "explicit", 1, 5, T0 + timedelta(seconds=21), [_prior("P1", T0)], []) is None
 
 
-def test_different_key_never_merges():
+def test_different_key_never_merges_but_is_flagged():
     assert at.merge_decision(("aspirin", 150.0, "mg", "PO"), "P1", "explicit", 1, 5, T0 + timedelta(seconds=5),
-                             [_prior("P1", T0)], []) is None
+                             [_prior("P1", T0)], []) == ("duplicate", "e1")
 
 
 def test_explicit_other_patient_is_a_separate_entry():
@@ -185,3 +185,38 @@ def test_a_repeated_procedure_merges_and_a_different_detail_does_not(rules):
     assert at.merge_key(first, "start CPR") == at.merge_key(again, "CPR started") == ("procedure", "cpr", None, "")
     a, b = "tourniquet applied to the left leg", "tourniquet applied to the right leg"
     assert at.merge_key(_one(rules, a), a) != at.merge_key(_one(rules, b), b)
+
+
+@pytest.mark.parametrize("text", ["patient to, aspirin 300 mg PO", "patient tool aspirin 300 mg PO"])
+def test_an_unreadable_tag_is_never_guessed_and_stops_carry_over(rules, text):
+    prior = [at.Mention("P1", 0, 0, 11, T0 - timedelta(seconds=5))]
+    a = _attr(rules, text, prior, seg=1)
+    assert a.patient is None and [f.code for f in a.flags] == ["patient_unclear"]
+    unread = prior + at.find_mentions(text, 1, T0)
+    assert _attr(rules, "aspirin 300 mg PO", unread, seg=2).patient is None
+
+
+def test_the_patient_to_hospital_is_not_a_tag():
+    assert at.find_mentions("take the patient to the hospital", 0, T0) == []
+
+
+def test_same_drug_with_an_unread_route_is_flagged_not_merged():
+    d = at.merge_decision(("aspirin", 300.0, "mg", None), "P1", "carry_over", 1, 5, T0 + timedelta(seconds=5),
+                          [_prior("P1", T0)], [])
+    assert d == ("duplicate", "e1")
+
+
+def test_same_drug_explicitly_for_another_patient_is_not_flagged():
+    m = [at.Mention("P2", 1, 0, 11, T0 + timedelta(seconds=5))]
+    assert at.merge_decision(("aspirin", 150.0, "mg", "PO"), "P2", "explicit", 1, 20, T0 + timedelta(seconds=5),
+                             [_prior("P1", T0)], m) is None
+
+
+def test_different_drug_is_not_a_duplicate():
+    assert at.merge_decision(("morphine", 5.0, "mg", "IV"), "P1", "explicit", 1, 5, T0 + timedelta(seconds=5),
+                             [_prior("P1", T0)], []) is None
+
+
+def test_an_unreadable_tag_after_the_entry_leaves_it_unassigned(rules):
+    a = _attr(rules, "aspirin 300 mg PO for patient to", [at.Mention("P1", 0, 0, 11, T0 - timedelta(seconds=5))], seg=1)
+    assert a.patient is None and [f.code for f in a.flags] == ["patient_unclear"]
