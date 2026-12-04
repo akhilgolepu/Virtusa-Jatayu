@@ -44,8 +44,8 @@ def write_report(out: Path) -> None:
         ["Precision with unmerged repeats set aside", _pct(n("matched") / (n("pred") - unmerged))],
         ["Dose / unit / route correct (matched medications)",
          f"{_pct(t['dose_accuracy'])} / {_pct(t['unit_accuracy'])} / {_pct(t['route_accuracy'])}"]])
-    L += ["Extra entries, by what was being said (every one of them is blocked from confirm until a reviewer acts, "
-          "unless counted as confirmable):", ""]
+    L += ["Extra entries, by what was being said. “Confirmable as they stand” means no missing field, patient, intent "
+          "or high flag stands between the entry and Confirm:", ""]
     L += _table(["Source", "Entries", "Confirmable as they stand"], [
         [label, n(f"false_{k}"), n(f"false_{k}_confirmable")] for k, label in
         (("unmerged_repeat", "a repeat that did not merge"), ("distractor", "a drug named but not given"),
@@ -69,6 +69,9 @@ def write_report(out: Path) -> None:
     L += _table(["Time error", "n", "median s", "p95 s"], [
         [label, x["n"], x.get("median_s", "—"), x.get("p95_s", "—")] for label, x in
         zip(("all matched", "gold had no spoken time", "gold had a spoken time (“five minutes ago”)"), te)])
+    L += ["Reading the tail: the matched entry of an unmerged repeat is the order, while the ground-truth time is the "
+          "“given” line a few seconds later. A spoken “five minutes ago” that was not read leaves the recording clock, "
+          "an error of 300 s; those entries carry only v1's low `time_not_stated` flag.", ""]
     why = sorted(((k.removeprefix("unmerged_why_"), v) for k, v in c.items() if k.startswith("unmerged_why_")),
                  key=lambda kv: -kv[1])
     L += [f"Closed-loop repeats: {n('repeat_merged_correctly')} of {n('repeated_matched')} became one entry "
