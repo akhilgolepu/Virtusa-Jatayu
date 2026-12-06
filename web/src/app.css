@@ -198,3 +198,8 @@ dialog::backdrop { background: var(--color-scrim); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
 }
+
+/* microphone check (round 17) */
+.meter { height: 0.6rem; border: 1px solid var(--line, #888); border-radius: 0.3rem; overflow: hidden; background: transparent; }
+.meter[data-on="false"] { opacity: 0.45; }
+.meter-fill { height: 100%; background: currentColor; transition: width 90ms linear; }

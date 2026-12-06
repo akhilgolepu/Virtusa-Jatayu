@@ -1,0 +1,74 @@
+[
+ {
+  "scene": "devb-sc01",
+  "gold": "G7",
+  "name": "ondansetron",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P1",
+  "predicted_patient": "P2",
+  "seg": 23,
+  "transcripts": "Administer ondansetron, 8mg intravenous.",
+  "kind": "matched"
+ },
+ {
+  "scene": "devb-sc09",
+  "gold": "G6",
+  "name": "paracetamol",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P3",
+  "predicted_patient": "P2",
+  "seg": 16,
+  "transcripts": "Let's give paracetamol 1g intravenous.",
+  "kind": "matched"
+ },
+ {
+  "scene": "devb-sc12",
+  "gold": "G5",
+  "name": "amiodarone",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P2",
+  "predicted_patient": "P1",
+  "seg": 7,
+  "transcripts": "Administer amiodarone 1, 150mg IV.",
+  "kind": "matched"
+ },
+ {
+  "scene": "devb-sc18",
+  "gold": "G8",
+  "name": "amiodarone",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P1",
+  "predicted_patient": "P2",
+  "seg": 37,
+  "transcripts": "Administer amiodarone, 150 mg IV.",
+  "kind": "matched"
+ },
+ {
+  "scene": "devb-sc24",
+  "gold": "G1",
+  "name": "salbutamol",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P2",
+  "predicted_patient": "P1",
+  "seg": 1,
+  "transcripts": "Administer salbutamol 2.5 mg nebulized.",
+  "kind": "matched"
+ },
+ {
+  "scene": "devb-sc24",
+  "gold": "G8",
+  "name": "fentanyl",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P2",
+  "predicted_patient": "P1",
+  "seg": 14,
+  "transcripts": "Give fentanyl 50 micrograms IV.",
+  "kind": "matched"
+ }
+]

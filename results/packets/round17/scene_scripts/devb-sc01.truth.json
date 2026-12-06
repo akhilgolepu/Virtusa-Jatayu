@@ -1,0 +1,173 @@
+{
+ "scene": "devb-sc01",
+ "set": "dev-B synthetic",
+ "patients": 2,
+ "noise": "engine",
+ "nominal_snr_db": 5,
+ "note": "Ground truth of the scripted scene. Patient numbers P1..P3 are the numbers the script says aloud. patient_cue says how the script names the patient for that entry: explicit (named before), explicit_after ('for patient two'), carry (not named: the crew's last named patient), silent_switch (the crew turned to another patient without saying so: no system can know), stale (nothing named for over a minute), precedence_first / precedence_second_dose (same drug and dose within 20 s with another patient named in between; the second is a real second dose only for precedence_second_dose).",
+ "entries": [
+  {
+   "id": "G1",
+   "kind": "medication",
+   "name": "amiodarone",
+   "dose": 150.0,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P1",
+   "patient_cue": "carry",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 1,
+     "clock": "0:08",
+     "says_given": false
+    },
+    {
+     "line": 2,
+     "clock": "0:14",
+     "says_given": false
+    },
+    {
+     "line": 3,
+     "clock": "0:20",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "kind": "medication",
+   "name": "ketamine",
+   "dose": 50.0,
+   "unit": "mg",
+   "route": "IM",
+   "patient": "P2",
+   "patient_cue": "precedence_first",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 4,
+     "clock": "0:29",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "kind": "medication",
+   "name": "ketamine",
+   "dose": 50.0,
+   "unit": "mg",
+   "route": "IM",
+   "patient": "P1",
+   "patient_cue": "precedence_second_dose",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 6,
+     "clock": "0:38",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "kind": "procedure",
+   "name": "cpr",
+   "dose": null,
+   "unit": null,
+   "route": null,
+   "patient": "P1",
+   "patient_cue": "explicit",
+   "intent": "ordered",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 9,
+     "clock": "0:56",
+     "says_given": false
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "kind": "medication",
+   "name": "aspirin",
+   "dose": 150.0,
+   "unit": "mg",
+   "route": "PO",
+   "patient": "P1",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 12,
+     "clock": "1:16",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "kind": "medication",
+   "name": "salbutamol",
+   "dose": 2.5,
+   "unit": "mg",
+   "route": "NEB",
+   "patient": "P2",
+   "patient_cue": "explicit_after",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 16,
+     "clock": "1:42",
+     "says_given": false
+    },
+    {
+     "line": 17,
+     "clock": "1:49",
+     "says_given": false
+    },
+    {
+     "line": 18,
+     "clock": "1:56",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "kind": "medication",
+   "name": "ondansetron",
+   "dose": 8.0,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P1",
+   "patient_cue": "silent_switch",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 23,
+     "clock": "2:22",
+     "says_given": false
+    },
+    {
+     "line": 24,
+     "clock": "2:28",
+     "says_given": false
+    },
+    {
+     "line": 25,
+     "clock": "2:33",
+     "says_given": true
+    }
+   ]
+  }
+ ]
+}

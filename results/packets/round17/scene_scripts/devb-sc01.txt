@@ -1,0 +1,44 @@
+SCENE devb-sc01: read-aloud script
+============================================================
+Readers: 3 (A, B, C).  Length: about 2:38.  Patients in the scene: 2.
+Noise: play an engine running (a diesel engine recording, or an engine idling nearby) from a speaker in the room, level loud: you have to speak up and the other reader is hard to hear. (Nominal signal to noise 5 dB; write the real room and level in the log.)
+
+HOW TO READ
+- One laptop microphone, hands-free mode started once, left running for the whole scene.
+- Read each line aloud once, in your own voice and at your own pace, at about the clock time shown (a few seconds
+  either way is fine). Say the words as written; do not add a patient number, a drug name or a route that is not
+  written. Numbers: say the dose the way it is written (for example 'zero point three milligrams').
+- '(silence N s)': say nothing for that long. '(talking over)': a second reader murmurs something unrelated
+  under the line (a different topic, not a drug, not a patient).
+- If you stumble, carry on with the next line. Do not repeat a line to fix it; note it in the log instead.
+
+LINES
+-----
+ 0:03  A:  Patient one is awake but confused.
+ 0:08  B:  Administer amiodarone 150 milligrams IV.
+ 0:14  C:  Drawing up amiodarone 150 milligrams IV.
+ 0:20  C:  Amiodarone 150 milligrams IV administered.
+ 0:29  B:  Patient two, ketamine 50 milligrams IM given.
+ 0:34  B:  Patient one says his chest hurts.
+ 0:38  C:  Pushed ketamine 50 milligrams IM.
+ 0:45  B:  He keeps asking for his phone.
+ 0:49  B:  I need a pen and some paper.
+ 0:56  B:  Patient one, let's start CPR.
+ 1:05  A:  Mind the glass on the floor.
+ 1:09  C:  Moving over to patient one.
+ 1:16  B:  Patient one, gave aspirin 150 milligrams by mouth.
+ 1:23  C:  I will radio dispatch for a second unit.
+ 1:28  C:  The ambulance is blocking the road, can you move it.
+ 1:36  C:  The ambulance is blocking the road, can you move it.
+ 1:42  B:  Administer salbutamol 2.5 milligrams nebulised for patient two.
+ 1:49  C:  Drawing up salbutamol 2.5 milligrams nebulised.
+ 1:56  C:  Salbutamol 2.5 milligrams nebulised administered.
+ 2:03  A:  He keeps asking for his phone.
+ 2:06  A:  The road is closed ahead, we take the bypass.
+ 2:11  C:  I need a pen and some paper.
+ 2:18  A:  I need a pen and some paper.
+ 2:22  B:  Administer ondansetron 8 milligrams intravenous.
+ 2:28  C:  Drawing up ondansetron 8 milligrams intravenous.
+ 2:33  C:  Ondansetron 8 milligrams intravenous administered.
+
+END of scene devb-sc01. Stop the session.

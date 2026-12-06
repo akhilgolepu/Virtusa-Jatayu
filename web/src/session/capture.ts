@@ -2,6 +2,7 @@
 // stored them. Every half second of audio is written to IndexedDB, so a reload or crash loses at most the last slice
 // not yet written; the time the microphone is off until "Resume" is not recorded at all.
 import { sessions } from "./api";
+import { PcmTap, type MicProblem } from "./mic";
 
 const RATE = 16000;
 const SLICE = RATE / 2;
@@ -65,12 +66,10 @@ export async function uploadBuffered(sid: string, openChunk: number | null, part
 
 export const buffered = async (sid: string) => (await pieces(sid)).length;
 
-const WORKLET = `registerProcessor("pcm", class extends AudioWorkletProcessor {
-  process(inputs) { const ch = inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true; } });`;
-
 export class Recorder {
-  private ctx: AudioContext | null = null;
-  private stream: MediaStream | null = null;
+  private tap: PcmTap | null = null;
+  /** How the audio reaches 16 kHz, for the status line. */
+  conversion = "";
   private slice = new Int16Array(SLICE);
   private fill = 0;
   private inChunk = 0; // samples of the open chunk already sliced off
@@ -80,19 +79,23 @@ export class Recorder {
   private uploading = false;
   samples = 0;
 
-  constructor(private sid: string, public chunk: number, private chunkSamples: number, private onError: (m: string) => void) {}
+  /** `onEnded`: the microphone went away mid-session (unplugged, turned off, device changed). */
+  constructor(private sid: string, public chunk: number, private chunkSamples: number, private onError: (m: string) => void,
+              private onEnded: (p: MicProblem) => void = () => {}, private deviceId?: string) {}
 
   async start() {
-    this.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
-    this.ctx = new AudioContext({ sampleRate: RATE });
-    const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
-    await this.ctx.audioWorklet.addModule(url);
-    URL.revokeObjectURL(url);
-    const node = new AudioWorkletNode(this.ctx, "pcm");
-    node.port.onmessage = (ev: MessageEvent<Float32Array>) => this.push(ev.data);
-    this.ctx.createMediaStreamSource(this.stream).connect(node);
-    node.connect(this.ctx.destination); // the processor writes no output: nothing is played
-    this.stream.getAudioTracks()[0].onended = () => this.onError("The microphone stopped. End the session or reload to resume.");
+    this.tap = new PcmTap((f) => this.push(f), (p) => { void this.interrupted(p); }, this.deviceId);
+    await this.tap.start();
+    this.conversion = this.tap.conversion;
+  }
+
+  /** The device ended: keep what was captured (it is already buffered), send what can be sent, tell the screen. */
+  private async interrupted(p: MicProblem) {
+    await this.tap?.stop();
+    this.cut();
+    await this.queue.catch(() => {});
+    await uploadBuffered(this.sid, null, true).catch(() => {});
+    this.onEnded(p);
   }
 
   private push(frame: Float32Array) {
@@ -125,8 +128,7 @@ export class Recorder {
   }
 
   async stop() {
-    this.stream?.getTracks().forEach((t) => { t.onended = null; t.stop(); });
-    await this.ctx?.close();
+    await this.tap?.stop();
     this.cut();
     await this.queue;
     while (this.uploading) await new Promise((r) => setTimeout(r, 100));

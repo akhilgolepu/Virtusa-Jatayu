@@ -1,0 +1,42 @@
+SCENE devb-sc24: read-aloud script
+============================================================
+Readers: 2 (A, B).  Length: about 2:17.  Patients in the scene: 2.
+Noise: play a siren (an emergency-vehicle siren recording) from a speaker in the room, level moderate: you have to raise your voice a little. (Nominal signal to noise 10 dB; write the real room and level in the log.)
+
+HOW TO READ
+- One laptop microphone, hands-free mode started once, left running for the whole scene.
+- Read each line aloud once, in your own voice and at your own pace, at about the clock time shown (a few seconds
+  either way is fine). Say the words as written; do not add a patient number, a drug name or a route that is not
+  written. Numbers: say the dose the way it is written (for example 'zero point three milligrams').
+- '(silence N s)': say nothing for that long. '(talking over)': a second reader murmurs something unrelated
+  under the line (a different topic, not a drug, not a patient).
+- If you stumble, carry on with the next line. Do not repeat a line to fix it; note it in the log instead.
+
+LINES
+-----
+ 0:06  A:  The first patient is conscious and talking.
+ 0:11  A:  Administer salbutamol 2.5 milligrams nebulised.
+ 0:15  B:  Drawing up salbutamol 2.5 milligrams nebulised.
+ 0:23  B:  Salbutamol 2.5 milligrams nebulised administered.
+ 0:31  A:  Mind the glass on the floor.
+ 0:36  A:  I need a pen and some paper.
+ 0:41  A:  Patient one, tourniquet is on above the left knee.
+ 0:49  A:  Patient one, gave naloxone 2 milligrams intranasal.
+ 0:56  A:  Let's give diazepam 10 milligrams IV.
+ 1:01  B:  Somebody get a blanket.
+ 1:08  A:  I will radio dispatch for a second unit.
+ 1:12  A:  Patient two, gave adrenaline 1 milligram intravenous.
+ 1:17  A:  Patient two, CPR is going on.
+ 1:22  A:  Patient one, CPR is going on.
+ 1:25  A:  Gave fentanyl 50 micrograms IV.  (talking over: reader B murmurs about something else)
+ 1:31  B:  Checking on the first patient.
+ 1:37  A:  Patient two, administer paracetamol 1 gram intravenous.
+ 1:44  B:  Pushed paracetamol 1 gram intravenous.
+ 1:48  A:  I will radio dispatch for a second unit.
+ 1:53  B:  Is anyone from the family here.
+ 1:58  A:  The label says amiodarone is 150 milligrams per vial.
+ 2:03  A:  What is the address again.
+ 2:09  A:  We need more light on this side.
+ 2:14  A:  Mind the glass on the floor.
+
+END of scene devb-sc24. Stop the session.

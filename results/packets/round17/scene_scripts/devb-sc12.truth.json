@@ -1,0 +1,216 @@
+{
+ "scene": "devb-sc12",
+ "set": "dev-B synthetic",
+ "patients": 2,
+ "noise": "siren",
+ "nominal_snr_db": 10,
+ "note": "Ground truth of the scripted scene. Patient numbers P1..P3 are the numbers the script says aloud. patient_cue says how the script names the patient for that entry: explicit (named before), explicit_after ('for patient two'), carry (not named: the crew's last named patient), silent_switch (the crew turned to another patient without saying so: no system can know), stale (nothing named for over a minute), precedence_first / precedence_second_dose (same drug and dose within 20 s with another patient named in between; the second is a real second dose only for precedence_second_dose).",
+ "entries": [
+  {
+   "id": "G1",
+   "kind": "medication",
+   "name": "glucagon",
+   "dose": 1.0,
+   "unit": "mg",
+   "route": "IM",
+   "patient": "P1",
+   "patient_cue": "carry",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 1,
+     "clock": "0:09",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "kind": "medication",
+   "name": "paracetamol",
+   "dose": 1.0,
+   "unit": "g",
+   "route": "IV",
+   "patient": "P2",
+   "patient_cue": "explicit",
+   "intent": "unclear",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 2,
+     "clock": "0:15",
+     "says_given": false
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "kind": "medication",
+   "name": "salbutamol",
+   "dose": 2.5,
+   "unit": "mg",
+   "route": "NEB",
+   "patient": "P1",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 3,
+     "clock": "0:19",
+     "says_given": false
+    },
+    {
+     "line": 4,
+     "clock": "0:24",
+     "says_given": false
+    },
+    {
+     "line": 5,
+     "clock": "0:32",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "kind": "medication",
+   "name": "aspirin",
+   "dose": 150.0,
+   "unit": "mg",
+   "route": "PO",
+   "patient": "P1",
+   "patient_cue": "carry",
+   "intent": "unclear",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 6,
+     "clock": "0:40",
+     "says_given": false
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "kind": "medication",
+   "name": "amiodarone",
+   "dose": 150.0,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P2",
+   "patient_cue": "silent_switch",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 7,
+     "clock": "0:45",
+     "says_given": false
+    },
+    {
+     "line": 8,
+     "clock": "0:50",
+     "says_given": false
+    },
+    {
+     "line": 9,
+     "clock": "0:57",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "kind": "medication",
+   "name": "epinephrine",
+   "dose": 0.3,
+   "unit": "mg",
+   "route": "IM",
+   "patient": "P2",
+   "patient_cue": "carry",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 10,
+     "clock": "1:02",
+     "says_given": false
+    },
+    {
+     "line": 11,
+     "clock": "1:07",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "kind": "medication",
+   "name": "furosemide",
+   "dose": 40.0,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P2",
+   "patient_cue": "carry",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 13,
+     "clock": "1:20",
+     "says_given": false
+    },
+    {
+     "line": 14,
+     "clock": "1:25",
+     "says_given": false
+    },
+    {
+     "line": 15,
+     "clock": "1:31",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "kind": "medication",
+   "name": "ondansetron",
+   "dose": 8.0,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P1",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 24,
+     "clock": "2:11",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G9",
+   "kind": "medication",
+   "name": "atropine",
+   "dose": 0.5,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P1",
+   "patient_cue": "carry",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 25,
+     "clock": "2:20",
+     "says_given": true
+    }
+   ]
+  }
+ ]
+}

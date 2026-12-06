@@ -1,0 +1,44 @@
+SCENE devb-sc12: read-aloud script
+============================================================
+Readers: 2 (A, B).  Length: about 2:24.  Patients in the scene: 2.
+Noise: play a siren (an emergency-vehicle siren recording) from a speaker in the room, level moderate: you have to raise your voice a little. (Nominal signal to noise 10 dB; write the real room and level in the log.)
+
+HOW TO READ
+- One laptop microphone, hands-free mode started once, left running for the whole scene.
+- Read each line aloud once, in your own voice and at your own pace, at about the clock time shown (a few seconds
+  either way is fine). Say the words as written; do not add a patient number, a drug name or a route that is not
+  written. Numbers: say the dose the way it is written (for example 'zero point three milligrams').
+- '(silence N s)': say nothing for that long. '(talking over)': a second reader murmurs something unrelated
+  under the line (a different topic, not a drug, not a patient).
+- If you stumble, carry on with the next line. Do not repeat a line to fix it; note it in the log instead.
+
+LINES
+-----
+ 0:02  A:  Patient one is awake but confused.
+ 0:09  A:  Gave glucagon 1 milligram intramuscular.
+ 0:15  A:  Patient two, paracetamol 1 gram intravenous.  (talking over: reader B murmurs about something else)
+ 0:19  A:  Patient one, administer salbutamol 2.5 milligrams nebulised.
+ 0:24  B:  Drawing up salbutamol 2.5 milligrams nebulised.
+ 0:32  B:  Salbutamol 2.5 milligrams nebulised administered.
+ 0:40  A:  Aspirin 150 milligrams by mouth.
+ 0:45  A:  Administer amiodarone 150 milligrams IV.
+ 0:50  B:  Drawing up amiodarone 150 milligrams IV.
+ 0:57  B:  Pushed amiodarone 150 milligrams IV.
+ 1:02  A:  Administer adrenaline 0.3 milligrams IM.
+ 1:07  B:  Pushed adrenaline 0.3 milligrams IM.
+ 1:16  A:  Now patient two.
+ 1:20  A:  Administer furosemide 40 milligrams intravenous.  (talking over: reader B murmurs about something else)
+ 1:25  B:  Drawing up furosemide 40 milligrams intravenous.
+ 1:31  B:  Furosemide 40 milligrams intravenous administered.
+ 1:35  A:  Is anyone from the family here.
+ 1:38  B:  Mind the glass on the floor.
+ 1:44  B:  The road is closed ahead, we take the bypass.
+ 1:50  B:  Police are on their way.
+ 1:54  B:  Police are on their way.
+ 1:56  B:  We need more light on this side.
+ 2:04  A:  I will radio dispatch for a second unit.
+ 2:08  A:  Bring the monitor over.
+ 2:11  A:  Patient one, gave ondansetron 8 milligrams intravenous.
+ 2:20  A:  Gave atropine 0.5 milligrams intravenous.
+
+END of scene devb-sc12. Stop the session.

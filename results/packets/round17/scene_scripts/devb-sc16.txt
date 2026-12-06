@@ -1,0 +1,39 @@
+SCENE devb-sc16: read-aloud script
+============================================================
+Readers: 3 (A, B, C).  Length: about 3:01.  Patients in the scene: 3.
+Noise: play a siren (an emergency-vehicle siren recording) from a speaker in the room, level mild: you can speak normally and still hear each other easily. (Nominal signal to noise 20 dB; write the real room and level in the log.)
+
+HOW TO READ
+- One laptop microphone, hands-free mode started once, left running for the whole scene.
+- Read each line aloud once, in your own voice and at your own pace, at about the clock time shown (a few seconds
+  either way is fine). Say the words as written; do not add a patient number, a drug name or a route that is not
+  written. Numbers: say the dose the way it is written (for example 'zero point three milligrams').
+- '(silence N s)': say nothing for that long. '(talking over)': a second reader murmurs something unrelated
+  under the line (a different topic, not a drug, not a patient).
+- If you stumble, carry on with the next line. Do not repeat a line to fix it; note it in the log instead.
+
+LINES
+-----
+ 0:03  A:  Patient one has a deep cut on the forearm.
+ 0:10  B:  Fentanyl 50 micrograms IV.
+ 0:16  B:  Gave morphine 2.5 milligrams IV.  (talking over: reader C murmurs about something else)
+ 0:20  B:  Patient two, tourniquet is on above the left knee.
+ 0:24  B:  Let's give adrenaline 1 milligram intravenous for patient two.
+ 0:32  A:  Police are on their way.
+ 0:34  C:  Somebody get a blanket.
+ 0:38  B:  Gave diazepam 10 milligrams IV two minutes ago for patient two.
+ 0:42  B:  Patient one, aspirin 150 milligrams by mouth given.
+ 0:48  B:  Patient three says his chest hurts.
+ 0:52  A:  Aspirin 150 milligrams by mouth administered.
+ 0:58  A:  Now patient one.
+ 1:03  A:  Let me check the equipment bag.
+ 1:07  A:  Somebody get a blanket.
+ 1:13  A:  Police are on their way.
+ 1:16  A:  Is anyone from the family here.
+ 1:22  C:  Police are on their way.
+        (silence 79 s)
+ 2:41  B:  Administer amiodarone 150 milligrams IV.
+ 2:47  A:  Drawing up amiodarone 150 milligrams IV.
+ 2:54  A:  Amiodarone 150 milligrams IV administered.
+
+END of scene devb-sc16. Stop the session.

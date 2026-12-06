@@ -1,0 +1,37 @@
+SCENE devb-sc11: read-aloud script
+============================================================
+Readers: 4 (A, B, C, D).  Length: about 2:45.  Patients in the scene: 1.
+Noise: play an engine running (a diesel engine recording, or an engine idling nearby) from a speaker in the room, level moderate: you have to raise your voice a little. (Nominal signal to noise 10 dB; write the real room and level in the log.)
+
+HOW TO READ
+- One laptop microphone, hands-free mode started once, left running for the whole scene.
+- Read each line aloud once, in your own voice and at your own pace, at about the clock time shown (a few seconds
+  either way is fine). Say the words as written; do not add a patient number, a drug name or a route that is not
+  written. Numbers: say the dose the way it is written (for example 'zero point three milligrams').
+- '(silence N s)': say nothing for that long. '(talking over)': a second reader murmurs something unrelated
+  under the line (a different topic, not a drug, not a patient).
+- If you stumble, carry on with the next line. Do not repeat a line to fix it; note it in the log instead.
+
+LINES
+-----
+ 0:03  A:  The first patient is conscious and talking.
+ 0:07  B:  Fentanyl 50 micrograms IV.
+ 0:11  B:  Gave hydrocortisone 200 milligrams IV.
+ 0:15  B:  Administer morphine 2.5 milligrams IV.
+ 0:23  C:  Morphine 2.5 milligrams IV administered.
+ 0:27  B:  Did we restock the ketamine last week?
+ 0:30  B:  Patient one, let's start CPR.
+ 0:34  B:  Administer aspirin 150 milligrams by mouth.
+ 0:39  C:  Drawing up aspirin 150 milligrams by mouth.
+ 0:45  C:  Aspirin 150 milligrams by mouth administered.
+ 0:50  C:  Mind the glass on the floor.
+ 0:57  D:  Tell control we are leaving now.
+ 1:03  C:  Can you hold this for a second.
+ 1:08  D:  Is anyone from the family here.
+ 1:12  B:  We need more light on this side.
+ 1:19  C:  Tell control we are leaving now.
+ 1:25  A:  Did we restock the ketamine last week?
+        (silence 73 s)
+ 2:41  B:  Gave midazolam 10 milligrams IM.
+
+END of scene devb-sc11. Stop the session.

@@ -3,12 +3,14 @@ import { ApiError } from "../api";
 import { link, navigate } from "../router";
 import { sessions, type Consent, type Status } from "../session/api";
 import { buffered, localIso, Recorder, uploadBuffered } from "../session/capture";
+import { judge, listMics, levelDb, PcmTap, playOnce, describeMicError, type Check, type Mic, type MicProblem } from "../session/mic";
 
 const KEY = "scribe108-session";
 const stored = () => { try { return localStorage.getItem(KEY) ?? ""; } catch { return ""; } };
 const store = (v: string) => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { /* ignore */ } };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const explain = (e: unknown) => (e instanceof ApiError ? `${e.status}: ${e.message}` : e instanceof Error ? e.message : "Something went wrong.");
+const isProblem = (e: unknown): e is MicProblem => !!e && typeof e === "object" && "kind" in e && "message" in e;
+const explain = (e: unknown) => (e instanceof ApiError ? `${e.status}: ${e.message}` : isProblem(e) ? e.message : e instanceof Error ? e.message : "Something went wrong.");
 
 type Phase = "loading" | "idle" | "recording" | "interrupted" | "ending";
 
@@ -28,6 +30,16 @@ export function Session() {
   const dialog = useRef<HTMLDialogElement>(null);
   const busy = useRef(false);
   const base = useRef(0); // seconds already stored before a resume
+  const [mics, setMics] = useState<Mic[]>([]);
+  const [micId, setMicId] = useState("");
+  const [meter, setMeter] = useState<{ db: number; on: boolean }>({ db: -100, on: false });
+  const [check, setCheck] = useState<Check | null>(null);
+  const [micNote, setMicNote] = useState<{ tone: "ok" | "warn" | "bad"; text: string } | null>(null);
+  const [testing, setTesting] = useState("");
+  const [conv, setConv] = useState("");
+  const tap = useRef<PcmTap | null>(null);
+  const last = useRef(-100);
+  const collect = useRef<Float32Array[] | null>(null);
 
   useEffect(() => {
     sessions.consent().then(setConsent).catch(() => setError("Could not reach the local server."));
@@ -38,6 +50,72 @@ export function Session() {
       setStatus(s); setWaiting(await buffered(sid.current)); setPhase("interrupted");
     }).catch(() => { setError("A session was open but its status could not be read."); setPhase("interrupted"); });
   }, []);
+
+  const refreshMics = useCallback(async () => {
+    const list = await listMics().catch(() => []);
+    setMics(list);
+    setMicId((cur) => {
+      if (cur && !list.some((m) => m.id === cur)) {
+        setMicNote({ tone: "bad", text: "The selected microphone was disconnected. Choose another one from the list." });
+        void stopMeter();
+        return "";
+      }
+      return cur;
+    });
+    if (list.length === 0) setMicNote({ tone: "bad", text: "No microphone found. Plug one in, then press Check microphone." });
+  }, []);
+
+  useEffect(() => {
+    void refreshMics();
+    navigator.mediaDevices?.addEventListener?.("devicechange", refreshMics);
+    return () => { navigator.mediaDevices?.removeEventListener?.("devicechange", refreshMics); void stopMeter(); };
+  }, [refreshMics]);
+
+  async function stopMeter() {
+    const t = tap.current; tap.current = null;
+    if (t) await t.stop();
+    setMeter({ db: -100, on: false });
+  }
+
+  async function startMeter(): Promise<boolean> {
+    await stopMeter();
+    const t = new PcmTap((f) => { last.current = levelDb(f); collect.current?.push(f.slice()); }, (p) => { setMicNote({ tone: "bad", text: p.message }); void stopMeter(); }, micId || undefined);
+    try {
+      await t.start();
+    } catch (e) {
+      setMicNote({ tone: "bad", text: (isProblem(e) ? e : describeMicError(e)).message });
+      return false;
+    }
+    tap.current = t; setMeter({ db: -100, on: true });
+    await refreshMics(); // labels are available now that permission was given
+    if (!micId && t.deviceId) setMicId(t.deviceId);
+    setMicNote({ tone: "ok", text: `Microphone open: ${t.deviceLabel || "default"}. Audio path: ${t.conversion}.` });
+    return true;
+  }
+
+  useEffect(() => {
+    if (!meter.on) return;
+    const id = setInterval(() => setMeter({ db: last.current, on: true }), 100);
+    return () => clearInterval(id);
+  }, [meter.on]);
+
+  async function recordTest() {
+    setCheck(null);
+    if (!tap.current && !(await startMeter())) return;
+    const t = tap.current!;
+    const frames: Float32Array[] = [];
+    collect.current = frames;
+    for (let s = 5; s > 0; s--) { setTesting(`Speak now: ${s} s`); await new Promise((r) => setTimeout(r, 1000)); }
+    collect.current = null; setTesting("");
+    const conversion = t.conversion, label = t.deviceLabel;
+    await stopMeter();
+    let samples: Float32Array | null = new Float32Array(frames.reduce((n, f) => n + f.length, 0));
+    let at = 0; for (const f of frames) { samples.set(f, at); at += f.length; }
+    const j = judge(samples);
+    setCheck({ seconds: samples.length / 16000, conversion, label, ...j });
+    if (j.tone !== "bad") { setTesting("Playing it back…"); await playOnce(samples).catch(() => {}); setTesting(""); }
+    samples = null; // the test recording is dropped here: never stored, never sent
+  }
 
   useEffect(() => {
     if (phase !== "recording") return;
@@ -66,9 +144,13 @@ export function Session() {
   }, [openConsent]);
 
   async function record(next: number, chunkSeconds: number) {
-    const r = new Recorder(sid.current, next, chunkSeconds * 16000, setError);
+    await stopMeter();
+    const r = new Recorder(sid.current, next, chunkSeconds * 16000, setError, (p) => {
+      rec.current = null; setPhase("interrupted"); setError(`${p.message} Choose a microphone, then press Resume recording.`);
+      buffered(sid.current).then(setWaiting).catch(() => {}); void refreshMics();
+    }, micId || undefined);
     await r.start();
-    rec.current = r; setSeconds(base.current); setPhase("recording");
+    rec.current = r; setSeconds(base.current); setPhase("recording"); setConv(r.conversion);
   }
 
   async function start() {
@@ -76,8 +158,11 @@ export function Session() {
     busy.current = true;
     dialog.current?.close(); setError("");
     try {
-      // ask for the microphone before creating the session, so a refusal leaves nothing behind
-      (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop());
+      // open the microphone before creating the session, so a refusal leaves nothing behind
+      await stopMeter();
+      const probe = new PcmTap(() => {}, () => {}, micId || undefined);
+      await probe.start();
+      await probe.stop();
       const s = await sessions.start({ retention, silent_dose_alert: alertOn, started_at: localIso(new Date()) });
       sid.current = s.session_id; store(s.session_id); setStatus(null); base.current = 0;
       await record(0, s.chunk_seconds);
@@ -129,6 +214,7 @@ export function Session() {
           {(phase === "recording" || phase === "interrupted" || phase === "ending") &&
             <button class="btn btn-primary btn-big" onClick={end} disabled={phase === "ending"} data-state={phase === "ending" ? "loading" : undefined}>■ End</button>}
         </div>
+        {phase === "idle" && <p class="muted" id="say-reminder">Say the patient, the drug, the dose, the route, and “given”.</p>}
         {phase === "idle" && (
           <div class="row">
             <span class="label">Audio after review</span>
@@ -153,7 +239,31 @@ export function Session() {
           <p key={a.entry_id} class="banner" data-tone="bad" role="status">▲ Check dose: {a.drug ?? "unknown drug"} · {a.patient ? `patient ${a.patient.slice(1)}` : "patient unassigned"} · {a.codes.join(", ").replaceAll("_", " ")}</p>
         ))}
         {error && <p role="alert" class="banner" data-tone="bad">{error}</p>}
+        {phase === "recording" && conv && <p class="label">Audio path: {conv}</p>}
       </div>
+
+      {(phase === "idle" || phase === "interrupted") && (
+        <div class="card stack" aria-label="Microphone check">
+          <span class="label">Microphone check</span>
+          <div class="row">
+            <select aria-label="Microphone" value={micId} onChange={(e) => { setMicId((e.target as HTMLSelectElement).value); void stopMeter(); setCheck(null); }}>
+              <option value="">Default microphone</option>
+              {mics.filter((m) => m.id && m.id !== "default").map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+            </select>
+            <button class="btn btn-ghost" onClick={() => { setCheck(null); void startMeter(); }} disabled={!!testing}>Check microphone</button>
+            <button class="btn btn-ghost" onClick={recordTest} disabled={!!testing}>Record 5 s test</button>
+          </div>
+          <div class="meter" role="meter" aria-label="Microphone level" aria-valuemin={-60} aria-valuemax={0} aria-valuenow={Math.round(Math.max(-60, meter.db))}
+               data-on={meter.on}>
+            <div class="meter-fill" style={{ width: `${Math.max(0, Math.min(100, ((meter.db + 60) / 60) * 100))}%` }} />
+          </div>
+          {testing && <p class="label" role="status">{testing}</p>}
+          {micNote && <p class="banner" data-tone={micNote.tone === "ok" ? undefined : "bad"} role="status">{micNote.text}</p>}
+          {check && <p class="banner" data-tone={check.tone === "ok" ? undefined : "bad"} role="status" id="mic-result">
+            {check.verdict} Peak {check.peakDb.toFixed(0)} dBFS, average {check.rmsDb.toFixed(0)} dBFS over {check.seconds.toFixed(1)} s. {check.label}: {check.conversion}.
+            The test recording was played back and then discarded.</p>}
+        </div>
+      )}
 
       {phase === "idle" && past.length > 0 && (
         <div class="card stack">

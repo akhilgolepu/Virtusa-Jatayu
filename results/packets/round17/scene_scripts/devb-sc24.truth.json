@@ -1,0 +1,196 @@
+{
+ "scene": "devb-sc24",
+ "set": "dev-B synthetic",
+ "patients": 2,
+ "noise": "siren",
+ "nominal_snr_db": 10,
+ "note": "Ground truth of the scripted scene. Patient numbers P1..P3 are the numbers the script says aloud. patient_cue says how the script names the patient for that entry: explicit (named before), explicit_after ('for patient two'), carry (not named: the crew's last named patient), silent_switch (the crew turned to another patient without saying so: no system can know), stale (nothing named for over a minute), precedence_first / precedence_second_dose (same drug and dose within 20 s with another patient named in between; the second is a real second dose only for precedence_second_dose).",
+ "entries": [
+  {
+   "id": "G1",
+   "kind": "medication",
+   "name": "salbutamol",
+   "dose": 2.5,
+   "unit": "mg",
+   "route": "NEB",
+   "patient": "P2",
+   "patient_cue": "silent_switch",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 1,
+     "clock": "0:11",
+     "says_given": false
+    },
+    {
+     "line": 2,
+     "clock": "0:15",
+     "says_given": false
+    },
+    {
+     "line": 3,
+     "clock": "0:23",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "kind": "procedure",
+   "name": "tourniquet",
+   "dose": null,
+   "unit": null,
+   "route": null,
+   "patient": "P1",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 6,
+     "clock": "0:41",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "kind": "medication",
+   "name": "naloxone",
+   "dose": 2.0,
+   "unit": "mg",
+   "route": "IN",
+   "patient": "P1",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 7,
+     "clock": "0:49",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "kind": "medication",
+   "name": "diazepam",
+   "dose": 10.0,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P1",
+   "patient_cue": "carry",
+   "intent": "ordered",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 8,
+     "clock": "0:56",
+     "says_given": false
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "kind": "medication",
+   "name": "epinephrine",
+   "dose": 1.0,
+   "unit": "mg",
+   "route": "IV",
+   "patient": "P2",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 11,
+     "clock": "1:12",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "kind": "procedure",
+   "name": "cpr",
+   "dose": null,
+   "unit": null,
+   "route": null,
+   "patient": "P2",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 12,
+     "clock": "1:17",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "kind": "procedure",
+   "name": "cpr",
+   "dose": null,
+   "unit": null,
+   "route": null,
+   "patient": "P1",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 13,
+     "clock": "1:22",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "kind": "medication",
+   "name": "fentanyl",
+   "dose": 50.0,
+   "unit": "mcg",
+   "route": "IV",
+   "patient": "P2",
+   "patient_cue": "silent_switch",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 14,
+     "clock": "1:25",
+     "says_given": true
+    }
+   ]
+  },
+  {
+   "id": "G9",
+   "kind": "medication",
+   "name": "paracetamol",
+   "dose": 1.0,
+   "unit": "g",
+   "route": "IV",
+   "patient": "P2",
+   "patient_cue": "explicit",
+   "intent": "given",
+   "spoken_minutes_ago": null,
+   "said_in_lines": [
+    {
+     "line": 16,
+     "clock": "1:37",
+     "says_given": false
+    },
+    {
+     "line": 17,
+     "clock": "1:44",
+     "says_given": true
+    }
+   ]
+  }
+ ]
+}

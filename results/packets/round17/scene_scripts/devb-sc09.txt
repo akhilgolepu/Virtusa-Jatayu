@@ -1,0 +1,42 @@
+SCENE devb-sc09: read-aloud script
+============================================================
+Readers: 2 (A, B).  Length: about 2:19.  Patients in the scene: 3.
+Noise: play an engine running (a diesel engine recording, or an engine idling nearby) from a speaker in the room, level mild: you can speak normally and still hear each other easily. (Nominal signal to noise 20 dB; write the real room and level in the log.)
+
+HOW TO READ
+- One laptop microphone, hands-free mode started once, left running for the whole scene.
+- Read each line aloud once, in your own voice and at your own pace, at about the clock time shown (a few seconds
+  either way is fine). Say the words as written; do not add a patient number, a drug name or a route that is not
+  written. Numbers: say the dose the way it is written (for example 'zero point three milligrams').
+- '(silence N s)': say nothing for that long. '(talking over)': a second reader murmurs something unrelated
+  under the line (a different topic, not a drug, not a patient).
+- If you stumble, carry on with the next line. Do not repeat a line to fix it; note it in the log instead.
+
+LINES
+-----
+ 0:06  A:  Patient one is awake but confused.
+ 0:13  B:  Patient one, tourniquet is on above the left knee.
+ 0:20  B:  Patient three, splinted the right wrist.
+ 0:28  B:  Tell control we are leaving now.
+ 0:30  B:  Mind the glass on the floor.
+ 0:36  A:  I need a pen and some paper.
+ 0:43  A:  Let me check the equipment bag.
+ 0:47  B:  Can you hold this for a second.
+ 0:52  A:  Checking on the third patient.
+ 1:00  B:  Administer adrenaline 0.3 milligrams IM.
+ 1:06  A:  Adrenaline 0.3 milligrams IM administered.
+ 1:12  B:  Check whether the naloxone is in date.
+ 1:18  A:  Checking on the first patient.
+ 1:26  B:  Furosemide 40 milligrams intravenous.  (talking over: reader A murmurs about something else)
+ 1:31  A:  Checking on the second patient.
+ 1:35  B:  Patient two, CPR is going on.
+ 1:39  B:  Let's give paracetamol 1 gram intravenous.
+ 1:45  B:  Who has the key to the drug cabinet, I need the glucagon?
+ 1:52  B:  Moving over to patient two.
+ 1:54  B:  Patient three, gave hydrocortisone 200 milligrams IV.
+ 1:58  B:  Morphine 2.5 milligrams IV.
+ 2:02  B:  I need a pen and some paper.
+ 2:09  B:  What is the address again.
+ 2:15  A:  Let me check the equipment bag.
+
+END of scene devb-sc09. Stop the session.

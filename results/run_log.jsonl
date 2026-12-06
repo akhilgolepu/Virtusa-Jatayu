@@ -150,3 +150,5 @@
 {"timestamp": "2026-12-04T18:02:56.283153+05:30", "commit": "89c002c", "dirty": false, "dirty_paths": [], "runner": "eval.scenes", "split": "dev (synthetic scenes)", "part": "run"}
 {"timestamp": "2026-12-04T18:06:46.690706+05:30", "commit": "89c002c", "dirty": false, "dirty_paths": [], "runner": "eval.scenes", "split": "dev (synthetic scenes)", "part": "long"}
 {"timestamp": "2026-12-04T18:20:18.696823+05:30", "commit": "739a469", "dirty": false, "dirty_paths": [], "runner": "scripts.wifi_off_proof", "split": "dev (synthetic demo scene)", "tag": "r16-wifi-off"}
+{"timestamp": "2026-12-06T10:54:41.894012+05:30", "commit": "a517b43", "dirty": false, "dirty_paths": [], "runner": "eval.scenes", "split": "dev-b synthetic, first run", "part": "run"}
+{"timestamp": "2026-12-06T10:57:32.563657+05:30", "commit": "a517b43-dirty", "dirty": true, "dirty_paths": [".gitignore", "web/package.json", "web/src/app.css", "web/src/screens/Session.tsx", "web/src/session/capture.ts", "datagen/scene_scripts.py", "web/src/session/mic.ts", "web/src/session/resample.ts", "web/test/"], "runner": "eval.scenes", "split": "dev-a synthetic, before", "part": "run"}
