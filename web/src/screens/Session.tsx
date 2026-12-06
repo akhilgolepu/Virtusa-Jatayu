@@ -227,7 +227,7 @@ export function Session() {
           </div>
         )}
         {phase === "interrupted" && <p class="banner" data-tone="bad">
-          This session was interrupted (reload or crash). {waiting} buffered slice{waiting === 1 ? "" : "s"} on this device will be sent first.
+          This session was interrupted (reload, crash or the microphone was lost). {waiting} buffered slice{waiting === 1 ? "" : "s"} on this device will be sent first.
           Nothing said while the microphone was off was recorded.</p>}
         {status && phase !== "idle" && (
           <p class="label" aria-label="processing status">

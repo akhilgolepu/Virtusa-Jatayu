@@ -1,0 +1,35 @@
+{
+ "A_check_note": "Microphone open: Fake Default Audio Input. Audio path: 16000 Hz context, browser converts from the 48000 Hz device, no conversion here.",
+ "A_meter_db": "-20",
+ "A_result": "Too loud: the sound is clipping. Lower the input volume or move back. Peak 0 dBFS, average -16 dBFS over 5.0 s. Fake Default Audio Input: 16000 Hz context, browser converts from the 48000 Hz device, no conversion here. The test recording was played back and then discarded.",
+ "A_requests_during_test": [],
+ "A_options": [
+  "Default microphone",
+  "Fake Audio Input 1",
+  "Fake Audio Input 2"
+ ],
+ "B_denied": "Microphone permission was denied. Click the lock or microphone icon in the address bar, set Microphone to Allow for this site, then press Check microphone again.",
+ "B_sessions_before": 4,
+ "B_start_refused": "Could not start: Microphone permission was denied. Click the lock or microphone icon in the address bar, set Microphone to Allow for this site, then press Check microphone again.",
+ "B_sessions_created": 4,
+ "C_no_device": "No microphone was found (or the chosen one is no longer connected). Plug one in or pick another from the list, then press Check microphone again.",
+ "F_in_use": "The microphone could not be opened. Another program may be using it; close it (or pick another microphone) and try again.",
+ "D44100_note": "Microphone open: Fake Default Audio Input. Audio path: converted from 44100 Hz to 16000 Hz in the browser.",
+ "D44100_result": "Too loud: the sound is clipping. Lower the input volume or move back. Peak 0 dBFS, average -16 dBFS over 5.0 s. Fake Default Audio Input: converted from 44100 Hz to 16000 Hz in the browser. The test recording was played back and then discarded.",
+ "D44100_recording": "HANDS-FREE INCIDENT |  RECORDING EVERYTHING SAID | 0:11 | \u25a0 End |  | 0 CHUNKS STORED \u00b7 0:00 PROCESSED \u00b7 BACKLOG 0 S \u00b7 0 SEGMENTS |  | AUDIO PATH: CONVERTED FROM 44100 HZ TO 16000 HZ IN THE BROWSER",
+ "D44100_server": {
+  "received_s": 11.99,
+  "chunks": 1
+ },
+ "D44100_sid": "f7e6819b4a634f609e7d9a82eb8b23e2",
+ "D48000_note": "Microphone open: Fake Default Audio Input. Audio path: converted from 48000 Hz to 16000 Hz in the browser.",
+ "D48000_result": "Too loud: the sound is clipping. Lower the input volume or move back. Peak 0 dBFS, average -16 dBFS over 5.0 s. Fake Default Audio Input: converted from 48000 Hz to 16000 Hz in the browser. The test recording was played back and then discarded.",
+ "D48000_recording": "HANDS-FREE INCIDENT |  RECORDING EVERYTHING SAID | 0:11 | \u25a0 End |  | 0 CHUNKS STORED \u00b7 0:00 PROCESSED \u00b7 BACKLOG 0 S \u00b7 0 SEGMENTS |  | AUDIO PATH: CONVERTED FROM 48000 HZ TO 16000 HZ IN THE BROWSER",
+ "E_after_end_event": "HANDS-FREE INCIDENT | INTERRUPTED: NOT RECORDING | 0:11 | \u25cf Resume recording | \u25a0 End |  | This session was interrupted (reload, crash or the microphone was lost). 0 buffered slices on this device will be sent first. Nothing said while the microphone was off was recorded. |  | 1 CHUNK STORED \u00b7 0:00 PROCESSED \u00b7 BACKLOG 12 S \u00b7 0 SEGMENTS |  | The microphone was unplugged, turned off or changed. Recording has stopped; what was recorded so far is kept. Choose a microphone, then press Resume recording. |  | MICROPHONE CHECK | Default microphone | Fake Audio Input 1 | Fake Audio Input 2 | Check microphone | Record 5 s test |  | Microphone open: Fake Default Audio Input. Audio path: converted from 48000 Hz to 16000 Hz in the browser. |  | T",
+ "E_has_resume": 1,
+ "D48000_server": {
+  "received_s": 20,
+  "chunks": 2
+ },
+ "D48000_sid": "2005c6d1e8cd40fcad7cf79ee3009be7"
+}
