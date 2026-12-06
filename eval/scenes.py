@@ -162,7 +162,7 @@ def run_scene(sid: str, asr, root: Path = SCENES) -> dict:
 
 
 # ---- scoring --------------------------------------------------------------------------------------------------------
-def predictions(view: dict) -> list[dict]:
+def predictions(view: dict, t0: datetime = T0) -> list[dict]:
     out = []
     for e in [*[x for p in view["patients"] for x in p["entries"]], *view["unassigned"]]:
         x = e["entry"]
@@ -173,7 +173,7 @@ def predictions(view: dict) -> list[dict]:
             "dose": x["dose_value"]["value"] if med else None, "unit": x["dose_unit"]["value"] if med else None,
             "route": x["route"]["value"] if med else None, "patient": e["patient"], "basis": e["basis"],
             "intent": e["intent"], "time_source": e["time_source"],
-            "t": (datetime.fromisoformat(e["time"]) - T0).total_seconds() if e["time"] else None,
+            "t": (datetime.fromisoformat(e["time"]) - t0).total_seconds() if e["time"] else None,
             "span": span(e["segment"]), "evidence": [span(c) for c in e["evidence"]], "seg": e["segment"]["index"],
             "transcript": e["segment"]["transcript"], "reviewer_added": bool(e.get("added_by_reviewer")),
             "flagged": bool(e["attention"]),
@@ -215,6 +215,44 @@ def gold_time(g: dict, utts: list[dict]) -> float:
         return utts[0]["start_s"] - 60 * g["spoken_minutes_ago"]
     given = [u for u in utts if u["given"]]
     return (given or utts)[0]["start_s"]
+
+
+def _records(scene_id: str, gold: list[dict], preds: list[dict], found: dict, unmatched: list[int], dup_of: dict,
+             utts: dict, utterances: list[dict]) -> list[dict]:
+    """Round 18. Every entry that may hold a wrong patient, drug, dose, unit or route, with whether it carried a flag.
+    Matched entries, extra copies of a real event under a wrong patient, and entries whose drug differs from the one said."""
+    from eval.silent import record
+
+    out = []
+    golds = {g["id"]: g for g in gold}
+    for gid, i in found.items():
+        g, p = golds[gid], preds[i]
+        wrong = []
+        if p["patient"] is not None and p["patient"] != g["patient"]:
+            wrong.append("patient")
+        missing = []
+        if g["kind"] == "medication":
+            for f in FIELDS:
+                if p[f] is None and g[f] is not None:
+                    missing.append(f)
+                elif p[f] != g[f]:
+                    wrong.append(f)
+        out.append(record(scene_id, f"{gid} {g['name']}", p, wrong, missing, "matched"))
+    for gid, extra in dup_of.items():
+        for i in extra:
+            p = preds[i]
+            if p["patient"] and p["patient"] != golds[gid]["patient"]:
+                out.append(record(scene_id, f"{gid} {p['name']}", p, ["patient"], [], "extra_copy"))
+    claimed = {g["id"] for g in gold if g["id"] in found}
+    for i in unmatched:
+        p = preds[i]
+        if p["kind"] != "medication" or any(i in v for v in dup_of.values()):
+            continue
+        said = [g for g in gold if g["kind"] == "medication" and g["name"] != p["name"] and g["id"] not in claimed
+                and max(_overlap(p["span"], u) for u in utts[g["id"]]) > 0.2]
+        if said:
+            out.append(record(scene_id, f"{said[0]['id']} said {said[0]['name']}, read {p['name']}", p, ["drug"], [], "wrong_drug"))
+    return out
 
 
 def score(scene: dict, view: dict) -> dict:
@@ -350,6 +388,10 @@ def score(scene: dict, view: dict) -> dict:
         c["mentions_total"] += 1
         c["mentions_on_" + ("clinical" if "clinical" in kinds else "distractor" if "distractor" in kinds else "chatter")] += 1
 
+    # round 18: one record per entry that can carry one of the five dangerous errors (patient, drug, dose, unit, route)
+    records = _records(scene["id"], scene["gold"], preds, found, unmatched, dup_of, utts, scene["utterances"])
+    c["pred_flagged"] = sum(p["flagged"] for p in preds)
+
     # the 20 s / 60 s precedence cases
     prec = Counter()
     us = scene["utterances"]
@@ -367,7 +409,7 @@ def score(scene: dict, view: dict) -> dict:
         else:
             out = "merged" if merged or own else "not_read"
         prec[f"{kind}_{out}"] += 1
-    return {"counts": c, "time_err": time_err, "precedence": prec, "silent": silent}
+    return {"counts": c, "time_err": time_err, "precedence": prec, "silent": silent, "records": records}
 
 
 def _rate(n, d):
@@ -441,6 +483,10 @@ def run(root: Path, out: Path, label: str = "DEV (synthetic scenes)", cache: boo
         times.append(r["timing"])
         print(f"{sid}: gold {c['gold']} matched {c['matched']} pred {c['pred']} rtf {r['timing']['rtf']}", flush=True)
     total = aggregate(scored)
+    from eval.silent import summarise
+
+    records = [r for s in scored for r in s["records"]]
+    total["silent_dangerous"] = summarise(records, total["counts"]["pred"], total["counts"]["pred_flagged"])
     by = {k: {x: aggregate(v)[x] for x in ("recall", "precision", "wrong_patient", "false_entries_per_chatter_minute")}
           | {"scenes": len(v), "gold": sum(s["counts"]["gold"] for s in v)} for k, v in sorted(groups.items())}
     m = {"label": label, "commit": start["commit"], "scenes": len(scored),
