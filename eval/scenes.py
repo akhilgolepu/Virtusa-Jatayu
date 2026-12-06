@@ -57,14 +57,47 @@ def scene_ids(root: Path = SCENES) -> list[str]:
     return [x["id"] for x in json.loads((root / "index.json").read_text())]
 
 
-def transcriber():
+class CachedASR:
+    """The recogniser with a disk cache keyed by the segment's samples and beam. A cache hit returns exactly what the
+    model returned the first time, so a run after a rules change measures the rules and not the recogniser's run-to-run
+    noise. The audio, segmentation, model and settings are untouched. The cache lives next to the scenes (git-ignored)."""
+
+    def __init__(self, inner, path: Path):
+        import hashlib
+
+        self._inner, self.path, self._hash = inner, Path(path), hashlib.sha1
+        self.device = inner.device
+        self.hits = self.misses = 0
+        self.cache: dict[str, dict] = {}
+        if self.path.exists():
+            for line in self.path.read_text().splitlines():
+                k, v = json.loads(line)
+                self.cache[k] = v
+
+    def transcribe(self, samples, **kw):
+        from jatayu.asr import AsrResult
+
+        key = f"{self._hash(np.ascontiguousarray(samples, dtype=np.float32).tobytes()).hexdigest()}|{kw.get('beam_size')}"
+        if key in self.cache:
+            self.hits += 1
+            return AsrResult(**self.cache[key])
+        self.misses += 1
+        r = self._inner.transcribe(samples, **kw)
+        self.cache[key] = r.as_dict()
+        with open(self.path, "a") as fh:
+            fh.write(json.dumps([key, self.cache[key]]) + "\n")
+        return r
+
+
+def transcriber(cache: Path | None = None):
     from jatayu.asr import Transcriber
     from jatayu.lexicon import Lexicon
 
     t = Transcriber(lexicon=Lexicon.load())
     t0 = time.perf_counter()
     t.transcribe(np.zeros(RATE, np.float32))  # load the model before anything is timed
-    return t, time.perf_counter() - t0
+    load_s = time.perf_counter() - t0
+    return (CachedASR(t, cache) if cache else t), load_s
 
 
 def app_at(work: Path, asr, background: bool = False):
@@ -141,7 +174,8 @@ def predictions(view: dict) -> list[dict]:
             "route": x["route"]["value"] if med else None, "patient": e["patient"], "basis": e["basis"],
             "intent": e["intent"], "time_source": e["time_source"],
             "t": (datetime.fromisoformat(e["time"]) - T0).total_seconds() if e["time"] else None,
-            "span": span(e["segment"]), "evidence": [span(c) for c in e["evidence"]],
+            "span": span(e["segment"]), "evidence": [span(c) for c in e["evidence"]], "seg": e["segment"]["index"],
+            "transcript": e["segment"]["transcript"], "reviewer_added": bool(e.get("added_by_reviewer")),
             "flagged": bool(e["attention"]),
             "blocked": bool(e["missing_required"]) or e["patient"] is None or e["intent"] == "unclear"
             or any(f["severity"] == "high" for f in e["flags"]),
@@ -192,6 +226,7 @@ def score(scene: dict, view: dict) -> dict:
             utts.setdefault(u["gold"], []).append(u)
     c: Counter = Counter()
     time_err: list[tuple[str, float]] = []
+    silent: list[dict] = []
     c["gold"], c["pred"], c["matched"] = len(scene["gold"]), len(preds), len(found)
 
     # false and extra entries, by what was being said in their segment
@@ -238,8 +273,21 @@ def score(scene: dict, view: dict) -> dict:
         c[f"attr_{who}"] += 1
         if who == "wrong":
             c[f"wrong_patient_{'flagged' if p['flagged'] else 'unflagged'}"] += 1
+            if not p["flagged"]:
+                silent.append({"gold": g["id"], "name": g["name"], "cue": g["patient_cue"], "basis": p["basis"],
+                               "gold_patient": g["patient"], "predicted_patient": p["patient"], "seg": p["seg"],
+                               "transcripts": p["transcript"], "kind": "matched"})
         # intent
         verdict = "correct" if p["intent"] == g["intent"] else "unclear" if p["intent"] == "unclear" else "wrong"
+        # flag precision: a flagged entry is "really wrong" if any of patient, dose, unit, route or intent is a wrong value
+        errors = [who == "wrong", verdict == "wrong"] + [g["kind"] == "medication" and p[f] != g[f] for f in FIELDS]
+        bad = any(errors)
+        c["matched_flagged" if p["flagged"] else "matched_unflagged"] += 1
+        c["matched_flagged_with_error" if p["flagged"] else "matched_unflagged_with_error"] += bad
+        if "patient_assumed" in p["codes"]:
+            c["assumed_flagged"] += 1
+            c["assumed_flagged_wrong"] += who == "wrong"
+            c["assumed_flagged_unassigned"] += who == "unassigned"
         c[f"intent_{verdict}"] += 1
         c[f"intent_gold_{g['intent']}_pred_{p['intent']}"] += 1
         # time
@@ -260,6 +308,47 @@ def score(scene: dict, view: dict) -> dict:
                 c["unmerged_why_" + ("_".join(diffs) or "same_key_outside_window_or_patient_between")] += 1
             if p["patient"] and p["patient"] != golds[gid]["patient"]:
                 c[f"wrong_patient_extra_{'flagged' if p['flagged'] else 'unflagged'}"] += 1
+                if not p["flagged"]:
+                    silent.append({"gold": gid, "name": p["name"], "cue": golds[gid]["patient_cue"], "basis": p["basis"],
+                                   "gold_patient": golds[gid]["patient"], "predicted_patient": p["patient"],
+                                   "seg": p["seg"], "transcripts": p["transcript"], "kind": "extra_copy"})
+
+    # merge precision: of the utterances merged into an entry, how many really were that entry's own
+    owner = {i: gid for gid, i in found.items()}
+    for i, p in enumerate(preds):
+        for ev in p["evidence"]:
+            c["evidence_total"] += 1
+            gid = owner.get(i) or next((g["id"] for g in scene["gold"] if g["name"] == p["name"]
+                                        and any(_overlap(p["span"], u) > 0.2 for u in utts[g["id"]])), None)
+            c["evidence_correct"] += bool(gid) and any(_overlap(ev, u) > 0.2 for u in utts[gid])
+
+    # per-field precision and recall over every gold and every predicted entry (an extra entry's fields are all wrong)
+    for g in scene["gold"]:
+        c["f_name_gold"] += 1
+        c["f_patient_gold"] += 1
+        c["f_intent_gold"] += g["intent"] != "unclear"
+        for f in FIELDS:
+            c[f"f_{f}_gold"] += g["kind"] == "medication"
+    for p in preds:
+        c["f_name_pred"] += 1
+        c["f_patient_pred"] += p["patient"] is not None
+        c["f_intent_pred"] += p["intent"] != "unclear"
+        for f in FIELDS:
+            c[f"f_{f}_pred"] += p["kind"] == "medication" and p[f] is not None
+    for gid, i in found.items():
+        g, p = golds[gid], preds[i]
+        c["f_name_ok"] += 1
+        c["f_patient_ok"] += p["patient"] == g["patient"]
+        c["f_intent_ok"] += p["intent"] == g["intent"]
+        for f in FIELDS:
+            c[f"f_{f}_ok"] += g["kind"] == "medication" and p[f] == g[f]
+
+    # entries that were demoted to the mentions list
+    for m in view.get("drug_mentions", []):
+        kinds = {u["kind"] for u in scene["utterances"] if min(m["end_sample"] / RATE, u["end_s"] + 0.3)
+                 - max(m["start_sample"] / RATE, u["start_s"] - 0.3) > 0.2}
+        c["mentions_total"] += 1
+        c["mentions_on_" + ("clinical" if "clinical" in kinds else "distractor" if "distractor" in kinds else "chatter")] += 1
 
     # the 20 s / 60 s precedence cases
     prec = Counter()
@@ -278,7 +367,7 @@ def score(scene: dict, view: dict) -> dict:
         else:
             out = "merged" if merged or own else "not_read"
         prec[f"{kind}_{out}"] += 1
-    return {"counts": c, "time_err": time_err, "precedence": prec}
+    return {"counts": c, "time_err": time_err, "precedence": prec, "silent": silent}
 
 
 def _rate(n, d):
@@ -293,6 +382,10 @@ def aggregate(scored: list[dict]) -> dict:
         c.update(s["counts"])
         prec.update(s["precedence"])
         errs += s["time_err"]
+    silent_n = c["wrong_patient_unflagged"] + c["wrong_patient_extra_unflagged"]
+    fields = {f: {"gold": c[f"f_{f}_gold"], "pred": c[f"f_{f}_pred"], "correct": c[f"f_{f}_ok"],
+                  "precision": _rate(c[f"f_{f}_ok"], c[f"f_{f}_pred"]), "recall": _rate(c[f"f_{f}_ok"], c[f"f_{f}_gold"])}
+              for f in ("name", "patient", "intent", "dose", "unit", "route")}
     false_chatter = c["false_chatter"] + c["false_distractor"]
     pct = lambda xs: {"n": len(xs), "median_s": round(float(np.median(xs)), 2),  # noqa: E731
                       "p95_s": round(float(np.percentile(xs, 95)), 2)} if xs else {"n": 0}
@@ -305,6 +398,12 @@ def aggregate(scored: list[dict]) -> dict:
         "wrong_patient_unflagged": c["wrong_patient_unflagged"] + c["wrong_patient_extra_unflagged"],
         "false_entries_per_chatter_minute": _rate(false_chatter, c["chatter_s"] / 60),
         "chatter_minutes": round(c["chatter_s"] / 60, 1),
+        "silent_wrong_patient": silent_n,
+        "flag_precision_patient_assumed": _rate(c["assumed_flagged_wrong"], c["assumed_flagged"]),
+        "flag_precision_any": _rate(c["matched_flagged_with_error"], c["matched_flagged"]),
+        "unflagged_error_rate": _rate(c["matched_unflagged_with_error"], c["matched_unflagged"]),
+        "merge_precision": _rate(c["evidence_correct"], c["evidence_total"]),
+        "fields": fields,
         "merge_accuracy": _rate(c["repeat_merged_correctly"], c["repeated_matched"]),  # of repeats that were read
         "false_merges": c["false_merge"],
         "intent_accuracy": _rate(c["intent_correct"], c["matched"]),
@@ -316,34 +415,41 @@ def aggregate(scored: list[dict]) -> dict:
     }
 
 
-def run(root: Path, out: Path) -> None:
+def run(root: Path, out: Path, label: str = "DEV (synthetic scenes)", cache: bool = False) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    start = log_run(config.ROOT / "results", runner="eval.scenes", split="dev (synthetic scenes)", part="run")
-    asr, load_s = transcriber()
+    start = log_run(config.ROOT / "results", runner="eval.scenes", split=label.lower(), part="run")
+    asr, load_s = transcriber(root / "asr_cache.jsonl" if cache else None)
     scored, rows, groups = [], [], {}
     times = []
+    silent_all = []
     for sid in scene_ids(root):
         r = run_scene(sid, asr, root)
         s = score(r["scene"], r["view"])
         scored.append(s)
+        silent_all += [{"scene": sid, **x} for x in s["silent"]]
         sc = r["scene"]
         for key in (f"snr_{sc['snr_db']}", f"noise_{sc['noise']}", f"patients_{sc['patients']}", f"speakers_{sc['speakers']}"):
             groups.setdefault(key, []).append(s)
         c = s["counts"]
         rows.append({"scene": sid, "duration_s": sc["duration_s"], "patients": sc["patients"], "speakers": sc["speakers"],
                      "noise": sc["noise"], "snr_db": sc["snr_db"], "gold": c["gold"], "pred": c["pred"],
-                     "matched": c["matched"], "wrong_patient": c["attr_wrong"], "rtf": r["timing"]["rtf"],
-                     "max_lag_s": r["timing"]["max_lag_s"]})
+                     "matched": c["matched"], "wrong_patient": c["attr_wrong"],
+                     "silent_wrong_patient": c["wrong_patient_unflagged"] + c["wrong_patient_extra_unflagged"],
+                     "mentions": c["mentions_total"], "route_correct": c["route_correct"], "meds_matched": c["meds_matched"],
+                     "repeated_matched": c["repeated_matched"], "repeat_merged": c["repeat_merged_correctly"],
+                     "rtf": "" if cache else r["timing"]["rtf"], "max_lag_s": "" if cache else r["timing"]["max_lag_s"]})
         times.append(r["timing"])
         print(f"{sid}: gold {c['gold']} matched {c['matched']} pred {c['pred']} rtf {r['timing']['rtf']}", flush=True)
     total = aggregate(scored)
     by = {k: {x: aggregate(v)[x] for x in ("recall", "precision", "wrong_patient", "false_entries_per_chatter_minute")}
           | {"scenes": len(v), "gold": sum(s["counts"]["gold"] for s in v)} for k, v in sorted(groups.items())}
-    m = {"label": "DEV (synthetic scenes)", "commit": start["commit"], "scenes": len(scored),
+    m = {"label": label, "commit": start["commit"], "scenes": len(scored),
          "audio_minutes": round(sum(t["audio_s"] for t in times) / 60, 1), "model_load_s": round(load_s, 2),
-         "device": asr.device, "rtf": round(sum(t["process_s"] for t in times) / sum(t["audio_s"] for t in times), 4),
-         "max_lag_s": max(t["max_lag_s"] for t in times), "total": total, "by_group": by}
+         "device": asr.device, "asr_cache": ({"hits": asr.hits, "misses": asr.misses} if cache else None),
+         "rtf": None if cache else round(sum(t["process_s"] for t in times) / sum(t["audio_s"] for t in times), 4),
+         "max_lag_s": None if cache else max(t["max_lag_s"] for t in times), "total": total, "by_group": by}
     (out / "metrics.json").write_text(json.dumps(m, indent=1))
+    (out / "silent_wrong_patient.json").write_text(json.dumps(silent_all, indent=1))
     with open(out / "per_scene.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
@@ -512,6 +618,8 @@ def recovery(root: Path, out: Path, scene: str = "dev-sc04") -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("part", choices=["run", "long", "recovery", "report", "crash-child"])
+    ap.add_argument("--label", default="DEV (synthetic scenes)")
+    ap.add_argument("--cache", action="store_true", help="cache the recogniser's output next to the scenes (asr_cache.jsonl)")
     ap.add_argument("--root", type=Path, default=SCENES)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--minutes", type=int, default=60)
@@ -522,7 +630,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--at", type=int)
     a = ap.parse_args(argv)
     if a.part == "run":
-        run(a.root, a.out)
+        run(a.root, a.out, a.label, a.cache)
     elif a.part == "long":
         long_session(a.root, a.out, a.minutes)
     elif a.part == "recovery":
