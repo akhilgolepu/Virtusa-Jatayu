@@ -1,0 +1,62 @@
+[
+ {
+  "scene": "dev-sc03",
+  "gold": "G4",
+  "name": "naloxone",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P1",
+  "predicted_patient": "P2",
+  "seg": 10,
+  "transcripts": "give naloxone 0.4 milligrams IM.",
+  "kind": "matched"
+ },
+ {
+  "scene": "dev-sc04",
+  "gold": "G3",
+  "name": "aspirin",
+  "cue": "precedence_second_dose",
+  "basis": "carry_over",
+  "gold_patient": "P3",
+  "predicted_patient": "P1",
+  "seg": 7,
+  "transcripts": "Aspirin 300 milligrams orally given.",
+  "kind": "matched"
+ },
+ {
+  "scene": "dev-sc11",
+  "gold": "G5",
+  "name": "morphine",
+  "cue": "silent_switch",
+  "basis": "carry_over",
+  "gold_patient": "P3",
+  "predicted_patient": "P2",
+  "seg": 15,
+  "transcripts": "Morphine 5 milligrams, IV given.",
+  "kind": "matched"
+ },
+ {
+  "scene": "dev-sc15",
+  "gold": "G4",
+  "name": "salbutamol",
+  "cue": "precedence_first",
+  "basis": "carry_over",
+  "gold_patient": "P3",
+  "predicted_patient": "P1",
+  "seg": 12,
+  "transcripts": "salbutamol, 5mg, nebulized, given.",
+  "kind": "matched"
+ },
+ {
+  "scene": "dev-sc24",
+  "gold": "G15",
+  "name": "cpr",
+  "cue": "explicit",
+  "basis": "carry_over",
+  "gold_patient": "P3",
+  "predicted_patient": "P2",
+  "seg": 50,
+  "transcripts": "Patient read, start CPR.",
+  "kind": "matched"
+ }
+]
