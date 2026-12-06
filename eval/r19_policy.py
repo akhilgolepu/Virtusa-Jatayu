@@ -79,11 +79,25 @@ def carry_warns(e: dict, view: dict, p: Policy, multi: bool) -> bool:
     return any(unread_tag(t) or _SWITCH.search(t) for t in since)
 
 
+ATTENTION = {"low_asr_confidence", "possible_duplicate", "patient_unassigned", "patient_unclear", "patient_assumed",
+             "intent_unclear", "time_mismatch", "time_unclear", "route_uncertain"}
+
+
+def current(e: dict) -> list[str]:
+    """P0, the round-18 rule, rebuilt from the entry's flags (so later views, whose warnings are already filtered, can be swept)."""
+    out = [f["code"] for f in e["flags"] if f["severity"] in ("high", "medium") or f["code"] in ATTENTION]
+    if e["patient"] is None and "patient_unassigned" not in out:
+        out.append("patient_unassigned")
+    if e["intent"] == "unclear" and "intent_unclear" not in out:
+        out.append("intent_unclear")
+    return out
+
+
 def apply(view: dict, p: Policy) -> dict:
     v = copy.deepcopy(view)
     multi = more_than_one_patient([g["transcript"] for g in v["segments"]])
     for e in r19.all_entries(v):
-        e["attention"] = [c for c in e["attention"] if c not in p.info and (c != "patient_assumed" or carry_warns(e, v, p, multi))]
+        e["attention"] = [c for c in current(e) if c not in p.info and (c != "patient_assumed" or carry_warns(e, v, p, multi))]
         if p.unit and "dose_unit" in e["missing_required"] and "dose_value" not in e["missing_required"]:
             e["attention"].append("dose_without_unit")
     return v
