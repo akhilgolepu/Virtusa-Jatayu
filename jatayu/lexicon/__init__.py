@@ -49,6 +49,7 @@ class ProcedureInfo(BaseModel):
     name: str
     aliases: list[str]
     snomed: str | None = None
+    source: str | None = None  # NASEMSO page and NEMSIS code (see procedures.yaml)
 
 
 class Lexicon:

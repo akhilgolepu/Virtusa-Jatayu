@@ -1,44 +1,192 @@
-# snomed codes marked "verify" need a check against SNOMED CT browser before the demo; null = not asserted.
+# Procedures the crew may say. `source` = where the procedure comes from:
+#   NASEMSO n   National Association of State EMS Officials, National Model EMS Clinical Guidelines v3.0 (March 2022), page n:
+#               the document dose_ranges.yaml cites.
+#   NEMSIS c    NEMSIS v3 eProcedures.03 defined list (2025-01-14), SNOMED CT code c.
+# Aliases are the source's own words plus the way they are said (which alias is which: results/packets/round19/procedure_terms.md).
+# Not here on purpose: vital signs and monitoring (they are measurements, not procedures), bare "cannula" (nasal cannula),
+# "iv started" (steals the route), "restrained" (a restrained driver), bare "line", "packed", "delivered", "pressure".
+# snomed codes marked "verify" need a check against the SNOMED CT browser before the demo; null = not asserted.
 procedures:
+  # ---- cardiac
   cpr:
-    aliases: [cpr, chest compressions, compressions, cardiopulmonary resuscitation]
+    aliases: [cpr, chest compressions, compressions, cardiopulmonary resuscitation, chest compression, compressions started]
     snomed: "89666000"            # verify
+    source: NASEMSO 117; NEMSIS 89666000
+  mechanical cpr:
+    aliases: [mechanical cpr, mechanical compressions, mechanical chest compressions, mechanical compression device, lucas device, lucas on]
+    snomed: "429283006"
+    source: NASEMSO 127; NEMSIS 429283006
   defibrillation:
-    aliases: [defibrillation, defibrillated, defib, defibbed, shocked, shock delivered, delivered a shock]
+    aliases: [defibrillation, defibrillated, defib, defibbed, shocked, shock delivered, delivered a shock, defibrillate, defibrillating,
+              shock given, shocks delivered, shock was delivered, shock administered, delivered shock, deliver a shock, deliver shock,
+              gave a shock, give a shock, aed shock]
     snomed: null
+    source: NASEMSO 117; NEMSIS 426220008 and 450661000124102
   synchronized cardioversion:
-    aliases: [cardioversion, cardioverted, synchronised cardioversion, synchronized cardioversion]
+    aliases: [cardioversion, cardioverted, synchronised cardioversion, synchronized cardioversion, cardiovert, sync cardioversion]
     snomed: null
+    source: NASEMSO 44; NEMSIS 250980009
   transcutaneous pacing:
     aliases: [pacing, paced, transcutaneous pacing, external pacing, tcp]
     snomed: null
-  bag-valve-mask ventilation:
-    aliases: [bvm, bagging, bagged, bag valve mask, bag-valve-mask, bag mask ventilation]
-    snomed: null
-  endotracheal intubation:
-    aliases: [intubated, intubation, tubed, ett, et tube, endotracheal intubation, endotracheal tube]
-    snomed: "112798008"           # verify
-  supraglottic airway:
-    aliases: [i-gel, igel, lma, laryngeal mask, supraglottic airway, king airway]
-    snomed: null
-  iv cannulation:
-    aliases: [iv cannulation, cannulated, cannulation, iv cannula, iv line, iv access]   # bare "cannula" (nasal cannula) and "iv started" (steals the route) removed
-    snomed: null
-  intraosseous access:
-    aliases: [io access, io needle, io line, intraosseous access, ez-io, ezio]
-    snomed: null
-  needle decompression:
-    aliases: [needle decompression, needle decompressed, needle thoracostomy, decompressed]
-    snomed: null
-  tourniquet:
-    aliases: [tourniquet, tourniquet applied, cat tourniquet]
-    snomed: null
-  splinting:
-    aliases: [splint, splinted, splinting, traction splint]
-    snomed: null
-  spinal motion restriction:
-    aliases: [c-collar, c collar, cervical collar, collared, spinal motion restriction, spinal immobilisation, spinal immobilization, backboard]
-    snomed: null
+    source: NASEMSO 36; NEMSIS 18590009
+  vagal maneuver:
+    aliases: [vagal maneuvers, vagal manoeuvre, vagal manoeuvres, valsalva, valsalva maneuver, valsalva manoeuvre]
+    snomed: "128968000"
+    source: NASEMSO 42; NEMSIS 128968000
   12-lead ecg:
     aliases: [12 lead, 12-lead, twelve lead, 12 lead ecg, ecg, ekg]
     snomed: "268400002"           # verify
+    source: NASEMSO 11
+  # ---- airway and breathing
+  manual airway opening:
+    aliases: [jaw thrust, chin lift, head tilt, head tilt chin lift, airway opened, opened the airway, open the airway]
+    snomed: "232664002"
+    source: NASEMSO 10, 102, 179; NEMSIS 232664002
+  airway suction:
+    aliases: [suction, suctioned, suctioning, airway suctioned, airway suctioning]
+    snomed: "230040009"
+    source: NASEMSO 102; NEMSIS 230040009
+  oropharyngeal airway:
+    aliases: [oral airway, opa, guedel, guedel airway]
+    snomed: "7443007"
+    source: NASEMSO 102; NEMSIS 7443007
+  nasopharyngeal airway:
+    aliases: [nasal airway, npa, nasal trumpet]
+    snomed: "182692007"
+    source: NASEMSO 102; NEMSIS 182692007
+  bag-valve-mask ventilation:
+    aliases: [bvm, bagging, bagged, bag valve mask, bag-valve-mask, bag mask ventilation, bag mask, bag and mask, assisted ventilation,
+              assisted ventilations, assisting ventilations]
+    snomed: null
+    source: NASEMSO 102; NEMSIS 425447009
+  cpap:
+    aliases: [bipap, continuous positive airway pressure, noninvasive ventilation, non-invasive ventilation, non invasive ventilation]
+    snomed: "47545007"
+    source: NASEMSO 78, 151; NEMSIS 47545007 and 243142003
+  supraglottic airway:
+    aliases: [i-gel, igel, lma, laryngeal mask, supraglottic airway, king airway, i gel, laryngeal mask airway, extraglottic airway,
+              supraglottic device, extraglottic device]
+    snomed: null
+    source: NASEMSO 10, 118; NEMSIS 424979004 and 450611000124100
+  endotracheal intubation:
+    aliases: [intubated, intubation, tubed, ett, et tube, endotracheal intubation, endotracheal tube, intubate, intubating, rsi,
+              rapid sequence intubation]
+    snomed: "112798008"           # verify
+    source: NASEMSO 10, 118; NEMSIS 232674004 and 241689008
+  cricothyrotomy:
+    aliases: [cricothyroidotomy, surgical airway, needle cric, surgical cric]
+    snomed: null
+    source: NASEMSO 313
+  needle decompression:
+    aliases: [needle decompression, needle decompressed, needle thoracostomy, decompressed, chest decompression, chest decompressed,
+              needle the chest, decompress the chest]
+    snomed: null
+    source: NASEMSO 119, 142, 209; NEMSIS 182705007
+  relief of choking:
+    aliases: [abdominal thrusts, abdominal thrust, heimlich, heimlich maneuver, heimlich manoeuvre, back blows]
+    snomed: "23690002"
+    source: NASEMSO 335; NEMSIS 23690002
+  # ---- access
+  iv cannulation:
+    aliases: [iv cannulation, cannulated, cannulation, iv cannula, iv line, iv access, intravenous access, intravenous line,
+              intravenous cannula, venous access, vascular access, peripheral line, cannula in, cannula is in, cannula inserted,
+              cannula placed, cannula sited, wide bore cannula, large bore cannula, gauge cannula, line in, line is in, line placed,
+              line inserted, line secured, got a line, iv established, iv inserted, iv placed]
+    snomed: null
+    source: NASEMSO 27, 51, 154; NEMSIS 392230005
+  intraosseous access:
+    aliases: [io access, io needle, io line, intraosseous access, ez-io, ezio, io cannulation, intraosseous needle, intraosseous line,
+              intraosseous cannulation]
+    snomed: null
+    source: NASEMSO 105, 112; NEMSIS 430824005
+  # ---- bleeding and wounds
+  tourniquet:
+    aliases: [tourniquet, tourniquet applied, cat tourniquet, tourniquets]
+    snomed: null
+    source: NASEMSO 142, 225; NEMSIS 20655006
+  direct pressure:
+    aliases: [pressure on the wound, pressure to the wound, pressure applied to the wound, holding pressure]
+    snomed: "447686008"
+    source: NASEMSO 225; NEMSIS 447686008
+  pressure dressing:
+    aliases: [pressure dressings, pressure bandage, compression bandage, israeli bandage]
+    snomed: "26906007"
+    source: NASEMSO 225; NEMSIS 26906007 and 373675000
+  wound packing:
+    aliases: [wound packed, packed the wound, packing the wound, pack the wound]
+    snomed: null
+    source: NASEMSO 142, 209, 225
+  hemostatic dressing:
+    aliases: [haemostatic dressing, hemostatic gauze, haemostatic gauze, hemostatic agent, haemostatic agent, quikclot, combat gauze]
+    snomed: "372045002"
+    source: NASEMSO 209, 226; NEMSIS 372045002
+  chest seal:
+    aliases: [occlusive dressing, semi-occlusive dressing, semi occlusive dressing, three sided dressing]
+    snomed: "22206003"
+    source: NASEMSO 209, 216; NEMSIS 22206003
+  wound dressing:
+    aliases: [dressing applied, dressing on, dressed the wound, wound dressed, sterile dressing, dry dressing, bandaged, bandage applied]
+    snomed: "182531007"
+    source: NASEMSO 219; NEMSIS 182531007 and 182555002
+  burn care:
+    aliases: [burn dressing, burns dressing, burn dressed, burns dressed, cooled the burn, cooling the burn, burn cooled]
+    snomed: "133901003"
+    source: NASEMSO 219; NEMSIS 133901003
+  wound irrigation:
+    aliases: [irrigation, irrigated, irrigating, eye irrigation, eyes irrigated]
+    snomed: "225116006"
+    source: NASEMSO 276, 312; NEMSIS 225116006
+  eye shield:
+    aliases: [eye shields, eye patch]
+    snomed: null
+    source: NASEMSO 231
+  # ---- immobilisation and positioning
+  splinting:
+    aliases: [splint, splinted, splinting, traction splint, splints]
+    snomed: null
+    source: NASEMSO 226, 227; NEMSIS 79321009 and 302488007
+  pelvic binder:
+    aliases: [pelvic sling, pelvic splint, pelvis bound, pelvis binder]
+    snomed: "182556001"
+    source: NASEMSO 142, 209; NEMSIS 182556001
+  spinal motion restriction:
+    aliases: [c-collar, c collar, cervical collar, collared, spinal motion restriction, spinal immobilisation, spinal immobilization,
+              backboard, long board, spinal board, spine board, spinal stabilization, spinal stabilisation, manual stabilization,
+              manual stabilisation, inline stabilization, inline stabilisation, in-line stabilization, in-line stabilisation]
+    snomed: null
+    source: NASEMSO 241, 243; NEMSIS 49689007, 449199004 and 450591000124106
+  recovery position:              # these two words are in neither source: NASEMSO says "lateral recumbent", NEMSIS "positioning"
+    aliases: [lateral recumbent, left lateral recumbent, left lateral position, lateral position, rolled onto his side,
+              rolled onto her side, rolled on his side, rolled on her side, turned on his side, turned on her side]
+    snomed: "225287004"
+    source: NASEMSO 168, 176, 337; NEMSIS 225287004
+  physical restraint:
+    aliases: [physical restraints, soft restraints, restraints applied]
+    snomed: "386423001"
+    source: NASEMSO 59; NEMSIS 386423001
+  # ---- other
+  gastric tube:
+    aliases: [nasogastric tube, orogastric tube, ng tube, og tube, gastric decompression]
+    snomed: null
+    source: NASEMSO 182; NEMSIS 87750000 and 235425002
+  active cooling:
+    aliases: [ice packs applied, cold water immersion, ice water immersion, patient cooling]
+    snomed: "431774007"
+    source: NASEMSO 321; NEMSIS 431774007
+  active warming:
+    aliases: [active rewarming, patient warming, rewarming, warm blankets applied]
+    snomed: "431949004"
+    source: NASEMSO 327; NEMSIS 431949004
+  childbirth:
+    aliases: [vaginal delivery, baby delivered, delivered the baby, baby is out]
+    snomed: "22633006"
+    source: NASEMSO 165; NEMSIS 22633006
+  cord clamping:
+    aliases: [cord clamped, clamped the cord, clamp the cord, cord cut]
+    snomed: null
+    source: NASEMSO 160, 166
+  fundal massage:
+    aliases: [uterine massage]
+    snomed: null
+    source: NASEMSO 167

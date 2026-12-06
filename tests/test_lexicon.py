@@ -1,3 +1,12 @@
+from datetime import datetime
+
+import pytest
+
+from jatayu.extract.rules import RulesExtractor
+
+T0 = datetime.fromisoformat("2026-12-06T10:00:00+05:30")
+
+
 def test_alias_and_brand_lookup(lexicon):
     assert lexicon.lookup_drug("Adrenaline") == "epinephrine"
     assert lexicon.lookup_drug("emeset") == "ondansetron"
@@ -20,7 +29,8 @@ def test_units_and_routes(lexicon):
 
 def test_lexicon_sizes_and_integrity(lexicon):
     assert 25 <= len(lexicon.drug_names()) <= 40
-    assert 10 <= len(lexicon.procedure_names()) <= 15
+    assert len(lexicon.procedure_names()) >= 40  # round 19: the procedure family (was 10 to 15)
+    assert all((lexicon.procedure(p).source or '').startswith('NASEMSO') for p in lexicon.procedure_names())
     for d in lexicon.drug_names():
         info = lexicon.drug(d)
         assert info.routes and info.units and info.atc
@@ -42,3 +52,20 @@ def test_phrases_longest_first(lexicon):
 def test_synonym_accessors(lexicon):
     assert "micrograms" in lexicon.unit_synonyms("mcg")
     assert "by mouth" in lexicon.route_synonyms("PO")
+
+
+@pytest.mark.parametrize("text,name", [
+    ("cannula in, left arm", "iv cannulation"), ("IV access left arm", "iv cannulation"), ("line is in", "iv cannulation"),
+    ("recovery position", "recovery position"), ("left lateral position", "recovery position"), ("defib", "defibrillation"),
+    ("shock delivered", "defibrillation"), ("gave a shock", "defibrillation"), ("tourniquet on the left leg", "tourniquet"),
+    ("splint on the right arm", "splinting"), ("start CPR", "cpr"), ("mechanical CPR running", "mechanical cpr"), ("jaw thrust", "manual airway opening"),
+    ("pelvic binder on", "pelvic binder"), ("wound packed", "wound packing"), ("chest seal on the right", "chest seal"), ("OPA in", "oropharyngeal airway")])
+def test_spoken_procedures_are_read(lexicon, text, name):
+    got = RulesExtractor(lexicon).extract(text, T0)
+    assert [e.procedure.value for e in got if e.kind == "procedure"] == [name]
+
+
+@pytest.mark.parametrize("text", ["oxygen by nasal cannula", "restrained driver", "he packed his bag", "blood pressure is 120 over 80",
+                                  "back of the line", "pain on his left side"])
+def test_ordinary_words_are_not_procedures(lexicon, text):
+    assert not [e for e in RulesExtractor(lexicon).extract(text, T0) if e.kind == "procedure"]
