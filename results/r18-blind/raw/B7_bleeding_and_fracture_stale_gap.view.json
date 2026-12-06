@@ -1,0 +1,749 @@
+{
+ "session_id": "d5851e81971046db824bde416c140b47",
+ "started_at": "2026-12-06T15:07:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "40a2355e9d573c64ba51b600343f57e1e6c4e652bd5e982c766ab94e4f2d7188",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T15:07:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "d52a97556c222042d048e91b8c7c31e97ab151ecf81a89a9cf5423e1359523e3",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T15:08:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "6977e6b5e99e8d1b644fff5d248b28f4adab5786b4c9c80c42b781bab8c53929",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T15:08:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "1ffce17e5d141a0136288f773ef304222f4848101bbf98cdee7b614daf6290cd",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T15:09:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "1c597c157e43c6db1c882d1b0175ed04a782a44b64d65b0c254ac29924a129e7",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-06T15:09:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "7427f25aa2230b680f17625e2a13005dbf3e01e23f82e1b9a6b0a2426c9688ab",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-06T15:10:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "f545cf899ef8a98c68495b8d0ab3cdbf5e34169371b495b4b00623978f0d753f",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-06T15:10:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "aa2b0bb9589fb3951a40e684d882a90868afb203951497fad6591a264ac125d6",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-06T15:11:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "8cdc8075e76071551180b94f9222b55d6b19331a2632208c1b5c3181b9912bd0",
+   "samples": 80137,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-06T15:11:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 2.0076,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 93312,
+   "end_time": "2026-12-06T15:08:04.832000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 18816,
+   "start_time": "2026-12-06T15:08:00.176000+05:30",
+   "utterance_id": "680484b5105641528c7eaaeaf76307a3",
+   "transcript": "Patient one deep cut to the via bleeding heavily. Konoke Plaida 1510",
+   "seq": 3,
+   "entry_ids": [
+    "95e0b14560af48548cfaa3599b1c956c"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.3111,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 466144,
+   "end_time": "2026-12-06T15:08:28.134000+05:30",
+   "gap_before_s": 20.05,
+   "index": 1,
+   "start_sample": 414176,
+   "start_time": "2026-12-06T15:08:24.886000+05:30",
+   "utterance_id": "0d258401071d4b1aa15856d1bded43fb",
+   "transcript": "Patient 1, tranexamic acid, 1 gram, IV, over 10 minutes.",
+   "seq": 5,
+   "entry_ids": [
+    "43263a4c62114ef9824512ebaf786ac6"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8505,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 524128,
+   "end_time": "2026-12-06T15:08:31.758000+05:30",
+   "gap_before_s": 1.75,
+   "index": 2,
+   "start_sample": 494176,
+   "start_time": "2026-12-06T15:08:29.886000+05:30",
+   "utterance_id": "adfafd0205a4470db3cba15d23412da6",
+   "transcript": "treated savantram going in.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7809,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1179648,
+   "end_time": "2026-12-06T15:09:12.728000+05:30",
+   "gap_before_s": 38.14,
+   "index": 3,
+   "start_sample": 1134336,
+   "start_time": "2026-12-06T15:09:09.896000+05:30",
+   "utterance_id": "350a1285a4614077b8656a21defb2047",
+   "transcript": "Patient 2, wrist fracture, pain 6 out of 10.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0396,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1250432,
+   "end_time": "2026-12-06T15:09:17.152000+05:30",
+   "gap_before_s": 2.2,
+   "index": 4,
+   "start_sample": 1214848,
+   "start_time": "2026-12-06T15:09:14.928000+05:30",
+   "utterance_id": "e41af2d27aaa4e42ae69da87f0a93da6",
+   "transcript": "Ketorolac, 15 milligrams, IV.",
+   "seq": 9,
+   "entry_ids": [
+    "2d84bbad753446f0a12f39b6fa420c9d"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8888,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1323776,
+   "end_time": "2026-12-06T15:09:21.736000+05:30",
+   "gap_before_s": 2.71,
+   "index": 5,
+   "start_sample": 1293824,
+   "start_time": "2026-12-06T15:09:19.864000+05:30",
+   "utterance_id": "4273670943b441f0991263b039a871d5",
+   "transcript": "15 of ketovolite in.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8268,
+   "beam": 5,
+   "chunks": [
+    8
+   ],
+   "end_sample": 3891200,
+   "end_time": "2026-12-06T15:12:02.200000+05:30",
+   "gap_before_s": 158.14,
+   "index": 6,
+   "start_sample": 3854080,
+   "start_time": "2026-12-06T15:11:59.880000+05:30",
+   "utterance_id": "fddd4b6bbcd34f90aa7cfda18b563fc1",
+   "transcript": "Splint applied, white wrist.",
+   "seq": 17,
+   "entry_ids": [
+    "135eb7e2c44f44c09e6b419ba8413273"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 19,
+   "max_backlog_s": 34.33,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 3920137
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "95e0b14560af48548cfaa3599b1c956c",
+      "drug": {
+       "value": "plaida",
+       "span": [
+        57,
+        63
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Plaida"
+      },
+      "dose_value": {
+       "value": 1510.0,
+       "span": [
+        64,
+        68
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1510"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-06T15:08:00.176000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for plaida has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for plaida."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near plaida and none has a unit; check the dose."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Plaida' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      3
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T15:08:00.176000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for plaida has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for plaida."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near plaida and none has a unit; check the dose."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Plaida' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "field_missing",
+      "ambiguous_dose",
+      "drug_not_in_lexicon",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 0,
+      "start_sample": 18816,
+      "end_sample": 93312,
+      "start_time": "2026-12-06T15:08:00.176000+05:30",
+      "transcript": "Patient one deep cut to the via bleeding heavily. Konoke Plaida 1510",
+      "utterance_id": "680484b5105641528c7eaaeaf76307a3"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "43263a4c62114ef9824512ebaf786ac6",
+      "drug": {
+       "value": "tranexamic acid",
+       "span": [
+        11,
+        26
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "tranexamic acid"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        28,
+        29
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1"
+      },
+      "dose_unit": {
+       "value": "g",
+       "span": [
+        30,
+        34
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "gram"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        36,
+        38
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-06T15:08:24.886000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      5
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T15:08:24.886000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 414176,
+      "end_sample": 466144,
+      "start_time": "2026-12-06T15:08:24.886000+05:30",
+      "transcript": "Patient 1, tranexamic acid, 1 gram, IV, over 10 minutes.",
+      "utterance_id": "0d258401071d4b1aa15856d1bded43fb"
+     },
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "2d84bbad753446f0a12f39b6fa420c9d",
+      "drug": {
+       "value": "ketorolac",
+       "span": [
+        0,
+        9
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Ketorolac"
+      },
+      "dose_value": {
+       "value": 15.0,
+       "span": [
+        11,
+        13
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "15"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        14,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        26,
+        28
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-06T15:09:14.928000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "low_asr_confidence",
+        "field": "drug",
+        "severity": "low",
+        "message": "The speech recogniser was unsure of 'Ketorolac,' (p = 0.20); check it against the audio."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 2 was named 5 s earlier and nobody was named for this entry (confidence 92%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      9
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T15:09:14.928000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "low_asr_confidence",
+       "field": "drug",
+       "severity": "low",
+       "message": "The speech recogniser was unsure of 'Ketorolac,' (p = 0.20); check it against the audio."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 2 was named 5 s earlier and nobody was named for this entry (confidence 92%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.92,
+      "gap_s": 5.0
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "low_asr_confidence",
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 1214848,
+      "end_sample": 1250432,
+      "start_time": "2026-12-06T15:09:14.928000+05:30",
+      "transcript": "Ketorolac, 15 milligrams, IV.",
+      "utterance_id": "e41af2d27aaa4e42ae69da87f0a93da6"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "procedure",
+    "id": "135eb7e2c44f44c09e6b419ba8413273",
+    "procedure": {
+     "value": "splinting",
+     "span": [
+      0,
+      6
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Splint"
+    },
+    "time": {
+     "value": "2026-12-06T15:11:59.880000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "detail": null,
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    17
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T15:11:59.880000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 6,
+    "start_sample": 3854080,
+    "end_sample": 3891200,
+    "start_time": "2026-12-06T15:11:59.880000+05:30",
+    "transcript": "Splint applied, white wrist.",
+    "utterance_id": "fddd4b6bbcd34f90aa7cfda18b563fc1"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

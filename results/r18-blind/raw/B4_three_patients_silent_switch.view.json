@@ -1,0 +1,1114 @@
+{
+ "session_id": "a8e16037e7ec456390c4db91b19ea860",
+ "started_at": "2026-12-06T18:19:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "0dc4f9f36d7d6dc809788295f5d7d0b7657a1bf0a74782ef92fe12ebe48715c5",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T18:19:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "064607cb057bff4d9c89ac6cbe588becc791b87758105210b8908bacf2f88220",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T18:20:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "3714563918d866df532b51f06ad0fa1213b372a60fd5a268810b1e9f3bd595b0",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T18:20:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "a65a3214d89e7227d8c3557f63bfdc8b5377f92188612a899410622dcc4045bc",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T18:21:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "9e93f745861d3e3453372e3b12f325f27389e20d635a731d0fcf84bf97cbb342",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-06T18:21:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "5a9f0b263ea07e547e6c7f8d0671a520f84645a69f1a0cdb09cf930835ce307e",
+   "samples": 430787,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-06T18:22:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.0257,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 67712,
+   "end_time": "2026-12-06T18:20:03.232000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13184,
+   "start_time": "2026-12-06T18:19:59.824000+05:30",
+   "utterance_id": "6a5efc6e1b2149a09c1d8ce531f94776",
+   "transcript": "Patient one, burns to both forearms, alert.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9151,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 305408,
+   "end_time": "2026-12-06T18:20:18.088000+05:30",
+   "gap_before_s": 11.64,
+   "index": 1,
+   "start_sample": 253952,
+   "start_time": "2026-12-06T18:20:14.872000+05:30",
+   "utterance_id": "2debf35b7bf942b19f84ec8776ba4771",
+   "transcript": "Patient 1. Morphine 4mg IV.",
+   "seq": 4,
+   "entry_ids": [
+    "c17f45b300b349e1a8b7b6405a9ea9b9"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9099,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 383872,
+   "end_time": "2026-12-06T18:20:22.992000+05:30",
+   "gap_before_s": 2.78,
+   "index": 2,
+   "start_sample": 349824,
+   "start_time": "2026-12-06T18:20:20.864000+05:30",
+   "utterance_id": "c3715076f9154fc094bccd42a992b6e7",
+   "transcript": "Four milligrams, morpheme end.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8872,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 866048,
+   "end_time": "2026-12-06T18:20:53.128000+05:30",
+   "gap_before_s": 26.89,
+   "index": 3,
+   "start_sample": 814080,
+   "start_time": "2026-12-06T18:20:49.880000+05:30",
+   "utterance_id": "f0a3c8b6c506420b99ddafb602f2eef1",
+   "transcript": "Patient 2. Smoke inhalation. Coughing.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9605,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1029632,
+   "end_time": "2026-12-06T18:21:03.352000+05:30",
+   "gap_before_s": 6.72,
+   "index": 4,
+   "start_sample": 973568,
+   "start_time": "2026-12-06T18:20:59.848000+05:30",
+   "utterance_id": "77fc736c128643799c8207cf8fd9ec43",
+   "transcript": "Patient 2, oxygen 15 liters, mask.",
+   "seq": 9,
+   "entry_ids": [
+    "c526fa2b83354ff8848d331960e43f8d"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.419,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1531136,
+   "end_time": "2026-12-06T18:21:34.696000+05:30",
+   "gap_before_s": 26.5,
+   "index": 5,
+   "start_sample": 1453568,
+   "start_time": "2026-12-06T18:21:29.848000+05:30",
+   "utterance_id": "649ddba05ff7487ba4719287d096044c",
+   "transcript": "Patient 3, older man, dizzy, says he is allergic to penicillin.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8759,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1825152,
+   "end_time": "2026-12-06T18:21:53.072000+05:30",
+   "gap_before_s": 15.16,
+   "index": 6,
+   "start_sample": 1773696,
+   "start_time": "2026-12-06T18:21:49.856000+05:30",
+   "utterance_id": "f0c10ac586dc430d8ae0cf20a50460cc",
+   "transcript": "Saline 500 mil bolus for the burns patient.",
+   "seq": 12,
+   "entry_ids": [
+    "ed9cccaed50d47e694898c679f040d93"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8402,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2300416,
+   "end_time": "2026-12-06T18:22:22.776000+05:30",
+   "gap_before_s": 26.84,
+   "index": 7,
+   "start_sample": 2254592,
+   "start_time": "2026-12-06T18:22:19.912000+05:30",
+   "utterance_id": "78e0697262fd41b39703be15f0df3775",
+   "transcript": "Haitian III, paracetamol, 1 gram IV.",
+   "seq": 14,
+   "entry_ids": [
+    "7b1679313ec44508adee7174faa806ab"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7902,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2388576,
+   "end_time": "2026-12-06T18:22:28.286000+05:30",
+   "gap_before_s": 3.51,
+   "index": 8,
+   "start_sample": 2356576,
+   "start_time": "2026-12-06T18:22:26.286000+05:30",
+   "utterance_id": "9b613be0b4bd46a7a887fa507fe51b66",
+   "transcript": "1g paracetamols, IN.",
+   "seq": 16,
+   "entry_ids": [
+    "86a48ee4e7644342805b7f1fb6f5b575"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0971,
+   "beam": 5,
+   "chunks": [
+    5
+   ],
+   "end_sample": 2800864,
+   "end_time": "2026-12-06T18:22:54.054000+05:30",
+   "gap_before_s": 21.59,
+   "index": 9,
+   "start_sample": 2734048,
+   "start_time": "2026-12-06T18:22:49.878000+05:30",
+   "utterance_id": "7172b57cdffc4cb3acbce0d5ba4fa562",
+   "transcript": "Patient 2, Diclofnac 75 milligrams IM.",
+   "seq": 17,
+   "entry_ids": [
+    "7b92e5921e914fe2a7e5e39fedd39352"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 19,
+   "max_backlog_s": 31.0,
+   "segments": 10,
+   "type": "session_processed",
+   "upto_sample": 2830787
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "c17f45b300b349e1a8b7b6405a9ea9b9",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        11,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Morphine"
+      },
+      "dose_value": {
+       "value": 4.0,
+       "span": [
+        20,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "4"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        21,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        24,
+        26
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-06T18:20:14.872000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T18:20:14.872000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 253952,
+      "end_sample": 305408,
+      "start_time": "2026-12-06T18:20:14.872000+05:30",
+      "transcript": "Patient 1. Morphine 4mg IV.",
+      "utterance_id": "2debf35b7bf942b19f84ec8776ba4771"
+     },
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "c526fa2b83354ff8848d331960e43f8d",
+      "drug": {
+       "value": "oxygen",
+       "span": [
+        11,
+        17
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "oxygen"
+      },
+      "dose_value": {
+       "value": 15.0,
+       "span": [
+        18,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "15"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-06T18:20:59.848000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for oxygen has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for oxygen."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near oxygen and none has a unit; check the dose."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      9
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T18:20:59.848000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for oxygen has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for oxygen."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near oxygen and none has a unit; check the dose."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "field_missing",
+      "ambiguous_dose",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 973568,
+      "end_sample": 1029632,
+      "start_time": "2026-12-06T18:20:59.848000+05:30",
+      "transcript": "Patient 2, oxygen 15 liters, mask.",
+      "utterance_id": "77fc736c128643799c8207cf8fd9ec43"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "7b92e5921e914fe2a7e5e39fedd39352",
+      "drug": {
+       "value": "diclofnac",
+       "span": [
+        11,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Diclofnac"
+      },
+      "dose_value": {
+       "value": 75.0,
+       "span": [
+        21,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "75"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        24,
+        34
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IM",
+       "span": [
+        35,
+        37
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IM"
+      },
+      "time": {
+       "value": "2026-12-06T18:22:49.878000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Diclofnac' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      17
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T18:22:49.878000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Diclofnac' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "drug_not_in_lexicon",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 9,
+      "start_sample": 2734048,
+      "end_sample": 2800864,
+      "start_time": "2026-12-06T18:22:49.878000+05:30",
+      "transcript": "Patient 2, Diclofnac 75 milligrams IM.",
+      "utterance_id": "7172b57cdffc4cb3acbce0d5ba4fa562"
+     },
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "patient": "P3",
+   "label": "Unidentified patient 3",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "ed9cccaed50d47e694898c679f040d93",
+      "drug": {
+       "value": "normal saline",
+       "span": [
+        0,
+        6
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Saline"
+      },
+      "dose_value": {
+       "value": 500.0,
+       "span": [
+        7,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "500"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-06T18:21:49.856000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for normal saline has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for normal saline."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 3 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      12
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P3",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T18:21:49.856000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for normal saline has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for normal saline."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 3 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.67,
+      "gap_s": 20.0
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "field_missing",
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 6,
+      "start_sample": 1773696,
+      "end_sample": 1825152,
+      "start_time": "2026-12-06T18:21:49.856000+05:30",
+      "transcript": "Saline 500 mil bolus for the burns patient.",
+      "utterance_id": "f0c10ac586dc430d8ae0cf20a50460cc"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "7b1679313ec44508adee7174faa806ab",
+      "drug": {
+       "value": "paracetamol",
+       "span": [
+        13,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "paracetamol"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        26,
+        27
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1"
+      },
+      "dose_unit": {
+       "value": "g",
+       "span": [
+        28,
+        32
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "gram"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        33,
+        35
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-06T18:22:19.912000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 3 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      14
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P3",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T18:22:19.912000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 3 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 50.1
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 7,
+      "start_sample": 2254592,
+      "end_sample": 2300416,
+      "start_time": "2026-12-06T18:22:19.912000+05:30",
+      "transcript": "Haitian III, paracetamol, 1 gram IV.",
+      "utterance_id": "78e0697262fd41b39703be15f0df3775"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "86a48ee4e7644342805b7f1fb6f5b575",
+      "drug": {
+       "value": "paracetamol",
+       "span": [
+        3,
+        15
+       ],
+       "confidence": 0.94,
+       "source": "rules",
+       "raw": "paracetamols"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        0,
+        1
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1"
+      },
+      "dose_unit": {
+       "value": "g",
+       "span": [
+        1,
+        2
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "g"
+      },
+      "route": {
+       "value": "IN",
+       "span": [
+        17,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IN"
+      },
+      "time": {
+       "value": "2026-12-06T18:22:26.286000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "low_confidence",
+        "field": "drug",
+        "severity": "medium",
+        "message": "Drug name matched approximately (0.94)."
+       },
+       {
+        "code": "route_uncertain",
+        "field": "route",
+        "severity": "medium",
+        "message": "Route uncertain: IM and IN sound alike (IN read as IN); it could be IM. Check the route against the audio."
+       },
+       {
+        "code": "route_not_allowed",
+        "field": "route",
+        "severity": "high",
+        "message": "IN is not a route paracetamol is given by."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 3 was named 56 s earlier and nobody was named for this entry (confidence 6%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       },
+       {
+        "code": "possible_duplicate",
+        "field": "drug",
+        "severity": "high",
+        "message": "The same drug or procedure was said within 20 s (entry 7b167931) and could not safely be merged: one dose or two?"
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      16
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P3",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T18:22:26.286000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "low_confidence",
+       "field": "drug",
+       "severity": "medium",
+       "message": "Drug name matched approximately (0.94)."
+      },
+      {
+       "code": "route_uncertain",
+       "field": "route",
+       "severity": "medium",
+       "message": "Route uncertain: IM and IN sound alike (IN read as IN); it could be IM. Check the route against the audio."
+      },
+      {
+       "code": "route_not_allowed",
+       "field": "route",
+       "severity": "high",
+       "message": "IN is not a route paracetamol is given by."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 3 was named 56 s earlier and nobody was named for this entry (confidence 6%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      },
+      {
+       "code": "possible_duplicate",
+       "field": "drug",
+       "severity": "high",
+       "message": "The same drug or procedure was said within 20 s (entry 7b167931) and could not safely be merged: one dose or two?"
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.06,
+      "gap_s": 56.4
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "low_confidence",
+      "route_uncertain",
+      "route_not_allowed",
+      "patient_assumed",
+      "intent_unclear",
+      "possible_duplicate"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 8,
+      "start_sample": 2356576,
+      "end_sample": 2388576,
+      "start_time": "2026-12-06T18:22:26.286000+05:30",
+      "transcript": "1g paracetamols, IN.",
+      "utterance_id": "9b613be0b4bd46a7a887fa507fe51b66"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

@@ -1,0 +1,656 @@
+{
+ "session_id": "3d9f4f2542a948b089c087dabf3e6f48",
+ "started_at": "2026-12-06T11:39:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "869614e22b1c2d83054702773d578464b2cb52eaf1eaae4b6d10ae28118314d5",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T11:39:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "b58efc5d8f20c42279de195b87173a7b83ee43dcdd71cc1a14eef7fad1964c8e",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T11:40:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "a96664818b32d60fc83c8ffc14a03a1301e1497d136b8e7623eec6e8bfe2cff9",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T11:40:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "1389b29f1f43f785c73964b459383578c6a748810d8496dc7d954038fd2817c2",
+   "samples": 108558,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T11:41:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.129,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 66688,
+   "end_time": "2026-12-06T11:40:03.168000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 12672,
+   "start_time": "2026-12-06T11:39:59.792000+05:30",
+   "utterance_id": "50151e8aa6774131ba73f59668681e33",
+   "transcript": "We are out of morphine in the box. I will restock at base.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.875,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 388352,
+   "end_time": "2026-12-06T11:40:23.272000+05:30",
+   "gap_before_s": 16.79,
+   "index": 1,
+   "start_sample": 335360,
+   "start_time": "2026-12-06T11:40:19.960000+05:30",
+   "utterance_id": "6669c38b1c1e4d1f9747b6fb48c396d5",
+   "transcript": "Patient one, elderly, hip pain, conscious.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0586,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 712960,
+   "end_time": "2026-12-06T11:40:43.560000+05:30",
+   "gap_before_s": 16.62,
+   "index": 2,
+   "start_sample": 654336,
+   "start_time": "2026-12-06T11:40:39.896000+05:30",
+   "utterance_id": "538d27e798e140e2b8ce2168a8e15238",
+   "transcript": "Do we have any fentanyl left? Yes, two vials.",
+   "seq": 6,
+   "entry_ids": [
+    "6a74c5973b6f43508321eb79e0af2c8f"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9838,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 943488,
+   "end_time": "2026-12-06T11:40:57.968000+05:30",
+   "gap_before_s": 11.32,
+   "index": 3,
+   "start_sample": 894080,
+   "start_time": "2026-12-06T11:40:54.880000+05:30",
+   "utterance_id": "7ee10e62580e4680b7be9f42b505048b",
+   "transcript": "fentanyl, 50 micrograms intranasal.",
+   "seq": 7,
+   "entry_ids": [
+    "fe2c455907a24473ba8fa82fdc7421ae"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9389,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1014784,
+   "end_time": "2026-12-06T11:41:02.424000+05:30",
+   "gap_before_s": 1.91,
+   "index": 4,
+   "start_sample": 974080,
+   "start_time": "2026-12-06T11:40:59.880000+05:30",
+   "utterance_id": "f240e31e554c405d9aaab7b85df64455",
+   "transcript": "Bentanal 50 intranasal given.",
+   "seq": 9,
+   "entry_ids": [
+    "d5a94554cc2c4af195d7b7147a3a74f8"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8763,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1516288,
+   "end_time": "2026-12-06T11:41:33.768000+05:30",
+   "gap_before_s": 27.42,
+   "index": 5,
+   "start_sample": 1453568,
+   "start_time": "2026-12-06T11:41:29.848000+05:30",
+   "utterance_id": "bae33c7b924e4c87842521fdb7340949",
+   "transcript": "Remind me to write up the ketamine we used yesterday.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 13,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1548558
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "6a74c5973b6f43508321eb79e0af2c8f",
+      "drug": {
+       "value": "fentanyl",
+       "span": [
+        15,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "fentanyl"
+      },
+      "dose_value": {
+       "value": 2.0,
+       "span": [
+        35,
+        38
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "two"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-06T11:40:39.896000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for fentanyl has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for fentanyl."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T11:40:39.896000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for fentanyl has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for fentanyl."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.67,
+      "gap_s": 19.9
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "field_missing",
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 654336,
+      "end_sample": 712960,
+      "start_time": "2026-12-06T11:40:39.896000+05:30",
+      "transcript": "Do we have any fentanyl left? Yes, two vials.",
+      "utterance_id": "538d27e798e140e2b8ce2168a8e15238"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "fe2c455907a24473ba8fa82fdc7421ae",
+      "drug": {
+       "value": "fentanyl",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "fentanyl"
+      },
+      "dose_value": {
+       "value": 50.0,
+       "span": [
+        10,
+        12
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "50"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        13,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": "IN",
+       "span": [
+        24,
+        34
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "intranasal"
+      },
+      "time": {
+       "value": "2026-12-06T11:40:54.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 35 s earlier and nobody was named for this entry (confidence 42%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       },
+       {
+        "code": "possible_duplicate",
+        "field": "drug",
+        "severity": "high",
+        "message": "The same drug or procedure was said within 20 s (entry 6a74c597) and could not safely be merged: one dose or two?"
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T11:40:54.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 35 s earlier and nobody was named for this entry (confidence 42%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      },
+      {
+       "code": "possible_duplicate",
+       "field": "drug",
+       "severity": "high",
+       "message": "The same drug or procedure was said within 20 s (entry 6a74c597) and could not safely be merged: one dose or two?"
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.42,
+      "gap_s": 34.9
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "patient_assumed",
+      "intent_unclear",
+      "possible_duplicate"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 894080,
+      "end_sample": 943488,
+      "start_time": "2026-12-06T11:40:54.880000+05:30",
+      "transcript": "fentanyl, 50 micrograms intranasal.",
+      "utterance_id": "7ee10e62580e4680b7be9f42b505048b"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "d5a94554cc2c4af195d7b7147a3a74f8",
+      "drug": {
+       "value": "bentanal",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Bentanal"
+      },
+      "dose_value": {
+       "value": 50.0,
+       "span": [
+        9,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "50"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": "IN",
+       "span": [
+        12,
+        22
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "intranasal"
+      },
+      "time": {
+       "value": "2026-12-06T11:40:59.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for bentanal has no unit."
+       },
+       {
+        "code": "low_asr_confidence",
+        "field": "drug",
+        "severity": "low",
+        "message": "The speech recogniser was unsure of 'Bentanal' (p = 0.07); check it against the audio."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Bentanal' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      9
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-06T11:40:59.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for bentanal has no unit."
+      },
+      {
+       "code": "low_asr_confidence",
+       "field": "drug",
+       "severity": "low",
+       "message": "The speech recogniser was unsure of 'Bentanal' (p = 0.07); check it against the audio."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Bentanal' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 39.9
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "low_asr_confidence",
+      "drug_not_in_lexicon",
+      "patient_assumed"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 974080,
+      "end_sample": 1014784,
+      "start_time": "2026-12-06T11:40:59.880000+05:30",
+      "transcript": "Bentanal 50 intranasal given.",
+      "utterance_id": "f240e31e554c405d9aaab7b85df64455"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "drug_mentions": [
+  {
+   "code": "mention_only",
+   "drug": "morphine",
+   "end_sample": 66688,
+   "id": "50151e8aa6774131ba73f59668681e33:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "morphine",
+   "segment": 0,
+   "span": [
+    14,
+    22
+   ],
+   "start_sample": 12672,
+   "start_time": "2026-12-06T11:39:59.792000+05:30",
+   "transcript": "We are out of morphine in the box. I will restock at base.",
+   "handled": false
+  },
+  {
+   "code": "mention_only",
+   "drug": "ketamine",
+   "end_sample": 1516288,
+   "id": "bae33c7b924e4c87842521fdb7340949:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "ketamine",
+   "segment": 5,
+   "span": [
+    26,
+    34
+   ],
+   "start_sample": 1453568,
+   "start_time": "2026-12-06T11:41:29.848000+05:30",
+   "transcript": "Remind me to write up the ketamine we used yesterday.",
+   "handled": false
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

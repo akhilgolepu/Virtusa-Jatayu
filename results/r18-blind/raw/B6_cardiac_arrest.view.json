@@ -1,0 +1,763 @@
+{
+ "session_id": "c923c03822c24b788f28dc26423b9da7",
+ "started_at": "2026-12-06T14:51:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "3352536955581da66c9b3fafc7837756f0006d7f2436dbfb7c02f7146f9bc3cd",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T14:51:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "90e9a522ed4062c2f52de72d4073231c65833573ec9c7ef1874a70cefd2a7a43",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T14:52:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "7b85cfa5e0b2ccc251545828a08df041e33860c0772dc1b21c784d322c695257",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T14:52:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "ba5e35f99b6bafb645f305360330db85806850ea78e7226a2ebfadef2eca8814",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T14:53:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "21ac91039730a0c4060bec3dc513bd447502f4f8a8263b042de81a8073dac08d",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-06T14:53:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "118aa79079ae84870f53c0d1362c7d68f6f15ab77ab0eb69a0a4e25bd7e6526a",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-06T14:54:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "2d5b33fb6cbcde2ccc287ad2c176af4670e8b2ebdd30f11a35b02765d97b1029",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-06T14:54:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "5cc9314784f62b46d57b70919561a19e1def8af3ec2b507f1b01744921603c2d",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-06T14:55:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "881c0c6f971a082ee8420523d448ec6e17acfe55d87b015ecd75a23784ec2fa4",
+   "samples": 480000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-06T14:55:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 9,
+   "sha256": "551e44b3f9dcad0be26bb44274e68667f6bfb16d05c434b12b11202dd5326a3f",
+   "samples": 26539,
+   "sample_offset": 4320000,
+   "started_at": "2026-12-06T14:56:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.0328,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 86144,
+   "end_time": "2026-12-06T14:52:04.384000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-06T14:51:59.888000+05:30",
+   "utterance_id": "1df8a702cc9d4f86974216ec6c22f081",
+   "transcript": "Patient 1, no pulse CPR, started at 1452.",
+   "seq": 3,
+   "entry_ids": [
+    "77df04fc028342f5b153fc6ea378a576"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7267,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 376576,
+   "end_time": "2026-12-06T14:52:22.536000+05:30",
+   "gap_before_s": 15.64,
+   "index": 1,
+   "start_sample": 336384,
+   "start_time": "2026-12-06T14:52:20.024000+05:30",
+   "utterance_id": "be1c1c7bb98245da93c3cb2e02cba0dc",
+   "transcript": "epinephrine 1mg IV.",
+   "seq": 4,
+   "entry_ids": [
+    "46b40eb04a444c6eb20f1cd7a6c8efb9"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7714,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 425344,
+   "end_time": "2026-12-06T14:52:25.584000+05:30",
+   "gap_before_s": 1.34,
+   "index": 2,
+   "start_sample": 397952,
+   "start_time": "2026-12-06T14:52:23.872000+05:30",
+   "utterance_id": "34baac4acd444a0f88460fb589516b77",
+   "transcript": "Happy wannabe, and...",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8346,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 869120,
+   "end_time": "2026-12-06T14:52:53.320000+05:30",
+   "gap_before_s": 24.49,
+   "index": 3,
+   "start_sample": 817152,
+   "start_time": "2026-12-06T14:52:50.072000+05:30",
+   "utterance_id": "f883bd2a31834c82819fcfcf670ef062",
+   "transcript": "Amiodarone, 300 milligrams IV.",
+   "seq": 7,
+   "entry_ids": [
+    "23ae42687e2b43d4a7b55ab63438c3fc"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.886,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 929664,
+   "end_time": "2026-12-06T14:52:57.104000+05:30",
+   "gap_before_s": 1.59,
+   "index": 4,
+   "start_sample": 894592,
+   "start_time": "2026-12-06T14:52:54.912000+05:30",
+   "utterance_id": "c6fb9e2c36b8420dbc53b20a6abdece0",
+   "transcript": "Amiodarone, 300, then.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": [
+    "23ae42687e2b43d4a7b55ab63438c3fc"
+   ]
+  },
+  {
+   "asr_latency_s": 0.8845,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1339392,
+   "end_time": "2026-12-06T14:53:22.712000+05:30",
+   "gap_before_s": 22.87,
+   "index": 5,
+   "start_sample": 1295616,
+   "start_time": "2026-12-06T14:53:19.976000+05:30",
+   "utterance_id": "525f7d9de50e49508b2881bb61cc738c",
+   "transcript": "Shock-delivered 200 joules.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9027,
+   "beam": 5,
+   "chunks": [
+    8
+   ],
+   "end_sample": 4256768,
+   "end_time": "2026-12-06T14:56:25.048000+05:30",
+   "gap_before_s": 179.89,
+   "index": 6,
+   "start_sample": 4217600,
+   "start_time": "2026-12-06T14:56:22.600000+05:30",
+   "utterance_id": "3db60d9f378b433c819d0318ebde2317",
+   "transcript": "Pinephrine, one milligram IV.",
+   "seq": 17,
+   "entry_ids": [
+    "824b14c94b8f4f2a85a3f7b7498340c3"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7567,
+   "beam": 5,
+   "chunks": [
+    8
+   ],
+   "end_sample": 4311648,
+   "end_time": "2026-12-06T14:56:28.478000+05:30",
+   "gap_before_s": 0.89,
+   "index": 7,
+   "start_sample": 4270944,
+   "start_time": "2026-12-06T14:56:25.934000+05:30",
+   "utterance_id": "6c87760d31824a1888c0e962740fea8f",
+   "transcript": "Second epine, 1456.",
+   "seq": 19,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 21,
+   "max_backlog_s": 31.0,
+   "segments": 8,
+   "type": "session_processed",
+   "upto_sample": 4346539
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "77df04fc028342f5b153fc6ea378a576",
+      "procedure": {
+       "value": "cpr",
+       "span": [
+        20,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "CPR"
+      },
+      "time": {
+       "value": "2026-12-06T14:51:59.888000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "possible_not_given",
+        "field": "procedure",
+        "severity": "high",
+        "message": "Context suggests cpr was not done (negation, or an attempt that failed)."
+       },
+       {
+        "code": "time_unclear",
+        "field": "time",
+        "severity": "medium",
+        "message": "A time seems to have been said but was not read: the recording clock is shown, check it."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      3
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "given",
+     "time": "2026-12-06T14:51:59.888000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "possible_not_given",
+       "field": "procedure",
+       "severity": "high",
+       "message": "Context suggests cpr was not done (negation, or an attempt that failed)."
+      },
+      {
+       "code": "time_unclear",
+       "field": "time",
+       "severity": "medium",
+       "message": "A time seems to have been said but was not read: the recording clock is shown, check it."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "possible_not_given",
+      "time_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 0,
+      "start_sample": 14208,
+      "end_sample": 86144,
+      "start_time": "2026-12-06T14:51:59.888000+05:30",
+      "transcript": "Patient 1, no pulse CPR, started at 1452.",
+      "utterance_id": "1df8a702cc9d4f86974216ec6c22f081"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "46b40eb04a444c6eb20f1cd7a6c8efb9",
+      "drug": {
+       "value": "epinephrine",
+       "span": [
+        0,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "epinephrine"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        12,
+        13
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        13,
+        15
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        16,
+        18
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-06T14:52:20.024000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 66%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T14:52:20.024000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 66%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.66,
+      "gap_s": 20.1
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 336384,
+      "end_sample": 376576,
+      "start_time": "2026-12-06T14:52:20.024000+05:30",
+      "transcript": "epinephrine 1mg IV.",
+      "utterance_id": "be1c1c7bb98245da93c3cb2e02cba0dc"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "23ae42687e2b43d4a7b55ab63438c3fc",
+      "drug": {
+       "value": "amiodarone",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Amiodarone"
+      },
+      "dose_value": {
+       "value": 300.0,
+       "span": [
+        12,
+        15
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "300"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        16,
+        26
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        27,
+        29
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-06T14:52:50.072000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 16%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T14:52:50.072000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 16%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.16,
+      "gap_s": 50.2
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 817152,
+      "end_sample": 869120,
+      "start_time": "2026-12-06T14:52:50.072000+05:30",
+      "transcript": "Amiodarone, 300 milligrams IV.",
+      "utterance_id": "f883bd2a31834c82819fcfcf670ef062"
+     },
+     "evidence": [
+      {
+       "utterance_id": "c6fb9e2c36b8420dbc53b20a6abdece0",
+       "segment": 4,
+       "segment_time": "2026-12-06T14:52:54.912000+05:30",
+       "intent": "unclear",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Amiodarone, 300, then.",
+       "start_sample": 894592,
+       "end_sample": 929664
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "824b14c94b8f4f2a85a3f7b7498340c3",
+    "drug": {
+     "value": "epinephrine",
+     "span": [
+      0,
+      10
+     ],
+     "confidence": 0.94,
+     "source": "rules",
+     "raw": "Pinephrine"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      12,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "one"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      16,
+      25
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligram"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      26,
+      28
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-06T14:56:22.600000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "low_confidence",
+      "field": "drug",
+      "severity": "medium",
+      "message": "Drug name matched approximately (0.94)."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    17
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T14:56:22.600000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "low_confidence",
+     "field": "drug",
+     "severity": "medium",
+     "message": "Drug name matched approximately (0.94)."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "low_confidence",
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 6,
+    "start_sample": 4217600,
+    "end_sample": 4256768,
+    "start_time": "2026-12-06T14:56:22.600000+05:30",
+    "transcript": "Pinephrine, one milligram IV.",
+    "utterance_id": "3db60d9f378b433c819d0318ebde2317"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

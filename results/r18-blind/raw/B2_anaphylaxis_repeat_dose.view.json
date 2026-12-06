@@ -1,0 +1,825 @@
+{
+ "session_id": "bdff8c3ea40b44739d34e28e1421813f",
+ "started_at": "2026-12-06T14:28:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "73624287bfb257aeb53e1e4d73c665702ef347fdda0cdb9f81feae77873098b1",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T14:28:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "802caa43000def663cd18ae6acaf86f02988a4b3174d39677f4a289828c48c9c",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T14:29:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "3bb75b5fa09085a7835bcab5db424acabeeafddc23745ac2f2044081556b9c6a",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T14:29:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "00860c9f599d4398123f74f1e6015e16ef1677ee4cd7ba7f75ab74bf7c929489",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T14:30:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "18c3868bd5c43a68c04cddd7e3d75415c28c4e38361ad7a2bee2b229c0399daf",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-06T14:30:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "35b6ac07b6ed4dd434c74b447f2ef9f495e12cbde43624476bd8b3ba29806ad2",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-06T14:31:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "348a32da3a8371486234507a1b4622aea07ffcc0c22593e3f5de94036e8f74c6",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-06T14:31:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "f9e5e14d4cd744ffa0d4e5ac894c77532b3b02f5de120d824aa5bceeef1055b4",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-06T14:32:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "501336c72a964ceba8f32b59e31ed5d447d5eebd8a6d35370c52ef8715da4cde",
+   "samples": 480000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-06T14:32:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 9,
+   "sha256": "60715e51d786fce9b7f6eb3f7e1e01c72a3abc1c190a41dbed0215d40c23c494",
+   "samples": 480000,
+   "sample_offset": 4320000,
+   "started_at": "2026-12-06T14:33:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 10,
+   "sha256": "85aeeff884088414cf0ca5f938a385c7d6648a185b4ad8ae3a242e1e08bfb90c",
+   "samples": 480000,
+   "sample_offset": 4800000,
+   "started_at": "2026-12-06T14:33:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 11,
+   "sha256": "6604c24fe121e02ae90d8e11168e0758e99d3eee0f2c5176b61b96d952fb6762",
+   "samples": 206787,
+   "sample_offset": 5280000,
+   "started_at": "2026-12-06T14:34:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.5121,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 135808,
+   "end_time": "2026-12-06T14:29:07.488000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13184,
+   "start_time": "2026-12-06T14:28:59.824000+05:30",
+   "utterance_id": "fde0bb2bd67846c4a70be23f34558a4a",
+   "transcript": "Patient one is a girl, about 12, wasp sting, throat feels tight, wheezing, weight roughly 40 kilos.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.7025,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 417024,
+   "end_time": "2026-12-06T14:29:25.064000+05:30",
+   "gap_before_s": 7.42,
+   "index": 1,
+   "start_sample": 254464,
+   "start_time": "2026-12-06T14:29:14.904000+05:30",
+   "utterance_id": "28263ad9e1484c94aacd97b316873ad3",
+   "transcript": "epinephrine 0.3 milligrams intramuscular, left thigh. epi.3, IM, left thigh, given at 1431.",
+   "seq": 4,
+   "entry_ids": [
+    "b2afd3a867a64c589e3c6d01eaa668cb"
+   ],
+   "merged_into": [
+    "b2afd3a867a64c589e3c6d01eaa668cb"
+   ]
+  },
+  {
+   "asr_latency_s": 0.9952,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 708352,
+   "end_time": "2026-12-06T14:29:43.272000+05:30",
+   "gap_before_s": 14.86,
+   "index": 2,
+   "start_sample": 654848,
+   "start_time": "2026-12-06T14:29:39.928000+05:30",
+   "utterance_id": "0511f4ea2a1947c495c665d46300fc6f",
+   "transcript": "Oxygen 10 liters, non-rebreather mask.",
+   "seq": 6,
+   "entry_ids": [
+    "c2cd21d86ef449beb777ed1237030025"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0453,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1036288,
+   "end_time": "2026-12-06T14:30:03.768000+05:30",
+   "gap_before_s": 16.58,
+   "index": 3,
+   "start_sample": 973568,
+   "start_time": "2026-12-06T14:29:59.848000+05:30",
+   "utterance_id": "87472b0216814d68ac042ca2c81c1903",
+   "transcript": "Salbutamol 2.5 milligrams, nebulized.",
+   "seq": 8,
+   "entry_ids": [
+    "e9459797f8c748a181f1783270a651e9"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8967,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1257088,
+   "end_time": "2026-12-06T14:30:17.568000+05:30",
+   "gap_before_s": 11.19,
+   "index": 4,
+   "start_sample": 1215360,
+   "start_time": "2026-12-06T14:30:14.960000+05:30",
+   "utterance_id": "44e5dbb59e5c440c8c998417a46a94a0",
+   "transcript": "Cyrenazone. We are moving.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0157,
+   "beam": 5,
+   "chunks": [
+    11
+   ],
+   "end_sample": 5366016,
+   "end_time": "2026-12-06T14:34:34.376000+05:30",
+   "gap_before_s": 252.34,
+   "index": 5,
+   "start_sample": 5294592,
+   "start_time": "2026-12-06T14:34:29.912000+05:30",
+   "utterance_id": "18a9da1e0e2e4fd3968a24ca4b663480",
+   "transcript": "Still wheezy. Repeat epinephrine 0.3 IM.",
+   "seq": 19,
+   "entry_ids": [
+    "0ac515d7a8bc430eadca59f3a0f463c9"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9879,
+   "beam": 5,
+   "chunks": [
+    11
+   ],
+   "end_sample": 5457280,
+   "end_time": "2026-12-06T14:34:40.080000+05:30",
+   "gap_before_s": 1.43,
+   "index": 6,
+   "start_sample": 5388928,
+   "start_time": "2026-12-06T14:34:35.808000+05:30",
+   "utterance_id": "b095889689b847acb403c4c688adf254",
+   "transcript": "Second dose of aponephrine in 1436.",
+   "seq": 20,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 22,
+   "max_backlog_s": 31.0,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 5486787
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "b2afd3a867a64c589e3c6d01eaa668cb",
+      "drug": {
+       "value": "epinephrine",
+       "span": [
+        0,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "epinephrine"
+      },
+      "dose_value": {
+       "value": 0.3,
+       "span": [
+        12,
+        15
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "0.3"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        16,
+        26
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IM",
+       "span": [
+        27,
+        40
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "intramuscular"
+      },
+      "time": {
+       "value": "2026-12-06T14:29:14.904000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 15 s earlier and nobody was named for this entry (confidence 75%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       },
+       {
+        "code": "time_unclear",
+        "field": "time",
+        "severity": "medium",
+        "message": "A time seems to have been said but was not read: the recording clock is shown, check it."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-06T14:29:14.904000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 15 s earlier and nobody was named for this entry (confidence 75%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      },
+      {
+       "code": "time_unclear",
+       "field": "time",
+       "severity": "medium",
+       "message": "A time seems to have been said but was not read: the recording clock is shown, check it."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.75,
+      "gap_s": 15.1
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "patient_assumed",
+      "intent_unclear",
+      "time_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 254464,
+      "end_sample": 417024,
+      "start_time": "2026-12-06T14:29:14.904000+05:30",
+      "transcript": "epinephrine 0.3 milligrams intramuscular, left thigh. epi.3, IM, left thigh, given at 1431.",
+      "utterance_id": "28263ad9e1484c94aacd97b316873ad3"
+     },
+     "evidence": [
+      {
+       "utterance_id": "28263ad9e1484c94aacd97b316873ad3",
+       "segment": 1,
+       "segment_time": "2026-12-06T14:29:14.904000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "epinephrine 0.3 milligrams intramuscular, left thigh. epi.3, IM, left thigh, given at 1431.",
+       "start_sample": 254464,
+       "end_sample": 417024
+      }
+     ]
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "c2cd21d86ef449beb777ed1237030025",
+      "drug": {
+       "value": "oxygen",
+       "span": [
+        0,
+        6
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Oxygen"
+      },
+      "dose_value": {
+       "value": 10.0,
+       "span": [
+        7,
+        9
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "10"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-06T14:29:39.928000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for oxygen has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for oxygen."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T14:29:39.928000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for oxygen has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for oxygen."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.1
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "field_missing",
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 654848,
+      "end_sample": 708352,
+      "start_time": "2026-12-06T14:29:39.928000+05:30",
+      "transcript": "Oxygen 10 liters, non-rebreather mask.",
+      "utterance_id": "0511f4ea2a1947c495c665d46300fc6f"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "e9459797f8c748a181f1783270a651e9",
+    "drug": {
+     "value": "salbutamol",
+     "span": [
+      0,
+      10
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Salbutamol"
+    },
+    "dose_value": {
+     "value": 2.5,
+     "span": [
+      11,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "2.5"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      15,
+      25
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": "NEB",
+     "span": [
+      27,
+      36
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "nebulized"
+    },
+    "time": {
+     "value": "2026-12-06T14:29:59.848000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    8
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T14:29:59.848000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 3,
+    "start_sample": 973568,
+    "end_sample": 1036288,
+    "start_time": "2026-12-06T14:29:59.848000+05:30",
+    "transcript": "Salbutamol 2.5 milligrams, nebulized.",
+    "utterance_id": "87472b0216814d68ac042ca2c81c1903"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "0ac515d7a8bc430eadca59f3a0f463c9",
+    "drug": {
+     "value": "epinephrine",
+     "span": [
+      21,
+      32
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "epinephrine"
+    },
+    "dose_value": {
+     "value": 0.3,
+     "span": [
+      33,
+      36
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "0.3"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IM",
+     "span": [
+      37,
+      39
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IM"
+    },
+    "time": {
+     "value": "2026-12-06T14:34:29.912000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for epinephrine has no unit."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    19
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T14:34:29.912000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for epinephrine has no unit."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "field_missing",
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 5294592,
+    "end_sample": 5366016,
+    "start_time": "2026-12-06T14:34:29.912000+05:30",
+    "transcript": "Still wheezy. Repeat epinephrine 0.3 IM.",
+    "utterance_id": "18a9da1e0e2e4fd3968a24ca4b663480"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

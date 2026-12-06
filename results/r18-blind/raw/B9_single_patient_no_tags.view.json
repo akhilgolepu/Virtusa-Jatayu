@@ -1,0 +1,707 @@
+{
+ "session_id": "0a84f44dc5244a29b26713f29e5eb450",
+ "started_at": "2026-12-06T17:29:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "e07878a67b1efda9210e0cf14caa671e367b64f161c5e2eb7401f60b74e2d54b",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T17:29:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "9a3328c0e62c3e2392c4d9b606202e0b0408644e05025830a5634a39fbe376a4",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T17:30:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "00ecefc4a3400adf6f202f88373cc6b4bcac8b2359949eae205234f226e01dee",
+   "samples": 479208,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T17:30:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.2794,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 80000,
+   "end_time": "2026-12-06T17:30:04+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-06T17:29:59.856000+05:30",
+   "utterance_id": "9f832231f6be49629a9b35285b0901f8",
+   "transcript": "Male, 40. Vomiting for two days, looks dehydrated.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.2966,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 409344,
+   "end_time": "2026-12-06T17:30:24.584000+05:30",
+   "gap_before_s": 16.06,
+   "index": 1,
+   "start_sample": 336896,
+   "start_time": "2026-12-06T17:30:20.056000+05:30",
+   "utterance_id": "f796373113654ba6bc1bbe21969f0ae8",
+   "transcript": "ondansetron, 4mg, IV. I gave it 2 minutes ago.",
+   "seq": 4,
+   "entry_ids": [
+    "f2b1f1d6877947018b9c6e5fbb0354e7"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9104,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 848128,
+   "end_time": "2026-12-06T17:30:52.008000+05:30",
+   "gap_before_s": 25.39,
+   "index": 2,
+   "start_sample": 815616,
+   "start_time": "2026-12-06T17:30:49.976000+05:30",
+   "utterance_id": "4410f15b885f46529e9529f2d8a98a0e",
+   "transcript": "One lead and normal saline only.",
+   "seq": 6,
+   "entry_ids": [
+    "9c1c24df15944324a0f4a71294e6f963"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9552,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1337856,
+   "end_time": "2026-12-06T17:31:22.616000+05:30",
+   "gap_before_s": 28.0,
+   "index": 3,
+   "start_sample": 1296128,
+   "start_time": "2026-12-06T17:31:20.008000+05:30",
+   "utterance_id": "47696e6674a0442f8f1afcd82fcc3512",
+   "transcript": "Paracetamol 1g IV for the fever.",
+   "seq": 8,
+   "entry_ids": [
+    "d8a4a7d9865344eead951c5c99957e57"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0025,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1410176,
+   "end_time": "2026-12-06T17:31:27.136000+05:30",
+   "gap_before_s": 2.26,
+   "index": 4,
+   "start_sample": 1374080,
+   "start_time": "2026-12-06T17:31:24.880000+05:30",
+   "utterance_id": "ae8e3ff567cd458ea682b9d6a4781ab6",
+   "transcript": "Furosemide, more 1g in.",
+   "seq": 9,
+   "entry_ids": [
+    "e5a84c8d4d1d41ea8df205d096d2e995"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 11,
+   "max_backlog_s": 31.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 1439208
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "f2b1f1d6877947018b9c6e5fbb0354e7",
+    "drug": {
+     "value": "ondansetron",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "ondansetron"
+    },
+    "dose_value": {
+     "value": 4.0,
+     "span": [
+      13,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "4"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      14,
+      16
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "mg"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      18,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-06T17:28:20.056000+05:30",
+     "span": [
+      32,
+      45
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "2 minutes ago"
+    },
+    "flags": [
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     }
+    ],
+    "time_source": "spoken"
+   },
+   "status": "draft",
+   "history": [
+    4
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-06T17:28:20.056000+05:30",
+   "time_source": "spoken",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 1,
+    "start_sample": 336896,
+    "end_sample": 409344,
+    "start_time": "2026-12-06T17:30:20.056000+05:30",
+    "transcript": "ondansetron, 4mg, IV. I gave it 2 minutes ago.",
+    "utterance_id": "f796373113654ba6bc1bbe21969f0ae8"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "9c1c24df15944324a0f4a71294e6f963",
+    "drug": {
+     "value": "normal saline",
+     "span": [
+      13,
+      26
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "normal saline"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      0,
+      3
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "One"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-06T17:30:49.976000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for normal saline has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for normal saline."
+     },
+     {
+      "code": "low_asr_confidence",
+      "field": "drug",
+      "severity": "low",
+      "message": "The speech recogniser was unsure of 'saline' (p = 0.00); check it against the audio."
+     },
+     {
+      "code": "low_asr_confidence",
+      "field": "dose_value",
+      "severity": "low",
+      "message": "The speech recogniser was unsure of 'One' (p = 0.11); check it against the audio."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    6
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T17:30:49.976000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for normal saline has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for normal saline."
+    },
+    {
+     "code": "low_asr_confidence",
+     "field": "drug",
+     "severity": "low",
+     "message": "The speech recogniser was unsure of 'saline' (p = 0.00); check it against the audio."
+    },
+    {
+     "code": "low_asr_confidence",
+     "field": "dose_value",
+     "severity": "low",
+     "message": "The speech recogniser was unsure of 'One' (p = 0.11); check it against the audio."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "field_missing",
+    "field_missing",
+    "low_asr_confidence",
+    "low_asr_confidence",
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 2,
+    "start_sample": 815616,
+    "end_sample": 848128,
+    "start_time": "2026-12-06T17:30:49.976000+05:30",
+    "transcript": "One lead and normal saline only.",
+    "utterance_id": "4410f15b885f46529e9529f2d8a98a0e"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "d8a4a7d9865344eead951c5c99957e57",
+    "drug": {
+     "value": "paracetamol",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Paracetamol"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      12,
+      13
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "1"
+    },
+    "dose_unit": {
+     "value": "g",
+     "span": [
+      13,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "g"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      15,
+      17
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-06T17:31:20.008000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    8
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T17:31:20.008000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 3,
+    "start_sample": 1296128,
+    "end_sample": 1337856,
+    "start_time": "2026-12-06T17:31:20.008000+05:30",
+    "transcript": "Paracetamol 1g IV for the fever.",
+    "utterance_id": "47696e6674a0442f8f1afcd82fcc3512"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "e5a84c8d4d1d41ea8df205d096d2e995",
+    "drug": {
+     "value": "furosemide",
+     "span": [
+      0,
+      10
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Furosemide"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      17,
+      18
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "1"
+    },
+    "dose_unit": {
+     "value": "g",
+     "span": [
+      18,
+      19
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "g"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-06T17:31:24.880000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for furosemide."
+     },
+     {
+      "code": "low_asr_confidence",
+      "field": "drug",
+      "severity": "low",
+      "message": "The speech recogniser was unsure of 'Furosemide,' (p = 0.00); check it against the audio."
+     },
+     {
+      "code": "unit_not_allowed",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "g is not a unit furosemide is given in."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    9
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T17:31:24.880000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for furosemide."
+    },
+    {
+     "code": "low_asr_confidence",
+     "field": "drug",
+     "severity": "low",
+     "message": "The speech recogniser was unsure of 'Furosemide,' (p = 0.00); check it against the audio."
+    },
+    {
+     "code": "unit_not_allowed",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "g is not a unit furosemide is given in."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "field_missing",
+    "low_asr_confidence",
+    "unit_not_allowed",
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 1374080,
+    "end_sample": 1410176,
+    "start_time": "2026-12-06T17:31:24.880000+05:30",
+    "transcript": "Furosemide, more 1g in.",
+    "utterance_id": "ae8e3ff567cd458ea682b9d6a4781ab6"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

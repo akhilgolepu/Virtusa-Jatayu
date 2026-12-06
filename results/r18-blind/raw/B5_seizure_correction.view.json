@@ -1,0 +1,541 @@
+{
+ "session_id": "1df47e8d6e2341e9ae57281633187f51",
+ "started_at": "2026-12-06T20:04:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "1aaeb1eb4af34b2a2a478bf09b5f05ab1a5ba55f790a6a10da714019fe33fc9a",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T20:04:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "065c4352469082465103bf4600ed36eef9452e5f1fdada2a7fe6cc96c40f46ba",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T20:05:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "17503336c1c0ee3d71005c8e3b36be9f0327a5c8670f5cea8da6109d0155a968",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T20:05:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "7d13b8984ed088de6e680b79a8c4657a33c4453b4e18057177e4a2aeb68012d8",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T20:06:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "ad0d21c7f486cd096d654ae27bd3a084662ceb50f527673d2ac57354031fb037",
+   "samples": 175926,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-06T20:06:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.8379,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 54912,
+   "end_time": "2026-12-06T20:05:02.432000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-06T20:04:59.888000+05:30",
+   "utterance_id": "f1195d052c5a41ba89e0d445c06d96ec",
+   "transcript": "Patient 1, seizing, 4 minutes now.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.7211,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 272128,
+   "end_time": "2026-12-06T20:05:16.008000+05:30",
+   "gap_before_s": 9.46,
+   "index": 1,
+   "start_sample": 206336,
+   "start_time": "2026-12-06T20:05:11.896000+05:30",
+   "utterance_id": "4a9137a775f94258af0beabafd5e3fbd",
+   "transcript": "Midazolam, 10mg, I am sorry, 5mg, he is small.",
+   "seq": 4,
+   "entry_ids": [
+    "e1b342f09c9547dbb93129660c98273c"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0757,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 335744,
+   "end_time": "2026-12-06T20:05:19.984000+05:30",
+   "gap_before_s": 1.88,
+   "index": 2,
+   "start_sample": 302208,
+   "start_time": "2026-12-06T20:05:17.888000+05:30",
+   "utterance_id": "f8359d28d3854614a4095e8e75a316d1",
+   "transcript": "metazolam, 5i, and kivin.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": [
+    "e1b342f09c9547dbb93129660c98273c"
+   ]
+  },
+  {
+   "asr_latency_s": 0.9276,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1021952,
+   "end_time": "2026-12-06T20:06:02.872000+05:30",
+   "gap_before_s": 39.9,
+   "index": 3,
+   "start_sample": 974080,
+   "start_time": "2026-12-06T20:05:59.880000+05:30",
+   "utterance_id": "99194ed935594ee59deeedeffbdc80a3",
+   "transcript": "Haitian II diabetic sugar is 2.1.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9393,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1197184,
+   "end_time": "2026-12-06T20:06:13.824000+05:30",
+   "gap_before_s": 9.02,
+   "index": 4,
+   "start_sample": 1166208,
+   "start_time": "2026-12-06T20:06:11.888000+05:30",
+   "utterance_id": "4413c00e573746fbb616511fa6059609",
+   "transcript": "glucagon, one milligram, IM.",
+   "seq": 9,
+   "entry_ids": [
+    "cc2f6ac2b86246da85682102a46714f1"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.89,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1298688,
+   "end_time": "2026-12-06T20:06:20.168000+05:30",
+   "gap_before_s": 3.51,
+   "index": 5,
+   "start_sample": 1253376,
+   "start_time": "2026-12-06T20:06:17.336000+05:30",
+   "utterance_id": "6fd50a0d9ae045e4a3ca12a0c52703c1",
+   "transcript": "2kigam, 1 milligram. I am given.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.736,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1649920,
+   "end_time": "2026-12-06T20:06:42.120000+05:30",
+   "gap_before_s": 19.92,
+   "index": 6,
+   "start_sample": 1617408,
+   "start_time": "2026-12-06T20:06:40.088000+05:30",
+   "utterance_id": "37d82d5b15bc4ac49c7618e89a5a33d5",
+   "transcript": "Graphic ahead, hold on.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0407,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2064896,
+   "end_time": "2026-12-06T20:07:08.056000+05:30",
+   "gap_before_s": 22.78,
+   "index": 7,
+   "start_sample": 2014464,
+   "start_time": "2026-12-06T20:07:04.904000+05:30",
+   "utterance_id": "c98013042f6045ce8697c76aa8131f0e",
+   "transcript": "Patient 1, seizure has stopped. Recovery position.",
+   "seq": 14,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 16,
+   "max_backlog_s": 31.0,
+   "segments": 8,
+   "type": "session_processed",
+   "upto_sample": 2095926
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "e1b342f09c9547dbb93129660c98273c",
+      "drug": {
+       "value": "midazolam",
+       "span": [
+        0,
+        9
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Midazolam"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        29,
+        30
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        30,
+        32
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "IM",
+       "span": [
+        17,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "I am"
+      },
+      "time": {
+       "value": "2026-12-06T20:05:11.896000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "self_correction",
+        "field": "dose_value",
+        "severity": "low",
+        "message": "The speaker corrected the dose (10 -> 5); the later value is used."
+       },
+       {
+        "code": "route_uncertain",
+        "field": "route",
+        "severity": "medium",
+        "message": "Route uncertain: heard \u201cI am\u201d and read as IM; it could be IN. Check the route against the audio."
+       },
+       {
+        "code": "low_asr_confidence",
+        "field": "drug",
+        "severity": "low",
+        "message": "The speech recogniser was unsure of 'Midazolam,' (p = 0.12); check it against the audio."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T20:05:11.896000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "self_correction",
+       "field": "dose_value",
+       "severity": "low",
+       "message": "The speaker corrected the dose (10 -> 5); the later value is used."
+      },
+      {
+       "code": "route_uncertain",
+       "field": "route",
+       "severity": "medium",
+       "message": "Route uncertain: heard \u201cI am\u201d and read as IM; it could be IN. Check the route against the audio."
+      },
+      {
+       "code": "low_asr_confidence",
+       "field": "drug",
+       "severity": "low",
+       "message": "The speech recogniser was unsure of 'Midazolam,' (p = 0.12); check it against the audio."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.0
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "route_uncertain",
+      "low_asr_confidence",
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 206336,
+      "end_sample": 272128,
+      "start_time": "2026-12-06T20:05:11.896000+05:30",
+      "transcript": "Midazolam, 10mg, I am sorry, 5mg, he is small.",
+      "utterance_id": "4a9137a775f94258af0beabafd5e3fbd"
+     },
+     "evidence": [
+      {
+       "utterance_id": "f8359d28d3854614a4095e8e75a316d1",
+       "segment": 2,
+       "segment_time": "2026-12-06T20:05:17.888000+05:30",
+       "intent": "unclear",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "metazolam, 5i, and kivin.",
+       "start_sample": 302208,
+       "end_sample": 335744
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "cc2f6ac2b86246da85682102a46714f1",
+    "drug": {
+     "value": "glucagon",
+     "span": [
+      0,
+      8
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "glucagon"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      10,
+      13
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "one"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      14,
+      23
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligram"
+    },
+    "route": {
+     "value": "IM",
+     "span": [
+      25,
+      27
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IM"
+    },
+    "time": {
+     "value": "2026-12-06T20:06:11.888000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "low_asr_confidence",
+      "field": "dose_value",
+      "severity": "low",
+      "message": "The speech recogniser was unsure of 'one' (p = 0.14); check it against the audio."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    9
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T20:06:11.888000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "low_asr_confidence",
+     "field": "dose_value",
+     "severity": "low",
+     "message": "The speech recogniser was unsure of 'one' (p = 0.14); check it against the audio."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "low_asr_confidence",
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 1166208,
+    "end_sample": 1197184,
+    "start_time": "2026-12-06T20:06:11.888000+05:30",
+    "transcript": "glucagon, one milligram, IM.",
+    "utterance_id": "4413c00e573746fbb616511fa6059609"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

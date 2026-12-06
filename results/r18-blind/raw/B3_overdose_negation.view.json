@@ -1,0 +1,768 @@
+{
+ "session_id": "13704384389047df80d7646e2b0b9f34",
+ "started_at": "2026-12-06T16:09:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "9dcfb33d4f2b98707bfe7c838a53f0828edbdad5ab90aa357f59afa1fd0134bb",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T16:09:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "582684f0322da3d0acdd6a9808c4c7e36573381feafe69165d888a7ef0e030ab",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T16:10:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "4f7c228259c8ccaf2685729b6c52626fc8ad6357d1925cd172001ad596901904",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T16:10:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "66171c3848fd624495c6b89cbacc9285b413071b505e55b017e5b214c54be339",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T16:11:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "a60591019c4a34bf8362d351901f0fefb66c842d88ff530933d1d5f4f7d3800f",
+   "samples": 159394,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-06T16:11:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.1677,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 76928,
+   "end_time": "2026-12-06T16:10:03.808000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-06T16:09:59.888000+05:30",
+   "utterance_id": "5e8a1c917dbb406c99aa9ab150d71a80",
+   "transcript": "Male, 30s, unresponsive, pinpoint pupils, breathing for a minute.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.0946,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 273152,
+   "end_time": "2026-12-06T16:10:16.072000+05:30",
+   "gap_before_s": 10.42,
+   "index": 1,
+   "start_sample": 243712,
+   "start_time": "2026-12-06T16:10:14.232000+05:30",
+   "utterance_id": "8525da033676445a930c207bf523159e",
+   "transcript": "Naloxone, two milligrams, intranasal.",
+   "seq": 4,
+   "entry_ids": [
+    "b895e4f22850477ca37e8356b98bd5d5"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.102,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 357248,
+   "end_time": "2026-12-06T16:10:21.328000+05:30",
+   "gap_before_s": 2.84,
+   "index": 2,
+   "start_sample": 318592,
+   "start_time": "2026-12-06T16:10:18.912000+05:30",
+   "utterance_id": "b0f08e86629b4eddb193617622aafa3c",
+   "transcript": "intranasol, naloxone, 2mg, and...",
+   "seq": 5,
+   "entry_ids": [
+    "fb86d67b15cb48c3ac16c79ef03b21ea"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9271,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1024000,
+   "end_time": "2026-12-06T16:11:03+05:30",
+   "gap_before_s": 38.55,
+   "index": 3,
+   "start_sample": 974080,
+   "start_time": "2026-12-06T16:10:59.880000+05:30",
+   "utterance_id": "8ec45718a12742eb88e0c062c63ad211",
+   "transcript": "No response at the axis left arm 18 gauge.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.979,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1329792,
+   "end_time": "2026-12-06T16:11:22.112000+05:30",
+   "gap_before_s": 16.95,
+   "index": 4,
+   "start_sample": 1295232,
+   "start_time": "2026-12-06T16:11:19.952000+05:30",
+   "utterance_id": "bc49f336c2da422c9d19a26736dfbe52",
+   "transcript": "Naloxone.4 milligrams IV.",
+   "seq": 9,
+   "entry_ids": [
+    "b9fc49ce36d94392ac7bf4b2fc92e062"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.1417,
+   "beam": 5,
+   "chunks": [
+    2,
+    3
+   ],
+   "end_sample": 1442016,
+   "end_time": "2026-12-06T16:11:29.126000+05:30",
+   "gap_before_s": 3.73,
+   "index": 5,
+   "start_sample": 1389536,
+   "start_time": "2026-12-06T16:11:25.846000+05:30",
+   "utterance_id": "1e5242e381e44b1eadd2dbb768619d21",
+   "transcript": "0.4 of naloxone, IV, given. He is coming around.",
+   "seq": 11,
+   "entry_ids": [
+    "a2c18b9939fc4b2d8607e689a8410d2a"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8104,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1794912,
+   "end_time": "2026-12-06T16:11:51.182000+05:30",
+   "gap_before_s": 20.82,
+   "index": 6,
+   "start_sample": 1775200,
+   "start_time": "2026-12-06T16:11:49.950000+05:30",
+   "utterance_id": "6d9e12213dcd47f9901d0d3ee14c38f9",
+   "transcript": "10 minutes for the hospital.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9846,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2050560,
+   "end_time": "2026-12-06T16:12:07.160000+05:30",
+   "gap_before_s": 13.69,
+   "index": 7,
+   "start_sample": 2013952,
+   "start_time": "2026-12-06T16:12:04.872000+05:30",
+   "utterance_id": "5db55faf2b35487190901083d8e0d186",
+   "transcript": "No morphine for this patient. He has had enough.",
+   "seq": 14,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 16,
+   "max_backlog_s": 33.37,
+   "segments": 8,
+   "type": "session_processed",
+   "upto_sample": 2079394
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "b895e4f22850477ca37e8356b98bd5d5",
+    "drug": {
+     "value": "naloxone",
+     "span": [
+      0,
+      8
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Naloxone"
+    },
+    "dose_value": {
+     "value": 2.0,
+     "span": [
+      10,
+      13
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "two"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      14,
+      24
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": "IN",
+     "span": [
+      26,
+      36
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "intranasal"
+    },
+    "time": {
+     "value": "2026-12-06T16:10:14.232000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    4
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T16:10:14.232000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 1,
+    "start_sample": 243712,
+    "end_sample": 273152,
+    "start_time": "2026-12-06T16:10:14.232000+05:30",
+    "transcript": "Naloxone, two milligrams, intranasal.",
+    "utterance_id": "8525da033676445a930c207bf523159e"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "fb86d67b15cb48c3ac16c79ef03b21ea",
+    "drug": {
+     "value": "naloxone",
+     "span": [
+      12,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "naloxone"
+    },
+    "dose_value": {
+     "value": 2.0,
+     "span": [
+      22,
+      23
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "2"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      23,
+      25
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "mg"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-06T16:10:18.912000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for naloxone."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry b895e4f2) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    5
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T16:10:18.912000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for naloxone."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry b895e4f2) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "field_missing",
+    "patient_unassigned",
+    "intent_unclear",
+    "possible_duplicate"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 2,
+    "start_sample": 318592,
+    "end_sample": 357248,
+    "start_time": "2026-12-06T16:10:18.912000+05:30",
+    "transcript": "intranasol, naloxone, 2mg, and...",
+    "utterance_id": "b0f08e86629b4eddb193617622aafa3c"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "b9fc49ce36d94392ac7bf4b2fc92e062",
+    "drug": {
+     "value": "naloxone",
+     "span": [
+      0,
+      8
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Naloxone"
+    },
+    "dose_value": {
+     "value": 0.4,
+     "span": [
+      8,
+      10
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": ".4"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      11,
+      21
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      22,
+      24
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-06T16:11:19.952000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    9
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T16:11:19.952000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 1295232,
+    "end_sample": 1329792,
+    "start_time": "2026-12-06T16:11:19.952000+05:30",
+    "transcript": "Naloxone.4 milligrams IV.",
+    "utterance_id": "bc49f336c2da422c9d19a26736dfbe52"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "a2c18b9939fc4b2d8607e689a8410d2a",
+    "drug": {
+     "value": "naloxone",
+     "span": [
+      7,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "naloxone"
+    },
+    "dose_value": {
+     "value": 0.4,
+     "span": [
+      0,
+      3
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "0.4"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      17,
+      19
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-06T16:11:25.846000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for naloxone has no unit."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry b9fc49ce) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    11
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-06T16:11:25.846000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for naloxone has no unit."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry b9fc49ce) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "field_missing",
+    "patient_unassigned",
+    "possible_duplicate"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1389536,
+    "end_sample": 1442016,
+    "start_time": "2026-12-06T16:11:25.846000+05:30",
+    "transcript": "0.4 of naloxone, IV, given. He is coming around.",
+    "utterance_id": "1e5242e381e44b1eadd2dbb768619d21"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [
+  {
+   "code": "mention_only",
+   "drug": "morphine",
+   "end_sample": 2050560,
+   "id": "5db55faf2b35487190901083d8e0d186:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "morphine",
+   "segment": 7,
+   "span": [
+    3,
+    11
+   ],
+   "start_sample": 2013952,
+   "start_time": "2026-12-06T16:12:04.872000+05:30",
+   "transcript": "No morphine for this patient. He has had enough.",
+   "handled": false
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

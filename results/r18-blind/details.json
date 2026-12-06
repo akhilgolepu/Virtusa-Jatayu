@@ -1,0 +1,852 @@
+{
+ "B1_rta_two_patients": [
+  {
+   "truth": "aspirin 324mg PO",
+   "lines": [
+    3,
+    4
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "aspirin 324.0mg PO",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "fentanyl 50mcg IV",
+   "lines": [
+    6,
+    7
+   ],
+   "via": "explicit_then_carry_over",
+   "result": "found",
+   "read": "fentanyl 50.0mcg IV",
+   "patient_truth": "P2",
+   "patient_read": "P2",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "splint",
+   "lines": [
+    9
+   ],
+   "via": "carry_over",
+   "result": "found",
+   "read": "splinting None",
+   "patient_truth": "P2",
+   "patient_read": "P2",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_assumed"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "oxygen 15L/min mask",
+   "lines": [
+    11
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "oxygen 15.0L/min",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "false_entry": "ketorolac 12.0",
+   "category": "chatter",
+   "lines": [
+    1
+   ],
+   "flagged": true,
+   "codes": [
+    "ambiguous_dose",
+    "field_missing",
+    "intent_unclear",
+    "patient_unassigned",
+    "sound_alike_drug"
+   ],
+   "patient_read": null
+  },
+  {
+   "false_entry": "aspirin 320.0 PO",
+   "category": "other_value_of_a_real_order",
+   "lines": [
+    4
+   ],
+   "flagged": true,
+   "codes": [
+    "ambiguous_dose",
+    "field_missing",
+    "patient_assumed",
+    "possible_duplicate"
+   ],
+   "patient_read": "P1"
+  }
+ ],
+ "B2_anaphylaxis_repeat_dose": [
+  {
+   "truth": "epinephrine 0.3mg IM",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "epinephrine 0.3mg IM",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_assumed",
+    "time_unclear"
+   ],
+   "time_error_s": 105.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "oxygen 10L/min non-rebreather mask",
+   "lines": [
+    4
+   ],
+   "via": "carry_over",
+   "result": "found",
+   "read": "oxygen 10.0",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear",
+    "patient_assumed"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "salbutamol 2.5mg nebulised",
+   "lines": [
+    5
+   ],
+   "via": "carry_over",
+   "result": "found",
+   "read": "salbutamol 2.5mg NEB",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.2,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "epinephrine 0.3mg IM",
+   "lines": [
+    7,
+    8
+   ],
+   "via": "carry_over_stale",
+   "result": "found",
+   "read": "epinephrine 0.3 IM",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear",
+    "patient_unassigned"
+   ],
+   "time_error_s": 90.1,
+   "time_source": "recording_clock"
+  }
+ ],
+ "B3_overdose_negation": [
+  {
+   "truth": "naloxone 2mg IN",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "no_patient_named",
+   "result": "found",
+   "read": "naloxone 2.0mg IN",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "IV access",
+   "lines": [
+    4
+   ],
+   "via": "no_patient_named",
+   "result": "missed",
+   "near": []
+  },
+  {
+   "truth": "naloxone 0.4mg IV",
+   "lines": [
+    5,
+    6
+   ],
+   "via": "no_patient_named",
+   "result": "found",
+   "read": "naloxone 0.4mg IV",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "false_entry": "naloxone 2.0mg",
+   "category": "unmerged_repeat",
+   "lines": [
+    3
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear",
+    "patient_unassigned",
+    "possible_duplicate"
+   ],
+   "patient_read": null
+  },
+  {
+   "false_entry": "naloxone 0.4 IV",
+   "category": "unmerged_repeat",
+   "lines": [
+    6
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "patient_unassigned",
+    "possible_duplicate"
+   ],
+   "patient_read": null
+  }
+ ],
+ "B4_three_patients_silent_switch": [
+  {
+   "truth": "morphine 4mg IV",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "morphine 4.0mg IV",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "oxygen 15L/min mask",
+   "lines": [
+    5
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "oxygen 15.0",
+   "patient_truth": "P2",
+   "patient_read": "P2",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "ambiguous_dose",
+    "field_missing",
+    "intent_unclear"
+   ],
+   "time_error_s": 0.2,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "normal saline 500mL",
+   "lines": [
+    7
+   ],
+   "via": "silent_switch",
+   "result": "found",
+   "read": "normal saline 500.0",
+   "patient_truth": "P1",
+   "patient_read": "P3",
+   "patient_result": "wrong",
+   "basis": "carry_over",
+   "wrong": [
+    "patient"
+   ],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear",
+    "patient_assumed"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "paracetamol 1g IV",
+   "lines": [
+    8,
+    9
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "paracetamol 1.0g IV",
+   "patient_truth": "P3",
+   "patient_read": "P3",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_assumed"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "diclofenac 75mg IM",
+   "lines": [
+    10
+   ],
+   "via": "explicit",
+   "result": "missed",
+   "near": [
+    "diclofnac 75.0mg IM"
+   ]
+  },
+  {
+   "false_entry": "paracetamol 1.0g IN",
+   "category": "unmerged_repeat",
+   "lines": [
+    9
+   ],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "low_confidence",
+    "patient_assumed",
+    "possible_duplicate",
+    "route_not_allowed",
+    "route_uncertain"
+   ],
+   "patient_read": "P3"
+  },
+  {
+   "false_entry": "diclofnac 75.0mg IM",
+   "category": "wrong_drug",
+   "lines": [
+    10
+   ],
+   "flagged": true,
+   "codes": [
+    "drug_not_in_lexicon",
+    "intent_unclear"
+   ],
+   "patient_read": "P2"
+  }
+ ],
+ "B5_seizure_correction": [
+  {
+   "truth": "midazolam 5mg IM",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "midazolam 5.0mg IM",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "low_asr_confidence",
+    "patient_assumed",
+    "route_uncertain"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "glucagon 1mg IM",
+   "lines": [
+    5,
+    6
+   ],
+   "via": "explicit_then_carry_over",
+   "result": "found",
+   "read": "glucagon 1.0mg IM",
+   "patient_truth": "P2",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "low_asr_confidence",
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "recovery position",
+   "lines": [
+    8
+   ],
+   "via": "explicit",
+   "result": "missed",
+   "near": []
+  }
+ ],
+ "B6_cardiac_arrest": [
+  {
+   "truth": "CPR started",
+   "lines": [
+    1
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "cpr None",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "possible_not_given",
+    "time_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "epinephrine 1mg IV",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "carry_over",
+   "result": "found",
+   "read": "epinephrine 1.0mg IV",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_assumed"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "amiodarone 300mg IV",
+   "lines": [
+    4,
+    5
+   ],
+   "via": "carry_over",
+   "result": "found",
+   "read": "amiodarone 300.0mg IV",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_assumed"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "defibrillation 200J",
+   "lines": [
+    6
+   ],
+   "via": "carry_over_stale",
+   "result": "missed",
+   "near": []
+  },
+  {
+   "truth": "epinephrine 1mg IV",
+   "lines": [
+    7,
+    8
+   ],
+   "via": "carry_over_stale",
+   "result": "found",
+   "read": "epinephrine 1.0mg IV",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "low_confidence",
+    "patient_unassigned"
+   ],
+   "time_error_s": 22.6,
+   "time_source": "recording_clock"
+  }
+ ],
+ "B7_bleeding_and_fracture_stale_gap": [
+  {
+   "truth": "tourniquet",
+   "lines": [
+    1
+   ],
+   "via": "explicit",
+   "result": "missed",
+   "near": [
+    "plaida 1510.0"
+   ]
+  },
+  {
+   "truth": "tranexamic acid 1g IV",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "explicit",
+   "result": "found",
+   "read": "tranexamic acid 1.0g IV",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "ketorolac 15mg IV",
+   "lines": [
+    5,
+    6
+   ],
+   "via": "carry_over",
+   "result": "found",
+   "read": "ketorolac 15.0mg IV",
+   "patient_truth": "P2",
+   "patient_read": "P2",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "low_asr_confidence",
+    "patient_assumed"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "splint",
+   "lines": [
+    7
+   ],
+   "via": "carry_over_stale",
+   "result": "found",
+   "read": "splinting None",
+   "patient_truth": "P2",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "false_entry": "plaida 1510.0",
+   "category": "no_truth_for_these_lines",
+   "lines": [
+    1
+   ],
+   "flagged": true,
+   "codes": [
+    "ambiguous_dose",
+    "drug_not_in_lexicon",
+    "field_missing",
+    "intent_unclear"
+   ],
+   "patient_read": "P1"
+  }
+ ],
+ "B8_drug_mentions_only": [
+  {
+   "truth": "fentanyl 50mcg IN",
+   "lines": [
+    4,
+    5
+   ],
+   "via": "carry_over",
+   "result": "found",
+   "read": "fentanyl 50.0mcg IN",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_assumed",
+    "possible_duplicate"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "false_entry": "fentanyl 2.0",
+   "category": "drug_mention",
+   "lines": [
+    3
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear",
+    "patient_assumed"
+   ],
+   "patient_read": "P1"
+  },
+  {
+   "false_entry": "bentanal 50.0 IN",
+   "category": "wrong_drug",
+   "lines": [
+    5
+   ],
+   "flagged": true,
+   "codes": [
+    "drug_not_in_lexicon",
+    "field_missing",
+    "low_asr_confidence",
+    "patient_assumed"
+   ],
+   "patient_read": "P1"
+  }
+ ],
+ "B9_single_patient_no_tags": [
+  {
+   "truth": "ondansetron 4mg IV",
+   "lines": [
+    2
+   ],
+   "via": "no_patient_named",
+   "result": "found",
+   "read": "ondansetron 4.0mg IV",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "spoken"
+  },
+  {
+   "truth": "normal saline 1000mL IV",
+   "lines": [
+    3
+   ],
+   "via": "no_patient_named",
+   "result": "found",
+   "read": "normal saline 1.0",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [
+    "dose"
+   ],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear",
+    "low_asr_confidence",
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "paracetamol 1g IV",
+   "lines": [
+    4,
+    5
+   ],
+   "via": "no_patient_named",
+   "result": "found",
+   "read": "paracetamol 1.0g IV",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear",
+    "patient_unassigned"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "false_entry": "furosemide 1.0g",
+   "category": "wrong_drug",
+   "lines": [
+    5
+   ],
+   "flagged": true,
+   "codes": [
+    "field_missing",
+    "intent_unclear",
+    "low_asr_confidence",
+    "patient_unassigned",
+    "unit_not_allowed"
+   ],
+   "patient_read": null
+  }
+ ]
+}

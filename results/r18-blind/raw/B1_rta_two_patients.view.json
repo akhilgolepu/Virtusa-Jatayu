@@ -1,0 +1,1090 @@
+{
+ "session_id": "807f3ae15ccc428ba387baabf62dc8a6",
+ "started_at": "2026-12-06T13:57:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "dd211fb87f057ab2a404b5fb54b2f4b83fd8b6dca60d205ced9482e29f4133a2",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T13:57:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "c280ca4a7dce0de4e4263aed53016645f981fbff0266bfa1b508f50d884d746a",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T13:58:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "98b3d3c80fd787d644fea4ad99d51359eab37c2f1764011cbdfb22c0f9e0c9dc",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T13:58:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "28a9ce19fa8075e2e7238a000b85d2ef2324468679c86cb2d7451002405fe3dd",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T13:59:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "e19f67257b5a410a581315314a371f9dbc80a224b1a515a1569666a135e595bf",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-06T13:59:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "2fd645ccaef5418bcad480c361c50e299fd5e67fcb9fa4428279ab53e2071059",
+   "samples": 349487,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-06T14:00:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.322,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 94848,
+   "end_time": "2026-12-06T13:58:04.928000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-06T13:57:59.888000+05:30",
+   "utterance_id": "9b20f9f5455a4db28a6bdd783e50f39a",
+   "transcript": "control, unit 12 on-scene, 2 kazobase, 1 car and 1 bike.",
+   "seq": 3,
+   "entry_ids": [
+    "f2721c5088cf4557b3ef835b86987c48"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9235,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 267520,
+   "end_time": "2026-12-06T13:58:15.720000+05:30",
+   "gap_before_s": 6.97,
+   "index": 1,
+   "start_sample": 206336,
+   "start_time": "2026-12-06T13:58:11.896000+05:30",
+   "utterance_id": "3b717b13d24c4db188a4bcb59e9c5158",
+   "transcript": "Patient one is the car driver, conscious, chest pain.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8894,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 575744,
+   "end_time": "2026-12-06T13:58:34.984000+05:30",
+   "gap_before_s": 14.16,
+   "index": 2,
+   "start_sample": 494080,
+   "start_time": "2026-12-06T13:58:29.880000+05:30",
+   "utterance_id": "dbf4884954214a31a38f30a322f040c7",
+   "transcript": "Patient one, aspirin 324mg by mouth.",
+   "seq": 6,
+   "entry_ids": [
+    "4cc3f42069be4762901a0a701bbaba42"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7372,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 628096,
+   "end_time": "2026-12-06T13:58:38.256000+05:30",
+   "gap_before_s": 0.92,
+   "index": 3,
+   "start_sample": 590464,
+   "start_time": "2026-12-06T13:58:35.904000+05:30",
+   "utterance_id": "05bde51c00ad4d1b88475092b4d81a06",
+   "transcript": "Aspirin 320, 4 by mouth, given.",
+   "seq": 7,
+   "entry_ids": [
+    "39faae1b48c34f53a44c4469da94d1b5"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.2743,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1207808,
+   "end_time": "2026-12-06T13:59:14.488000+05:30",
+   "gap_before_s": 31.64,
+   "index": 4,
+   "start_sample": 1134336,
+   "start_time": "2026-12-06T13:59:09.896000+05:30",
+   "utterance_id": "1e54923e8bb74f869045a881dc1d5a3b",
+   "transcript": "Patient too is the rider. Leg looks broken. He is in a lot of pain.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9059,
+   "beam": 5,
+   "chunks": [
+    2,
+    3
+   ],
+   "end_sample": 1440864,
+   "end_time": "2026-12-06T13:59:29.054000+05:30",
+   "gap_before_s": 10.39,
+   "index": 5,
+   "start_sample": 1374048,
+   "start_time": "2026-12-06T13:59:24.878000+05:30",
+   "utterance_id": "3e40612bf4aa4fa88cb6d749f6849e33",
+   "transcript": "Patient 2, fentanyl, 50 micrograms intravenous.",
+   "seq": 11,
+   "entry_ids": [
+    "a953c2fc17c440b78536eaff6d130d19"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8557,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1488608,
+   "end_time": "2026-12-06T13:59:32.038000+05:30",
+   "gap_before_s": 0.82,
+   "index": 6,
+   "start_sample": 1454048,
+   "start_time": "2026-12-06T13:59:29.878000+05:30",
+   "utterance_id": "dc9445fa51384f40acfb1989d7155639",
+   "transcript": "50 micrograms of fentanylin.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": [
+    "a953c2fc17c440b78536eaff6d130d19"
+   ]
+  },
+  {
+   "asr_latency_s": 0.9308,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1819488,
+   "end_time": "2026-12-06T13:59:52.718000+05:30",
+   "gap_before_s": 17.85,
+   "index": 7,
+   "start_sample": 1774176,
+   "start_time": "2026-12-06T13:59:49.886000+05:30",
+   "utterance_id": "68c94c64c6124d94bdf7104e88757a94",
+   "transcript": "Hostiles said they'd enter it both. 10 minutes out.",
+   "seq": 13,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.6744,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2129920,
+   "end_time": "2026-12-06T14:00:12.120000+05:30",
+   "gap_before_s": 17.24,
+   "index": 8,
+   "start_sample": 2095360,
+   "start_time": "2026-12-06T14:00:09.960000+05:30",
+   "utterance_id": "0411ee743b8346b78aaa4db4122a73e3",
+   "transcript": "Splint on the left leg, done.",
+   "seq": 15,
+   "entry_ids": [
+    "47bfd8d210424671960f45795669ced5"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.8183,
+   "beam": 5,
+   "chunks": [
+    5
+   ],
+   "end_sample": 2455296,
+   "end_time": "2026-12-06T14:00:32.456000+05:30",
+   "gap_before_s": 17.76,
+   "index": 9,
+   "start_sample": 2414080,
+   "start_time": "2026-12-06T14:00:29.880000+05:30",
+   "utterance_id": "46ea215380b8439c9d1ee09fdd00ee21",
+   "transcript": "Back to patient 1, pressure 130 over 80.",
+   "seq": 17,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.015,
+   "beam": 5,
+   "chunks": [
+    5
+   ],
+   "end_sample": 2719616,
+   "end_time": "2026-12-06T14:00:48.976000+05:30",
+   "gap_before_s": 12.44,
+   "index": 10,
+   "start_sample": 2654336,
+   "start_time": "2026-12-06T14:00:44.896000+05:30",
+   "utterance_id": "60eb5dc11f6142c0a5bfe51861c37bc4",
+   "transcript": "Patient 1, oxygen 15 litres per minute by mask.",
+   "seq": 18,
+   "entry_ids": [
+    "ea1b6b92e5334cda80acc961463a5f46"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 20,
+   "max_backlog_s": 34.34,
+   "segments": 11,
+   "type": "session_processed",
+   "upto_sample": 2749487
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "4cc3f42069be4762901a0a701bbaba42",
+      "drug": {
+       "value": "aspirin",
+       "span": [
+        13,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "aspirin"
+      },
+      "dose_value": {
+       "value": 324.0,
+       "span": [
+        21,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "324"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        24,
+        26
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "PO",
+       "span": [
+        27,
+        35
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "by mouth"
+      },
+      "time": {
+       "value": "2026-12-06T13:58:29.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T13:58:29.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 494080,
+      "end_sample": 575744,
+      "start_time": "2026-12-06T13:58:29.880000+05:30",
+      "transcript": "Patient one, aspirin 324mg by mouth.",
+      "utterance_id": "dbf4884954214a31a38f30a322f040c7"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "39faae1b48c34f53a44c4469da94d1b5",
+      "drug": {
+       "value": "aspirin",
+       "span": [
+        0,
+        7
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Aspirin"
+      },
+      "dose_value": {
+       "value": 320.0,
+       "span": [
+        8,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "320"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": "PO",
+       "span": [
+        15,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "by mouth"
+      },
+      "time": {
+       "value": "2026-12-06T13:58:35.904000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for aspirin has no unit."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near aspirin and none has a unit; check the dose."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 6 s earlier and nobody was named for this entry (confidence 90%). Confirm the patient."
+       },
+       {
+        "code": "possible_duplicate",
+        "field": "drug",
+        "severity": "high",
+        "message": "The same drug or procedure was said within 20 s (entry 4cc3f420) and could not safely be merged: one dose or two?"
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-06T13:58:35.904000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for aspirin has no unit."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near aspirin and none has a unit; check the dose."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 6 s earlier and nobody was named for this entry (confidence 90%). Confirm the patient."
+      },
+      {
+       "code": "possible_duplicate",
+       "field": "drug",
+       "severity": "high",
+       "message": "The same drug or procedure was said within 20 s (entry 4cc3f420) and could not safely be merged: one dose or two?"
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.9,
+      "gap_s": 6.0
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "ambiguous_dose",
+      "patient_assumed",
+      "possible_duplicate"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 590464,
+      "end_sample": 628096,
+      "start_time": "2026-12-06T13:58:35.904000+05:30",
+      "transcript": "Aspirin 320, 4 by mouth, given.",
+      "utterance_id": "05bde51c00ad4d1b88475092b4d81a06"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "ea1b6b92e5334cda80acc961463a5f46",
+      "drug": {
+       "value": "oxygen",
+       "span": [
+        11,
+        17
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "oxygen"
+      },
+      "dose_value": {
+       "value": 15.0,
+       "span": [
+        18,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "15"
+      },
+      "dose_unit": {
+       "value": "L/min",
+       "span": [
+        21,
+        38
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "litres per minute"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-06T14:00:44.896000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for oxygen."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      18
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T14:00:44.896000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for oxygen."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "field_missing",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 10,
+      "start_sample": 2654336,
+      "end_sample": 2719616,
+      "start_time": "2026-12-06T14:00:44.896000+05:30",
+      "transcript": "Patient 1, oxygen 15 litres per minute by mask.",
+      "utterance_id": "60eb5dc11f6142c0a5bfe51861c37bc4"
+     },
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "a953c2fc17c440b78536eaff6d130d19",
+      "drug": {
+       "value": "fentanyl",
+       "span": [
+        11,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "fentanyl"
+      },
+      "dose_value": {
+       "value": 50.0,
+       "span": [
+        21,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "50"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        24,
+        34
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        35,
+        46
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "intravenous"
+      },
+      "time": {
+       "value": "2026-12-06T13:59:24.878000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      11
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T13:59:24.878000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 5,
+      "start_sample": 1374048,
+      "end_sample": 1440864,
+      "start_time": "2026-12-06T13:59:24.878000+05:30",
+      "transcript": "Patient 2, fentanyl, 50 micrograms intravenous.",
+      "utterance_id": "3e40612bf4aa4fa88cb6d749f6849e33"
+     },
+     "evidence": [
+      {
+       "utterance_id": "dc9445fa51384f40acfb1989d7155639",
+       "segment": 6,
+       "segment_time": "2026-12-06T13:59:29.878000+05:30",
+       "intent": "unclear",
+       "patient": "P2",
+       "basis": "carry_over",
+       "transcript": "50 micrograms of fentanylin.",
+       "start_sample": 1454048,
+       "end_sample": 1488608
+      }
+     ]
+    },
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "47bfd8d210424671960f45795669ced5",
+      "procedure": {
+       "value": "splinting",
+       "span": [
+        0,
+        6
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Splint"
+      },
+      "time": {
+       "value": "2026-12-06T14:00:09.960000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 2 was named 45 s earlier and nobody was named for this entry (confidence 25%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      15
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-06T14:00:09.960000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 2 was named 45 s earlier and nobody was named for this entry (confidence 25%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.25,
+      "gap_s": 45.1
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "patient_assumed",
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 8,
+      "start_sample": 2095360,
+      "end_sample": 2129920,
+      "start_time": "2026-12-06T14:00:09.960000+05:30",
+      "transcript": "Splint on the left leg, done.",
+      "utterance_id": "0411ee743b8346b78aaa4db4122a73e3"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "f2721c5088cf4557b3ef835b86987c48",
+    "drug": {
+     "value": "ketorolac",
+     "span": [
+      0,
+      7
+     ],
+     "confidence": 0.8888888888888888,
+     "source": "rules",
+     "raw": "control"
+    },
+    "dose_value": {
+     "value": 12.0,
+     "span": [
+      14,
+      16
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "12"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-06T13:57:59.888000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for ketorolac has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for ketorolac."
+     },
+     {
+      "code": "ambiguous_dose",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "Several numbers near ketorolac and none has a unit; check the dose."
+     },
+     {
+      "code": "sound_alike_drug",
+      "field": "drug",
+      "severity": "high",
+      "message": "Heard 'control' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.57). Confirm only if it is this drug; otherwise reject and re-dictate."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    3
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-06T13:57:59.888000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for ketorolac has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for ketorolac."
+    },
+    {
+     "code": "ambiguous_dose",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "Several numbers near ketorolac and none has a unit; check the dose."
+    },
+    {
+     "code": "sound_alike_drug",
+     "field": "drug",
+     "severity": "high",
+     "message": "Heard 'control' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.57). Confirm only if it is this drug; otherwise reject and re-dictate."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "field_missing",
+    "field_missing",
+    "ambiguous_dose",
+    "sound_alike_drug",
+    "patient_unassigned",
+    "intent_unclear"
+   ],
+   "unconfirmed": true,
+   "segment": {
+    "index": 0,
+    "start_sample": 14208,
+    "end_sample": 94848,
+    "start_time": "2026-12-06T13:57:59.888000+05:30",
+    "transcript": "control, unit 12 on-scene, 2 kazobase, 1 car and 1 bike.",
+    "utterance_id": "9b20f9f5455a4db28a6bdd783e50f39a"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [
+  {
+   "code": "mention_only",
+   "drug": "dextrose",
+   "end_sample": 1207808,
+   "id": "1e54923e8bb74f869045a881dc1d5a3b:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "Leg looks",
+   "segment": 4,
+   "span": [
+    26,
+    35
+   ],
+   "start_sample": 1134336,
+   "start_time": "2026-12-06T13:59:09.896000+05:30",
+   "transcript": "Patient too is the rider. Leg looks broken. He is in a lot of pain.",
+   "handled": false
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}
