@@ -1,0 +1,12 @@
+other pytest processes at start: 0
+== alone run 1
+1 passed in 2.14s
+== alone run 2
+1 passed in 1.77s
+== alone run 3
+1 passed in 1.77s
+== full suite run 1
+643 passed, 12 xfailed, 1 warning in 103.95s (0:01:43)
+== full suite run 2
+643 passed, 12 xfailed, 1 warning in 99.34s (0:01:39)
+DONE

@@ -1,5 +1,7 @@
 # Round 18, Part A: evaluator blind scenes v1, first run
 
+> **Round 19 addendum at the end:** definitions of flag precision and recall, the 9 false entries with their causes, and corrections to three causes stated wrongly below. The text in between is as committed in round 18.
+
 Written 2026-12-06 before any change to the system. **BLIND v1 first run.** Synthetic voices, test data only; no headline.
 
 ## What was run
@@ -89,3 +91,38 @@ The checkpoint for this round says **no tuning**, so no fix was made. The set is
 | Procedures: IV access, defibrillation by "shock delivered ... joules", recovery position | B3, B5, B6 | lexicon/rules additions |
 | Drug name mis-heard under noise (ketorolac for "Control", bentanal, furosemide) | B1, B8, B9 | none proposed; they were flagged |
 | Spoken clock times ("fourteen thirty-one") not read | B2, B6 | time parser |
+
+---
+
+## Addendum (round 19, 2026-12-06)
+
+### Flag precision and flag recall, as computed (`eval/silent.py`, unchanged)
+
+- **Flag:** the entry's `attention` list is not empty. Any code in it counts.
+- **Dangerous error:** an entry with a wrong patient, drug, dose, unit or route. An empty value is "missing", not wrong.
+- **Scored entries:** (a) predicted entries matched to a truth entry, (b) extra copies of a real order that carry a wrong patient, (c) entries whose drug differs from the drug said in that line. The other false entries are **not** in this set.
+- **Flag recall** = dangerous errors that carry a flag / all dangerous errors. Blind v1 first run: 4 / 4 = 100%.
+- **Flag precision** = dangerous errors that carry a flag / scored entries that carry a flag. Blind v1 first run: 4 / 30 = 13.3% (28 found + 2 wrong-drug entries, all 30 flagged).
+- **Flagged per 10** uses **all** predicted entries: 37 of 37 = 10.0. Over all 37, 4 in 37 flagged entries (10.8%) held a dangerous error.
+
+### The 9 false entries
+
+| # | Scene, line | Said | Heard | Entry made | Cause |
+|---|---|---|---|---|---|
+| 1 | B1, 1 | "Control, unit twelve on scene, two casualties, one car and one bike." | "control, unit 12 on-scene, 2 kazobase, ..." | ketorolac 12 | **Extraction.** "control" was heard right, then matched by sound to ketorolac |
+| 2 | B1, 4 | "Aspirin three twenty-four by mouth, given." | "Aspirin 320, 4 by mouth, given." | aspirin 320 PO | **ASR** split 324 into "320, 4"; the dose then conflicts with 324, so the confirmation did not merge |
+| 3 | B3, 3 | "Intranasal naloxone two milligrams, in." | "intranasol, naloxone, 2mg, and..." | naloxone 2 mg | **Merge rule.** Same order as line 2, but nobody was ever named, and two unassigned entries are never merged |
+| 4 | B3, 6 | "Point four of naloxone IV, given." | "0.4 of naloxone, IV, given." | naloxone 0.4 IV | **Merge rule**, same as 3 (order in line 5) |
+| 5 | B4, 9 | "One gram paracetamol, in." | "1g paracetamols, IN." | paracetamol 1 g IN | **ASR** wrote the word "in" as "IN", which reads as intranasal and conflicts with the IV of line 8 |
+| 6 | B7, 1 | "Tourniquet applied at fifteen ten." | "Konoke Plaida 1510" | plaida 1510 | **ASR**, then the unknown-drug rule (an unknown word followed by a number) |
+| 7 | B8, 3 | "Do we have any fentanyl left? Yes, two vials." | heard right | fentanyl 2 | **Extraction.** The "two" of the next sentence was taken as the dose |
+| 8 | B8, 5 | "Fentanyl fifty intranasal, given." | "Bentanal 50 intranasal given." | bentanal 50 IN | **ASR**, then the unknown-drug rule |
+| 9 | B9, 5 | "Paracetamol one gram, in." | "Furosemide, more 1g in." | furosemide 1 g | **ASR** heard another drug |
+
+Five come from the recogniser (2, 5, 6, 8, 9), two from extraction (1, 7), two from the merge rule (3, 4).
+
+### Corrections to this report
+
+1. **"Procedures not in the lexicon ... 4 of the 4 misses" is wrong.** IV access, "shock delivered" and tourniquet were all in the lexicon. I had not checked the transcripts. The real causes: **IV access** was heard as "at the axis" (ASR); **tourniquet** was heard as "Konoke Plaida" (ASR); **defibrillation** was heard as "Shock-delivered", and the hyphen stopped the phrase from matching (extraction). Only **recovery position** was missing from the lexicon.
+2. **B9 saline:** the cause given was that "litre" is not a unit. The recogniser heard "One lead and normal saline only", so the unit never reached the extractor (ASR).
+3. **B2 second epinephrine:** the unit is missing because none was said ("zero point three IM"), not because of "litres".
