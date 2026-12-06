@@ -21,7 +21,7 @@ from jatayu.session.segmenter import StreamSegmenter
 RATE = 16000
 GAINS = [1.0, 0.75, 0.55, 0.4, 0.3]
 TEXTS = ["patient one, adrenaline 1 mg IM given", "uh the traffic was bad today",
-         "patient two, give aspirin 300 mg PO", "aspirin 300 mg PO given", "both patients oxygen"]
+         "patient two, give aspirin 300 mg PO", "aspirin 300 mg PO given", "both patients give oxygen"]
 CHUNK = RATE * 10
 
 
@@ -281,6 +281,9 @@ def test_possible_duplicate_needs_an_explicit_tick(tmp_path):
     by = {p["patient"]: p["entries"] for p in v["patients"]}
     (first,), (second,) = by["P1"], by["P2"]  # both kept: 20 s merge never overrides a different patient between
     assert second["basis"] == "carry_over" and "possible_duplicate" in second["attention"] and first["evidence"] == []
+    r = _confirm(c, sid, second)  # carried over: the patient must be confirmed first (round 17)
+    assert r.status_code == 409 and r.json()["detail"]["session"][0]["code"] == "patient_assumed"
+    assert c.post(f"/api/sessions/{sid}/entries/{second['entry']['id']}/patient", json={"patient": "P2"}).status_code == 200
     r = _confirm(c, sid, second)
     assert r.status_code == 409 and r.json()["detail"]["unacknowledged"][0]["code"] == "possible_duplicate"
     assert _confirm(c, sid, second, ["possible_duplicate"]).status_code == 200

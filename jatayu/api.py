@@ -220,7 +220,7 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
             session_blocks = confirm_blockers(session_view(audit, incident_id), body.entry_ids)
             if session_blocks:
                 raise HTTPException(409, {"session": session_blocks,
-                                          "message": "assign the patient and set ordered/given before confirming"})
+                                          "message": "assign or confirm the patient and set ordered/given before confirming"})
         unack = [{"entry_id": eid, "code": f.code, "message": f.message}
                  for eid in body.entry_ids for f in state.entries[eid].entry.flags
                  if f.severity == "high" and f.code not in body.acknowledged]

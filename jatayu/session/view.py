@@ -23,9 +23,9 @@ from jatayu.models import Entry
 from jatayu.required import unresolved
 from jatayu.session import attribution as at
 
-RESOLVED_BY_REVIEW = {"patient": {"patient_unassigned", "patient_unclear"}, "intent": {"intent_unclear"}}
-ATTENTION = {"low_asr_confidence", "possible_duplicate", "patient_unassigned", "patient_unclear", "intent_unclear",
-             "time_mismatch", "time_unclear"}
+RESOLVED_BY_REVIEW = {"patient": {"patient_unassigned", "patient_unclear", "patient_assumed"}, "intent": {"intent_unclear"}}
+ATTENTION = {"low_asr_confidence", "possible_duplicate", "patient_unassigned", "patient_unclear", "patient_assumed",
+             "intent_unclear", "time_mismatch", "time_unclear", "route_uncertain"}
 DOSE_ALERTS = {"dose_out_of_range", "possible_mg_mcg_confusion"}
 
 
@@ -40,12 +40,18 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     meta: dict[str, dict] = {}
     evidence: dict[str, list[dict]] = defaultdict(list)
     review: dict[str, dict] = defaultdict(dict)
-    mentions = []
+    mentions, drug_mentions, added_from = [], [], set()
     for r in rows:
         p = json.loads(r.payload_json)
         kind = p.get("type")
+        if r.event_type == "draft" and p.get("reviewer_added"):  # round 17: an entry the reviewer added at review
+            meta[p["reviewer_entry"]["entry_id"]] = p["reviewer_entry"]["meta"]
+            if p["reviewer_entry"]["meta"].get("from_mention"):
+                added_from.add(p["reviewer_entry"]["meta"]["from_mention"])
+            continue
         if r.event_type == "draft" and "session" in p:
             s, utt = p["session"], p["utterance"]
+            drug_mentions += s.get("drug_mentions", [])
             segments.append({**s["segment"], "utterance_id": utt["id"], "transcript": utt["raw_transcript"],
                              "seq": r.seq, "entry_ids": [e["id"] for e in p["entries"]],
                              "merged_into": [m["into"] for m in p.get("merged", [])]})
@@ -95,6 +101,12 @@ def session_view(audit: AuditLog, sid: str) -> dict:
                (RESOLVED_BY_REVIEW["intent"] if "intent" in rv else set())
         flags = [f.model_dump() for f in s.entry.flags if f.code not in drop]
         seg = seg_by_index.get(m["seg"], {})
+        added = bool(m.get("added_by_reviewer"))
+        if added:  # linked to the audio time the reviewer gave, with the words said around it
+            a = m["audio"]
+            near = [x for x in segments if x["start_sample"] < a["end_sample"] and x["end_sample"] > a["start_sample"]]
+            seg = {"index": near[0]["index"] if near else -1, "start_sample": a["start_sample"], "end_sample": a["end_sample"],
+                   "start_time": a["start_time"], "transcript": " ".join(x["transcript"] for x in near) or None}
         attention = [f["code"] for f in flags if f["severity"] in ("high", "medium") or f["code"] in ATTENTION]
         if patient is None and "patient_unassigned" not in attention:
             attention.append("patient_unassigned")
@@ -104,10 +116,11 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             "entry": s.entry.model_dump(mode="json"), "status": s.status, "history": s.history,
             "unknown": s.unknown, "missing_required": [] if s.status == "rejected" else unresolved(s.entry, s.unknown),
             "patient": patient, "basis": basis, "intent": intent, "time": t, "time_source": tsrc, "flags": flags,
+            "carry_over": m.get("carry_over"), "added_by_reviewer": added,
             "attention": attention, "unconfirmed": s.status != "confirmed",
-            "segment": {"index": m["seg"], "start_sample": seg.get("start_sample"), "end_sample": seg.get("end_sample"),
-                        "start_time": seg.get("start_time"), "transcript": seg.get("transcript"),
-                        "utterance_id": s.utterance_id},
+            "segment": {"index": seg.get("index", m["seg"]), "start_sample": seg.get("start_sample"),
+                        "end_sample": seg.get("end_sample"), "start_time": seg.get("start_time"),
+                        "transcript": seg.get("transcript"), "utterance_id": s.utterance_id},
             "evidence": [{k: x[k] for k in ("utterance_id", "segment", "segment_time", "intent", "patient", "basis")}
                          | {"transcript": seg_by_index.get(x["segment"], {}).get("transcript"),
                             "start_sample": seg_by_index.get(x["segment"], {}).get("start_sample"),
@@ -131,6 +144,7 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             "chunks": chunks, "segments": segments, "events": events,
             "patients": [{"patient": p, "label": f"Unidentified patient {p[1:]}", "entries": by_patient[p]} for p in named],
             "unassigned": unassigned,
+            "drug_mentions": [{**d, "handled": d["id"] in added_from} for d in drug_mentions],
             "audio_deleted": any(e.get("type") == "audio_deleted" for e in events),
             "review_complete": any(e.get("type") == "review_complete" for e in events)}
 
@@ -143,6 +157,9 @@ def confirm_blockers(view: dict, entry_ids: list[str]) -> list[dict]:
         if e["patient"] is None:
             out.append({"entry_id": e["entry"]["id"], "code": "patient_unassigned",
                         "message": "assign a patient before confirming (never assigned automatically)"})
+        if e["basis"] == "carry_over":  # nobody was named for this entry: the reviewer confirms the patient
+            out.append({"entry_id": e["entry"]["id"], "code": "patient_assumed",
+                        "message": "confirm the patient (it was assumed from the last patient named)"})
         if e["intent"] == "unclear":
             out.append({"entry_id": e["entry"]["id"], "code": "intent_unclear",
                         "message": "set whether it was ordered or given before confirming"})

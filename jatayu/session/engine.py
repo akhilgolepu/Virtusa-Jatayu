@@ -47,6 +47,7 @@ from jatayu.audit import AuditLog, sha256_hex
 from jatayu.models import Entry, Utterance
 from jatayu.output.fhir import to_bundle, validate_bundle
 from jatayu.session import attribution as at
+from jatayu.session import routes as rt_variants
 from jatayu.session.segmenter import RATE, StreamSegmenter
 
 log = logging.getLogger(__name__)
@@ -71,10 +72,11 @@ class Settings:
     merge_s: float = at.MERGE_S
     retention: str = "keep"
     silent_dose_alert: bool = False
+    pause_s: float = at.PAUSE_S  # a silence longer than this ends carry-over (round 17)
 
     def as_dict(self) -> dict:
         return {"carry_over_s": self.carry_over_s, "merge_s": self.merge_s, "retention": self.retention,
-                "silent_dose_alert": self.silent_dose_alert}
+                "silent_dose_alert": self.silent_dose_alert, "pause_s": self.pause_s}
 
 
 @dataclass
@@ -106,6 +108,8 @@ class Runtime:
     max_backlog_s: float = 0.0
     finished: bool = False  # ended and everything processed
     timings: list[dict] = field(default_factory=list)
+    prev_end: int | None = None  # end sample of the last written segment
+    last_pause: datetime | None = None  # start of the segment that followed the latest pause longer than pause_s
 
     @property
     def received(self) -> int:
@@ -259,10 +263,13 @@ class SessionEngine:
                 rt.ended = True
             elif r.event_type == "edit" and kind == "asr_mode":
                 rt.beam = p["beam"]
-            elif r.event_type == "draft" and "session" in p:
+            elif r.event_type == "draft" and "session" in p and not p.get("reviewer_added"):
                 s = p["session"]
                 rt.seg_count = max(rt.seg_count, s["segment"]["index"] + 1)
                 rt.processed_upto = max(rt.processed_upto, s["segment"]["end_sample"])
+                if rt.prev_end is not None and (s["segment"]["start_sample"] - rt.prev_end) / RATE > rt.settings.pause_s:
+                    rt.last_pause = datetime.fromisoformat(s["segment"]["start_time"])
+                rt.prev_end = s["segment"]["end_sample"]
                 rt.mentions += [at.Mention(m["patient"], m["seg"], m["pos"], m["end"], datetime.fromisoformat(m["time"]))
                                 for m in s.get("mentions", [])]
                 from jatayu.incident import ENTRY
@@ -404,21 +411,40 @@ class SessionEngine:
         seg_sha = sha256_hex(_wav16(pcm))
         utt = Utterance(incident_id=rt.sid, capture_time=t_start, raw_transcript=text, audio_sha256=seg_sha)
         if text.strip():
+            # round 17: route spellings ("I V", "eye em", "I am" after a unit) are rewritten to their code, same length,
+            # so every span still points into the transcript as heard
+            norm, variants = rt_variants.normalise(text)
             if hasattr(self.extractor, "extract_with_warnings"):
-                entries, _ = self.extractor.extract_with_warnings(text, t_start)
+                entries, _ = self.extractor.extract_with_warnings(norm, t_start)
             else:
-                entries = self.extractor.extract(text, t_start)
+                entries = self.extractor.extract(norm, t_start)
+            entries = [rt_variants.apply(e, variants, text) for e in entries]
         else:
             entries = []
+        # round 17: a drug named with no dose, no route and no action word makes no entry; it is listed as a mention
+        kept, drug_mentions = [], []
+        for e in entries:
+            if at.creates_entry(e, text):
+                kept.append(e)
+            else:
+                drug_mentions.append({"id": f"{utt.id}:{len(drug_mentions)}", "drug": e.drug.value, "raw": e.drug.raw,
+                                      "span": list(e.drug.span) if e.drug.span else None, "segment": idx,
+                                      "start_sample": seg.start, "end_sample": seg.end, "start_time": t_start.isoformat(),
+                                      "transcript": text, "code": "mention_only",
+                                      "message": "Named with no dose, route or action word: not recorded as given or ordered."})
+        entries = kept
         words = getattr(asr, "words", None) or []
         if words:
             entries = flag_low_confidence(entries, words)
+        gap_s = 0.0 if rt.prev_end is None else (seg.start - rt.prev_end) / RATE
+        if gap_s > rt.settings.pause_s:
+            rt.last_pause = t_start  # carry-over from before this silence is not trusted
         mentions = at.find_mentions(text, idx, t_start, words)
         prior_mentions = list(rt.mentions)
         all_mentions = prior_mentions + mentions
         standing, merged, meta = [], [], {}
         for e in entries:
-            a = at.attribute(e, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s)
+            a = at.attribute(e, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s, rt.last_pause)
             history = [x for p, x in rt.history if a.patient is None or p == a.patient]
             e = self.validator([e], history)[0]
             intent, iflags = at.intent(e, text)
@@ -434,6 +460,9 @@ class SessionEngine:
                  "time_source": "spoken" if (e.time is not None and e.time.span is not None) else "recording_clock",
                  "mention": None if a.mention is None else {"patient": a.mention.patient, "seg": a.mention.seg,
                                                             "time": a.mention.time.isoformat()}}
+            if a.basis == "carry_over" and a.mention is not None:
+                gap = (t_start - a.mention.time).total_seconds()
+                m["carry_over"] = {"gap_s": round(gap, 1), "confidence": at.carry_confidence(gap, rt.settings.carry_over_s)}
             if dec and dec[0] == "merge":
                 merged.append({"into": dec[1], "entry": e.model_dump(mode="json"), **m})
                 continue
@@ -446,19 +475,74 @@ class SessionEngine:
         session = {"segment": {"index": idx, "start_sample": seg.start, "end_sample": seg.end,
                                "start_time": t_start.isoformat(), "end_time": t_end.isoformat(),
                                "chunks": [c.index for c in rt.chunks if c.offset < seg.end and c.offset + c.samples > seg.start],
-                               "beam": rt.beam, "asr_latency_s": round(getattr(asr, "latency_s", 0.0), 4)},
+                               "beam": rt.beam, "asr_latency_s": round(getattr(asr, "latency_s", 0.0), 4),
+                               "gap_before_s": round(gap_s, 2)},
                    "mentions": [{"patient": m.patient, "seg": m.seg, "pos": m.pos, "end": m.end, "time": m.time.isoformat()}
                                 for m in mentions],
-                   "entries": meta}
+                   "entries": meta, "drug_mentions": drug_mentions}
         payload = {"type": "draft", "utterance": utt.model_dump(mode="json"),
                    "entries": [e.model_dump(mode="json") for e in standing], "bundle": bundle, "session": session,
                    "merged": merged}
         self.audit.append("draft", rt.sid, payload, transcript=text, audio_sha256=seg_sha)
         rt.mentions += mentions
         rt.seg_count += 1
+        rt.prev_end = seg.end
         rt.processed_upto = max(rt.processed_upto, seg.end)
         if self.on_segment:
             self.on_segment(rt.sid, payload)
+
+    # ---- reviewer additions (round 17) -----------------------------------------------------------------------------
+    def add_entry(self, sid: str, *, patient: str, drug: str, intent: str, audio_s: float, dose_value: float | None = None,
+                  dose_unit: str | None = None, route: str | None = None, time: datetime | None = None,
+                  from_mention: str | None = None) -> dict:
+        """The reviewer adds a medication entry the system missed. It is a `draft` row of its own, flagged
+        added_by_reviewer, linked to a time in the recording, source "user" on every field, and it stands unconfirmed like
+        any other entry. Nothing here is heard or inferred by the system."""
+        from jatayu.models import Field, Flag, MedicationEntry
+
+        rt = self.runtime(sid)
+        if not rt.ended:
+            raise SessionError(409, "end the session first: entries are added at review")
+        if intent not in ("ordered", "given"):
+            raise SessionError(422, "intent must be ordered or given")
+        canon = self.lexicon.lookup_drug(drug)
+        if canon is None:
+            raise SessionError(422, f"unknown drug '{drug}': choose a name from the list")
+        unit = None if dose_unit in (None, "") else self.lexicon.canonical_unit(dose_unit)
+        if dose_unit not in (None, "") and unit is None:
+            raise SessionError(422, f"unknown unit '{dose_unit}'")
+        rte = None if route in (None, "") else self.lexicon.canonical_route(route)
+        if route not in (None, "") and rte is None:
+            raise SessionError(422, f"unknown route '{route}'")
+        if dose_value is not None and not dose_value > 0:
+            raise SessionError(422, "the dose must be above zero")
+        if not 0 <= audio_s <= rt.received / RATE:
+            raise SessionError(422, f"the audio time must be inside the recording (0 to {rt.received / RATE:.0f} s)")
+        sample = int(audio_s * RATE)
+        when = time or rt.time_at(sample)
+        user = lambda v: Field(value=v, span=None, confidence=1.0, source="user") if v is not None else Field.missing("user")  # noqa: E731
+        flags = [Flag(code="added_by_reviewer", field=None, severity="low",
+                      message="Added by the reviewer at review: the system did not hear this entry.")]
+        for name, val, sev in (("dose_value", dose_value, "high"), ("dose_unit", unit, "high"), ("route", rte, "medium")):
+            if val is None and not (name == "dose_unit" and dose_value is None):
+                flags.append(Flag(code="field_missing", field=name, severity=sev,
+                                  message=f"{name.replace('_', ' ').capitalize()} not stated."))
+        entry = MedicationEntry(drug=user(canon), dose_value=user(dose_value), dose_unit=user(unit), route=user(rte),
+                                time=Field(value=when, span=None, confidence=1.0, source="user"), flags=flags)
+        history = [x for p, x in rt.history if p == patient]
+        entry = self.validator([entry], history)[0]
+        utt = Utterance(incident_id=sid, capture_time=when, raw_transcript="[entry added by the reviewer]")
+        bundle = to_bundle(utt, [entry], self.lexicon)
+        validate_bundle(bundle)
+        meta = {"patient": patient, "basis": "reviewer", "intent": intent, "seg": -1, "pos": 0, "key": None,
+                "segment_time": when.isoformat(), "time_source": "user", "mention": None, "added_by_reviewer": True,
+                "audio": {"start_sample": sample, "end_sample": min(sample + 8 * RATE, rt.received),
+                          "start_time": rt.time_at(sample).isoformat()}, "from_mention": from_mention}
+        payload = {"type": "draft", "utterance": utt.model_dump(mode="json"), "entries": [entry.model_dump(mode="json")],
+                   "bundle": bundle, "reviewer_added": True, "reviewer_entry": {"entry_id": entry.id, "meta": meta}}
+        row = self.audit.append("draft", sid, payload, transcript=utt.raw_transcript)
+        rt.history.append((patient, entry))
+        return {"entry_id": entry.id, "seq": row.seq}
 
     # ---- status -----------------------------------------------------------------------------------------------------
     def status(self, sid: str) -> dict:

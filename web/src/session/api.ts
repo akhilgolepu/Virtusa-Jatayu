@@ -14,10 +14,15 @@ export type SessionEntry = {
   intent: "ordered" | "given" | "unclear"; time: string | null; time_source: "spoken" | "recording_clock" | "user";
   flags: Flag[]; attention: string[]; unconfirmed: boolean; segment: Clip & { index: number; utterance_id: string };
   evidence: (Clip & { utterance_id: string; intent: string })[];
+  carry_over: { gap_s: number; confidence: number } | null; added_by_reviewer: boolean;
 };
+export type DrugMention = { id: string; drug: string | null; raw: string | null; segment: number; start_sample: number; end_sample: number;
+  start_time: string; transcript: string; code: string; message: string; handled: boolean };
 export type SessionView = {
   session_id: string; started_at: string; ended: boolean;
-  settings: { carry_over_s: number; merge_s: number; retention: string; silent_dose_alert: boolean };
+  settings: { carry_over_s: number; pause_s?: number; merge_s: number; retention: string; silent_dose_alert: boolean };
+  counts?: { from_recording: number; added_by_reviewer: number };
+  drug_mentions: DrugMention[]; lexicon: { drugs: string[]; routes: string[] };
   patients: { patient: string; label: string; entries: SessionEntry[] }[]; unassigned: SessionEntry[];
   segments: (Clip & { index: number; start_time: string; entry_ids: string[]; merged_into: string[] })[];
   audio_deleted: boolean; review_complete: boolean; status: Status | null; alerts: NonNullable<Status["alerts"]>;
@@ -48,6 +53,8 @@ export const sessions = {
   view: (sid: string) => call<SessionView>(`/api/sessions/${sid}`),
   assign: (sid: string, eid: string, patient: string) => call(`/api/sessions/${sid}/entries/${eid}/patient`, json({ patient })),
   intent: (sid: string, eid: string, intent: string) => call(`/api/sessions/${sid}/entries/${eid}/intent`, json({ intent })),
+  addEntry: (sid: string, body: { patient: string; drug: string; intent: string; audio_s: number; dose_value?: number | null;
+    dose_unit?: string | null; route?: string | null; from_mention?: string | null }) => call<{ entry_id: string }>(`/api/sessions/${sid}/entries`, json(body)),
   retention: (sid: string, retention: string) => call(`/api/sessions/${sid}/retention`, json({ retention })),
   reviewComplete: (sid: string) => call<{ audio_deleted: number }>(`/api/sessions/${sid}/review_complete`, { method: "POST" }),
   audio: (sid: string, c: Clip) => `/api/sessions/${sid}/audio?start=${c.start_sample}&end=${c.end_sample}`,

@@ -10,9 +10,16 @@ Patients
   An entry is attributed:
     explicit     a tag earlier in the same segment (the latest one before the entry), or right after it with
                  "for/to/on patient X" ("adrenaline 1 mg IM for patient two");
-    carry_over   no such tag: the most recent tag before this segment, if it is at most `window_s` old (default 60 s).
-                 A new tag always replaces the previous one (a tag resets carry-over);
+    carry_over   no such tag: the most recent tag before this segment, if it is at most `window_s` old (default 60 s)
+                 and no pause longer than `pause_s` (default 30 s: a long silence or a change of scene) has come since.
+                 A new tag always replaces the previous one (a tag resets carry-over). Round 17: every carry-over entry
+                 carries the flag patient_assumed (with its confidence, which falls with the time since the tag) and
+                 cannot be confirmed until the reviewer confirms the patient;
     unassigned   otherwise, or "both/all/each patients" in the segment. Never assigned automatically.
+
+Entry creation (round 17)
+  A drug alone makes no entry. A medication entry needs the drug plus at least one of a dose, a route, or an action cue
+  (give, gave, given, administered, pushed, drawing up, ...). A mention with none of these goes to the mentions list.
 
 Intent
   The cue word nearest to the entry in its sentence: ordered (give, draw up, prepare, push, administer, start) or
@@ -44,16 +51,18 @@ from jatayu.models import Entry, Flag
 Basis = Literal["explicit", "carry_over", "unassigned"]
 Intent = Literal["ordered", "given", "unclear"]
 WINDOW_S = 60.0
+PAUSE_S = 30.0
 MERGE_S = 20.0
 
 _NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "first": 1, "second": 2, "third": 3,
         **{str(i): i for i in range(1, 10)}}
 _TAG = re.compile(r"\bpatient\s+(?:number\s+|no\.?\s*)?(one|two|three|four|five|six|[1-9])\b", re.I)
 _TAG_ALIAS = re.compile(r"\b[Pp]atient\s+([AB])\b")
+_TAG_ROMAN = re.compile(r"\b[Pp]atient\s+(II|III)\b")  # the recogniser writes "patient three" as "patient III"
 _TAG_ORD = re.compile(r"\b(first|second|third)\s+patient\b", re.I)
 # "patient" followed by a sound-alike of a number: someone was named but not readably. Never guessed ("to" is not read
 # as "two"): the entry is unassigned and carry-over stops. "the/this patient to ..." is ordinary speech, not a tag.
-_TAG_UNREAD = re.compile(r"(?<!the )(?<!this )(?<!our )(?<!that )(?<!a )\bpatient\s+(?:to|too|tu|tool|tube|won|wan|tree)\b",
+_TAG_UNREAD = re.compile(r"(?<!the )(?<!this )(?<!our )(?<!that )(?<!a )\bpatient\s+(?:to|too|tu|tool|tube|won|wan|tree|free)\b",
                          re.I)
 UNREAD = "?"
 _MANY = re.compile(r"\b(both|all|each|every)\s+(?:of\s+the\s+|the\s+)?patients\b", re.I)
@@ -82,7 +91,7 @@ def find_mentions(text: str, seg: int, seg_time: datetime, words: list[dict] | N
     """Patient tags in one segment's transcript, in order. The time comes from the word timing when known."""
     found = []
     for rx, key in ((_TAG, lambda m: _NUM[m.group(1).lower()]), (_TAG_ORD, lambda m: _NUM[m.group(1).lower()]),
-                    (_TAG_ALIAS, lambda m: {"A": 1, "B": 2}[m.group(1)])):
+                    (_TAG_ALIAS, lambda m: {"A": 1, "B": 2}[m.group(1)]), (_TAG_ROMAN, lambda m: {"II": 2, "III": 3}[m.group(1)])):
         for m in rx.finditer(text):
             found.append((m.start(), m.end(), f"P{key(m)}"))
     found += [(m.start(), m.end(), UNREAD) for m in _TAG_UNREAD.finditer(text)]
@@ -118,7 +127,7 @@ def anchor(entry: Entry) -> int:
 
 
 def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[Mention], seg_time: datetime,
-              window_s: float = WINDOW_S) -> Attribution:
+              window_s: float = WINDOW_S, last_pause: datetime | None = None) -> Attribution:
     pos = anchor(entry)
     if _MANY.search(text):
         return Attribution(None, "unassigned", None, [Flag(
@@ -140,16 +149,58 @@ def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[
         last = prior[-1]
         if last.patient == UNREAD:
             return Attribution(None, "unassigned", None, [_unreadable_flag()])
-        if (seg_time - last.time).total_seconds() <= window_s:
-            return Attribution(last.patient, "carry_over", last)
+        gap = (seg_time - last.time).total_seconds()
+        if last_pause is not None and last.time < last_pause:  # a long silence or change of scene since the tag
+            return Attribution(None, "unassigned", None, [Flag(
+                code="patient_unassigned", field=None, severity="medium",
+                message="A long pause since a patient was last named (a change of scene?): assign it in review "
+                        "(never assigned automatically).")])
+        if gap <= window_s:
+            return Attribution(last.patient, "carry_over", last, [assumed_flag(last.patient, gap, window_s)])
     return Attribution(None, "unassigned", None, [Flag(
         code="patient_unassigned", field=None, severity="medium",
         message=f"No patient named in the last {window_s:g} s: assign it in review (never assigned automatically).")])
 
 
+def carry_confidence(gap_s: float, window_s: float = WINDOW_S) -> float:
+    """1.0 just after the patient was named, falling in a straight line to 0 at the end of the carry-over window."""
+    return round(max(0.0, 1.0 - gap_s / window_s), 2)
+
+
+def assumed_flag(patient: str, gap_s: float, window_s: float = WINDOW_S) -> Flag:
+    return Flag(code="patient_assumed", field=None, severity="medium",
+                message=f"Patient assumed: patient {patient[1:]} was named {gap_s:.0f} s earlier and nobody was named for "
+                        f"this entry (confidence {carry_confidence(gap_s, window_s):.0%}). Confirm the patient.")
+
+
 def _unreadable_flag() -> Flag:
     return Flag(code="patient_unclear", field=None, severity="medium",
                 message="A patient was named but the number could not be read: assign it in review.")
+
+
+# what makes a drug mention an order or a record: someone gave, gives or is drawing it up
+_ACTION = re.compile(r"\b(give|gives|giving|gave|given|administer(?:s|ed|ing)?|push(?:es|ed|ing)?|draw(?:s|ing)?\s+up|drew\s+up"
+                     r"|inject(?:s|ed|ing)?|prepare|prepared|start(?:s|ed|ing)?|infus(?:e|ed|ing)|let'?s\s+give)\b", re.I)
+_REACH_BEFORE, _REACH_AFTER = 45, 40
+
+
+def has_action_cue(entry: Entry, text: str) -> bool:
+    """An action word in the same sentence, close to the drug: before it ("give adrenaline") or after it ("adrenaline given")."""
+    f = entry.drug if entry.kind == "medication" else entry.procedure
+    if not f.span:
+        return False
+    a, b = f.span
+    s0 = max([0] + [m.end() for m in _SENT.finditer(text) if m.end() <= a])
+    ends = [m.start() for m in _SENT.finditer(text) if m.start() >= b]
+    s1 = ends[0] if ends else len(text)
+    return any(max(s0, a - _REACH_BEFORE) <= m.start() and m.end() <= min(s1, b + _REACH_AFTER) for m in _ACTION.finditer(text, s0, s1))
+
+
+def creates_entry(entry: Entry, text: str) -> bool:
+    """A medication needs a dose, a route, or an action cue; a procedure always stands (round 17: drugs only)."""
+    if entry.kind != "medication":
+        return True
+    return entry.dose_value.value is not None or entry.route.value is not None or has_action_cue(entry, text)
 
 
 def intent(entry: Entry, text: str) -> tuple[Intent, list[Flag]]:
@@ -225,24 +276,37 @@ def merge_key(entry: Entry, text: str = "") -> tuple | None:
     return (entry.drug.value, entry.dose_value.value, entry.dose_unit.value, entry.route.value)
 
 
+def same_order(a: tuple, b: tuple) -> bool:
+    """Two medication keys that say the same order. A field one of them did not read (None) does not contradict the other,
+    but the two must agree on something positive besides the drug: the dose or the route. A conflicting field, or only
+    the drug in common, is not the same order (the caller keeps both and flags it). Procedures: exact match only."""
+    if a == b:
+        return True
+    if a[0] == "procedure" or b[0] == "procedure" or len(a) != 4 or len(b) != 4 or a[0] != b[0]:
+        return False
+    if any(x is not None and y is not None and x != y for x, y in zip(a[1:], b[1:])):
+        return False
+    return (a[1] is not None and a[1] == b[1]) or (a[3] is not None and a[3] == b[3])
+
+
 def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: int, pos: int, seg_time: datetime,
                    priors: list[Prior], mentions: list[Mention], merge_s: float = MERGE_S) -> tuple[str, str] | None:
     """("merge", prior id) | ("duplicate", prior id) | None, for a new entry against earlier standing entries.
 
-    Only an identical key can merge. The same drug (or procedure) within the window whose dose, unit or route differs
-    or was not read is never merged: it is kept and flagged possible_duplicate, unless the two were explicitly for
-    different patients."""
+    Only the same order can merge: an identical key, or one where a field was not read in one of the two and nothing
+    contradicts (`same_order`). The same drug (or procedure) within the window whose dose, unit or route differs is never
+    merged: it is kept and flagged possible_duplicate, unless the two were explicitly for different patients."""
     if key is None:
         return None
     recent = [p for p in sorted(priors, key=lambda p: (p.seg, p.pos), reverse=True)
               if p.key is not None and 0 <= (seg_time - p.time).total_seconds() <= merge_s and (p.seg, p.pos) < (seg, pos)]
-    if not any(p.key == key for p in recent):
+    if not any(same_order(p.key, key) for p in recent):
         what = 2 if key[0] == "procedure" else 1
         for p in recent:
             if p.key[:what] == key[:what] and (patient is None or p.patient in (None, patient) or basis != "explicit"):
                 return ("duplicate", p.entry_id)
     for p in recent:
-        if p.key != key:
+        if not same_order(p.key, key):
             continue
         between = [m for m in mentions if (p.seg, p.pos) < (m.seg, m.pos) < (seg, pos)]
         if any(m.patient != p.patient for m in between):  # a different (or newly named) patient in between

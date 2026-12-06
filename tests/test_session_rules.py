@@ -200,10 +200,29 @@ def test_the_patient_to_hospital_is_not_a_tag():
     assert at.find_mentions("take the patient to the hospital", 0, T0) == []
 
 
-def test_same_drug_with_an_unread_route_is_flagged_not_merged():
+def test_a_repeat_that_did_not_read_the_route_still_merges_when_the_dose_agrees():
     d = at.merge_decision(("aspirin", 300.0, "mg", None), "P1", "carry_over", 1, 5, T0 + timedelta(seconds=5),
                           [_prior("P1", T0)], [])
+    assert d == ("merge", "e1")  # round 17: an unread field does not contradict; dose agrees
+
+
+def test_same_drug_with_only_the_drug_in_common_is_flagged_not_merged():
+    d = at.merge_decision(("aspirin", None, None, None), "P1", "carry_over", 1, 5, T0 + timedelta(seconds=5),
+                          [_prior("P1", T0)], [])
     assert d == ("duplicate", "e1")
+
+
+def test_a_conflicting_dose_or_route_is_never_merged():
+    for key in (("aspirin", 150.0, "mg", None), ("aspirin", 300.0, "mg", "IV")):
+        d = at.merge_decision(key, "P1", "carry_over", 1, 5, T0 + timedelta(seconds=5), [_prior("P1", T0)], [])
+        assert d == ("duplicate", "e1")
+
+
+def test_same_order_rule():
+    assert at.same_order(("a", 1.0, "mg", "IV"), ("a", 1.0, "mg", None))
+    assert at.same_order(("a", None, None, "IM"), ("a", 5.0, "mg", "IM"))
+    assert not at.same_order(("a", 1.0, "mg", "IV"), ("a", 1.0, "mg", "IM"))
+    assert not at.same_order(("a", None, None, None), ("a", 1.0, "mg", "IV"))
 
 
 def test_same_drug_explicitly_for_another_patient_is_not_flagged():

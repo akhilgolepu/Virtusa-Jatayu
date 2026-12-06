@@ -42,6 +42,7 @@ def _resource_for(sid: str, e: dict, lexicon) -> dict:
     record["session"] = {"resolved_by_review": resolved, "patient": e["patient"], "basis": e["basis"], "intent": e["intent"],
                          "time_source": e["time_source"], "segment": e["segment"]["index"],
                          "audio_samples": [e["segment"]["start_sample"], e["segment"]["end_sample"]],
+                         "added_by_reviewer": e["added_by_reviewer"], "carry_over": e["carry_over"],
                          "evidence_utterances": [x["utterance_id"] for x in e["evidence"]]}
     res["extension"][0]["valueString"] = _canonical(record)
     return res
@@ -61,8 +62,18 @@ def patient_bundle(view: dict, patient: str, lexicon, device: str) -> dict:
               "timestamp": view["started_at"], "meta": _meta(device),
               "entry": [{"resource": _resource_for(sid, e, lexicon)} for e in sorted(entries, key=lambda e: e["time"] or "")]
               + [{"resource": c} for c in comms]}
+    n_added = sum(e["added_by_reviewer"] for e in entries)
+    bundle["meta"]["tag"] += [{"system": "urn:jatayu:origin", "code": "from-recording", "display": str(len(entries) - n_added)},
+                              {"system": "urn:jatayu:origin", "code": "added-by-reviewer", "display": str(n_added)}]
     validate_bundle(bundle)
     return bundle
+
+
+def counts(view: dict) -> dict:
+    """Entries counted separately: those the system heard, and those the reviewer added at review."""
+    every = [*[e for p in view["patients"] for e in p["entries"]], *view["unassigned"]]
+    live = [e for e in every if e["status"] != "rejected"]
+    return {"from_recording": sum(not e["added_by_reviewer"] for e in live), "added_by_reviewer": sum(e["added_by_reviewer"] for e in live)}
 
 
 def blocked(entries: list[dict]) -> list[dict]:
@@ -76,7 +87,11 @@ def patient_pdf(view: dict, patient: str, bundle: dict, rows, verify, device: st
     from jatayu.output.pdf import render_note
 
     n_unassigned = len(view["unassigned"])
+    own = next(x for x in view["patients"] if x["patient"] == patient)["entries"]
+    n_added = sum(e["added_by_reviewer"] and e["status"] != "rejected" for e in own)
     label = f"Unidentified patient {patient[1:]} · hands-free session"
+    if n_added:
+        label += f" · {n_added} entr{'y' if n_added == 1 else 'ies'} ADDED BY REVIEWER (not heard by the system)"
     if n_unassigned:
         label += f" · {n_unassigned} unassigned entr{'y' if n_unassigned == 1 else 'ies'} not in this record (see timeline)"
     inc = {"id": f"{view['session_id']}#{patient}", "label": label, "started_at": view["started_at"], "device": device}
@@ -116,7 +131,8 @@ def timeline_pdf(view: dict, verify, device: str) -> bytes:
         rows.append([Paragraph(f"{t(e['time'])}<br/>{e['time_source'].replace('_', ' ')}", small), Paragraph(who, small),
                      Paragraph(escape(what) + (f"<br/>+{len(e['evidence'])} repeat(s) merged" if e["evidence"] else ""), small),
                      Paragraph(e["intent"].upper(), small), Paragraph(f"<b>{status}</b>", small),
-                     Paragraph(", ".join(sorted(set(e["attention"]))) or "—", small)])
+                     Paragraph(", ".join(sorted(set(e["attention"])) + (["ADDED BY REVIEWER"] if e["added_by_reviewer"] else []))
+                               or "—", small)])
     table = Table(rows, colWidths=[20 * mm, 24 * mm, 52 * mm, 18 * mm, 22 * mm, 38 * mm], repeatRows=1)
     table.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#c8c4bd")),
                                ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -128,6 +144,8 @@ def timeline_pdf(view: dict, verify, device: str) -> bytes:
     story = [Paragraph("<b>Scribe108 · incident timeline (hands-free session)</b>", ss["Title"]),
              Paragraph(f"Session {view['session_id']} · started {escape(view['started_at'])} · device {escape(device)} · "
                        f"{len(view['patients'])} patient(s) · {len(view['unassigned'])} unassigned · "
+                       f"{counts(view)['from_recording']} entries from the recording, {counts(view)['added_by_reviewer']} "
+                       f"added by the reviewer · "
                        f"carry-over window {view['settings']['carry_over_s']:g} s", body),
              Paragraph("Every entry is UNCONFIRMED until a reviewer confirms it. Unassigned entries belong to no "
                        "patient record until a reviewer assigns them.", body), Spacer(1, 4 * mm), table,

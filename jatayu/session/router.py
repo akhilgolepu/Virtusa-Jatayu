@@ -9,7 +9,9 @@
   GET  /api/sessions/{sid}/status                    received / processed / backlog / beam (+ silent alerts if on)
   GET  /api/sessions/{sid}                           the review view: per-patient timelines, unassigned, segments
   GET  /api/sessions/{sid}/audio?start=&end=         the audio of a sample range (a segment), WAV
-  POST /api/sessions/{sid}/entries/{eid}/patient     reviewer assigns a patient (P1..P9)
+  POST /api/sessions/{sid}/entries                   reviewer adds an entry the system missed (round 17): patient, drug,
+                                                     dose, route, intent, time, linked to a time in the recording
+  POST /api/sessions/{sid}/entries/{eid}/patient     reviewer assigns or confirms a patient (P1..P9)
   POST /api/sessions/{sid}/entries/{eid}/intent      reviewer sets ordered / given
   POST /api/sessions/{sid}/retention                 keep | delete_after_review
   POST /api/sessions/{sid}/review_complete           every entry confirmed or rejected; deletes the audio if the
@@ -43,6 +45,7 @@ class StartIn(BaseModel):
     consent: bool = False
     label: str | None = None
     carry_over_s: float = 60.0
+    pause_s: float = 30.0
     merge_s: float = 20.0
     retention: str = "keep"
     silent_dose_alert: bool = False
@@ -55,6 +58,19 @@ class PatientIn(BaseModel):
 
 class IntentIn(BaseModel):
     intent: str
+
+
+class AddEntryIn(BaseModel):
+    """An entry the reviewer adds (round 17). audio_s: seconds into the recording the entry is linked to."""
+    patient: str
+    drug: str
+    intent: str
+    audio_s: float
+    dose_value: float | None = None
+    dose_unit: str | None = None
+    route: str | None = None
+    time: str | None = None  # ISO 8601; default: the recording-clock time at audio_s
+    from_mention: str | None = None
 
 
 class RetentionIn(BaseModel):
@@ -86,14 +102,15 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
 
     @r.post("")
     def start(body: StartIn):
-        if not (0 < body.carry_over_s <= 600 and 0 < body.merge_s <= 120):
-            raise HTTPException(422, "carry_over_s must be in (0, 600] and merge_s in (0, 120]")
+        if not (0 < body.carry_over_s <= 600 and 0 < body.merge_s <= 120 and 0 < body.pause_s <= 600):
+            raise HTTPException(422, "carry_over_s and pause_s must be in (0, 600] and merge_s in (0, 120]")
         try:
             t0 = datetime.fromisoformat(body.started_at) if body.started_at else None
             if t0 is not None and t0.tzinfo is None:
                 t0 = t0.astimezone()
             return engine.start(consent=body.consent, label=body.label, started_at=t0,
-                                settings=Settings(body.carry_over_s, body.merge_s, body.retention, body.silent_dose_alert))
+                                settings=Settings(body.carry_over_s, body.merge_s, body.retention, body.silent_dose_alert,
+                                                  body.pause_s))
         except SessionError as exc:
             raise _err(exc) from exc
         except ValueError as exc:
@@ -146,6 +163,8 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
         except SessionError:
             v["status"] = None
         v["alerts"] = alerts(v)
+        v["counts"] = outputs.counts(v)
+        v["lexicon"] = {"drugs": sorted(lexicon.drug_names()), "routes": lexicon.route_codes()}
         return v
 
     @r.get("/{sid}/audio")
@@ -178,6 +197,25 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
         if body.intent not in ("ordered", "given"):
             raise HTTPException(422, "intent must be ordered or given")
         return _review_write(sid, eid, {"type": "set_intent", "intent": body.intent})
+
+    @r.post("/{sid}/entries")
+    def add_entry(sid: str, body: AddEntryIn):
+        if not _PATIENT.match(body.patient):
+            raise HTTPException(422, "patient must be P1..P9")
+        try:
+            t = datetime.fromisoformat(body.time) if body.time else None
+            if t is not None and t.tzinfo is None:
+                t = t.astimezone()
+        except ValueError as exc:
+            raise HTTPException(422, f"time: {exc}") from exc
+        with write_lock:
+            _view(sid)
+            try:
+                return engine.add_entry(sid, patient=body.patient, drug=body.drug, intent=body.intent, audio_s=body.audio_s,
+                                        dose_value=body.dose_value, dose_unit=body.dose_unit, route=body.route, time=t,
+                                        from_mention=body.from_mention)
+            except SessionError as exc:
+                raise _err(exc) from exc
 
     @r.post("/{sid}/retention")
     def retention(sid: str, body: RetentionIn):
