@@ -1,0 +1,69 @@
+{
+ "label": "IMPORTER TEST, synthetic 106 s file, split=dev",
+ "scenes": 1,
+ "counts": {
+  "correct": 3,
+  "found": 3,
+  "intent_correct": 1,
+  "intent_flagged_unclear": 1,
+  "intent_unclear_when_given": 1,
+  "merge_expected": 2,
+  "merged_correctly": 2,
+  "patient_correct": 3,
+  "pred": 3,
+  "pred_flagged": 3,
+  "right_where_read": 3,
+  "separate_doses_expected": 0,
+  "time_err_sum": 0,
+  "time_scored": 3,
+  "truth": 3
+ },
+ "headline_false_entries": 0,
+ "known_gap_false_entries": 0,
+ "known_gaps": {},
+ "time_error": {
+  "n": 3,
+  "median_s": 0.0,
+  "max_s": 0.1
+ },
+ "silent_dangerous": {
+  "entries_predicted": 3,
+  "entries_flagged": 3,
+  "dangerous_errors": 0,
+  "dangerous_errors_by_field": {
+   "patient": 0,
+   "drug": 0,
+   "dose": 0,
+   "unit": 0,
+   "route": 0
+  },
+  "silent_dangerous_errors": 0,
+  "silent_by_field": {
+   "patient": 0,
+   "drug": 0,
+   "dose": 0,
+   "unit": 0,
+   "route": 0
+  },
+  "silent_dangerous_errors_no_flag_about_values": 0,
+  "flag_recall": null,
+  "flag_recall_about_values": null,
+  "flag_precision": 0.0,
+  "flagged_entries_per_10": 10.0,
+  "wrong_route": 0,
+  "wrong_route_flagged": 0,
+  "wrong_route_unflagged": 0,
+  "missing_values": 0,
+  "silent_cases": [],
+  "all_dangerous": []
+ },
+ "commit": "0d5d6f8-dirty",
+ "device": "cuda",
+ "model_load_s": 2.59,
+ "rtf": 0.0783,
+ "max_lag_s": 3.52,
+ "asr_cache": {
+  "hits": 0,
+  "misses": 8
+ }
+}

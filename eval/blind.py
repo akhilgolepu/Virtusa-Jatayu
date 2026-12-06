@@ -207,7 +207,8 @@ def score_scene(scene: dict, view: dict) -> dict:
     for ti, tr in sorted(enumerate(truth), key=lambda x: spans(x[1])[0][0]):
         cands = []
         for i, p in enumerate(preds):
-            if i in used or p["kind"] != tr["_kind"] or p["name"] != tr["_name"]:
+            unknown_ok = tr.get("expect", "").startswith("drug_not_in_lexicon") and "drug_not_in_lexicon" in p["codes"]
+            if i in used or p["kind"] != tr["_kind"] or (p["name"] != tr["_name"] and not unknown_ok):
                 continue
             ov = max(_ov(p["span"], a, b) for a, b in spans(tr))
             if ov > 0.2:
@@ -287,12 +288,16 @@ def score_scene(scene: dict, view: dict) -> dict:
                   "patient_truth": tr["patient"], "patient_read": p["patient"], "patient_result": who, "basis": p["basis"],
                   "wrong": wrong, "missing": missing, "flagged": p["flagged"], "codes": p["codes"], "time_error_s": None if err is None else round(err, 1),
                   "time_source": p["time_source"]})
-        c["correct" if not wrong else "wrong_entry"] += 1
+        c["correct" if not wrong and not missing else "wrong_entry" if wrong else "right_but_incomplete"] += 1
+        c["right_where_read"] += not wrong
+        if p["name"] != tr["_name"]:
+            c["drug_unknown_flagged_as_expected"] += 1  # truth: "drug_not_in_lexicon flag if not in the lexicon, never a guess"
         for w in wrong:
             c[f"wrong_{w}_{'flagged' if p['flagged'] else 'silent'}"] += 1
         if tr["kind"] == "drug" and "route" in missing:
             c["route_missing"] += 1
-        rec = record(scene["id"], f"line {tr['lines']} {tr['name']}", p, wrong, missing, "matched")
+        rec = record(scene["id"], f"line {tr['lines']} {tr['name']}", p, wrong, missing, "matched",
+                     f"{tr['name']} {tr.get('dose', '')} {tr.get('unit') or ''} {tr.get('route') or ''} patient {tr['patient']}".strip())
         records.append(rec)
         details.append(d)
         if err is not None:
@@ -411,7 +416,7 @@ def score_all(root: Path, out: Path, label: str) -> dict:
         hf, gap, _ = split_known_gaps(c)
         rows.append({
             "scene": sid, "truth_entries": c["truth"], "entries_found": c["found"], "correct": c["correct"],
-            "wrong_entries": c["wrong_entry"], "missed": c["missed"], "predicted": c["pred"], "false_entries_headline": hf,
+            "right_but_incomplete": c["right_but_incomplete"], "wrong_entries": c["wrong_entry"], "missed": c["missed"], "predicted": c["pred"], "false_entries_headline": hf,
             "false_known_gap_negation": c["false_known_gap_negation"], "false_known_gap_vitals": c["false_known_gap_vitals"],
             "false_unmerged_repeat": c["false_unmerged_repeat"], "false_other": c["false"] - c["false_unmerged_repeat"] - gap,
             "wrong_patient_flagged": sum(r["flagged"] for r in wp), "wrong_patient_silent": sum(not r["flagged"] for r in wp),

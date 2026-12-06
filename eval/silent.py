@@ -9,11 +9,12 @@ from __future__ import annotations
 NOT_ABOUT_VALUES = {"intent_unclear", "time_mismatch", "time_unclear"}
 
 
-def record(scene: str, what: str, p: dict, wrong: list[str], missing: list[str], origin: str) -> dict:
+def record(scene: str, what: str, p: dict, wrong: list[str], missing: list[str], origin: str, said: str = "") -> dict:
     codes = list(p["codes"])
     return {"scene": scene, "entry": what, "origin": origin, "wrong": wrong, "missing": missing, "codes": codes,
             "flagged": bool(codes), "flagged_about_values": bool(set(codes) - NOT_ABOUT_VALUES),
-            "basis": p.get("basis"), "route": p.get("route"), "patient": p.get("patient")}
+            "basis": p.get("basis"), "route": p.get("route"), "patient": p.get("patient"),
+            "said": said, "read": f"{p.get('name')} {p.get('dose')} {p.get('unit') or ''} {p.get('route') or ''} patient {p.get('patient')}".strip()}
 
 
 def rate(n: int, d: int):
@@ -39,5 +40,6 @@ def summarise(records: list[dict], predicted: int, predicted_flagged: int) -> di
         "wrong_route": len(routes), "wrong_route_flagged": sum(r["flagged"] for r in routes),
         "wrong_route_unflagged": sum(not r["flagged"] for r in routes),
         "missing_values": sum(len(r["missing"]) for r in records),
-        "silent_cases": [{k: r[k] for k in ("scene", "entry", "origin", "wrong", "basis", "codes")} for r in silent],
+        "silent_cases": [{k: r[k] for k in ("scene", "entry", "origin", "wrong", "basis", "codes", "said", "read")} for r in silent],
+        "all_dangerous": [{k: r[k] for k in ("scene", "entry", "origin", "wrong", "flagged", "codes", "said", "read")} for r in bad],
     }

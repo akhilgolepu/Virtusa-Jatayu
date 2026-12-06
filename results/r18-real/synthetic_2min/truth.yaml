@@ -1,0 +1,20 @@
+# Importer test only: a 2-minute synthetic file written for this test (not blind wording, not clinical guidance).
+scenes:
+  - id: IMP2_synthetic_two_minutes
+    setting: importer test, two patients, one engine noise level
+    noise: medium engine
+    start_clock: "10:15"
+    lines:
+      - [1, 0, lead, "Patient one, chest pain, sixty years old."]
+      - [2, 12, lead, "Patient one, aspirin three hundred milligrams by mouth."]
+      - [3, 19, assist, "Aspirin three hundred by mouth, given."]
+      - [4, 40, driver, "We turn left at the next junction."]
+      - [5, 55, lead, "Patient two, fell from a ladder, arm pain."]
+      - [6, 68, lead, "Patient two, morphine five milligrams intravenous."]
+      - [7, 75, assist, "Morphine five milligrams IV, in."]
+      - [8, 100, lead, "Patient two, splint applied to the right arm."]
+    truth:
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [2, 3]}
+      - {patient: P2, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [6, 7]}
+      - {patient: P2, kind: procedure, name: splint, site: right arm, lines: [8]}
+    no_entry: [{line: 4, tag: chatter}]

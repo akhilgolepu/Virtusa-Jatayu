@@ -2,54 +2,57 @@
  "label": "BLIND v1 first run",
  "scenes": 9,
  "counts": {
-  "correct": 25,
+  "correct": 23,
   "correction_old_value_recorded": 0,
-  "false": 10,
-  "false_blocked": 10,
+  "drug_unknown_flagged_as_expected": 1,
+  "false": 9,
+  "false_blocked": 9,
   "false_chatter": 1,
   "false_drug_mention": 1,
   "false_no_truth_for_these_lines": 1,
   "false_old_value": 1,
   "false_other_value_of_a_real_order": 1,
   "false_unmerged_repeat": 3,
-  "false_wrong_drug": 3,
-  "found": 27,
-  "intent_correct": 7,
+  "false_wrong_drug": 2,
+  "found": 28,
+  "intent_correct": 8,
   "intent_flagged_unclear": 17,
   "intent_unclear_when_given": 17,
   "mentions": 4,
   "merge_expected": 17,
   "merged_correctly": 13,
-  "missed": 5,
-  "patient_correct": 16,
+  "missed": 4,
+  "patient_correct": 17,
   "patient_unassigned": 10,
   "patient_wrong": 1,
   "pred": 37,
   "pred_flagged": 37,
+  "right_but_incomplete": 3,
+  "right_where_read": 26,
   "route_not_representable": 3,
   "separate_doses_expected": 3,
   "time_err_sum": 0,
-  "time_scored": 27,
+  "time_scored": 28,
   "truth": 32,
   "wrong_dose_flagged": 1,
   "wrong_entry": 2,
   "wrong_patient_flagged": 1
  },
- "headline_false_entries": 10,
+ "headline_false_entries": 9,
  "known_gap_false_entries": 0,
  "known_gaps": {},
  "time_error": {
-  "n": 27,
+  "n": 28,
   "median_s": 0.1,
   "max_s": 105.1
  },
  "silent_dangerous": {
   "entries_predicted": 37,
   "entries_flagged": 37,
-  "dangerous_errors": 5,
+  "dangerous_errors": 4,
   "dangerous_errors_by_field": {
    "patient": 1,
-   "drug": 3,
+   "drug": 2,
    "dose": 1,
    "unit": 0,
    "route": 0
@@ -65,13 +68,83 @@
   "silent_dangerous_errors_no_flag_about_values": 0,
   "flag_recall": 1.0,
   "flag_recall_about_values": 1.0,
-  "flag_precision": 0.1667,
+  "flag_precision": 0.1333,
   "flagged_entries_per_10": 10.0,
   "wrong_route": 0,
   "wrong_route_flagged": 0,
   "wrong_route_unflagged": 0,
   "missing_values": 5,
-  "silent_cases": []
+  "silent_cases": [],
+  "all_dangerous": [
+   {
+    "scene": "B4_three_patients_silent_switch",
+    "entry": "line [7] normal saline",
+    "origin": "matched",
+    "wrong": [
+     "patient"
+    ],
+    "flagged": true,
+    "codes": [
+     "field_missing",
+     "intent_unclear",
+     "patient_assumed"
+    ],
+    "said": "normal saline 500 mL  patient P1",
+    "read": "normal saline 500.0   patient P3"
+   },
+   {
+    "scene": "B8_drug_mentions_only",
+    "entry": "line [4, 5] said fentanyl, read bentanal",
+    "origin": "wrong_drug",
+    "wrong": [
+     "drug"
+    ],
+    "flagged": true,
+    "codes": [
+     "drug_not_in_lexicon",
+     "field_missing",
+     "low_asr_confidence",
+     "patient_assumed"
+    ],
+    "said": "",
+    "read": "bentanal 50.0  IN patient P1"
+   },
+   {
+    "scene": "B9_single_patient_no_tags",
+    "entry": "line [3] normal saline",
+    "origin": "matched",
+    "wrong": [
+     "dose"
+    ],
+    "flagged": true,
+    "codes": [
+     "field_missing",
+     "intent_unclear",
+     "low_asr_confidence",
+     "patient_unassigned"
+    ],
+    "said": "normal saline 1000 mL IV patient only",
+    "read": "normal saline 1.0   patient None"
+   },
+   {
+    "scene": "B9_single_patient_no_tags",
+    "entry": "line [4, 5] said paracetamol, read furosemide",
+    "origin": "wrong_drug",
+    "wrong": [
+     "drug"
+    ],
+    "flagged": true,
+    "codes": [
+     "field_missing",
+     "intent_unclear",
+     "low_asr_confidence",
+     "patient_unassigned",
+     "unit_not_allowed"
+    ],
+    "said": "",
+    "read": "furosemide 1.0 g  patient None"
+   }
+  ]
  },
  "commit": "22616f6",
  "device": "cuda",

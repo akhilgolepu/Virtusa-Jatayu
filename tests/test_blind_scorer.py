@@ -128,3 +128,27 @@ def test_an_old_corrected_dose_is_recorded_as_a_false_entry():
 
     r = blind.score_scene(sc, _view(sc, damage))
     assert r["counts"]["correction_old_value_recorded"] == 1 and r["counts"]["false_old_value"] == 1
+
+
+def test_a_drug_outside_the_lexicon_is_accepted_when_it_carries_the_not_in_lexicon_flag():
+    sc = _scene(3)  # B4: diclofenac, expect drug_not_in_lexicon
+
+    def swap(v):
+        for e in [*[x for p in v["patients"] for x in p["entries"]], *v["unassigned"]]:
+            if e["entry"]["drug"]["value"] == "diclofenac":
+                e["entry"]["drug"]["value"] = "diclofnac"
+                e["attention"] = ["drug_not_in_lexicon"]
+
+    r = blind.score_scene(sc, _view(sc, swap))
+    assert r["counts"]["found"] == r["counts"]["truth"] and r["counts"]["drug_unknown_flagged_as_expected"] == 1
+    assert not [x for x in r["records"] if x["wrong"]]
+
+
+def test_a_missing_unit_is_not_a_correct_entry_but_not_a_wrong_one_either():
+    sc = _scene(0)
+
+    def drop(v):
+        _first(v)["entry"]["dose_unit"]["value"] = None
+
+    c = blind.score_scene(sc, _view(sc, drop))["counts"]
+    assert c["right_but_incomplete"] == 1 and c["wrong_entry"] == 0 and c["correct"] == c["truth"] - 1

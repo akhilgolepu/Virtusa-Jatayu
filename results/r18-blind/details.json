@@ -409,10 +409,21 @@
     10
    ],
    "via": "explicit",
-   "result": "missed",
-   "near": [
-    "diclofnac 75.0mg IM"
-   ]
+   "result": "found",
+   "read": "diclofnac 75.0mg IM",
+   "patient_truth": "P2",
+   "patient_read": "P2",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "drug_not_in_lexicon",
+    "intent_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
   },
   {
    "false_entry": "paracetamol 1.0g IN",
@@ -430,19 +441,6 @@
     "route_uncertain"
    ],
    "patient_read": "P3"
-  },
-  {
-   "false_entry": "diclofnac 75.0mg IM",
-   "category": "wrong_drug",
-   "lines": [
-    10
-   ],
-   "flagged": true,
-   "codes": [
-    "drug_not_in_lexicon",
-    "intent_unclear"
-   ],
-   "patient_read": "P2"
   }
  ],
  "B5_seizure_correction": [

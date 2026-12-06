@@ -1,0 +1,553 @@
+{
+ "session_id": "e231cfb50a234b46b5b8f492d1400b86",
+ "started_at": "2026-12-06T10:14:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "5014ae3f361adc700d056ade2d2341ddb2be0902bbcc8ee9b0720a3d23c224ef",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-06T10:14:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "5e96028ff814d0cbe1304b18593313f757d635ceaba37f21e1cc8418cef0781e",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-06T10:15:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "2dd5e33b08568bfaf21cf7fb786c2e2f860a5e439825341843dbbde4d88d1233",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-06T10:15:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "17d652016f9ec59602508e68b16462fcd42008285c5b94a54079547b4cd36848",
+   "samples": 255741,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-06T10:16:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.1174,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 69248,
+   "end_time": "2026-12-06T10:15:03.328000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-06T10:14:59.888000+05:30",
+   "utterance_id": "a3e8206a242c4dbfb039c2204ef5c7ee",
+   "transcript": "Patient one, chest pain, 60 years old.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 1.1758,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 270080,
+   "end_time": "2026-12-06T10:15:15.880000+05:30",
+   "gap_before_s": 8.57,
+   "index": 1,
+   "start_sample": 206336,
+   "start_time": "2026-12-06T10:15:11.896000+05:30",
+   "utterance_id": "840825cd67014bffa0aef0d9f092032e",
+   "transcript": "Patient one, aspirin 300 milligrams by mouth.",
+   "seq": 4,
+   "entry_ids": [
+    "23f58b718e8b41c7b0a2cc5c59370061"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9996,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 351104,
+   "end_time": "2026-12-06T10:15:20.944000+05:30",
+   "gap_before_s": 3.03,
+   "index": 2,
+   "start_sample": 318592,
+   "start_time": "2026-12-06T10:15:18.912000+05:30",
+   "utterance_id": "94d4c0fe258846928adb73e324d78f62",
+   "transcript": "Aspirin 300 by mouth given.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": [
+    "23f58b718e8b41c7b0a2cc5c59370061"
+   ]
+  },
+  {
+   "asr_latency_s": 0.8965,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 686336,
+   "end_time": "2026-12-06T10:15:41.896000+05:30",
+   "gap_before_s": 18.95,
+   "index": 3,
+   "start_sample": 654336,
+   "start_time": "2026-12-06T10:15:39.896000+05:30",
+   "utterance_id": "3c6b8d48eb9849b7a158a8da6120688a",
+   "transcript": "We turn left with the next section.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.9942,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 944512,
+   "end_time": "2026-12-06T10:15:58.032000+05:30",
+   "gap_before_s": 12.98,
+   "index": 4,
+   "start_sample": 894080,
+   "start_time": "2026-12-06T10:15:54.880000+05:30",
+   "utterance_id": "ec833c9e770e4635ac9ae88232a6f366",
+   "transcript": "Patient too fell from a ladder on pain.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7457,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1167360,
+   "end_time": "2026-12-06T10:16:11.960000+05:30",
+   "gap_before_s": 9.85,
+   "index": 5,
+   "start_sample": 1102080,
+   "start_time": "2026-12-06T10:16:07.880000+05:30",
+   "utterance_id": "a6bd13e4fb8b404ca9155720319bb864",
+   "transcript": "Patient 2, morphine, 5mg intravenous.",
+   "seq": 10,
+   "entry_ids": [
+    "6f45e1e3020249f3bc47ed772cf739f8"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.96,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1247360,
+   "end_time": "2026-12-06T10:16:16.960000+05:30",
+   "gap_before_s": 2.9,
+   "index": 6,
+   "start_sample": 1213824,
+   "start_time": "2026-12-06T10:16:14.864000+05:30",
+   "utterance_id": "463319af2de14054b7c3d47b39e4c592",
+   "transcript": "Morphing five milligrams IVN.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": [
+    "6f45e1e3020249f3bc47ed772cf739f8"
+   ]
+  },
+  {
+   "asr_latency_s": 0.7698,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1665280,
+   "end_time": "2026-12-06T10:16:43.080000+05:30",
+   "gap_before_s": 23.0,
+   "index": 7,
+   "start_sample": 1615360,
+   "start_time": "2026-12-06T10:16:39.960000+05:30",
+   "utterance_id": "c977da7484744a5087c9ddc0e0cb61b5",
+   "transcript": "Patient 2, splint applied to the right arm.",
+   "seq": 13,
+   "entry_ids": [
+    "f77cf26b98e549acbcea77931b6ad244"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 31.0,
+   "segments": 8,
+   "type": "session_processed",
+   "upto_sample": 1695741
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "23f58b718e8b41c7b0a2cc5c59370061",
+      "drug": {
+       "value": "aspirin",
+       "span": [
+        13,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "aspirin"
+      },
+      "dose_value": {
+       "value": 300.0,
+       "span": [
+        21,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "300"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        25,
+        35
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "PO",
+       "span": [
+        36,
+        44
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "by mouth"
+      },
+      "time": {
+       "value": "2026-12-06T10:15:11.896000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "given",
+     "time": "2026-12-06T10:15:18.912000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 206336,
+      "end_sample": 270080,
+      "start_time": "2026-12-06T10:15:11.896000+05:30",
+      "transcript": "Patient one, aspirin 300 milligrams by mouth.",
+      "utterance_id": "840825cd67014bffa0aef0d9f092032e"
+     },
+     "evidence": [
+      {
+       "utterance_id": "94d4c0fe258846928adb73e324d78f62",
+       "segment": 2,
+       "segment_time": "2026-12-06T10:15:18.912000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Aspirin 300 by mouth given.",
+       "start_sample": 318592,
+       "end_sample": 351104
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "6f45e1e3020249f3bc47ed772cf739f8",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        11,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "morphine"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        21,
+        22
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        22,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        25,
+        36
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "intravenous"
+      },
+      "time": {
+       "value": "2026-12-06T10:16:07.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      10
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T10:16:07.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 5,
+      "start_sample": 1102080,
+      "end_sample": 1167360,
+      "start_time": "2026-12-06T10:16:07.880000+05:30",
+      "transcript": "Patient 2, morphine, 5mg intravenous.",
+      "utterance_id": "a6bd13e4fb8b404ca9155720319bb864"
+     },
+     "evidence": [
+      {
+       "utterance_id": "463319af2de14054b7c3d47b39e4c592",
+       "segment": 6,
+       "segment_time": "2026-12-06T10:16:14.864000+05:30",
+       "intent": "unclear",
+       "patient": "P2",
+       "basis": "carry_over",
+       "transcript": "Morphing five milligrams IVN.",
+       "start_sample": 1213824,
+       "end_sample": 1247360
+      }
+     ]
+    },
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "f77cf26b98e549acbcea77931b6ad244",
+      "procedure": {
+       "value": "splinting",
+       "span": [
+        11,
+        17
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "splint"
+      },
+      "time": {
+       "value": "2026-12-06T10:16:39.960000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      13
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-06T10:16:39.960000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "intent_unclear"
+     ],
+     "unconfirmed": true,
+     "segment": {
+      "index": 7,
+      "start_sample": 1615360,
+      "end_sample": 1665280,
+      "start_time": "2026-12-06T10:16:39.960000+05:30",
+      "transcript": "Patient 2, splint applied to the right arm.",
+      "utterance_id": "c977da7484744a5087c9ddc0e0cb61b5"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

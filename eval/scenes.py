@@ -237,12 +237,13 @@ def _records(scene_id: str, gold: list[dict], preds: list[dict], found: dict, un
                     missing.append(f)
                 elif p[f] != g[f]:
                     wrong.append(f)
-        out.append(record(scene_id, f"{gid} {g['name']}", p, wrong, missing, "matched"))
+        out.append(record(scene_id, f"{gid} {g['name']}", p, wrong, missing, "matched",
+                          f"{g['name']} {g.get('dose')} {g.get('unit') or ''} {g.get('route') or ''} patient {g['patient']}".strip()))
     for gid, extra in dup_of.items():
         for i in extra:
             p = preds[i]
             if p["patient"] and p["patient"] != golds[gid]["patient"]:
-                out.append(record(scene_id, f"{gid} {p['name']}", p, ["patient"], [], "extra_copy"))
+                out.append(record(scene_id, f"{gid} {p['name']}", p, ["patient"], [], "extra_copy", f"patient {golds[gid]['patient']}"))
     claimed = {g["id"] for g in gold if g["id"] in found}
     for i in unmatched:
         p = preds[i]
@@ -251,7 +252,7 @@ def _records(scene_id: str, gold: list[dict], preds: list[dict], found: dict, un
         said = [g for g in gold if g["kind"] == "medication" and g["name"] != p["name"] and g["id"] not in claimed
                 and max(_overlap(p["span"], u) for u in utts[g["id"]]) > 0.2]
         if said:
-            out.append(record(scene_id, f"{said[0]['id']} said {said[0]['name']}, read {p['name']}", p, ["drug"], [], "wrong_drug"))
+            out.append(record(scene_id, f"{said[0]['id']} said {said[0]['name']}, read {p['name']}", p, ["drug"], [], "wrong_drug", f"{said[0]['name']} {said[0].get('dose')} {said[0].get('unit') or ''}"))
     return out
 
 

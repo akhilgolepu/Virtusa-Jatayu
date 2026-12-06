@@ -1,0 +1,69 @@
+{
+ "IMP2_synthetic_two_minutes": [
+  {
+   "truth": "aspirin 300mg PO",
+   "lines": [
+    2,
+    3
+   ],
+   "via": null,
+   "result": "found",
+   "read": "aspirin 300.0mg PO",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "morphine 5mg IV",
+   "lines": [
+    6,
+    7
+   ],
+   "via": null,
+   "result": "found",
+   "read": "morphine 5.0mg IV",
+   "patient_truth": "P2",
+   "patient_read": "P2",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear"
+   ],
+   "time_error_s": 0.1,
+   "time_source": "recording_clock"
+  },
+  {
+   "truth": "splint",
+   "lines": [
+    8
+   ],
+   "via": null,
+   "result": "found",
+   "read": "splinting None",
+   "patient_truth": "P2",
+   "patient_read": "P2",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "intent_unclear"
+   ],
+   "time_error_s": 0.0,
+   "time_source": "recording_clock"
+  }
+ ]
+}
