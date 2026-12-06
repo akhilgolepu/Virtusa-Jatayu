@@ -184,6 +184,8 @@ class RulesExtractor:
                 if j <= len(toks) and tuple(t.text for t in toks[i:j]) == phrase and not blocked & set(range(i, j)):
                     hit = Mention(kind, canon, i, j, 1.0)
                     break
+            if hit is None and "-" in toks[i].text:
+                hit = self._hyphenated_procedure(toks[i].text, i)
             if hit is None and toks[i].kind == "word" and sum(c.isalpha() for c in toks[i].text) >= 5:
                 fz = self.lexicon.fuzzy_drug(toks[i].text, self.fuzzy_threshold)
                 if fz:
@@ -200,6 +202,14 @@ class RulesExtractor:
             else:
                 i += 1
         return out
+
+    def _hyphenated_procedure(self, word: str, i: int) -> Mention | None:
+        """The recogniser joins two words with a hyphen ("Shock-delivered", "Splint-applied"): read it as the words."""
+        parts = tuple(p for p in word.split("-") if p)
+        for phrase, kind, canon in self._by_first.get(parts[0], ()) if parts else ():
+            if kind == "procedure" and parts[:len(phrase)] == phrase:
+                return Mention(kind, canon, i, i + 1, 1.0)
+        return None
 
     def _unknown_drug(self, nt, i: int, blocked: set[int], after_dose: bool = False) -> bool:
         """A drug-like word the lexicon does not know, directly followed by a dose, a unit or a route ("gave tramadol

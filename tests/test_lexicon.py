@@ -69,3 +69,13 @@ def test_spoken_procedures_are_read(lexicon, text, name):
                                   "back of the line", "pain on his left side"])
 def test_ordinary_words_are_not_procedures(lexicon, text):
     assert not [e for e in RulesExtractor(lexicon).extract(text, T0) if e.kind == "procedure"]
+
+
+@pytest.mark.parametrize("text,name", [("Shock-delivered, resume compressions", "defibrillation"), ("Splint-applied to the right arm", "splinting"),
+                                       ("c-collar on", "spinal motion restriction")])
+def test_words_joined_by_a_hyphen(lexicon, text, name):
+    assert RulesExtractor(lexicon).extract(text, T0)[0].procedure.value == name
+
+
+def test_a_hyphenated_word_that_only_contains_a_procedure_is_not_one(lexicon):
+    assert RulesExtractor(lexicon).extract("a shock-absorber and a pre-splint check", T0) == []
