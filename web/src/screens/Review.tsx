@@ -4,7 +4,20 @@ import { EntryCard } from "../components/EntryCard";
 import { sessions, type Clip, type DrugMention, type SessionEntry, type SessionView } from "../session/api";
 
 const time = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—");
-const BASIS = { explicit: "named", carry_over: "ASSUMED (carried over)", unassigned: "unassigned", reviewer: "set by reviewer" };
+const BASIS = { explicit: "named", carry_over: "carried over", unassigned: "unassigned", reviewer: "set by reviewer" };
+const FIELD: Record<string, string> = { drug: "drug", dose_value: "dose", dose_unit: "unit", route: "route", time: "time", procedure: "procedure" };
+// Round 19: what is a fact about every entry (info label) and what is a warning. The server decides (jatayu/session/policy.py).
+const infoCodes = (se: SessionEntry) => ["intent_unclear", "field_missing", "patient_assumed"].filter((c) => !se.attention.includes(c));
+
+function InfoLabel({ se }: { se: SessionEntry }) {
+  const i = se.info;
+  const who = `${BASIS[se.basis]}${i.named_s_ago != null ? `, named ${Math.round(i.named_s_ago)} s earlier` : ""}`;
+  return (
+    <span class="label info-label" aria-label="Entry information">
+      patient: {who} · intent: {i.intent}{i.not_stated.length > 0 && ` · not stated: ${i.not_stated.map((f) => FIELD[f] ?? f).join(", ")}`}
+    </span>
+  );
+}
 const SOURCE = { spoken: "spoken time", recording_clock: "recording clock", user: "edited time" };
 
 function Review1({ view, se, n, lexicon, play, onChange }: {
@@ -28,10 +41,9 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
         <span class="label">{SOURCE[se.time_source]}</span>
         <span class="status" data-status={se.status === "confirmed" ? "confirmed" : se.status === "rejected" ? "rejected" : "edited"}>
           {se.status === "confirmed" ? "confirmed" : se.status === "rejected" ? "rejected" : "unconfirmed"}</span>
-        <span class="label">patient: {BASIS[se.basis]}</span>
+        <InfoLabel se={se} />
         {se.added_by_reviewer && <span class="label" data-reason="added_by_reviewer">ADDED BY REVIEWER</span>}
-        <span class="label">intent: {se.intent}</span>
-        {!settled && se.attention.length > 0 && <span class="label">▲ check: {[...new Set(se.attention)].join(", ").replaceAll("_", " ")}</span>}
+        {!settled && se.attention.length > 0 && <span class="label warning-label">▲ check: {[...new Set(se.attention)].join(", ").replaceAll("_", " ")}</span>}
       </div>
       <div class="row">
         <button class="btn btn-ghost" onClick={() => play(se.segment)} disabled={view.audio_deleted}>▶ Hear it</button>
@@ -44,8 +56,8 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
         </div>
       ))}
       {assumed && (
-        <div class="banner" data-tone="bad" role="group" aria-label="Confirm the patient">
-          <b>Patient assumed.</b> Nobody was named for this entry. Patient {se.patient!.slice(1)} was named {Math.round(se.carry_over?.gap_s ?? 0)} s earlier
+        <div class="banner" data-tone={se.attention.includes("patient_assumed") ? "bad" : undefined} role="group" aria-label="Confirm the patient">
+          <b>{se.attention.includes("patient_assumed") ? "Patient assumed, and more than one patient may be present." : "Patient carried over."}</b> Nobody was named for this entry. Patient {se.patient!.slice(1)} was named {Math.round(se.carry_over?.gap_s ?? 0)} s earlier
           (confidence {Math.round((se.carry_over?.confidence ?? 0) * 100)}%). Which patient was it?
           <div class="row">
             {view.patients.map((p) => (
@@ -71,7 +83,7 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
         </div>
       )}
       {error && <p role="alert" class="banner" data-tone="bad">{error}</p>}
-      <EntryCard key={se.entry.id + se.history.length} incident={sid} state={state} n={n} lexicon={lexicon} onChange={onChange} blocked={blocked} />
+      <EntryCard key={se.entry.id + se.history.length} incident={sid} state={state} n={n} lexicon={lexicon} onChange={onChange} blocked={blocked} info={infoCodes(se)} />
     </div>
   );
 }

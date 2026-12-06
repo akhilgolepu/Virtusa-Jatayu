@@ -1,0 +1,64 @@
+"""What the review screen shows about an entry (round 19, part A): an info label on every entry, a warning only on some.
+
+INFO LABEL (always there, never hidden, not a warning): how the patient was found (named, carried over and how many
+seconds after the patient was named, unassigned, set by the reviewer), the intent, and the required values not stated.
+
+WARNING (the entry needs a look): every high or medium flag and every code in ALWAYS, except
+  intent_unclear    on most entries, so it says nothing about which one is wrong. It is in the info label;
+  field_missing     an empty field is visible on the card, and confirm is blocked until it is filled or marked unknown;
+  patient_assumed   a carried-over patient is a warning only if more than one patient may be present in the session: two
+                    patients were named, or a tag was heard whose number could not be read. With one patient named and no
+                    unread tag there is nobody else to confuse them with, and the info label says it was carried over.
+The confirm gate does not depend on this: a carried-over patient, an unassigned one and an unclear intent are still
+settled by the reviewer before the entry can be confirmed.
+
+The choice was made on dev-A, dev-B and blind v1 by the sweep in eval/r19_policy.py. Warning only on "signs of a switch"
+(an old tag, a switch phrase, a high-alert drug) let wrong-patient entries through: crews switch patients with no cue."""
+from __future__ import annotations
+
+import re
+from datetime import datetime
+
+from jatayu.session import attribution as at
+
+ALWAYS = {"low_asr_confidence", "possible_duplicate", "patient_unassigned", "patient_unclear", "patient_assumed",
+          "time_mismatch", "time_unclear", "route_uncertain"}
+INFO_ONLY = {"intent_unclear", "field_missing"}
+
+# "patient" (or what the recogniser writes for it) followed by a word that is no number: "patient treat", "Haitian tube".
+# "the patient ..." is ordinary speech, and so is a verb after it.
+_TAGLIKE = re.compile(r"(?<!the )(?<!this )(?<!our )(?<!that )(?<!a )(?<!your )\b(?:patients?|patience|haitian)[\s,-]+(\w+)", re.I)
+# "patient once" is a garbled "patient one": no evidence of a SECOND patient
+_NOT_ANOTHER = {"on", "once", "ones", "one", "when", "won", "wan", "1", "is", "was", "has", "had", "in", "with", "and", "again", "now", "a",
+                "number", "no"}
+_T = datetime(2026, 1, 1)  # find_mentions needs a time; only the positions are used here
+
+
+def unread_tag(text: str) -> bool:
+    """A patient was named whose number could not be read, and it is not just a garbled "patient one"."""
+    found = at.find_mentions(text, 0, _T)
+    if any(m.patient == at.UNREAD for m in found):
+        return True
+    return any(m.group(1).lower() not in _NOT_ANOTHER and not any(f.pos <= m.start() < f.end for f in found)
+               for m in _TAGLIKE.finditer(text))
+
+
+def more_than_one_patient(transcripts: list[str | None]) -> bool:
+    """Two patients named in the session, or a tag that may be a second one."""
+    texts = [t or "" for t in transcripts]
+    named = {m.patient for t in texts for m in at.find_mentions(t, 0, _T)} - {at.UNREAD}
+    return len(named) > 1 or any(unread_tag(t) for t in texts)
+
+
+def warnings(flags: list[dict], patient: str | None, several: bool) -> list[str]:
+    """The codes that make this entry a warning, from the flags that still apply after review."""
+    out = [f["code"] for f in flags if f["code"] not in INFO_ONLY and (f["severity"] in ("high", "medium") or f["code"] in ALWAYS)
+           and (f["code"] != "patient_assumed" or several)]
+    if patient is None and "patient_unassigned" not in out:
+        out.append("patient_unassigned")
+    return out
+
+
+def info_label(basis: str, carry_over: dict | None, intent: str, missing: list[str]) -> dict:
+    return {"basis": basis, "named_s_ago": carry_over["gap_s"] if basis == "carry_over" and carry_over else None,
+            "intent": intent, "not_stated": missing}

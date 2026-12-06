@@ -22,10 +22,9 @@ from jatayu.incident import ENTRY, incident_state
 from jatayu.models import Entry
 from jatayu.required import unresolved
 from jatayu.session import attribution as at
+from jatayu.session import policy
 
 RESOLVED_BY_REVIEW = {"patient": {"patient_unassigned", "patient_unclear", "patient_assumed"}, "intent": {"intent_unclear"}}
-ATTENTION = {"low_asr_confidence", "possible_duplicate", "patient_unassigned", "patient_unclear", "patient_assumed",
-             "intent_unclear", "time_mismatch", "time_unclear", "route_uncertain"}
 DOSE_ALERTS = {"dose_out_of_range", "possible_mg_mcg_confusion"}
 
 
@@ -78,6 +77,7 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     if start is None:
         raise KeyError(sid)
     seg_by_index = {s["index"]: s for s in segments}
+    several = policy.more_than_one_patient([s["transcript"] for s in segments])
     entries = []
     for eid, s in state.entries.items():
         m = meta.get(eid)
@@ -107,17 +107,14 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             near = [x for x in segments if x["start_sample"] < a["end_sample"] and x["end_sample"] > a["start_sample"]]
             seg = {"index": near[0]["index"] if near else -1, "start_sample": a["start_sample"], "end_sample": a["end_sample"],
                    "start_time": a["start_time"], "transcript": " ".join(x["transcript"] for x in near) or None}
-        attention = [f["code"] for f in flags if f["severity"] in ("high", "medium") or f["code"] in ATTENTION]
-        if patient is None and "patient_unassigned" not in attention:
-            attention.append("patient_unassigned")
-        if intent == "unclear" and "intent_unclear" not in attention:
-            attention.append("intent_unclear")
+        missing = [] if s.status == "rejected" else unresolved(s.entry, s.unknown)
         entries.append({
             "entry": s.entry.model_dump(mode="json"), "status": s.status, "history": s.history,
-            "unknown": s.unknown, "missing_required": [] if s.status == "rejected" else unresolved(s.entry, s.unknown),
+            "unknown": s.unknown, "missing_required": missing,
             "patient": patient, "basis": basis, "intent": intent, "time": t, "time_source": tsrc, "flags": flags,
             "carry_over": m.get("carry_over"), "added_by_reviewer": added,
-            "attention": attention, "unconfirmed": s.status != "confirmed",
+            "attention": policy.warnings(flags, patient, several),  # warnings only; the info label is on every entry
+            "info": policy.info_label(basis, m.get("carry_over"), intent, missing), "unconfirmed": s.status != "confirmed",
             "segment": {"index": seg.get("index", m["seg"]), "start_sample": seg.get("start_sample"),
                         "end_sample": seg.get("end_sample"), "start_time": seg.get("start_time"),
                         "transcript": seg.get("transcript"), "utterance_id": s.utterance_id},

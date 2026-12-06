@@ -1,0 +1,57 @@
+"""Round 19, part A: the info label is on every entry; a warning only where the entry needs a look."""
+import pytest
+
+from jatayu.session import policy
+from test_round17 import _run
+from test_session_engine import _confirm, _stream, entries, make, send, start, wav_bytes
+
+
+def _flag(code, severity="medium"):
+    return {"code": code, "severity": severity, "field": None, "message": ""}
+
+
+@pytest.mark.parametrize("text,unread", [
+    ("Patient treat, sulfate", True), ("Haitian tube, paracetamol", True), ("Now patient too.", True),
+    ("Patient once been applied to the right arm", False), ("patient one, adrenaline 1 mg", False), ("Back to patient 1.", False),
+    ("the patient needs morphine", False), ("this patient has had enough", False), ("patient is breathing", False), ("", False)])
+def test_unread_tag(text, unread):
+    assert policy.unread_tag(text) is unread
+
+
+def test_more_than_one_patient():
+    assert not policy.more_than_one_patient(["patient one fell", "give aspirin", "patient 1 again", None])
+    assert policy.more_than_one_patient(["patient one fell", "patient two is breathing"])
+    assert policy.more_than_one_patient(["patient one fell", "Patient treat, sulfate"])  # perhaps patient three
+
+
+def test_intent_and_missing_values_are_never_warnings_and_safety_flags_always_are():
+    assert policy.warnings([_flag("intent_unclear"), _flag("field_missing", "high")], "P1", True) == []
+    for code, sev in [("dose_out_of_range", "high"), ("drug_not_in_lexicon", "high"), ("low_asr_confidence", "low"), ("route_uncertain", "medium")]:
+        assert policy.warnings([_flag(code, sev)], "P1", False) == [code]
+    assert policy.warnings([_flag("time_not_stated", "low")], "P1", True) == []
+    assert policy.warnings([], None, False) == ["patient_unassigned"]
+
+
+def test_a_carried_over_patient_warns_only_if_there_may_be_another():
+    assert policy.warnings([_flag("patient_assumed")], "P1", True) == ["patient_assumed"]
+    assert policy.warnings([_flag("patient_assumed")], "P1", False) == []
+
+
+def test_one_patient_session_has_no_carry_over_warning_but_the_label_and_the_confirm_gate_stay(tmp_path):
+    _, c, _ = make(tmp_path, ["patient one, adrenaline 0.5 mg IM given", "x", "give aspirin 300 mg PO", "y", "z"])
+    sid = start(c)
+    send(c, sid, 0, wav_bytes(_stream(3)))
+    c.post(f"/api/sessions/{sid}/end")
+    v = c.get(f"/api/sessions/{sid}").json()
+    aspirin = next(e for e in entries(v) if e["entry"]["drug"]["value"] == "aspirin")
+    assert aspirin["basis"] == "carry_over" and "patient_assumed" not in aspirin["attention"]
+    assert aspirin["info"]["basis"] == "carry_over" and aspirin["info"]["named_s_ago"] > 0 and aspirin["info"]["intent"] == "ordered"
+    r = _confirm(c, sid, aspirin)
+    assert r.status_code == 409 and r.json()["detail"]["session"][0]["code"] == "patient_assumed"
+
+
+def test_every_entry_has_an_info_label(tmp_path):
+    c, sid, _ = _run(tmp_path)
+    es = entries(c.get(f"/api/sessions/{sid}").json())
+    assert es and all(set(e["info"]) == {"basis", "named_s_ago", "intent", "not_stated"} for e in es)
+    assert c.get(f"/api/sessions/{sid}/timeline.pdf").status_code == 200

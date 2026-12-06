@@ -12,7 +12,8 @@ export type SessionEntry = {
   entry: Entry; status: "draft" | "edited" | "confirmed" | "rejected"; history: number[]; unknown: string[];
   missing_required: string[]; patient: string | null; basis: "explicit" | "carry_over" | "unassigned" | "reviewer";
   intent: "ordered" | "given" | "unclear"; time: string | null; time_source: "spoken" | "recording_clock" | "user";
-  flags: Flag[]; attention: string[]; unconfirmed: boolean; segment: Clip & { index: number; utterance_id: string };
+  flags: Flag[]; attention: string[]; // attention = warnings only (round 19); info is on every entry
+  info: { basis: string; named_s_ago: number | null; intent: string; not_stated: string[] }; unconfirmed: boolean; segment: Clip & { index: number; utterance_id: string };
   evidence: (Clip & { utterance_id: string; intent: string })[];
   carry_over: { gap_s: number; confidence: number } | null; added_by_reviewer: boolean;
 };

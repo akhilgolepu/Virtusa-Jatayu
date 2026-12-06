@@ -116,7 +116,7 @@ def timeline_pdf(view: dict, verify, device: str) -> bytes:
     def t(s):
         return datetime.fromisoformat(s).strftime("%H:%M:%S") if s else "—"
 
-    head = ["TIME", "PATIENT", "ENTRY", "INTENT", "STATUS", "FLAGS"]
+    head = ["TIME", "PATIENT", "ENTRY", "INTENT", "STATUS", "WARNINGS"]
     rows = [[Paragraph(f"<b>{h}</b>", small) for h in head]]
     for e in all_entries:
         x = e["entry"]
@@ -126,7 +126,9 @@ def timeline_pdf(view: dict, verify, device: str) -> bytes:
             what = f"{x['drug']['value'] or 'drug unknown'}{dose} {x['route']['value'] or ''}"
         else:
             what = x["procedure"]["value"] or "procedure"
-        who = f"{e['patient']} ({e['basis'].replace('_', '-')})" if e["patient"] else "<b>UNASSIGNED</b>"
+        ago = e["info"]["named_s_ago"]
+        who = (f"{e['patient']} ({e['basis'].replace('_', '-')}{f', named {ago:.0f} s earlier' if ago is not None else ''})"
+               if e["patient"] else "<b>UNASSIGNED</b>")
         status = "CONFIRMED" if e["status"] == "confirmed" else "REJECTED" if e["status"] == "rejected" else "UNCONFIRMED"
         rows.append([Paragraph(f"{t(e['time'])}<br/>{e['time_source'].replace('_', ' ')}", small), Paragraph(who, small),
                      Paragraph(escape(what) + (f"<br/>+{len(e['evidence'])} repeat(s) merged" if e["evidence"] else ""), small),

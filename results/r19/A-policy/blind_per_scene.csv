@@ -1,0 +1,10 @@
+scene,truth_entries,entries_found,correct,right_but_incomplete,wrong_entries,missed,predicted,false_entries_headline,false_known_gap_negation,false_known_gap_vitals,false_unmerged_repeat,false_other,wrong_patient_flagged,wrong_patient_silent,patient_unassigned_acceptable,patient_assumed_acceptable,wrong_drug_flagged,wrong_drug_silent,wrong_dose_flagged,wrong_dose_silent,wrong_unit_flagged,wrong_unit_silent,wrong_route_flagged,wrong_route_silent,route_missing,merge_expected,merged_correctly,false_merges,time_error_median_s,time_error_max_s,silent_dangerous_errors,mentions
+B1_rta_two_patients,4,4,4,0,0,0,6,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0.1,0.1,0,1
+B2_anaphylaxis_repeat_dose,4,4,2,2,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,2,0,45.1,105.1,0,0
+B3_overdose_negation,3,2,2,0,0,1,4,2,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0.0,0.0,0,1
+B4_three_patients_silent_switch,5,5,3,1,1,0,6,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0.1,0.2,0,0
+B5_seizure_correction,3,2,2,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,2,0,0.1,0.1,0,0
+B6_cardiac_arrest,5,4,4,0,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,3,3,0,0.1,22.6,0,0
+B7_bleeding_and_fracture_stale_gap,4,3,3,0,0,1,4,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,2,2,0,0.1,0.1,0,0
+B8_drug_mentions_only,1,1,1,0,0,0,3,2,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0.1,0.1,0,2
+B9_single_patient_no_tags,3,3,2,0,1,0,4,1,0,0,0,1,0,0,3,0,1,0,1,0,0,0,0,0,0,1,1,0,0.0,0.1,0,0

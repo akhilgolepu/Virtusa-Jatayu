@@ -1,0 +1,3 @@
+typed blind v1 (offtemplate) core F1 0.906
+Piper dev entity F1 0.6445
+full suite: 643 passed, 12 xfailed (two runs, 104 s and 99 s)

@@ -24,9 +24,10 @@ function Field({ label, value, user }: { label: string; value: string; user?: bo
   );
 }
 
-export function EntryCard({ incident, state, n, lexicon, onChange, blocked }: {
+export function EntryCard({ incident, state, n, lexicon, onChange, blocked, info = [] }: {
   incident: string; state: EntryState; n: number; lexicon: Lexicon | null; onChange: () => void;
   blocked?: string; // hands-free review: patient not assigned or intent unclear
+  info?: string[]; // hands-free review: codes shown in the info label, not as a flag (they still need their tick or value to confirm)
 }) {
   const e = state.entry;
   const [editing, setEditing] = useState(false);
@@ -157,9 +158,9 @@ export function EntryCard({ incident, state, n, lexicon, onChange, blocked }: {
         </form>
       )}
 
-      <Flags flags={e.flags} />
+      <Flags flags={e.flags.filter((f) => !info.includes(f.code))} />
       {!settled && missing.length > 0 && (
-        <div class="banner required" data-tone="bad" role="note" aria-label="missing_required">
+        <div class="banner required" data-tone={info.includes("field_missing") ? undefined : "bad"} role="note" aria-label="missing_required">
           <b>Required before confirming:</b> enter {missing.map((m) => REQ_LABEL[m] ?? m).join(", ").toLowerCase()} with Edit, or
           mark it unknown. Nothing is filled in for you.
           <div class="row">
