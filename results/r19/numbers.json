@@ -1,0 +1,614 @@
+{
+ "sweep": {
+  "0.0": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.63,
+    "flagged": 148,
+    "flag_precision": 0.3071,
+    "medications_with_a_dose": 169,
+    "below_t": 0
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 6.96,
+    "flagged": 117,
+    "flag_precision": 0.2473,
+    "medications_with_a_dose": 145,
+    "below_t": 0
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.57,
+    "flagged": 28,
+    "flag_precision": 0.0909,
+    "medications_with_a_dose": 31,
+    "below_t": 0
+   }
+  },
+  "0.2": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.63,
+    "flagged": 148,
+    "flag_precision": 0.3071,
+    "medications_with_a_dose": 169,
+    "below_t": 4
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 7.08,
+    "flagged": 119,
+    "flag_precision": 0.2421,
+    "medications_with_a_dose": 145,
+    "below_t": 4
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.57,
+    "flagged": 28,
+    "flag_precision": 0.0909,
+    "medications_with_a_dose": 31,
+    "below_t": 1
+   }
+  },
+  "0.3": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.73,
+    "flagged": 150,
+    "flag_precision": 0.3023,
+    "medications_with_a_dose": 169,
+    "below_t": 18
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 7.14,
+    "flagged": 120,
+    "flag_precision": 0.2396,
+    "medications_with_a_dose": 145,
+    "below_t": 7
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.57,
+    "flagged": 28,
+    "flag_precision": 0.0909,
+    "medications_with_a_dose": 31,
+    "below_t": 1
+   }
+  },
+  "0.4": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.73,
+    "flagged": 150,
+    "flag_precision": 0.3023,
+    "medications_with_a_dose": 169,
+    "below_t": 23
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 7.2,
+    "flagged": 121,
+    "flag_precision": 0.2371,
+    "medications_with_a_dose": 145,
+    "below_t": 17
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.57,
+    "flagged": 28,
+    "flag_precision": 0.0909,
+    "medications_with_a_dose": 31,
+    "below_t": 2
+   }
+  },
+  "0.5": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.84,
+    "flagged": 152,
+    "flag_precision": 0.2977,
+    "medications_with_a_dose": 169,
+    "below_t": 29
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 7.2,
+    "flagged": 121,
+    "flag_precision": 0.2371,
+    "medications_with_a_dose": 145,
+    "below_t": 24
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.84,
+    "flagged": 29,
+    "flag_precision": 0.087,
+    "medications_with_a_dose": 31,
+    "below_t": 6
+   }
+  },
+  "0.6": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 7.94,
+    "flagged": 154,
+    "flag_precision": 0.2932,
+    "medications_with_a_dose": 169,
+    "below_t": 47
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 7.38,
+    "flagged": 124,
+    "flag_precision": 0.23,
+    "medications_with_a_dose": 145,
+    "below_t": 38
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 8.92,
+    "flagged": 33,
+    "flag_precision": 0.0741,
+    "medications_with_a_dose": 31,
+    "below_t": 13
+   }
+  },
+  "0.7": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 8.3,
+    "flagged": 161,
+    "flag_precision": 0.2786,
+    "medications_with_a_dose": 169,
+    "below_t": 68
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 7.98,
+    "flagged": 134,
+    "flag_precision": 0.2091,
+    "medications_with_a_dose": 145,
+    "below_t": 58
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 9.19,
+    "flagged": 34,
+    "flag_precision": 0.0714,
+    "medications_with_a_dose": 31,
+    "below_t": 14
+   }
+  },
+  "0.8": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 8.66,
+    "flagged": 168,
+    "flag_precision": 0.2653,
+    "medications_with_a_dose": 169,
+    "below_t": 108
+   },
+   "devB": {
+    "silent_dose_unit": 1,
+    "silent": 1,
+    "flagged_per_10": 8.39,
+    "flagged": 141,
+    "flag_precision": 0.1966,
+    "medications_with_a_dose": 145,
+    "below_t": 97
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 9.19,
+    "flagged": 34,
+    "flag_precision": 0.0714,
+    "medications_with_a_dose": 31,
+    "below_t": 17
+   }
+  },
+  "0.9": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 9.12,
+    "flagged": 177,
+    "flag_precision": 0.25,
+    "medications_with_a_dose": 169,
+    "below_t": 163
+   },
+   "devB": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 8.81,
+    "flagged": 148,
+    "flag_precision": 0.1967,
+    "medications_with_a_dose": 145,
+    "below_t": 142
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 9.73,
+    "flagged": 36,
+    "flag_precision": 0.0667,
+    "medications_with_a_dose": 31,
+    "below_t": 28
+   }
+  },
+  "0.95": {
+   "devA": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 9.12,
+    "flagged": 177,
+    "flag_precision": 0.25,
+    "medications_with_a_dose": 169,
+    "below_t": 167
+   },
+   "devB": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 8.81,
+    "flagged": 148,
+    "flag_precision": 0.1967,
+    "medications_with_a_dose": 145,
+    "below_t": 144
+   },
+   "blind": {
+    "silent_dose_unit": 0,
+    "silent": 0,
+    "flagged_per_10": 9.73,
+    "flagged": 36,
+    "flag_precision": 0.0667,
+    "medications_with_a_dose": 31,
+    "below_t": 29
+   }
+  }
+ },
+ "cases": [
+  {
+   "set": "devA",
+   "scene": "dev-sc04",
+   "wrong": "drug",
+   "said": "aspirin",
+   "read": "trained 300.0 mg  patient P2",
+   "heard": "Patient 2 has trained 300 milligrams, already different.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.5444,
+    "dose_value": 0.9761,
+    "dose_unit": 0.8268
+   },
+   "codes": [
+    "drug_not_in_lexicon"
+   ]
+  },
+  {
+   "set": "devA",
+   "scene": "dev-sc09",
+   "wrong": "drug",
+   "said": "fentanyl",
+   "read": "tefetanil 100.0 mcg  patient P1",
+   "heard": "Tefetanil 100 micrograms intonaso.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.3696,
+    "dose_value": 0.9028,
+    "dose_unit": 0.7676
+   },
+   "codes": [
+    "drug_not_in_lexicon"
+   ]
+  },
+  {
+   "set": "devA",
+   "scene": "dev-sc09",
+   "wrong": "drug",
+   "said": "glucagon",
+   "read": "crocodone 1.0 mg IM patient P1",
+   "heard": "Crocodone 1mg I am given.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.3786,
+    "dose_value": 0.4368,
+    "dose_unit": 0.4368
+   },
+   "codes": [
+    "drug_not_in_lexicon",
+    "route_uncertain"
+   ]
+  },
+  {
+   "set": "devA",
+   "scene": "dev-sc12",
+   "wrong": "drug",
+   "said": "naloxone",
+   "read": "kivnalexone 0.4 mg IM patient P1",
+   "heard": "Kivnalexone 0.4 milligrams, IM.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.4073,
+    "dose_value": 0.9326,
+    "dose_unit": 0.7091
+   },
+   "codes": [
+    "drug_not_in_lexicon",
+    "patient_assumed"
+   ]
+  },
+  {
+   "set": "devA",
+   "scene": "dev-sc14",
+   "wrong": "dose",
+   "said": "300.0",
+   "read": "aspirin 100.0 mg  patient P1",
+   "heard": "Aspirin 3, 100 milligrams, warly, drying up.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.8438,
+    "dose_value": 0.9204,
+    "dose_unit": 0.812
+   },
+   "codes": [
+    "dose_below_range",
+    "patient_assumed"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc06",
+   "wrong": "drug",
+   "said": "diazepam",
+   "read": "zabam 10.0 mg  patient P1",
+   "heard": "Patient 1, administered by Zabam 10 milligrams, IB.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.5512,
+    "dose_value": 0.8809,
+    "dose_unit": 0.9463
+   },
+   "codes": [
+    "drug_not_in_lexicon"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc07",
+   "wrong": "drug",
+   "said": "epinephrine",
+   "read": "naloxone 0.3 mg IN patient None",
+   "heard": "Naloxone, 0.3 milligrams IN.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.1195,
+    "dose_value": 0.9507,
+    "dose_unit": 0.8345
+   },
+   "codes": [
+    "dose_below_range",
+    "low_asr_confidence",
+    "patient_unassigned",
+    "route_uncertain"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc08",
+   "wrong": "dose",
+   "said": "200.0",
+   "read": "hydrocortisone 100.0 mg IV patient None",
+   "heard": "gave hydrocortisone to 100 milligrams IV.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.9167,
+    "dose_value": 0.8247,
+    "dose_unit": 0.8664
+   },
+   "codes": [
+    "patient_unassigned"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc09",
+   "wrong": "dose",
+   "said": "200.0",
+   "read": "hydrocortisone 100.0 mg IV patient P3",
+   "heard": "Patient 3 gave hydrocortisone to 100 milligrams IV.",
+   "origin": "ASR",
+   "silent": true,
+   "p": {
+    "drug": 0.8867,
+    "dose_value": 0.8994,
+    "dose_unit": 0.8172
+   },
+   "codes": []
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc14",
+   "wrong": "drug",
+   "said": "diazepam",
+   "read": "aspirin 10.0 mg IV patient P1",
+   "heard": "Patient one. Game dies upon 10 milligrams, IV.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.4556,
+    "dose_value": 0.8667,
+    "dose_unit": 0.6823
+   },
+   "codes": [
+    "route_not_allowed",
+    "sound_alike_drug"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc15",
+   "wrong": "drug",
+   "said": "diazepam",
+   "read": "pound 10.0 mg IV patient None",
+   "heard": "Gave dyes a pound 10 milligrams IV two minutes ago.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.8198,
+    "dose_value": 0.8564,
+    "dose_unit": 0.8838
+   },
+   "codes": [
+    "drug_not_in_lexicon",
+    "patient_unassigned",
+    "patient_unclear"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc16",
+   "wrong": "drug",
+   "said": "diazepam",
+   "read": "term 10.0 mg  patient None",
+   "heard": "There's a term 10 milligrams, I read 2 minutes ago for patient too.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.05,
+    "dose_value": 0.8525,
+    "dose_unit": 0.9007
+   },
+   "codes": [
+    "drug_not_in_lexicon",
+    "low_asr_confidence",
+    "patient_unassigned",
+    "patient_unclear"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc20",
+   "wrong": "dose",
+   "said": "40.0",
+   "read": "furosemide 2.0   patient P1",
+   "heard": "Keep furosemide for too many months until it has two minutes to go.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.12,
+    "dose_value": 0.4539
+   },
+   "codes": [
+    "dose_without_unit",
+    "low_asr_confidence",
+    "patient_assumed"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc20",
+   "wrong": "drug",
+   "said": "aspirin",
+   "read": "print 150.0 mg PO patient None",
+   "heard": "Keyless print 150 milligrams by mouth.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.5249,
+    "dose_value": 0.9321,
+    "dose_unit": 0.8924
+   },
+   "codes": [
+    "drug_not_in_lexicon",
+    "patient_unassigned"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc20",
+   "wrong": "drug",
+   "said": "epinephrine",
+   "read": "adenosine 0.3   patient P1",
+   "heard": "Patient 1, give adenosine 0.3 nitrams iron.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.3322,
+    "dose_value": 0.9521
+   },
+   "codes": [
+    "dose_without_unit"
+   ]
+  },
+  {
+   "set": "devB",
+   "scene": "devb-sc21",
+   "wrong": "dose",
+   "said": "40.0",
+   "read": "furosemide 14.0 mg IV patient P3",
+   "heard": "Patient 3 gave furosemide 14 milligrams intravenous.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.4255,
+    "dose_value": 0.9707,
+    "dose_unit": 0.8225
+   },
+   "codes": [
+    "dose_below_range"
+   ]
+  },
+  {
+   "set": "blind",
+   "scene": "B8_drug_mentions_only",
+   "wrong": "drug",
+   "said": "fentanyl",
+   "read": "bentanal 50.0  IN patient P1",
+   "heard": "Bentanal 50 intranasal given.",
+   "origin": "ASR",
+   "silent": false,
+   "p": {
+    "drug": 0.075,
+    "dose_value": 0.8916
+   },
+   "codes": [
+    "dose_without_unit",
+    "drug_not_in_lexicon",
+    "low_asr_confidence"
+   ]
+  }
+ ]
+}
