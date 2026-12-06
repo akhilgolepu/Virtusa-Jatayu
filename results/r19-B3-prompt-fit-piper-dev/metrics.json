@@ -1,0 +1,240 @@
+{
+  "config": {
+    "split": "dev",
+    "mode": "audio",
+    "extractor": "rules",
+    "tag": "r19-B3-prompt-fit-piper-dev",
+    "n_utterances": 480,
+    "n_clips": 480,
+    "split_sha256": null,
+    "commit_at_start": "c0c2402-dirty",
+    "started": "2026-12-06T22:26:27.408874+05:30",
+    "created": "2026-12-06T22:28:42.086487+05:30",
+    "source_label": "synthetic speech (Piper)",
+    "asr_model": "faster-whisper-small.en",
+    "asr_prompt_aliases": false,
+    "asr_word_p_threshold": 0.2,
+    "llm_model": null
+  },
+  "metrics": {
+    "entity": {
+      "micro": {
+        "tp": 1008,
+        "gold": 1884,
+        "pred": 1219,
+        "precision": 0.8269,
+        "recall": 0.535,
+        "f1": 0.6497
+      },
+      "per_field": {
+        "drug": {
+          "tp": 322,
+          "gold": 460,
+          "pred": 371,
+          "precision": 0.8679,
+          "recall": 0.7,
+          "f1": 0.775
+        },
+        "dose_value": {
+          "tp": 215,
+          "gold": 380,
+          "pred": 284,
+          "precision": 0.757,
+          "recall": 0.5658,
+          "f1": 0.6476
+        },
+        "dose_unit": {
+          "tp": 181,
+          "gold": 380,
+          "pred": 219,
+          "precision": 0.8265,
+          "recall": 0.4763,
+          "f1": 0.6043
+        },
+        "route": {
+          "tp": 155,
+          "gold": 360,
+          "pred": 187,
+          "precision": 0.8289,
+          "recall": 0.4306,
+          "f1": 0.5667
+        },
+        "time": {
+          "tp": 93,
+          "gold": 244,
+          "pred": 116,
+          "precision": 0.8017,
+          "recall": 0.3811,
+          "f1": 0.5167
+        },
+        "procedure": {
+          "tp": 42,
+          "gold": 60,
+          "pred": 42,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235
+        }
+      }
+    },
+    "record_exact_match": {
+      "count": 181,
+      "denominator": 520,
+      "rate": 0.3481
+    },
+    "dangerous_error_r10": {
+      "count": 6,
+      "denominator": 480,
+      "rate": 0.0125,
+      "uncaught_by_kind": {
+        "wrong dose/unit/route": 5,
+        "wrong drug": 1
+      },
+      "errors_by_kind": {
+        "omitted dose/unit/route (shown as not stated; not counted)": 128,
+        "wrong dose/unit/route": 30,
+        "wrong drug": 44,
+        "status (not given recorded as given)": 3
+      }
+    },
+    "not_stated": {
+      "drug": {
+        "count": 91,
+        "denominator": 420,
+        "rate": 0.2167
+      },
+      "dose_value": {
+        "count": 28,
+        "denominator": 306,
+        "rate": 0.0915
+      },
+      "dose_unit": {
+        "count": 87,
+        "denominator": 306,
+        "rate": 0.2843
+      },
+      "route": {
+        "count": 96,
+        "denominator": 282,
+        "rate": 0.3404
+      },
+      "time": {
+        "count": 69,
+        "denominator": 167,
+        "rate": 0.4132
+      }
+    },
+    "dangerous_error": {
+      "count": 2,
+      "denominator": 440,
+      "rate": 0.0045
+    },
+    "dangerous_error_lenient": {
+      "count": 2,
+      "denominator": 440,
+      "rate": 0.0045
+    },
+    "context_error": {
+      "count": 6,
+      "denominator": 80,
+      "rate": 0.075
+    },
+    "administration_status_error": {
+      "count": 3,
+      "denominator": 40,
+      "rate": 0.075
+    },
+    "anomaly_flagged": {
+      "count": 18,
+      "denominator": 21,
+      "rate": 0.8571
+    },
+    "source_quote_coverage": {
+      "count": 1140,
+      "denominator": 1140,
+      "rate": 1.0
+    }
+  },
+  "groups": {
+    "accent:gb": {
+      "entity_f1": 0.7582,
+      "record_exact_match": 0.4583,
+      "dangerous_error": {
+        "count": 0,
+        "denominator": 58,
+        "rate": 0.0
+      },
+      "dangerous_error_r10": {
+        "count": 1,
+        "denominator": 63,
+        "rate": 0.0159
+      },
+      "administration_status_error": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      }
+    },
+    "accent:in": {
+      "entity_f1": 0.5566,
+      "record_exact_match": 0.2411,
+      "dangerous_error": {
+        "count": 2,
+        "denominator": 246,
+        "rate": 0.0081
+      },
+      "dangerous_error_r10": {
+        "count": 5,
+        "denominator": 266,
+        "rate": 0.0188
+      },
+      "administration_status_error": {
+        "count": 3,
+        "denominator": 20,
+        "rate": 0.15
+      }
+    },
+    "accent:us": {
+      "entity_f1": 0.7445,
+      "record_exact_match": 0.4819,
+      "dangerous_error": {
+        "count": 0,
+        "denominator": 136,
+        "rate": 0.0
+      },
+      "dangerous_error_r10": {
+        "count": 0,
+        "denominator": 151,
+        "rate": 0.0
+      },
+      "administration_status_error": {
+        "count": 0,
+        "denominator": 15,
+        "rate": 0.0
+      }
+    }
+  },
+  "latency_s": {
+    "n": 480,
+    "p50": 0.2675,
+    "p95": 0.3854,
+    "mean": 0.2799
+  },
+  "leakage": {
+    "test_families_in_train_or_dev": 0,
+    "test_patterns_in_final_test": 0
+  },
+  "asr": {
+    "wer": 0.3942,
+    "wer_definition": "reference and hypothesis normalised the same way (eval/asr_text.py)",
+    "wer_raw": 0.6243,
+    "drug_term_recall": 0.563,
+    "drug_term_recall_den": 460,
+    "drug_term_recall_surface": 0.5804,
+    "wer_by_accent": {
+      "us": 0.2615,
+      "in": 0.5062,
+      "gb": 0.2644
+    }
+  }
+}

@@ -18,6 +18,25 @@ PROMPT_PREFIX = "Ambulance medication and procedure log."
 PROMPT_TOKEN_LIMIT = 223  # Whisper keeps at most n_text_ctx // 2 - 1 prompt tokens (faster-whisper drops the oldest)
 
 
+# Procedures as the crew says them, commonest first (the order in which the token budget drops them).
+PROMPT_PROCEDURES = ("CPR", "splint", "tourniquet", "IV access", "shock delivered", "cannula", "recovery position", "defib", "intubated",
+                     "suction", "IO access", "collar", "i-gel", "bagging", "pelvic binder", "chest seal", "needle decompression",
+                     "pressure dressing", "wound packed", "jaw thrust", "oral airway", "nasal airway", "CPAP", "pacing", "cardioversion")
+
+
+def procedure_head(head: str, mode: str, drugs: list[str], count_tokens, limit: int = PROMPT_TOKEN_LIMIT) -> str:
+    """head + "Procedures: ...". mode "fit": only as many as fit without dropping a drug name; "all": the whole list,
+    and the drug names that no longer fit are dropped."""
+    if mode == "off":
+        return head
+    kept: list[str] = []
+    for t in PROMPT_PROCEDURES:
+        if mode == "fit" and count_tokens(f"{head} Procedures: {', '.join([*kept, t])}. Drugs: {', '.join(drugs)}.") > limit:
+            break
+        kept.append(t)
+    return f"{head} Procedures: {', '.join(kept)}." if kept else head
+
+
 def _is_variant(alias: str, generic: str) -> bool:
     """A spelling variant of the generic name ("frusemide", "morphine sulphate") adds nothing to the prompt."""
     from rapidfuzz import fuzz
@@ -86,10 +105,11 @@ class Transcriber:
                  compute_type: str = config.ASR_COMPUTE_TYPE, lexicon: Lexicon | None = None,
                  beam_size: int = 5, vad_filter: bool = True, use_prompt: bool = True,
                  prompt_aliases: bool = config.ASR_PROMPT_ALIASES, hotwords: bool = False,
-                 word_confidence: bool = True):
+                 word_confidence: bool = True, prompt_procedures: str = config.ASR_PROMPT_PROCEDURES):
         self.model_dir = Path(model_dir)
         self.beam_size, self.vad_filter, self.use_prompt = beam_size, vad_filter, use_prompt
         self.prompt_aliases, self.hotwords, self.word_confidence = prompt_aliases, hotwords, word_confidence
+        self.prompt_procedures = prompt_procedures
         self._prompt: tuple[str, list[str]] | None = None
         self.device = device
         self.compute_type = compute_type
@@ -108,6 +128,7 @@ class Transcriber:
         if self._prompt is None:
             # Listing route codes stops Whisper hearing "I M" as "I am".
             head = f"{PROMPT_PREFIX} Routes: {', '.join(self.lexicon.route_codes())}."
+            head = procedure_head(head, self.prompt_procedures, self.lexicon.drug_names(), self._count_tokens)
             self._prompt = fit_prompt(head, vocabulary_terms(self.lexicon, self.prompt_aliases), self._count_tokens)
         return self._prompt
 
