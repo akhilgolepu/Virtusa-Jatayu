@@ -1,7 +1,7 @@
 """Import one long recording (one incident) plus its ground-truth YAML, as a scene, with split=dev. (round 18)
 
     python -m eval.import_recording --audio incident.m4a --truth incident.yaml [--id R01] [--offset-s 0] [--root data/scenes/real_dev]
-    python -m eval.blind run   --root data/scenes/real_dev --out results/r18-real --label "REAL dev recording"
+    python -m eval.blind_scenes run   --root data/scenes/real_dev --out results/r18-real --label "REAL dev recording"
 
 The YAML is the evaluator's scene format: either a `scenes:` list with one scene, or the scene mapping itself:
 
@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from eval.blind import estimate_end, sha256
+from eval.blind_scenes import estimate_end, sha256
 from jatayu import config
 
 ROOT = config.ROOT / "data" / "scenes" / "real_dev"

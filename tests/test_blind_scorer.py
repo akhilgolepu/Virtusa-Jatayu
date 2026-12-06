@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from eval import blind
+from eval import blind_scenes as blind
 
 ROOT = Path(__file__).resolve().parents[1]
 YAML = ROOT / "eval" / "scenes_blind_v1.yaml"

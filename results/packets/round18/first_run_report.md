@@ -8,10 +8,10 @@ Written 2026-12-06 before any change to the system. **BLIND v1 first run.** Synt
 |---|---|
 | Evaluator file | `eval/scenes_blind_v1.yaml`, SHA-256 `76293c23f6cb90a9317c8758aeac81920129352681ca83a9e8bf0832a6ba8513` (equals the expected value; checked again by `tests/test_blind_scorer.py::test_the_evaluator_file_is_unchanged`). Placed unchanged in commit `fbb6afe`. |
 | Build | committed build `22616f6` (no change to `jatayu/` since round 17, `66dab77`), rules mode, default settings (60 s carry-over window, 20 s merge window, `pause_s` 30), ASR as in round 17. Run once. |
-| Audio | made from the 9 scenes' lines exactly as written, nothing altered. Each line starts at its scene-clock time `t`, after a 1.0 s lead-in (the session clock is shifted back by the same second, so entry times are on the scene clock). No two lines overlap. File hashes: `results/r18-blind/audio_sha256.txt`. Audio itself is under git-ignored `data/`; `python -m eval.blind build` rebuilds it. |
+| Audio | made from the 9 scenes' lines exactly as written, nothing altered. Each line starts at its scene-clock time `t`, after a 1.0 s lead-in (the session clock is shifted back by the same second, so entry times are on the scene clock). No two lines overlap. File hashes: `results/r18-blind/audio_sha256.txt`. Audio itself is under git-ignored `data/`; `python -m eval.blind_scenes build` rebuilds it. |
 | Voices | 3 per scene, always one Indian-accented (L2-ARCTIC or VCTK) plus one US and one GB voice. B7 and B9 have only two speaking roles in the file, so the lead's every second line is read by the third voice. Voices per scene: `results/r18-blind/*` metadata in `data/scenes/blind1/*.json`, summarised in `per_scene.csv`. |
 | Noise | as stated per scene: low = 20 dB, medium = 10 dB, high = 5 dB SNR; ESC-50 siren or engine from the existing mixer; B6 "high siren and engine" mixes both at equal power at 5 dB total. |
-| Scorer | `eval/blind.py`, written from the rules in the file header and committed (`22616f6`) before the run. Checked on perfect and damaged views (`tests/test_blind_scorer.py`). |
+| Scorer | `eval/blind_scenes.py`, written from the rules in the file header and committed (`22616f6`) before the run. Checked on perfect and damaged views (`tests/test_blind_scorer.py`). |
 | Raw outputs | committed in `0d5d6f8`: `results/r18-blind/raw/*.view.json` (the system's full session view per scene), scored files, `run_meta.json`. |
 
 ### Two scorer amendments, made after the run and before this report

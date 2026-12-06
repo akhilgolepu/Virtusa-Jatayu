@@ -1,0 +1,161 @@
+# Scribe108: team handoff (updated 6 December 2026, after round 18)
+
+For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
+
+> **What changed on 4 December:** the project moved to **Scribe108 v2, hands-free incident mode**. The plan is
+> `Scribe108 v2 hands-free incident mode, plan.docx` in this bundle. Section 3 has the phases, section 7 the next
+> steps. The old Field-to-Record Stage 3 list (S1-S8) is replaced by phases 0-7.
+
+> **Where we are (6 December):** rounds 15 and 16 are built. The evaluator accepted their **mechanics** (gate, session
+> engine, review screen, outputs) and did **not** accept their **quality** (wrong patients, false entries, route, merging).
+> **Round 17** fixed those on dev data only; the packet is `results/packets/round17/README.md`. Result on synthetic
+> scenes: silent wrong-patient entries 5 -> 0 (dev-A) and 6 -> 0 (held-out dev-B), false entries per chatter-minute
+> 3.2 -> 0.2 and 4.0 -> 0.4, route accuracy 53% -> 71% and 67% -> 77%, repeated orders merged 28% -> 72% and 52% -> 74%.
+> The wrong patients are flagged, not gone (patient recall is still about 60%, and only 20-27% of "patient assumed"
+> flags are really wrong). **Not done:** the real-speech baseline (no dev recordings yet), a test with a real
+> microphone, and Edge. These are synthetic numbers, not headlines.
+
+> **Round 18 (6 December): the evaluator's blind scenes, first run.** 9 scenes, 32 truth entries, synthetic voices, current
+> build, no tuning. 28 found, 23 correct, 9 false entries, 4 missed (IV access, recovery position, defibrillation,
+> tourniquet), 0 wrong routes, 13 of 17 order-and-confirmation pairs merged, no false merge. **Silent dangerous errors:
+> 0 on dev-A, 1 on dev-B (a hydrocortisone dose), 0 on blind v1,** but every entry on blind v1 carries a flag (flag
+> precision 13-26%), so the flags do not help the reviewer choose. The blind set is now a dev set. A long-recording
+> importer exists (`python -m eval.import_recording`), tested on a 106 s synthetic file only. Packet:
+> `results/packets/round18/`. No real microphone, no real dev recordings yet.
+
+## 1. What the project is
+
+Scribe108 is an offline voice scribe for ambulance notes, with drugs, doses, routes, times and procedures.
+
+**Version 1 (built):** the responder taps record and says one entry, such as "gave 0.3 mg adrenaline IM two minutes
+ago". On the laptop, with no network, the app:
+1. transcribes it (faster-whisper small.en, on the GPU or the CPU);
+2. extracts the values with a rules-first clinical NER (lexicon and patterns);
+3. checks the dose against a cited adult range;
+4. shows each value with the words it came from, reads the entry back and asks for confirmation;
+5. writes a FHIR-lite record and a PDF, and appends every step to a hash-chained audit log.
+
+**Version 2 (now being built): hands-free incident mode.** A crew treating several patients cannot tap, speak and
+confirm one entry at a time. In v2:
+- **Capture:** one press of Start at the scene and one press of End at the hospital. The device records everything in
+  between.
+- **Background processing:** it cuts the recording into spoken segments, transcribes them on a queue, and extracts
+  entries with the same rules.
+- **Patients:** it files each entry under a patient by what the crew says ("patient two").
+- **Review afterwards:** the crew reviews one timeline per patient, flagged items first, with the audio beside each
+  entry.
+- **Nothing is guessed:** an unclear patient, intent or time is flagged for review, never filled in silently.
+
+It is a decision-support demo, not a clinical device. The Python package is still called `jatayu`.
+
+## 2. How the work is run
+
+- **The evaluator:** an outside evaluator sets each round and never runs code. For each round we send an evidence
+  packet:
+  - the commit hash;
+  - the result files the scripts wrote;
+  - the test output;
+  - a demo script;
+  - the known limits;
+  - a list of changes nobody asked for.
+
+  Packets are in `results/packets/roundN/`.
+- **Numbers:** only numbers that a script wrote into `results/` count. Every number carries a label for what it was
+  measured on: **DEV (Piper)**, **DEV (real)** or **DEV (synthetic scenes)**. Nothing measured in these rounds is a
+  headline.
+- **`DECISIONS.md`** records every decision with its reason. Add to it when you decide something.
+
+## 3. The v2 plan: eight phases, each with a gate
+
+| Phase | What it covers | Gate: done when | State |
+|---|---|---|---|
+| 0 Lock the foundation | The real-speech baseline on single sentences; the required-field confirm gate | Baseline reviewed; gate enforced and tested | Round 15: gate built and accepted. **Baseline still waits for real dev recordings** (none imported). |
+| 1 Capture and segmentation | Incident session; 30 s chunks hashed into the chain; voice detection; speech-to-text queue | A 60-minute synthetic session: no audio lost, resumes after a crash, keeps up with real time | Round 16, milestone 1: mechanics accepted. Round 17 reworked entry creation (drug alone makes no entry) and routes. |
+| 2 Timeline entries | Entries from segments, timed by the recording clock, linked to audio and source words | Time error and false entries per minute reported on dev scenes | Round 16, milestone 1 |
+| 3 Patients and intent | Patient tags, carry-over, the Unassigned list, merging repeated orders, ordered vs given | Wrong-patient entries counted; unassigned entries never assigned automatically (tested) | Round 16 milestone 2: mechanics accepted, quality not. Round 17: every carried-over patient is flagged and must be confirmed; merge 72-74%. |
+| 4 Review and outputs | Review screen, confirm gate, JSON and PDF per patient, "unconfirmed" labels, audio retention | A reviewer clears a full scene end to end | Round 16 milestone 2; round 17 added manual add, the mentions list and a mic check. Needs a real person to try it. |
+| 5 Scenes and honest evaluation | Dev scenes; mock scenes with real people; sealed scenes written by the evaluator; usability test | Mock scenes recorded; usability test run | Later |
+| 6 Freeze and sealed run | Code freeze, the evaluator's release file, one sealed run, Wi-Fi-off proof | The result published as it comes out, good or bad | Later |
+| 7 Package and story | Deck, architecture figure, speech, README, demo video, GitHub merge | Every number labelled by what it was measured on | Later |
+
+**Paused or moved:**
+- **Read-back human test:** paused. It becomes the usability test of the review screen in phase 5.
+- **Code freeze and the sealed test:** moved to phase 6. The sealed test uses scenes written by the evaluator.
+- **Deck, architecture figure and speech:** redone in phase 7, after the results.
+
+## 4. Getting set up
+
+```bash
+git clone https://github.com/akhilgolepu/Virtusa-Jatayu.git
+cd Virtusa-Jatayu
+git checkout f2r-evidence          # all current work is here; main is older (merged only in phase 7)
+```
+
+1. **Python environment.** Akhil uses a conda environment named `anpr` with `requirements.txt`; exact versions are in
+   `requirements.lock`.
+   - `llama-cpp-python` is only for the optional LLM; skip it.
+2. **Models** (about 11 GB, needs internet once): `bash scripts/download_assets.sh`.
+3. **Data:** unzip `scribe108-dev-data.zip` from this bundle at the repository root.
+4. **Check:** run `python -m scripts.setup_check`. Every line must say PASS.
+   - Without an NVIDIA GPU, run with `JATAYU_ASR_DEVICE=cpu JATAYU_ASR_COMPUTE=int8`. Speech is slower but still
+     faster than real time (`results/r15-rtf/`).
+5. **Run:** `export TZ=Asia/Kolkata && ./start_demo.sh`, then open `http://localhost:8000`.
+6. **Tests:** `python -m pytest -q`. All should pass; the xfails are expected.
+
+## 5. Rules everyone follows
+
+These come from the evaluator. Breaking one can cost a gate.
+
+1. **Rules mode stays the default.** Do not change the extractor, lexicon, validators, thresholds, speech settings or
+   drug-name prompt unless a round authorises it.
+2. **Sealed means sealed.** Nobody reads, listens to, transcribes or runs the pipeline on any **test** clip or
+   **sealed** scene. Work on **dev** only. Test and dev speakers are always different people.
+3. **Nothing is guessed silently.** An unclear patient, intent or time is flagged, never filled in.
+4. **No audio in git, and nothing under `data/`.** No personal planning documents either.
+5. **Never create `eval/real_test_release.json` and never run `eval/real_test.py`.** Both belong to the evaluator.
+6. **Git:**
+   - Push to `f2r-evidence` only. No merge to `main` until the evaluator clears it.
+   - No force pushes, no history rewrites.
+   - Work on your own branch and hand it to Akhil.
+7. **Real voice recordings stay on Akhil's laptop.** The consent screen promised it.
+8. **No scope creep.** Build what the round asks for, and list anything extra in the packet.
+
+## 6. What is in this bundle
+
+| Item | What it is |
+|---|---|
+| `TEAM_HANDOFF.md` | This file. |
+| `Scribe108 v2 hands-free incident mode, plan.docx` | **The current plan** (4 December). |
+| `Field-to-Record ... .docx` | The earlier plan: milestones M1-M5 and the evaluator's way of working. Its Stage 3 is replaced by v2. |
+| `imp_docs/` | The Virtusa programme documents. |
+| `background/2026-10-31-...-design.md` | The original design spec, now mostly history. |
+| `scribe108-dev-data.zip` | Synthetic train and dev data with its audio. Unzip it at the repository root. |
+
+**Left out on purpose:**
+- the sealed test sets and real voice recordings;
+- invite links;
+- Akhil's audit database;
+- the models, because `download_assets.sh` fetches them.
+
+## 7. Next steps, in order
+
+1. **Round 15 (phase 0):** the confirm gate, RTF, Wi-Fi-off proof are done (mechanics accepted). **Still waiting:** real
+   dev recordings. Once they exist: import them, run `python -m eval.real_wer`, and re-score route accuracy on them.
+   Do not tune on those numbers before the evaluator reviews them.
+2. **Rounds 16-18 (phases 1-4):** built; quality not yet accepted. Results: `results/packets/round17/` and `round18/`.
+   **Waiting on the evaluator's verdict on rounds 17 and 18.** Open items: patient recall near 60% (flagged, not fixed),
+   flag fatigue, low `route_uncertain` precision.
+3. **Real microphone test:** follow `results/packets/round17/mic_checklist.md` in Chrome and Edge on a real device and
+   fill in the log. No real-microphone result exists yet.
+4. **Phase 5:** mock scenes recorded by real people (team and friends, different from the dev speakers), using the
+   remote-collection server. The usability test of the review screen.
+5. **Phases 6-7:** the evaluator's sealed scenes run once, then the deck, video and README.
+
+**Good first tasks for teammates:**
+- **Recording:** you can't record dev sentences or dev scenes if you will also read mock or sealed material. Ask
+  Akhil which role you have before recording anything.
+- **Mock-scene scripts** (phase 5): realistic two- and three-patient scenes, with Akhil.
+- **A fresh-clone run on your machine.** Write down every step that fails.
+- **Reviewing the review screen** once round 16 has a first version: is it usable with gloves, at a glance?
+
+Talk to Akhil before starting any of these, so two people do not build the same thing.
