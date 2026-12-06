@@ -1,4 +1,4 @@
-# Scribe108: team handoff (updated 6 December 2026, after round 18)
+# Scribe108: team handoff (updated 6 December 2026, after round 19)
 
 For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
 
@@ -22,6 +22,13 @@ For the two teammates joining the build. Read this first, then `README.md` and `
 > precision 13-26%), so the flags do not help the reviewer choose. The blind set is now a dev set. A long-recording
 > importer exists (`python -m eval.import_recording`), tested on a 106 s synthetic file only. Packet:
 > `results/packets/round18/`. No real microphone, no real dev recordings yet.
+
+> **Round 19 (6 December): fixes, each measured on dev-A, dev-B and blind v1.** The review screen now shows an **info label**
+> on every entry (how the patient was found, the intent, what was not stated) and a **warning** only on entries that need a
+> look. Flagged entries per 10 fell from 9.2, 8.9 and 10 to 7.6, 7.1 and 7.5 (the target of 5 is not met), and silent dangerous
+> errors are 0 on all three sets. Procedures found: 14 -> 19 of 28, 19 -> 20 of 26, 3 -> 6 of 7, for a small loss in drug
+> recall. The fixes were chosen on these sets, so the numbers are optimistic. Wrong patients are still warned about, not
+> prevented. Packet: `results/packets/round19/`. Still no real microphone test and no real dev recordings.
 
 ## 1. What the project is
 
@@ -142,9 +149,9 @@ These come from the evaluator. Breaking one can cost a gate.
 1. **Round 15 (phase 0):** the confirm gate, RTF, Wi-Fi-off proof are done (mechanics accepted). **Still waiting:** real
    dev recordings. Once they exist: import them, run `python -m eval.real_wer`, and re-score route accuracy on them.
    Do not tune on those numbers before the evaluator reviews them.
-2. **Rounds 16-18 (phases 1-4):** built; quality not yet accepted. Results: `results/packets/round17/` and `round18/`.
-   **Waiting on the evaluator's verdict on rounds 17 and 18.** Open items: patient recall near 60% (flagged, not fixed),
-   flag fatigue, low `route_uncertain` precision.
+2. **Rounds 16-19 (phases 1-4):** built; quality not yet accepted. Results: `results/packets/round17/` to `round19/`.
+   **Waiting on the evaluator's verdict on round 19.** Open items: patient recall near 60% (flagged, not fixed), 7 to 8
+   of 10 entries still carry a warning, and the 139 procedure synonyms we wrote need a clinician to check them.
 3. **Real microphone test:** follow `results/packets/round17/mic_checklist.md` in Chrome and Edge on a real device and
    fill in the log. No real-microphone result exists yet.
 4. **Phase 5:** mock scenes recorded by real people (team and friends, different from the dev speakers), using the
