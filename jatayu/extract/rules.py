@@ -120,6 +120,11 @@ def _cue_words(words: list[str]) -> set[str]:
     return out
 
 
+# "up to 100 mg", "increased to 100 mg": here "to" is the word "to", not a misheard "two"
+TO_IS_A_CHANGE = {"up", "down", "close", "titrate", "titrated", "titrating", "increase", "increased", "reduce", "reduced", "decrease",
+                  "decreased", "raised", "changed", "it", "dose", "rate", "mg", "mcg", "g", "ml", "milligrams", "micrograms", "grams"}
+
+
 @dataclass
 class Candidate:
     """A span the rules layer found in the raw transcript; the hybrid LLM may only link these."""
@@ -364,6 +369,12 @@ class RulesExtractor:
         return entries
 
     @staticmethod
+    def _after_a_misheard_two(toks, k: int, s: int) -> bool:
+        """ "hydrocortisone to 100 mg": a dose does not follow "to" unless it is a range or a change of dose ("up to 100")."""
+        return (k - 1 >= s and toks[k - 1].text in ("to", "too")
+                and not (k - 2 >= s and (toks[k - 2].kind == "number" or toks[k - 2].text in TO_IS_A_CHANGE)))
+
+    @staticmethod
     def _repeat_cue(nt, anchor, s, e, consumed) -> int | None:
         """'morphine 4 mg IV then another 2 mg': the cue index, if a dose was already said before it and another
         number follows it. The second dose becomes its own entry (flagged) instead of being dropped."""
@@ -470,6 +481,10 @@ class RulesExtractor:
         if ambiguous:
             flags.append(Flag(code="ambiguous_dose", field="dose_value", severity="high",
                               message=f"Several numbers near {anchor.canon} and none has a unit; check the dose."))
+        if pick is not None and self._after_a_misheard_two(toks, pick, s):
+            flags.append(Flag(code="possible_misheard_number", field="dose_value", severity="high",
+                              message=f"Heard '{toks[pick - 1].text} {toks[pick].text}': \"two\" sounds the same, so the dose may start with "
+                                      f"two (\"two hundred\" is heard as \"to 100\"). Check it against the audio."))
         if anchor.known and anchor.score is not None and anchor.score < SOUND_ACK_BELOW:
             flags.append(sound_alike_flag(drug.raw, anchor.canon, anchor.score))
         elif anchor.known and anchor.confidence < LOW_CONFIDENCE:
