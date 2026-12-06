@@ -414,6 +414,7 @@ class SessionEngine:
             # round 17: route spellings ("I V", "eye em", "I am" after a unit) are rewritten to their code, same length,
             # so every span still points into the transcript as heard
             norm, variants = rt_variants.normalise(text)
+            norm = at.hide_tag_numbers(norm)  # round 19: the number of "patient 1" is never a dose
             if hasattr(self.extractor, "extract_with_warnings"):
                 entries, _ = self.extractor.extract_with_warnings(norm, t_start)
             else:

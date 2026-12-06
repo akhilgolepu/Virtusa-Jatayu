@@ -103,6 +103,15 @@ def find_mentions(text: str, seg: int, seg_time: datetime, words: list[dict] | N
     return out
 
 
+def hide_tag_numbers(text: str) -> str:
+    """The text with the number of every "patient one / patient 2" blanked (same length): a patient's number is never a dose.
+    "Patient 1, ondansetron for milligrams" (said: four milligrams) was read as a dose of 1."""
+    out = list(text)
+    for m in _TAG.finditer(text):
+        out[m.start(1):m.end(1)] = " " * (m.end(1) - m.start(1))
+    return "".join(out)
+
+
 @dataclass
 class Attribution:
     patient: str | None

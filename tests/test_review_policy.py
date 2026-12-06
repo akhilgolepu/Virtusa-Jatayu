@@ -59,3 +59,13 @@ def test_every_entry_has_an_info_label(tmp_path):
     es = entries(c.get(f"/api/sessions/{sid}").json())
     assert es and all(set(e["info"]) == {"basis", "named_s_ago", "intent", "not_stated"} for e in es)
     assert c.get(f"/api/sessions/{sid}/timeline.pdf").status_code == 200
+
+
+def test_the_number_of_a_patient_is_never_a_dose(tmp_path):
+    _, c, _ = make(tmp_path, ["Patient 1, ondansetron for milligrams that we've given.", "patient two, adrenaline 1 mg IM given", "x", "y", "z"])
+    sid = start(c)
+    send(c, sid, 0, wav_bytes(_stream(2)))
+    c.post(f"/api/sessions/{sid}/end")
+    by = {e["entry"]["drug"]["value"]: e for e in entries(c.get(f"/api/sessions/{sid}").json())}
+    assert by["ondansetron"]["entry"]["dose_value"]["value"] is None and by["ondansetron"]["patient"] == "P1"
+    assert by["epinephrine"]["entry"]["dose_value"]["value"] == 1.0 and by["epinephrine"]["patient"] == "P2"
