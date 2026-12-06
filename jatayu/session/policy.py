@@ -5,7 +5,9 @@ seconds after the patient was named, unassigned, set by the reviewer), the inten
 
 WARNING (the entry needs a look): every high or medium flag and every code in ALWAYS, except
   intent_unclear    on most entries, so it says nothing about which one is wrong. It is in the info label;
-  field_missing     an empty field is visible on the card, and confirm is blocked until it is filled or marked unknown;
+  field_missing     an empty field is visible on the card, and confirm is blocked until it is filled or marked unknown.
+                    But a number with no unit is a warning (dose_without_unit): the words after the number were misheard
+                    ("25-minute rinse", "0.3 nitrams"), so the number, the drug and the patient beside them may be too;
   patient_assumed   a carried-over patient is a warning only if more than one patient may be present in the session: two
                     patients were named, or a tag was heard whose number could not be read. With one patient named and no
                     unread tag there is nobody else to confuse them with, and the info label says it was carried over.
@@ -50,12 +52,14 @@ def more_than_one_patient(transcripts: list[str | None]) -> bool:
     return len(named) > 1 or any(unread_tag(t) for t in texts)
 
 
-def warnings(flags: list[dict], patient: str | None, several: bool) -> list[str]:
+def warnings(flags: list[dict], patient: str | None, several: bool, number_without_unit: bool = False) -> list[str]:
     """The codes that make this entry a warning, from the flags that still apply after review."""
     out = [f["code"] for f in flags if f["code"] not in INFO_ONLY and (f["severity"] in ("high", "medium") or f["code"] in ALWAYS)
            and (f["code"] != "patient_assumed" or several)]
     if patient is None and "patient_unassigned" not in out:
         out.append("patient_unassigned")
+    if number_without_unit:
+        out.append("dose_without_unit")
     return out
 
 

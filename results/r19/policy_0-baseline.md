@@ -12,6 +12,9 @@
 | **P3** | dev-A | 0 | 40 | 7.71 | 32.0% | 100.0% | 0 of 34 | yes |
 |  | dev-B | 1 | 28 | 7.18 | 27.3% | 96.4% | 2 of 36 |  |
 |  | blind v1 | 0 | 4 | 7.57 | 18.2% | 100.0% | 1 of 9 |  |
+| **P3u** | dev-A | 0 | 40 | 7.71 | 32.0% | 100.0% | 0 of 34 | yes |
+|  | dev-B | 1 | 28 | 7.18 | 27.3% | 96.4% | 2 of 36 |  |
+|  | blind v1 | 0 | 4 | 8.11 | 17.4% | 100.0% | 0 of 9 |  |
 | **P3m** | dev-A | 0 | 40 | 8.03 | 30.5% | 100.0% | 0 of 34 | yes |
 |  | dev-B | 1 | 28 | 7.47 | 26.5% | 96.4% | 0 of 36 |  |
 |  | blind v1 | 0 | 4 | 8.38 | 16.7% | 100.0% | 0 of 9 |  |
@@ -37,6 +40,7 @@
 | P1 | 8.3 | P0, unclear intent is an info label |
 | P2 | 8.13 | P1, a missing value is an info label (empty on the card, and confirm is blocked until it is filled) |
 | P3 | 7.47 | P2, carry-over warned only if more than one patient may be present |
+| P3u | 7.52 | P3, plus a warning when a dose number was read with no unit |
 | P3m | 7.82 | P3, but a missing value stays a warning |
 | P4-30 | 6.94 | P3, and then only on a switch cue, an unread tag, a high-alert drug, or a tag older than 30 s |
 | P4-15 | 7.11 | same, older than 15 s |

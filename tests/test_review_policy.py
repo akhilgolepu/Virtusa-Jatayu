@@ -32,6 +32,10 @@ def test_intent_and_missing_values_are_never_warnings_and_safety_flags_always_ar
     assert policy.warnings([], None, False) == ["patient_unassigned"]
 
 
+def test_a_number_without_a_unit_is_a_warning():
+    assert policy.warnings([_flag("field_missing", "high")], "P1", False, True) == ["dose_without_unit"]
+
+
 def test_a_carried_over_patient_warns_only_if_there_may_be_another():
     assert policy.warnings([_flag("patient_assumed")], "P1", True) == ["patient_assumed"]
     assert policy.warnings([_flag("patient_assumed")], "P1", False) == []

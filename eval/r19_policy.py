@@ -44,6 +44,7 @@ class Policy:
     info: frozenset
     carry: str = "all"
     gap: float = 0.0
+    unit: bool = False  # a dose number with no unit is a warning
 
 
 POLICIES = [
@@ -51,6 +52,7 @@ POLICIES = [
     Policy("P1", "P0, unclear intent is an info label", INTENT),
     Policy("P2", "P1, a missing value is an info label (empty on the card, and confirm is blocked until it is filled)", INTENT | MISSING),
     Policy("P3", "P2, carry-over warned only if more than one patient may be present", INTENT | MISSING, "multi"),
+    Policy("P3u", "P3, plus a warning when a dose number was read with no unit", INTENT | MISSING, "multi", unit=True),
     Policy("P3m", "P3, but a missing value stays a warning", INTENT, "multi"),
     Policy("P4-30", "P3, and then only on a switch cue, an unread tag, a high-alert drug, or a tag older than 30 s", INTENT | MISSING, "cue", 30),
     Policy("P4-15", "same, older than 15 s", INTENT | MISSING, "cue", 15),
@@ -82,6 +84,8 @@ def apply(view: dict, p: Policy) -> dict:
     multi = more_than_one_patient([g["transcript"] for g in v["segments"]])
     for e in r19.all_entries(v):
         e["attention"] = [c for c in e["attention"] if c not in p.info and (c != "patient_assumed" or carry_warns(e, v, p, multi))]
+        if p.unit and "dose_unit" in e["missing_required"] and "dose_value" not in e["missing_required"]:
+            e["attention"].append("dose_without_unit")
     return v
 
 

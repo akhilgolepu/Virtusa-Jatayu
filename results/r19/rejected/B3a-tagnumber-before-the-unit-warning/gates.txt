@@ -1,0 +1,2 @@
+typed blind v1 (offtemplate) core F1 0.906
+Piper dev entity F1 0.6462

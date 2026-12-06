@@ -108,12 +108,13 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             seg = {"index": near[0]["index"] if near else -1, "start_sample": a["start_sample"], "end_sample": a["end_sample"],
                    "start_time": a["start_time"], "transcript": " ".join(x["transcript"] for x in near) or None}
         missing = [] if s.status == "rejected" else unresolved(s.entry, s.unknown)
+        number_without_unit = "dose_unit" in missing and "dose_value" not in missing and "dose_value" not in s.unknown
         entries.append({
             "entry": s.entry.model_dump(mode="json"), "status": s.status, "history": s.history,
             "unknown": s.unknown, "missing_required": missing,
             "patient": patient, "basis": basis, "intent": intent, "time": t, "time_source": tsrc, "flags": flags,
             "carry_over": m.get("carry_over"), "added_by_reviewer": added,
-            "attention": policy.warnings(flags, patient, several),  # warnings only; the info label is on every entry
+            "attention": policy.warnings(flags, patient, several, number_without_unit),  # warnings only; the info label is on every entry
             "info": policy.info_label(basis, m.get("carry_over"), intent, missing), "unconfirmed": s.status != "confirmed",
             "segment": {"index": seg.get("index", m["seg"]), "start_sample": seg.get("start_sample"),
                         "end_sample": seg.get("end_sample"), "start_time": seg.get("start_time"),

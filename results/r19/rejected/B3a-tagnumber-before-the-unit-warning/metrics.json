@@ -1,0 +1,1289 @@
+{
+ "step": "B3a-tagnumber",
+ "commit": "c0c2402-dirty",
+ "cache": {
+  "devA": {
+   "hits": 705,
+   "misses": 0
+  },
+  "devB": {
+   "hits": 615,
+   "misses": 0
+  },
+  "blind": {
+   "hits": 70,
+   "misses": 0
+  }
+ },
+ "sets": {
+  "devA": {
+   "entries_gold": 188,
+   "entries_found": 154,
+   "entries_predicted": 188,
+   "false_entries": 34,
+   "false_entries_without_warning": 0,
+   "recall": 0.8191,
+   "precision": 0.8191,
+   "procedures": {
+    "gold": 28,
+    "found": 14,
+    "recall": 0.5,
+    "missed": [
+     "dev-sc04 splinting",
+     "dev-sc04 tourniquet",
+     "dev-sc08 cpr",
+     "dev-sc09 splinting",
+     "dev-sc09 cpr",
+     "dev-sc13 tourniquet",
+     "dev-sc14 splinting",
+     "dev-sc15 tourniquet",
+     "dev-sc19 splinting",
+     "dev-sc20 cpr",
+     "dev-sc21 splinting",
+     "dev-sc24 tourniquet",
+     "dev-sc24 splinting",
+     "dev-sc24 splinting"
+    ]
+   },
+   "silent_dangerous": {
+    "entries_predicted": 188,
+    "entries_flagged": 143,
+    "dangerous_errors": 40,
+    "dangerous_errors_by_field": {
+     "patient": 32,
+     "drug": 5,
+     "dose": 2,
+     "unit": 1,
+     "route": 1
+    },
+    "silent_dangerous_errors": 1,
+    "silent_by_field": {
+     "patient": 1,
+     "drug": 0,
+     "dose": 0,
+     "unit": 0,
+     "route": 0
+    },
+    "silent_dangerous_errors_no_flag_about_values": 1,
+    "flag_recall": 0.975,
+    "flag_recall_about_values": 0.975,
+    "flag_precision": 0.3171,
+    "flagged_entries_per_10": 7.61,
+    "wrong_route": 1,
+    "wrong_route_flagged": 1,
+    "wrong_route_unflagged": 0,
+    "missing_values": 54,
+    "silent_cases": [
+     {
+      "scene": "dev-sc04",
+      "entry": "G7 ketamine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "basis": "explicit",
+      "codes": [],
+      "said": "ketamine 25.0 mg IV patient P2",
+      "read": "ketamine 25.0   patient P3"
+     }
+    ],
+    "all_dangerous": [
+     {
+      "scene": "dev-sc03",
+      "entry": "G4 naloxone",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "naloxone 0.4 mg IM patient P1",
+      "read": "naloxone 0.4 mg IM patient P2"
+     },
+     {
+      "scene": "dev-sc04",
+      "entry": "G3 aspirin",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "aspirin 300.0 mg PO patient P3",
+      "read": "aspirin 300.0 mg PO patient P1"
+     },
+     {
+      "scene": "dev-sc04",
+      "entry": "G7 ketamine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": false,
+      "codes": [],
+      "said": "ketamine 25.0 mg IV patient P2",
+      "read": "ketamine 25.0   patient P3"
+     },
+     {
+      "scene": "dev-sc04",
+      "entry": "G2 said aspirin, read trained",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ],
+      "said": "aspirin 300.0 mg",
+      "read": "trained 300.0 mg  patient P1"
+     },
+     {
+      "scene": "dev-sc05",
+      "entry": "G5 naloxone",
+      "origin": "matched",
+      "wrong": [
+       "route"
+      ],
+      "flagged": true,
+      "codes": [
+       "dose_below_range",
+       "route_uncertain"
+      ],
+      "said": "naloxone 0.4 mg IM patient P1",
+      "read": "naloxone 0.4 mg IN patient P1"
+     },
+     {
+      "scene": "dev-sc05",
+      "entry": "G4 said salbutamol, read gazebutamol",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon"
+      ],
+      "said": "salbutamol 5.0 mg",
+      "read": "gazebutamol 5.0 mg NEB patient P1"
+     },
+     {
+      "scene": "dev-sc06",
+      "entry": "G4 ondansetron",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_assumed"
+      ],
+      "said": "ondansetron 4.0 mg IV patient P1",
+      "read": "ondansetron None   patient P2"
+     },
+     {
+      "scene": "dev-sc06",
+      "entry": "G5 salbutamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_assumed"
+      ],
+      "said": "salbutamol 5.0 mg NEB patient P1",
+      "read": "salbutamol 5.0 mg NEB patient P2"
+     },
+     {
+      "scene": "dev-sc07",
+      "entry": "G2 naloxone",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "naloxone 0.4 mg IM patient P2",
+      "read": "naloxone 0.4 mg IM patient P3"
+     },
+     {
+      "scene": "dev-sc07",
+      "entry": "G3 amiodarone",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P3",
+      "read": "amiodarone 300.0 mg  patient P2"
+     },
+     {
+      "scene": "dev-sc08",
+      "entry": "G1 ondansetron",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P2",
+      "read": "ondansetron 4.0 mg IV patient P3"
+     },
+     {
+      "scene": "dev-sc09",
+      "entry": "G9 said fentanyl, read tefetanil",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ],
+      "said": "fentanyl 100.0 mcg",
+      "read": "tefetanil 100.0 mcg  patient P1"
+     },
+     {
+      "scene": "dev-sc09",
+      "entry": "G10 said glucagon, read cocadone",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "low_asr_confidence",
+       "patient_assumed",
+       "route_uncertain"
+      ],
+      "said": "glucagon 1.0 mg",
+      "read": "cocadone 1.0 mg IM patient P1"
+     },
+     {
+      "scene": "dev-sc10",
+      "entry": "G3 salbutamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_assumed"
+      ],
+      "said": "salbutamol 5.0 mg NEB patient P1",
+      "read": "salbutamol 5.0 mg NEB patient P2"
+     },
+     {
+      "scene": "dev-sc11",
+      "entry": "G2 paracetamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "paracetamol 1.0 g IV patient P1",
+      "read": "paracetamol 1.0 g IV patient P3"
+     },
+     {
+      "scene": "dev-sc11",
+      "entry": "G5 morphine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "morphine 5.0 mg IV patient P3",
+      "read": "morphine 5.0 mg IV patient P2"
+     },
+     {
+      "scene": "dev-sc12",
+      "entry": "G5 midazolam",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "route_uncertain"
+      ],
+      "said": "midazolam 5.0 mg IM patient P2",
+      "read": "midazolam 5.0 mg IM patient P1"
+     },
+     {
+      "scene": "dev-sc12",
+      "entry": "G9 ondansetron",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "ondansetron 4.0 mg IV patient P2",
+      "read": "ondansetron 4.0 mg  patient P1"
+     },
+     {
+      "scene": "dev-sc12",
+      "entry": "G14 ketamine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "ketamine 25.0 mg IV patient P3",
+      "read": "ketamine 25.0 mg IV patient P2"
+     },
+     {
+      "scene": "dev-sc12",
+      "entry": "G15 salbutamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_assumed"
+      ],
+      "said": "salbutamol 5.0 mg NEB patient P1",
+      "read": "salbutamol 5.0 mg  patient P2"
+     },
+     {
+      "scene": "dev-sc12",
+      "entry": "G16 ondansetron",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "ondansetron 4.0 mg IV patient P2",
+      "read": "ondansetron 4.0 mg IV patient P1"
+     },
+     {
+      "scene": "dev-sc12",
+      "entry": "G21 ketamine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "ketamine 25.0 mg IV patient P2",
+      "read": "ketamine 25.0 mg  patient P1"
+     },
+     {
+      "scene": "dev-sc12",
+      "entry": "G11 said naloxone, read kivnalexone",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ],
+      "said": "naloxone 0.4 mg",
+      "read": "kivnalexone 0.4 mg IM patient P1"
+     },
+     {
+      "scene": "dev-sc13",
+      "entry": "G1 ondansetron",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_unassigned"
+      ],
+      "said": "ondansetron 4.0 mg IV patient P1",
+      "read": "ondansetron 5.0   patient None"
+     },
+     {
+      "scene": "dev-sc14",
+      "entry": "G1 aspirin",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "dose_below_range",
+       "patient_assumed"
+      ],
+      "said": "aspirin 300.0 mg PO patient P1",
+      "read": "aspirin 100.0 mg  patient P1"
+     },
+     {
+      "scene": "dev-sc15",
+      "entry": "G4 salbutamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "salbutamol 5.0 mg NEB patient P3",
+      "read": "salbutamol 5.0 mg NEB patient P1"
+     },
+     {
+      "scene": "dev-sc16",
+      "entry": "G1 salbutamol",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P2",
+      "read": "salbutamol 5.0 mg NEB patient P3"
+     },
+     {
+      "scene": "dev-sc18",
+      "entry": "G3 epinephrine",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P1",
+      "read": "epinephrine 1.0 mg IV patient P2"
+     },
+     {
+      "scene": "dev-sc20",
+      "entry": "G5 naloxone",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P2",
+      "read": "naloxone 0.4 mg  patient P3"
+     },
+     {
+      "scene": "dev-sc23",
+      "entry": "G3 epinephrine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "dose_out_of_range",
+       "patient_assumed",
+       "route_uncertain"
+      ],
+      "said": "epinephrine 0.5 mg IM patient P2",
+      "read": "epinephrine 0.5 mg IM patient P3"
+     },
+     {
+      "scene": "dev-sc23",
+      "entry": "G1 midazolam",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate",
+       "route_uncertain"
+      ],
+      "said": "patient P1",
+      "read": "midazolam 5.0 mg IM patient P2"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G3 paracetamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "paracetamol 1.0 g IV patient P3",
+      "read": "paracetamol 1.0 g  patient P2"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G4 epinephrine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "epinephrine 1.0 mg IV patient P3",
+      "read": "epinephrine 1.0   patient P2"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G7 fentanyl",
+      "origin": "matched",
+      "wrong": [
+       "patient",
+       "unit"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "unit_not_allowed"
+      ],
+      "said": "fentanyl 100.0 mcg IN patient P3",
+      "read": "fentanyl 100.0 mg IN patient P1"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G15 cpr",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "cpr None   patient P3",
+      "read": "cpr None   patient P2"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G18 atropine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "atropine 1.0 mg IV patient P3",
+      "read": "atropine 1.0 mg  patient P1"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G20 aspirin",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "aspirin 300.0 mg PO patient P2",
+      "read": "aspirin 300.0 mg  patient P1"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G4 epinephrine",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "patient P3",
+      "read": "epinephrine None  IV patient P2"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G7 fentanyl",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P3",
+      "read": "fentanyl 100.0 mcg  patient P1"
+     },
+     {
+      "scene": "dev-sc24",
+      "entry": "G10 aspirin",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P1",
+      "read": "aspirin 300.0 mg  patient P2"
+     }
+    ]
+   },
+   "wrong_patient": 32,
+   "route_accuracy": 0.7143,
+   "dose_accuracy": 0.9714,
+   "unit_accuracy": 0.9,
+   "merge_accuracy": 0.7193,
+   "false_merges": 1,
+   "intent_accuracy": 0.6623,
+   "false_entries_per_chatter_minute": 0.1725
+  },
+  "devB": {
+   "entries_gold": 164,
+   "entries_found": 134,
+   "entries_predicted": 169,
+   "false_entries": 35,
+   "false_entries_without_warning": 3,
+   "recall": 0.8171,
+   "precision": 0.7929,
+   "procedures": {
+    "gold": 26,
+    "found": 19,
+    "recall": 0.7308,
+    "missed": [
+     "devb-sc02 cpr",
+     "devb-sc06 cpr",
+     "devb-sc14 cpr",
+     "devb-sc19 splinting",
+     "devb-sc20 cpr",
+     "devb-sc20 splinting",
+     "devb-sc20 cpr"
+    ]
+   },
+   "silent_dangerous": {
+    "entries_predicted": 169,
+    "entries_flagged": 120,
+    "dangerous_errors": 27,
+    "dangerous_errors_by_field": {
+     "patient": 14,
+     "drug": 8,
+     "dose": 6,
+     "unit": 0,
+     "route": 0
+    },
+    "silent_dangerous_errors": 2,
+    "silent_by_field": {
+     "patient": 0,
+     "drug": 1,
+     "dose": 1,
+     "unit": 0,
+     "route": 0
+    },
+    "silent_dangerous_errors_no_flag_about_values": 2,
+    "flag_recall": 0.9259,
+    "flag_recall_about_values": 0.9259,
+    "flag_precision": 0.2577,
+    "flagged_entries_per_10": 7.1,
+    "wrong_route": 0,
+    "wrong_route_flagged": 0,
+    "wrong_route_unflagged": 0,
+    "missing_values": 40,
+    "silent_cases": [
+     {
+      "scene": "devb-sc09",
+      "entry": "G7 hydrocortisone",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "basis": "explicit",
+      "codes": [],
+      "said": "hydrocortisone 200.0 mg IV patient P3",
+      "read": "hydrocortisone 100.0 mg IV patient P3"
+     },
+     {
+      "scene": "devb-sc20",
+      "entry": "G11 said epinephrine, read adenosine",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "basis": "explicit",
+      "codes": [],
+      "said": "epinephrine 0.3 mg",
+      "read": "adenosine 0.3   patient P1"
+     }
+    ],
+    "all_dangerous": [
+     {
+      "scene": "devb-sc01",
+      "entry": "G7 ondansetron",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "ondansetron 8.0 mg IV patient P1",
+      "read": "ondansetron 8.0 mg IV patient P2"
+     },
+     {
+      "scene": "devb-sc03",
+      "entry": "G1 morphine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "morphine 10.0 mg IM patient P3",
+      "read": "morphine 10.0 mg IM patient P1"
+     },
+     {
+      "scene": "devb-sc03",
+      "entry": "G4 ketamine",
+      "origin": "matched",
+      "wrong": [
+       "patient",
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate",
+       "repeat_too_soon",
+       "route_uncertain"
+      ],
+      "said": "ketamine 50.0 mg IM patient P1",
+      "read": "ketamine 15.0 mg IM patient P3"
+     },
+     {
+      "scene": "devb-sc04",
+      "entry": "G1 furosemide",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "furosemide 40.0 mg IV patient P2",
+      "read": "furosemide 40.0 mg IV patient P1"
+     },
+     {
+      "scene": "devb-sc06",
+      "entry": "G1 said diazepam, read zabam",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon"
+      ],
+      "said": "diazepam 10.0 mg",
+      "read": "zabam 10.0 mg  patient P1"
+     },
+     {
+      "scene": "devb-sc06",
+      "entry": "G1 said diazepam, read aspirin",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "route_not_allowed",
+       "sound_alike_drug"
+      ],
+      "said": "diazepam 10.0 mg",
+      "read": "aspirin 10.0 mg IV patient P1"
+     },
+     {
+      "scene": "devb-sc07",
+      "entry": "G2 said epinephrine, read naloxone",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "dose_below_range",
+       "low_asr_confidence",
+       "patient_unassigned",
+       "route_uncertain"
+      ],
+      "said": "epinephrine 0.3 mg",
+      "read": "naloxone 0.3 mg IN patient None"
+     },
+     {
+      "scene": "devb-sc08",
+      "entry": "G5 hydrocortisone",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_unassigned"
+      ],
+      "said": "hydrocortisone 200.0 mg IV patient P1",
+      "read": "hydrocortisone 100.0 mg IV patient None"
+     },
+     {
+      "scene": "devb-sc09",
+      "entry": "G6 paracetamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "paracetamol 1.0 g IV patient P3",
+      "read": "paracetamol 1.0 g IV patient P2"
+     },
+     {
+      "scene": "devb-sc09",
+      "entry": "G7 hydrocortisone",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": false,
+      "codes": [],
+      "said": "hydrocortisone 200.0 mg IV patient P3",
+      "read": "hydrocortisone 100.0 mg IV patient P3"
+     },
+     {
+      "scene": "devb-sc12",
+      "entry": "G2 paracetamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "paracetamol 1.0 g IV patient P2",
+      "read": "paracetamol 1.0 g  patient P1"
+     },
+     {
+      "scene": "devb-sc12",
+      "entry": "G5 amiodarone",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "amiodarone 150.0 mg IV patient P2",
+      "read": "amiodarone 150.0 mg IV patient P1"
+     },
+     {
+      "scene": "devb-sc12",
+      "entry": "G6 epinephrine",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "route_uncertain"
+      ],
+      "said": "epinephrine 0.3 mg IM patient P2",
+      "read": "epinephrine 0.3 mg IM patient P1"
+     },
+     {
+      "scene": "devb-sc13",
+      "entry": "G2 aspirin",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_assumed",
+       "sound_alike_drug"
+      ],
+      "said": "aspirin 150.0 mg PO patient P2",
+      "read": "aspirin 150.0   patient P1"
+     },
+     {
+      "scene": "devb-sc15",
+      "entry": "G1 fentanyl",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "dose_below_range",
+       "low_asr_confidence",
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P3",
+      "read": "fentanyl 15.0 mcg IV patient P2"
+     },
+     {
+      "scene": "devb-sc15",
+      "entry": "G3 said diazepam, read pound",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "patient_unassigned",
+       "patient_unclear"
+      ],
+      "said": "diazepam 10.0 mg",
+      "read": "pound 10.0 mg IV patient None"
+     },
+     {
+      "scene": "devb-sc16",
+      "entry": "G1 fentanyl",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "dose_below_range",
+       "low_asr_confidence",
+       "patient_assumed"
+      ],
+      "said": "fentanyl 50.0 mcg IV patient P1",
+      "read": "fentanyl 15.0 mcg IV patient P1"
+     },
+     {
+      "scene": "devb-sc16",
+      "entry": "G2 said morphine, read mostly",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "low_asr_confidence",
+       "patient_assumed"
+      ],
+      "said": "morphine 2.5 mg",
+      "read": "mostly 2.5 mg IV patient P1"
+     },
+     {
+      "scene": "devb-sc16",
+      "entry": "G5 said diazepam, read term",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "low_asr_confidence",
+       "patient_unassigned",
+       "patient_unclear"
+      ],
+      "said": "diazepam 10.0 mg",
+      "read": "term 10.0 mg  patient None"
+     },
+     {
+      "scene": "devb-sc18",
+      "entry": "G8 amiodarone",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "amiodarone 150.0 mg IV patient P1",
+      "read": "amiodarone 150.0 mg IV patient P2"
+     },
+     {
+      "scene": "devb-sc18",
+      "entry": "G5 naloxone",
+      "origin": "extra_copy",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed",
+       "possible_duplicate"
+      ],
+      "said": "patient P1",
+      "read": "naloxone 2.0 mg IN patient P2"
+     },
+     {
+      "scene": "devb-sc20",
+      "entry": "G8 furosemide",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_assumed"
+      ],
+      "said": "furosemide 40.0 mg IV patient P1",
+      "read": "furosemide 2.0   patient P1"
+     },
+     {
+      "scene": "devb-sc20",
+      "entry": "G9 said aspirin, read print",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "patient_unassigned"
+      ],
+      "said": "aspirin 150.0 mg",
+      "read": "print 150.0 mg PO patient None"
+     },
+     {
+      "scene": "devb-sc20",
+      "entry": "G11 said epinephrine, read adenosine",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": false,
+      "codes": [],
+      "said": "epinephrine 0.3 mg",
+      "read": "adenosine 0.3   patient P1"
+     },
+     {
+      "scene": "devb-sc21",
+      "entry": "G1 furosemide",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "dose_below_range"
+      ],
+      "said": "furosemide 40.0 mg IV patient P3",
+      "read": "furosemide 14.0 mg IV patient P3"
+     },
+     {
+      "scene": "devb-sc24",
+      "entry": "G1 salbutamol",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "salbutamol 2.5 mg NEB patient P2",
+      "read": "salbutamol 2.5 mg NEB patient P1"
+     },
+     {
+      "scene": "devb-sc24",
+      "entry": "G8 fentanyl",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "fentanyl 50.0 mcg IV patient P2",
+      "read": "fentanyl 50.0 mcg IV patient P1"
+     }
+    ]
+   },
+   "wrong_patient": 14,
+   "route_accuracy": 0.7739,
+   "dose_accuracy": 0.9217,
+   "unit_accuracy": 0.9043,
+   "merge_accuracy": 0.7391,
+   "false_merges": 0,
+   "intent_accuracy": 0.6269,
+   "false_entries_per_chatter_minute": 0.4284
+  },
+  "blind": {
+   "entries_gold": 32,
+   "entries_found": 30,
+   "entries_predicted": 39,
+   "false_entries": 9,
+   "false_entries_without_warning": 1,
+   "recall": 0.9375,
+   "precision": 0.7692,
+   "procedures": {
+    "gold": 7,
+    "found": 5,
+    "recall": 0.7143,
+    "missed": [
+     "B3_overdose_negation IV access",
+     "B7_bleeding_and_fracture_stale_gap tourniquet"
+    ]
+   },
+   "silent_dangerous": {
+    "entries_predicted": 39,
+    "entries_flagged": 28,
+    "dangerous_errors": 4,
+    "dangerous_errors_by_field": {
+     "patient": 1,
+     "drug": 2,
+     "dose": 1,
+     "unit": 0,
+     "route": 0
+    },
+    "silent_dangerous_errors": 0,
+    "silent_by_field": {
+     "patient": 0,
+     "drug": 0,
+     "dose": 0,
+     "unit": 0,
+     "route": 0
+    },
+    "silent_dangerous_errors_no_flag_about_values": 0,
+    "flag_recall": 1.0,
+    "flag_recall_about_values": 1.0,
+    "flag_precision": 0.1818,
+    "flagged_entries_per_10": 7.18,
+    "wrong_route": 0,
+    "wrong_route_flagged": 0,
+    "wrong_route_unflagged": 0,
+    "missing_values": 5,
+    "silent_cases": [],
+    "all_dangerous": [
+     {
+      "scene": "B4_three_patients_silent_switch",
+      "entry": "line [7] normal saline",
+      "origin": "matched",
+      "wrong": [
+       "patient"
+      ],
+      "flagged": true,
+      "codes": [
+       "patient_assumed"
+      ],
+      "said": "normal saline 500 mL  patient P1",
+      "read": "normal saline 500.0   patient P3"
+     },
+     {
+      "scene": "B8_drug_mentions_only",
+      "entry": "line [4, 5] said fentanyl, read bentanal",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "drug_not_in_lexicon",
+       "low_asr_confidence"
+      ],
+      "said": "",
+      "read": "bentanal 50.0  IN patient P1"
+     },
+     {
+      "scene": "B9_single_patient_no_tags",
+      "entry": "line [3] normal saline",
+      "origin": "matched",
+      "wrong": [
+       "dose"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_unassigned"
+      ],
+      "said": "normal saline 1000 mL IV patient only",
+      "read": "normal saline 1.0   patient None"
+     },
+     {
+      "scene": "B9_single_patient_no_tags",
+      "entry": "line [4, 5] said paracetamol, read furosemide",
+      "origin": "wrong_drug",
+      "wrong": [
+       "drug"
+      ],
+      "flagged": true,
+      "codes": [
+       "low_asr_confidence",
+       "patient_unassigned",
+       "unit_not_allowed"
+      ],
+      "said": "",
+      "read": "furosemide 1.0 g  patient None"
+     }
+    ]
+   }
+  }
+ }
+}
