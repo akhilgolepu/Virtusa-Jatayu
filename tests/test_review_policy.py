@@ -69,3 +69,27 @@ def test_the_number_of_a_patient_is_never_a_dose(tmp_path):
     by = {e["entry"]["drug"]["value"]: e for e in entries(c.get(f"/api/sessions/{sid}").json())}
     assert by["ondansetron"]["entry"]["dose_value"]["value"] is None and by["ondansetron"]["patient"] == "P1"
     assert by["epinephrine"]["entry"]["dose_value"]["value"] == 1.0 and by["epinephrine"]["patient"] == "P2"
+
+
+def _naloxone(tmp_path, texts):
+    _, c, _ = make(tmp_path, [*texts, "x", "y", "z"][:5])
+    sid = start(c)
+    send(c, sid, 0, wav_bytes(_stream(3)))
+    c.post(f"/api/sessions/{sid}/end")
+    return [e for e in entries(c.get(f"/api/sessions/{sid}").json()) if (e["entry"].get("drug") or {}).get("value") == "naloxone"]
+
+
+def test_a_repeated_order_merges_when_nobody_was_ever_named_and_stays_a_warning(tmp_path):
+    (e,) = _naloxone(tmp_path, ["naloxone 2 mg intranasal", "naloxone 2 mg intranasal given"])
+    assert e["patient"] is None and len(e["evidence"]) == 1 and "patient_unassigned" in e["attention"] and e["intent"] == "given"
+
+
+@pytest.mark.parametrize("first", ["both patients, naloxone 2 mg intranasal", "Patient treat, naloxone 2 mg intranasal",
+                                   "naloxone 2 mg intranasal for the other patient"])
+def test_it_does_not_merge_when_there_may_be_another_patient(tmp_path, first):
+    es = _naloxone(tmp_path, [first, "naloxone 2 mg intranasal given"])
+    assert len(es) == 2 and any("possible_duplicate" in e["attention"] for e in es)
+
+
+def test_a_different_dose_never_merges(tmp_path):
+    assert len(_naloxone(tmp_path, ["naloxone 2 mg intranasal", "naloxone 0.4 mg IV given"])) == 2

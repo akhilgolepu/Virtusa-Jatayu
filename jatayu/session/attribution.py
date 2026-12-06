@@ -30,7 +30,9 @@ Repeats (closed-loop orders)
   keeping both utterances as evidence; the merged intent is given if either was given. Precedence:
     - the merge key includes the patient;
     - a tag naming a different patient between the two utterances prevents the merge;
-    - if the patient is ambiguous (either entry unassigned, or the later one only carried over while the earlier
+    - if nobody was named in the whole session so far, two unassigned copies of the same order merge (round 19); the
+      merged entry stays unassigned and is still a warning;
+    - otherwise, if the patient is ambiguous (either entry unassigned, or the later one only carried over while the earlier
       belongs to another patient), both entries are kept and the later one is flagged possible_duplicate;
     - the same drug within the window with a different or unread dose or route is kept and flagged
       possible_duplicate, never merged.
@@ -299,12 +301,14 @@ def same_order(a: tuple, b: tuple) -> bool:
 
 
 def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: int, pos: int, seg_time: datetime,
-                   priors: list[Prior], mentions: list[Mention], merge_s: float = MERGE_S) -> tuple[str, str] | None:
+                   priors: list[Prior], mentions: list[Mention], merge_s: float = MERGE_S,
+                   nobody_named: bool = False) -> tuple[str, str] | None:
     """("merge", prior id) | ("duplicate", prior id) | None, for a new entry against earlier standing entries.
 
     Only the same order can merge: an identical key, or one where a field was not read in one of the two and nothing
     contradicts (`same_order`). The same drug (or procedure) within the window whose dose, unit or route differs is never
-    merged: it is kept and flagged possible_duplicate, unless the two were explicitly for different patients."""
+    merged: it is kept and flagged possible_duplicate, unless the two were explicitly for different patients.
+    nobody_named: no patient was named, readably or not, in the whole session so far (a one-patient call with no tags)."""
     if key is None:
         return None
     recent = [p for p in sorted(priors, key=lambda p: (p.seg, p.pos), reverse=True)
@@ -324,6 +328,8 @@ def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: in
             if patient == p.patient:
                 return ("merge", p.entry_id)
             return ("duplicate", p.entry_id) if basis != "explicit" else None
+        if nobody_named and patient is None and p.patient is None:  # no patient to confuse them with; it stays unassigned
+            return ("merge", p.entry_id)
         return ("duplicate", p.entry_id)  # either one unassigned: ambiguous
     return None
 

@@ -47,6 +47,7 @@ from jatayu.audit import AuditLog, sha256_hex
 from jatayu.models import Entry, Utterance
 from jatayu.output.fhir import to_bundle, validate_bundle
 from jatayu.session import attribution as at
+from jatayu.session import policy
 from jatayu.session import routes as rt_variants
 from jatayu.session.segmenter import RATE, StreamSegmenter
 
@@ -109,6 +110,7 @@ class Runtime:
     finished: bool = False  # ended and everything processed
     timings: list[dict] = field(default_factory=list)
     prev_end: int | None = None  # end sample of the last written segment
+    somebody_named: bool = False  # a patient tag, a garbled one, or "the other patient" was heard in the session so far
     last_pause: datetime | None = None  # start of the segment that followed the latest pause longer than pause_s
 
     @property
@@ -270,6 +272,7 @@ class SessionEngine:
                 if rt.prev_end is not None and (s["segment"]["start_sample"] - rt.prev_end) / RATE > rt.settings.pause_s:
                     rt.last_pause = datetime.fromisoformat(s["segment"]["start_time"])
                 rt.prev_end = s["segment"]["end_sample"]
+                rt.somebody_named = rt.somebody_named or policy.names_somebody(p["utterance"]["raw_transcript"])
                 rt.mentions += [at.Mention(m["patient"], m["seg"], m["pos"], m["end"], datetime.fromisoformat(m["time"]))
                                 for m in s.get("mentions", [])]
                 from jatayu.incident import ENTRY
@@ -443,6 +446,7 @@ class SessionEngine:
         mentions = at.find_mentions(text, idx, t_start, words)
         prior_mentions = list(rt.mentions)
         all_mentions = prior_mentions + mentions
+        rt.somebody_named = rt.somebody_named or policy.names_somebody(text)
         standing, merged, meta = [], [], {}
         for e in entries:
             a = at.attribute(e, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s, rt.last_pause)
@@ -451,7 +455,7 @@ class SessionEngine:
             intent, iflags = at.intent(e, text)
             key, pos = at.merge_key(e, text), at.anchor(e)
             dec = at.merge_decision(key, a.patient, a.basis, idx, pos, t_start, rt.priors, all_mentions,
-                                    rt.settings.merge_s)
+                                    rt.settings.merge_s, nobody_named=not rt.somebody_named)
             extra = list(a.flags) + iflags + at.time_flags(e, t_start, text)
             if dec and dec[0] == "duplicate":
                 extra.append(at.duplicate_flag(dec[1], "drug" if e.kind == "medication" else "procedure"))

@@ -45,6 +45,15 @@ def unread_tag(text: str) -> bool:
                for m in _TAGLIKE.finditer(text))
 
 
+_SOMEBODY = re.compile(r"\b(?:both|all|each|every|two|three|four|several|other|another|next)\s+(?:of\s+the\s+|the\s+)?patients?\b"
+                       r"|\bfor\s+the\s+(?:other|next)\s+one\b", re.I)
+
+
+def names_somebody(text: str) -> bool:
+    """A patient tag, a garbled one, or words that say there is more than one patient."""
+    return bool(at.find_mentions(text, 0, _T) or _TAGLIKE.search(text) or _SOMEBODY.search(text))
+
+
 def more_than_one_patient(transcripts: list[str | None]) -> bool:
     """Two patients named in the session, or a tag that may be a second one."""
     texts = [t or "" for t in transcripts]
