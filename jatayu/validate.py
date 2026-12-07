@@ -23,6 +23,7 @@ def _convert(value: float, unit: str, target: str) -> float | None:
     return None
 
 
+INHALED = {"NEB", "INH"}
 DECIMAL_SLIP_FLOOR = 0.2  # an open-ended "up to N" row assumes a floor of N/5 (catches a x0.1 decimal slip; see DECISIONS)
 
 
@@ -55,6 +56,10 @@ def _range_flags(e: MedicationEntry, lexicon: Lexicon) -> list[Flag]:
     # never hide a 10x dose ("gave 100 mg morphine").
     info = lexicon.drug(e.drug.value)
     rows = lexicon.dose_ranges(e.drug.value, e.route.value) if e.route.value else list(info.dose_ranges)
+    if e.route.value is None:
+        # Round 21: an inhaled range does not vouch for a drug that is also injected. Adrenaline 5 mg is right nebulised and more than
+        # ten times the IM dose; with "IM" misheard it passed with no warning (dev scene D3).
+        rows = [r for r in rows if r.route not in INHALED] or rows
     if not rows:
         return _no_reference(e, f"no published adult range for {e.route.value or 'any route'}")
     # Express the dose in each row's unit by exact conversion (300 mcg == 0.3 mg is not an error).
