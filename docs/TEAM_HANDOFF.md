@@ -1,4 +1,4 @@
-# Scribe108: team handoff (updated 7 December 2026, after round 20)
+# Scribe108: team handoff (updated 7 December 2026, after round 21)
 
 For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
 
@@ -38,6 +38,15 @@ For the two teammates joining the build. Read this first, then `README.md` and `
 > plays its own audio with 1 s either side (checked in a headless browser only). **Known hole, not fixed:** a second person
 > who is only described ("the passenger") a few seconds after "patient one" is recorded as patient 1 with no warning. Also
 > open: tramadol is read as ketorolac (with a warning). Details: `results/packets/round20/README.md`.
+>
+> **Round 21 (7 December): the two open items of round 20.** All four sets are dev sets now, so these are dev numbers. (1) A newly
+> described person ("the passenger", "her husband", "the other one") ends carry-over: later entries are Unassigned until a patient
+> is named. On 9 new scenes silent wrong patients went from 9 to 0, and one right entry on the four sets lost its patient. Still open:
+> after "patient one" is said again, "she needs morphine" meant for the passenger goes on patient 1 with no warning. (2) In hands-free
+> sessions a drug that only sounds like one in the list is recorded as heard, never as the nearest drug. It removes 8 wrong guesses
+> and loses 20 right ones. The one-utterance screen still proposes the nearest drug, with a tick, because the rule there would
+> take Piper dev F1 from 0.646 to 0.597. (3) A ten times dose of adrenaline with the route misheard is now warned about. Silent dangerous
+> errors are 0 on all four sets. No real microphone test and no real dev recordings. Packet: `results/packets/round21/README.md`.
 
 ## 1. What the project is
 
@@ -159,8 +168,8 @@ These come from the evaluator. Breaking one can cost a gate.
    dev recordings. Once they exist: import them, run `python -m eval.real_wer`, and re-score route accuracy on them.
    Do not tune on those numbers before the evaluator reviews them.
 2. **Rounds 16-20 (phases 1-4):** built; quality not yet accepted. Results: `results/packets/round17/` to `round20/`.
-   **Waiting on the evaluator's verdict on round 20.** Open items: the described second patient (above), tramadol read as
-   ketorolac, patient recall near 60% (flagged, not fixed), about 6 of 10 entries still carry a warning, and the 139 procedure synonyms we wrote need a clinician to check them.
+   **Waiting on the evaluator's verdict on round 21.** Open items: an uncued return to the described person (above), the review card
+   cannot edit a drug name (more needed since round 21), patient recall near 60% (flagged, not fixed), about 6 of 10 entries still carry a warning, and the 139 procedure synonyms we wrote need a clinician to check them.
 3. **Real microphone test:** follow `results/packets/round17/mic_checklist.md` in Chrome and Edge on a real device and
    fill in the log. No real-microphone result exists yet.
 4. **Phase 5:** mock scenes recorded by real people (team and friends, different from the dev speakers), using the
