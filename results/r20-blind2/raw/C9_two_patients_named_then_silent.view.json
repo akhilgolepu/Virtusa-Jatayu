@@ -1,0 +1,842 @@
+{
+ "session_id": "99fdd135c77b4c3681e0ad793e10b64e",
+ "started_at": "2026-12-07T11:59:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "d992c260cce4beee138b478103269e37f98ca0df6fd82e1216f6bd1f45147b4c",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T11:59:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "7644d8863794cd8466fdd796d3bc48998190beb9299681fed5e02f5983dddf39",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T12:00:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "dce2819bf8468df7d8b3b20f6ca48321011d4e2c65ce530c0e276bbf3014be4d",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T12:00:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "a4206e8e6c70aa9bcc9b7afd14ed1ab2285daf3f909e3f7ddfb5910525b18c96",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T12:01:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "03df957508460faf91252d398550f90b44a5399ae550b3ffa5effc31859e994b",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-07T12:01:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "9aa646924fd46bb1bbd19791174692794eabd529bf2cd324df681a2273df831a",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-07T12:02:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "aa58bea7f450b0672949e6c6084c9159d0af1ac173a4c249bc0ddc30e65bf4b6",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-07T12:02:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "196f629637cb89aa3a537a25e3d8c88a19c6efbc65431ee9647f1430c730a7db",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-07T12:03:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "27e04e2fb8e9b60f7559d8c3efb7e0a67f2c969fbc08de429df38a57c8d627ee",
+   "samples": 480000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-07T12:03:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 9,
+   "sha256": "52bdd861489abf40f44f7e0bb6a6fcd825336149b782994281849f550a21c557",
+   "samples": 480000,
+   "sample_offset": 4320000,
+   "started_at": "2026-12-07T12:04:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 10,
+   "sha256": "db8f3b12ba18191b27b45f09b655c7b66dc338d3427323e669ccc567a2c8642c",
+   "samples": 169635,
+   "sample_offset": 4800000,
+   "started_at": "2026-12-07T12:04:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2166,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 65152,
+   "end_time": "2026-12-07T12:00:03.072000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-07T11:59:59.856000+05:30",
+   "utterance_id": "85cceb589d8b430081fee32af039d47f",
+   "transcript": "Patient one, ask my cat finish sentences.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2656,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 239360,
+   "end_time": "2026-12-07T12:00:13.960000+05:30",
+   "gap_before_s": 6.9,
+   "index": 1,
+   "start_sample": 175616,
+   "start_time": "2026-12-07T12:00:09.976000+05:30",
+   "utterance_id": "5dec72b8c21c45dfa7dc726e57c6e815",
+   "transcript": "Patient 1, salbutamol 5mg nebulized.",
+   "seq": 4,
+   "entry_ids": [
+    "22b92ec3a51b47ecb8babbf65661536e"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2374,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 290688,
+   "end_time": "2026-12-07T12:00:17.168000+05:30",
+   "gap_before_s": 0.95,
+   "index": 2,
+   "start_sample": 254592,
+   "start_time": "2026-12-07T12:00:14.912000+05:30",
+   "utterance_id": "924a9cc7db554eb6952407d8bcc5e450",
+   "transcript": "Salbutamol-5, neb-going.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2871,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 884480,
+   "end_time": "2026-12-07T12:00:54.280000+05:30",
+   "gap_before_s": 32.78,
+   "index": 3,
+   "start_sample": 815104,
+   "start_time": "2026-12-07T12:00:49.944000+05:30",
+   "utterance_id": "e92faede288841989b075ff6e97caa87",
+   "transcript": "Patient 2, her sister panicking, hyperventilating, no ease.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2966,
+   "beam": 5,
+   "chunks": [
+    9
+   ],
+   "end_sample": 4542208,
+   "end_time": "2026-12-07T12:04:42.888000+05:30",
+   "gap_before_s": 225.62,
+   "index": 4,
+   "start_sample": 4494336,
+   "start_time": "2026-12-07T12:04:39.896000+05:30",
+   "utterance_id": "2a361df98f8c416499d294f8a9ded8b1",
+   "transcript": "ipratropium 500 micrograms added to the nav.",
+   "seq": 16,
+   "entry_ids": [
+    "893e5867ff5e4abf87d45846bb2db2f0"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2411,
+   "beam": 5,
+   "chunks": [
+    10
+   ],
+   "end_sample": 4867584,
+   "end_time": "2026-12-07T12:05:03.224000+05:30",
+   "gap_before_s": 17.09,
+   "index": 5,
+   "start_sample": 4815616,
+   "start_time": "2026-12-07T12:04:59.976000+05:30",
+   "utterance_id": "459df60d3049481fbbb23e98819b8f4f",
+   "transcript": "Hydrocortisone, 100 milligrams, IV.",
+   "seq": 18,
+   "entry_ids": [
+    "779be07c3c1f4d4bb6041e6d52fb9224"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2148,
+   "beam": 5,
+   "chunks": [
+    10
+   ],
+   "end_sample": 4940928,
+   "end_time": "2026-12-07T12:05:07.808000+05:30",
+   "gap_before_s": 2.65,
+   "index": 6,
+   "start_sample": 4909952,
+   "start_time": "2026-12-07T12:05:05.872000+05:30",
+   "utterance_id": "b65ae5f9c0f14d3f84ca3990aafec8b5",
+   "transcript": "Hydroportisone 100N.",
+   "seq": 19,
+   "entry_ids": [
+    "cc180339a5d94faaa6ceb121494a600e"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 21,
+   "max_backlog_s": 31.0,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 4969635
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "22b92ec3a51b47ecb8babbf65661536e",
+      "drug": {
+       "value": "salbutamol",
+       "span": [
+        11,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "salbutamol"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        22,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        23,
+        25
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "NEB",
+       "span": [
+        26,
+        35
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "nebulized"
+      },
+      "time": {
+       "value": "2026-12-07T12:00:09.976000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-07T12:00:09.976000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 175616,
+      "end_sample": 239360,
+      "start_time": "2026-12-07T12:00:09.976000+05:30",
+      "transcript": "Patient 1, salbutamol 5mg nebulized.",
+      "utterance_id": "5dec72b8c21c45dfa7dc726e57c6e815"
+     },
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": []
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "893e5867ff5e4abf87d45846bb2db2f0",
+    "drug": {
+     "value": "ipratropium",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "ipratropium"
+    },
+    "dose_value": {
+     "value": 500.0,
+     "span": [
+      12,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "500"
+    },
+    "dose_unit": {
+     "value": "mcg",
+     "span": [
+      16,
+      26
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "micrograms"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T12:04:39.896000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for ipratropium."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    16
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T12:04:39.896000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for ipratropium."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 4494336,
+    "end_sample": 4542208,
+    "start_time": "2026-12-07T12:04:39.896000+05:30",
+    "transcript": "ipratropium 500 micrograms added to the nav.",
+    "utterance_id": "2a361df98f8c416499d294f8a9ded8b1"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "779be07c3c1f4d4bb6041e6d52fb9224",
+    "drug": {
+     "value": "hydrocortisone",
+     "span": [
+      0,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Hydrocortisone"
+    },
+    "dose_value": {
+     "value": 100.0,
+     "span": [
+      16,
+      19
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "100"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      20,
+      30
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      32,
+      34
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T12:04:59.976000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    18
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T12:04:59.976000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 4815616,
+    "end_sample": 4867584,
+    "start_time": "2026-12-07T12:04:59.976000+05:30",
+    "transcript": "Hydrocortisone, 100 milligrams, IV.",
+    "utterance_id": "459df60d3049481fbbb23e98819b8f4f"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "cc180339a5d94faaa6ceb121494a600e",
+    "drug": {
+     "value": "hydrocortisone",
+     "span": [
+      0,
+      14
+     ],
+     "confidence": 0.9285714285714286,
+     "source": "rules",
+     "raw": "Hydroportisone"
+    },
+    "dose_value": {
+     "value": 100.0,
+     "span": [
+      15,
+      18
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "100"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T12:05:05.872000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for hydrocortisone has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for hydrocortisone."
+     },
+     {
+      "code": "sound_alike_drug",
+      "field": "drug",
+      "severity": "high",
+      "message": "Heard 'Hydroportisone' \u2014 did you mean hydrocortisone? Matched by sound only (similarity 0.93). Confirm only if it is this drug; otherwise reject and re-dictate."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry 779be07c) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    19
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T12:05:05.872000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for hydrocortisone has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for hydrocortisone."
+    },
+    {
+     "code": "sound_alike_drug",
+     "field": "drug",
+     "severity": "high",
+     "message": "Heard 'Hydroportisone' \u2014 did you mean hydrocortisone? Matched by sound only (similarity 0.93). Confirm only if it is this drug; otherwise reject and re-dictate."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry 779be07c) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "sound_alike_drug",
+    "patient_unassigned",
+    "possible_duplicate",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 6,
+    "start_sample": 4909952,
+    "end_sample": 4940928,
+    "start_time": "2026-12-07T12:05:05.872000+05:30",
+    "transcript": "Hydroportisone 100N.",
+    "utterance_id": "b65ae5f9c0f14d3f84ca3990aafec8b5"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [
+  {
+   "code": "mention_only",
+   "drug": "salbutamol",
+   "end_sample": 290688,
+   "id": "924a9cc7db554eb6952407d8bcc5e450:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "Salbutamol-5",
+   "segment": 2,
+   "span": [
+    0,
+    12
+   ],
+   "start_sample": 254592,
+   "start_time": "2026-12-07T12:00:14.912000+05:30",
+   "transcript": "Salbutamol-5, neb-going.",
+   "handled": false
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

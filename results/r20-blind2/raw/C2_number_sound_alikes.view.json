@@ -1,0 +1,973 @@
+{
+ "session_id": "108f4bc8d2e44bb0bef2c6a31181003d",
+ "started_at": "2026-12-07T22:39:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "1870765ed884891c8c55fc2787593ece6744a12e09d31c3456e25bcadc877c61",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T22:39:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "77eee3a548085b34156aff84ba2a67a6ca590e3fb11227826f4402feaa090eeb",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T22:40:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "d43ab825567b3b9b9b39e6b6729d49eaacdceab78da4dff705de2069afc622e8",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T22:40:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "660bea5c7395a8db067ecfd53f4b749459971c64b6c6570fa49fa0a173a620ad",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T22:41:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "f927717ea99288515238c864f83ce644b6dd27cea754c96452081955455f5cb1",
+   "samples": 324409,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-07T22:41:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2482,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 80512,
+   "end_time": "2026-12-07T22:40:04.032000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-07T22:39:59.888000+05:30",
+   "utterance_id": "beaa6b3f85484495ab05c86cf347c781",
+   "transcript": "Female, 60, broken hip after a fall, pay 9 out of 10.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.25,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 398592,
+   "end_time": "2026-12-07T22:40:23.912000+05:30",
+   "gap_before_s": 15.86,
+   "index": 1,
+   "start_sample": 334336,
+   "start_time": "2026-12-07T22:40:19.896000+05:30",
+   "utterance_id": "dc5394ba965548abb52f2edcd990d862",
+   "transcript": "Ventanile, 15 micrograms. I'll be to start. She's frail.",
+   "seq": 4,
+   "entry_ids": [
+    "6ff3ce9815b54a85b0543a0c6ade989e"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2088,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 492896,
+   "end_time": "2026-12-07T22:40:29.806000+05:30",
+   "gap_before_s": 2.04,
+   "index": 2,
+   "start_sample": 431200,
+   "start_time": "2026-12-07T22:40:25.950000+05:30",
+   "utterance_id": "eb6c707412ba4547bef630edad26562a",
+   "transcript": "One-five micrograms fentanyl, IV, IM.",
+   "seq": 6,
+   "entry_ids": [
+    "591d4b9e84f14d6db2ab878a44c75b49"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2022,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1497344,
+   "end_time": "2026-12-07T22:41:32.584000+05:30",
+   "gap_before_s": 60.07,
+   "index": 3,
+   "start_sample": 1454080,
+   "start_time": "2026-12-07T22:41:29.880000+05:30",
+   "utterance_id": "d51aab6bdcc84b2bbced124f9651af73",
+   "transcript": "Give her another 20, 5 micrograms.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2359,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1591680,
+   "end_time": "2026-12-07T22:41:38.480000+05:30",
+   "gap_before_s": 2.39,
+   "index": 4,
+   "start_sample": 1535616,
+   "start_time": "2026-12-07T22:41:34.976000+05:30",
+   "utterance_id": "2deac53023c941d7953161b67b8886ad",
+   "transcript": "25 more fentanyl, IV given.",
+   "seq": 10,
+   "entry_ids": [
+    "cc8288e11d4e471594a66d68ea4a6006"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3059,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2150912,
+   "end_time": "2026-12-07T22:42:13.432000+05:30",
+   "gap_before_s": 31.54,
+   "index": 5,
+   "start_sample": 2096384,
+   "start_time": "2026-12-07T22:42:10.024000+05:30",
+   "utterance_id": "aac0a9cedc274565acb1f3d5fdbc24f3",
+   "transcript": "Ondansetron, four milligrams, OB for the norcida.",
+   "seq": 12,
+   "entry_ids": [
+    "534ccd6447244e95998f86cb82245b35"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2342,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2214016,
+   "end_time": "2026-12-07T22:42:17.376000+05:30",
+   "gap_before_s": 1.5,
+   "index": 6,
+   "start_sample": 2174848,
+   "start_time": "2026-12-07T22:42:14.928000+05:30",
+   "utterance_id": "bad17302496f4dcab200903c570f1305",
+   "transcript": "IV of ondansetron, IN.",
+   "seq": 13,
+   "entry_ids": [
+    "3d9953f02a8e416f97e680a7a94c6b23"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 33.3,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 2244409
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "6ff3ce9815b54a85b0543a0c6ade989e",
+    "drug": {
+     "value": "fentanyl",
+     "span": [
+      0,
+      9
+     ],
+     "confidence": 0.94,
+     "source": "rules",
+     "raw": "Ventanile"
+    },
+    "dose_value": {
+     "value": 15.0,
+     "span": [
+      11,
+      13
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "15"
+    },
+    "dose_unit": {
+     "value": "mcg",
+     "span": [
+      14,
+      24
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "micrograms"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T22:40:19.896000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for fentanyl."
+     },
+     {
+      "code": "sound_alike_drug",
+      "field": "drug",
+      "severity": "high",
+      "message": "Heard 'Ventanile' \u2014 did you mean fentanyl? Matched by sound only (similarity 0.82). Confirm only if it is this drug; otherwise reject and re-dictate."
+     },
+     {
+      "code": "dose_below_range",
+      "field": "dose_value",
+      "severity": "medium",
+      "message": "15 mcg is below the published adult dose. Source: Pain Management p.94."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    4
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T22:40:19.896000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for fentanyl."
+    },
+    {
+     "code": "sound_alike_drug",
+     "field": "drug",
+     "severity": "high",
+     "message": "Heard 'Ventanile' \u2014 did you mean fentanyl? Matched by sound only (similarity 0.82). Confirm only if it is this drug; otherwise reject and re-dictate."
+    },
+    {
+     "code": "dose_below_range",
+     "field": "dose_value",
+     "severity": "medium",
+     "message": "15 mcg is below the published adult dose. Source: Pain Management p.94."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "sound_alike_drug",
+    "dose_below_range",
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 1,
+    "start_sample": 334336,
+    "end_sample": 398592,
+    "start_time": "2026-12-07T22:40:19.896000+05:30",
+    "transcript": "Ventanile, 15 micrograms. I'll be to start. She's frail.",
+    "utterance_id": "dc5394ba965548abb52f2edcd990d862"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "591d4b9e84f14d6db2ab878a44c75b49",
+    "drug": {
+     "value": "fentanyl",
+     "span": [
+      20,
+      28
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "fentanyl"
+    },
+    "dose_value": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      30,
+      32
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T22:40:25.950000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "No dose stated for fentanyl."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry 6ff3ce98) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    6
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_value",
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T22:40:25.950000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "No dose stated for fentanyl."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry 6ff3ce98) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "possible_duplicate"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_value",
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 2,
+    "start_sample": 431200,
+    "end_sample": 492896,
+    "start_time": "2026-12-07T22:40:25.950000+05:30",
+    "transcript": "One-five micrograms fentanyl, IV, IM.",
+    "utterance_id": "eb6c707412ba4547bef630edad26562a"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "cc8288e11d4e471594a66d68ea4a6006",
+    "drug": {
+     "value": "fentanyl",
+     "span": [
+      8,
+      16
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "fentanyl"
+    },
+    "dose_value": {
+     "value": 25.0,
+     "span": [
+      0,
+      2
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "25"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      18,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T22:41:34.976000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for fentanyl has no unit."
+     },
+     {
+      "code": "repeat_too_soon",
+      "field": "time",
+      "severity": "high",
+      "message": "fentanyl repeated after 69 s; the published minimum interval is 300 s."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    10
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-07T22:41:34.976000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for fentanyl has no unit."
+    },
+    {
+     "code": "repeat_too_soon",
+     "field": "time",
+     "severity": "high",
+     "message": "fentanyl repeated after 69 s; the published minimum interval is 300 s."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "repeat_too_soon",
+    "patient_unassigned",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "given",
+    "not_stated": [
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 1535616,
+    "end_sample": 1591680,
+    "start_time": "2026-12-07T22:41:34.976000+05:30",
+    "transcript": "25 more fentanyl, IV given.",
+    "utterance_id": "2deac53023c941d7953161b67b8886ad"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "534ccd6447244e95998f86cb82245b35",
+    "drug": {
+     "value": "ondansetron",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Ondansetron"
+    },
+    "dose_value": {
+     "value": 4.0,
+     "span": [
+      13,
+      17
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "four"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      18,
+      28
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T22:42:10.024000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for ondansetron."
+     },
+     {
+      "code": "low_asr_confidence",
+      "field": "dose_value",
+      "severity": "low",
+      "message": "The speech recogniser was unsure of 'four' (p = 0.18); check it against the audio."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    12
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T22:42:10.024000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for ondansetron."
+    },
+    {
+     "code": "low_asr_confidence",
+     "field": "dose_value",
+     "severity": "low",
+     "message": "The speech recogniser was unsure of 'four' (p = 0.18); check it against the audio."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "low_asr_confidence",
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 2096384,
+    "end_sample": 2150912,
+    "start_time": "2026-12-07T22:42:10.024000+05:30",
+    "transcript": "Ondansetron, four milligrams, OB for the norcida.",
+    "utterance_id": "aac0a9cedc274565acb1f3d5fdbc24f3"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "3d9953f02a8e416f97e680a7a94c6b23",
+    "drug": {
+     "value": "ondansetron",
+     "span": [
+      6,
+      17
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "ondansetron"
+    },
+    "dose_value": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      0,
+      2
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T22:42:14.928000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "No dose stated for ondansetron."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry 534ccd64) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    13
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_value",
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T22:42:14.928000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "No dose stated for ondansetron."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry 534ccd64) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "possible_duplicate"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_value",
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 6,
+    "start_sample": 2174848,
+    "end_sample": 2214016,
+    "start_time": "2026-12-07T22:42:14.928000+05:30",
+    "transcript": "IV of ondansetron, IN.",
+    "utterance_id": "bad17302496f4dcab200903c570f1305"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

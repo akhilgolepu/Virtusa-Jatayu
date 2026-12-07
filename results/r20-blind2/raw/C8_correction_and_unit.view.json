@@ -1,0 +1,423 @@
+{
+ "session_id": "ca70774851b244b58a66381f8871d116",
+ "started_at": "2026-12-07T06:49:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "ae649c7f8a8b8fedc9bcaa4812b7439c44534d90690b4d0afff44ee461bef76a",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T06:49:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "65652ff13b3e6614ca64ed39731d6e7938f94e04a41d6a3c344819d30342f275",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T06:50:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "d605ce14fcf7a4c450af2b20bcb6ead6cecc4432f2d84af4970b1623d616c9ba",
+   "samples": 255555,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T06:50:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2758,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 61568,
+   "end_time": "2026-12-07T06:50:02.848000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-07T06:49:59.856000+05:30",
+   "utterance_id": "920817c4553b4d56b462118a4e9bbf23",
+   "transcript": "Patient one, toddler, febrile seizure, weigh 12 kilos.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2777,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 384768,
+   "end_time": "2026-12-07T06:50:23.048000+05:30",
+   "gap_before_s": 17.18,
+   "index": 1,
+   "start_sample": 336384,
+   "start_time": "2026-12-07T06:50:20.024000+05:30",
+   "utterance_id": "ba5293fdf6d44a288be23abb7e94b7a3",
+   "transcript": "Midazolam buccal, 2.5 milligrams.",
+   "seq": 4,
+   "entry_ids": [
+    "7c4e1839083544beb20d87f65c7573dc"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2974,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 495968,
+   "end_time": "2026-12-07T06:50:29.998000+05:30",
+   "gap_before_s": 3.06,
+   "index": 2,
+   "start_sample": 433760,
+   "start_time": "2026-12-07T06:50:26.110000+05:30",
+   "utterance_id": "4735433782284eadb4fecf755cd35263",
+   "transcript": "2.5 micrograms, sorry, milligrams, buccal given.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2908,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1185792,
+   "end_time": "2026-12-07T06:51:13.112000+05:30",
+   "gap_before_s": 39.9,
+   "index": 3,
+   "start_sample": 1134336,
+   "start_time": "2026-12-07T06:51:09.896000+05:30",
+   "utterance_id": "e5e7764586954a89a1fbbdd28ae65a78",
+   "transcript": "Paracetamol 180 milligrams by MATH1, she is awake.",
+   "seq": 8,
+   "entry_ids": [
+    "9c67189695904b42b1df0c988bfdff8b"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 33.11,
+   "segments": 4,
+   "type": "session_processed",
+   "upto_sample": 1215555
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "7c4e1839083544beb20d87f65c7573dc",
+      "drug": {
+       "value": "midazolam",
+       "span": [
+        0,
+        9
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Midazolam"
+      },
+      "dose_value": {
+       "value": 2.5,
+       "span": [
+        18,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "2.5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        22,
+        32
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-07T06:50:20.024000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for midazolam."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 66%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-07T06:50:20.024000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for midazolam."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 66%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.66,
+      "gap_s": 20.2
+     },
+     "added_by_reviewer": false,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 20.2,
+      "intent": "unclear",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 336384,
+      "end_sample": 384768,
+      "start_time": "2026-12-07T06:50:20.024000+05:30",
+      "transcript": "Midazolam buccal, 2.5 milligrams.",
+      "utterance_id": "ba5293fdf6d44a288be23abb7e94b7a3"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "9c67189695904b42b1df0c988bfdff8b",
+    "drug": {
+     "value": "paracetamol",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Paracetamol"
+    },
+    "dose_value": {
+     "value": 180.0,
+     "span": [
+      12,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "180"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      16,
+      26
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T06:51:09.896000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for paracetamol."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    8
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T06:51:09.896000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for paracetamol."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 3,
+    "start_sample": 1134336,
+    "end_sample": 1185792,
+    "start_time": "2026-12-07T06:51:09.896000+05:30",
+    "transcript": "Paracetamol 180 milligrams by MATH1, she is awake.",
+    "utterance_id": "e5e7764586954a89a1fbbdd28ae65a78"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

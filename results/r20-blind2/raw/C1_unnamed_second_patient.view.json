@@ -1,0 +1,777 @@
+{
+ "session_id": "aaeb2562983b4281b5f3e0a0c277e7e4",
+ "started_at": "2026-12-07T09:11:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "9db8dd7335f157a8ea830c1baa3f5aff5a09bc79cef5ab6258d5d70aa624d6cc",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T09:11:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "960eaacb73c0567508d5d0a0f73db9b4a6384c1f35d46c226a650e08a2840217",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T09:12:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "8552016ba3975b0b3ecc5770259ad8ff83d931103c7748bec9f9bf4ceb663452",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T09:12:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "33b052d5606d45103f21085b6a8771116f64e6ef638f440fe7f80ff44a3a5ed2",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T09:13:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "10ec44d3562f7b1aa3ebfc150d9d415f6a0504c6b25e4c8390da74000bf53592",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-07T09:13:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "2fc51481690c84330a8a0812cff2287223d0921debca0bf2181deb6b6d061d23",
+   "samples": 68063,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-07T09:14:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2311,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 68224,
+   "end_time": "2026-12-07T09:12:03.264000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-07T09:11:59.856000+05:30",
+   "utterance_id": "a1d22d2886004dc792d1ee73fccf3a70",
+   "transcript": "Patient one, driver, neck pain talking to us.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1873,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 291584,
+   "end_time": "2026-12-07T09:12:17.224000+05:30",
+   "gap_before_s": 11.74,
+   "index": 1,
+   "start_sample": 256000,
+   "start_time": "2026-12-07T09:12:15+05:30",
+   "utterance_id": "c282e9de3a464272badbdcba4b7efdb2",
+   "transcript": "Cervical color on patient one.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2041,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 617728,
+   "end_time": "2026-12-07T09:12:37.608000+05:30",
+   "gap_before_s": 17.65,
+   "index": 2,
+   "start_sample": 573952,
+   "start_time": "2026-12-07T09:12:34.872000+05:30",
+   "utterance_id": "a7a55c1aec494f83b55379cee9d5c9ec",
+   "transcript": "Haitian one, paracetamol one gram IV.",
+   "seq": 6,
+   "entry_ids": [
+    "1d2cae67dc234b9488d82e6baf79fc8f"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2355,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 689536,
+   "end_time": "2026-12-07T09:12:42.096000+05:30",
+   "gap_before_s": 2.33,
+   "index": 3,
+   "start_sample": 654976,
+   "start_time": "2026-12-07T09:12:39.936000+05:30",
+   "utterance_id": "b993d6aa01644c02a13099aa846b3c39",
+   "transcript": "Paracetamol 1g in.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": [
+    "1d2cae67dc234b9488d82e6baf79fc8f"
+   ]
+  },
+  {
+   "asr_latency_s": 0.2698,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1284096,
+   "end_time": "2026-12-07T09:13:19.256000+05:30",
+   "gap_before_s": 32.79,
+   "index": 4,
+   "start_sample": 1214208,
+   "start_time": "2026-12-07T09:13:14.888000+05:30",
+   "utterance_id": "0bd0fb4f01194d2b9bc82815278f0ad5",
+   "transcript": "The passenger is bleeding from the scalp quite a lot. She is drowsy.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1612,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1486592,
+   "end_time": "2026-12-07T09:13:31.912000+05:30",
+   "gap_before_s": 10.72,
+   "index": 5,
+   "start_sample": 1455616,
+   "start_time": "2026-12-07T09:13:29.976000+05:30",
+   "utterance_id": "0b97b3efafcb4bbca7dcdec9f56844f0",
+   "transcript": "Pressure dressing on the scalp.",
+   "seq": 11,
+   "entry_ids": [
+    "60dd7e187dc84fceb87508d502b5fde3"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2665,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 1999872,
+   "end_time": "2026-12-07T09:14:03.992000+05:30",
+   "gap_before_s": 27.94,
+   "index": 6,
+   "start_sample": 1933568,
+   "start_time": "2026-12-07T09:13:59.848000+05:30",
+   "utterance_id": "7f0d421e46334229bf21708f3554cefb",
+   "transcript": "Ondansetron, 4mg, IV. She has vomited twice.",
+   "seq": 13,
+   "entry_ids": [
+    "2b0391fc41c84de68e9436ac523a2f1a"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2071,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2056320,
+   "end_time": "2026-12-07T09:14:07.520000+05:30",
+   "gap_before_s": 0.95,
+   "index": 7,
+   "start_sample": 2015104,
+   "start_time": "2026-12-07T09:14:04.944000+05:30",
+   "utterance_id": "0b980748c5fa4b64befe814d9d15b11b",
+   "transcript": "Ondansetron IV, IV given.",
+   "seq": 14,
+   "entry_ids": [
+    "d281102e3dcd4d679626c2ba9bde8c42"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1717,
+   "beam": 5,
+   "chunks": [
+    5
+   ],
+   "end_sample": 2438912,
+   "end_time": "2026-12-07T09:14:31.432000+05:30",
+   "gap_before_s": 22.36,
+   "index": 8,
+   "start_sample": 2414080,
+   "start_time": "2026-12-07T09:14:29.880000+05:30",
+   "utterance_id": "b59505946e4c433a98be15a0a14d772f",
+   "transcript": "Eight minutes to the trauma center.",
+   "seq": 16,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 18,
+   "max_backlog_s": 31.0,
+   "segments": 9,
+   "type": "session_processed",
+   "upto_sample": 2468063
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "1d2cae67dc234b9488d82e6baf79fc8f",
+      "drug": {
+       "value": "paracetamol",
+       "span": [
+        13,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "paracetamol"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        25,
+        28
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "one"
+      },
+      "dose_unit": {
+       "value": "g",
+       "span": [
+        29,
+        33
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "gram"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        34,
+        36
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-07T09:12:34.872000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 19 s earlier and nobody was named for this entry (confidence 69%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-07T09:12:34.872000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 19 s earlier and nobody was named for this entry (confidence 69%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.69,
+      "gap_s": 18.7
+     },
+     "added_by_reviewer": false,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 18.7,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 573952,
+      "end_sample": 617728,
+      "start_time": "2026-12-07T09:12:34.872000+05:30",
+      "transcript": "Haitian one, paracetamol one gram IV.",
+      "utterance_id": "a7a55c1aec494f83b55379cee9d5c9ec"
+     },
+     "evidence": [
+      {
+       "utterance_id": "b993d6aa01644c02a13099aa846b3c39",
+       "segment": 3,
+       "segment_time": "2026-12-07T09:12:39.936000+05:30",
+       "intent": "unclear",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Paracetamol 1g in.",
+       "start_sample": 654976,
+       "end_sample": 689536
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "procedure",
+    "id": "60dd7e187dc84fceb87508d502b5fde3",
+    "procedure": {
+     "value": "pressure dressing",
+     "span": [
+      0,
+      17
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Pressure dressing"
+    },
+    "time": {
+     "value": "2026-12-07T09:13:29.976000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "detail": null,
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    11
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T09:13:29.976000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1455616,
+    "end_sample": 1486592,
+    "start_time": "2026-12-07T09:13:29.976000+05:30",
+    "transcript": "Pressure dressing on the scalp.",
+    "utterance_id": "0b97b3efafcb4bbca7dcdec9f56844f0"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "2b0391fc41c84de68e9436ac523a2f1a",
+    "drug": {
+     "value": "ondansetron",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Ondansetron"
+    },
+    "dose_value": {
+     "value": 4.0,
+     "span": [
+      13,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "4"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      14,
+      16
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "mg"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      18,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T09:13:59.848000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    13
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T09:13:59.848000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 6,
+    "start_sample": 1933568,
+    "end_sample": 1999872,
+    "start_time": "2026-12-07T09:13:59.848000+05:30",
+    "transcript": "Ondansetron, 4mg, IV. She has vomited twice.",
+    "utterance_id": "7f0d421e46334229bf21708f3554cefb"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "d281102e3dcd4d679626c2ba9bde8c42",
+    "drug": {
+     "value": "ondansetron",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Ondansetron"
+    },
+    "dose_value": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      12,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T09:14:04.944000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "No dose stated for ondansetron."
+     },
+     {
+      "code": "repeat_too_soon",
+      "field": "time",
+      "severity": "high",
+      "message": "ondansetron repeated after 5 s; the published minimum interval is 21600 s."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry 2b0391fc) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    14
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_value",
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-07T09:14:04.944000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "No dose stated for ondansetron."
+    },
+    {
+     "code": "repeat_too_soon",
+     "field": "time",
+     "severity": "high",
+     "message": "ondansetron repeated after 5 s; the published minimum interval is 21600 s."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry 2b0391fc) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "repeat_too_soon",
+    "patient_unassigned",
+    "possible_duplicate"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "given",
+    "not_stated": [
+     "dose_value",
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 7,
+    "start_sample": 2015104,
+    "end_sample": 2056320,
+    "start_time": "2026-12-07T09:14:04.944000+05:30",
+    "transcript": "Ondansetron IV, IV given.",
+    "utterance_id": "0b980748c5fa4b64befe814d9d15b11b"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

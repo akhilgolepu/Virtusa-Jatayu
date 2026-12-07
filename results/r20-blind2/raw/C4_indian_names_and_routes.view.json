@@ -1,0 +1,1048 @@
+{
+ "session_id": "f2d66ef7455d4b95924805ab84be27e0",
+ "started_at": "2026-12-07T10:04:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "dfdbe609cae95f10250475afd3c1cfaa1cad5317c7abee70d93bf7e507f2efbc",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T10:04:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "20d07d66aeec9dd7cf3079dc3fda3b532040b16e3c4754524c1c36635fb8f613",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T10:05:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "53d410ce524a9a12559933d4b6fad7172507e9d3e375a18f2a913b147bf75f01",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T10:05:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "f213716ba551f8774f7d1ef48019f6ec73183832cb17e098c8fc45636ad1c76c",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T10:06:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "d82afdab8211a877bd99722cadbf01ba5f3daeb5962ae29a17387e2ada2e20de",
+   "samples": 37152,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-07T10:06:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2266,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 63104,
+   "end_time": "2026-12-07T10:05:02.944000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-07T10:04:59.856000+05:30",
+   "utterance_id": "b66a645fe25c47f181022ea33de7de81",
+   "transcript": "Patient want male 55 central chest pain sweating.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2365,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 302336,
+   "end_time": "2026-12-07T10:05:17.896000+05:30",
+   "gap_before_s": 12.02,
+   "index": 1,
+   "start_sample": 255488,
+   "start_time": "2026-12-07T10:05:14.968000+05:30",
+   "utterance_id": "1796a4d82cf843ea9ecc5fda7b891644",
+   "transcript": "The splint 300 milligrams, chew it.",
+   "seq": 4,
+   "entry_ids": [
+    "5f73fb1e6c104fbeae0b4cf1d313b8a4"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2118,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 373632,
+   "end_time": "2026-12-07T10:05:22.352000+05:30",
+   "gap_before_s": 1.98,
+   "index": 2,
+   "start_sample": 333952,
+   "start_time": "2026-12-07T10:05:19.872000+05:30",
+   "utterance_id": "6a4b3b190aa54d96a20412e85ce84b59",
+   "transcript": "Aspirin 300 tube given.",
+   "seq": 5,
+   "entry_ids": [
+    "1de54a7fc85242d49b36fcc8d9bd16e1"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2569,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 775424,
+   "end_time": "2026-12-07T10:05:47.464000+05:30",
+   "gap_before_s": 22.54,
+   "index": 3,
+   "start_sample": 734208,
+   "start_time": "2026-12-07T10:05:44.888000+05:30",
+   "utterance_id": "cd88187765724632bee3716200f5b4a4",
+   "transcript": "Ye and spray 400 micrograms under the tongue.",
+   "seq": 7,
+   "entry_ids": [
+    "8babd747e1f94c47b1ce619010fc4a11"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2594,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 858496,
+   "end_time": "2026-12-07T10:05:52.656000+05:30",
+   "gap_before_s": 2.39,
+   "index": 4,
+   "start_sample": 813696,
+   "start_time": "2026-12-07T10:05:49.856000+05:30",
+   "utterance_id": "249da5ff0ac24386bc498ab0345a92bc",
+   "transcript": "One past GTN sublingual, kibbin.",
+   "seq": 8,
+   "entry_ids": [
+    "cb645b3a702f403588a159f3ebcb978f"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2478,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1833216,
+   "end_time": "2026-12-07T10:06:53.576000+05:30",
+   "gap_before_s": 57.32,
+   "index": 5,
+   "start_sample": 1775616,
+   "start_time": "2026-12-07T10:06:49.976000+05:30",
+   "utterance_id": "a3e78fb62dfb4d59b721f6d4e39df63f",
+   "transcript": "Injection, tramadol 50 mg, IV slow.",
+   "seq": 11,
+   "entry_ids": [
+    "9f6d84e45fd14508acb83268411158e0"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2249,
+   "beam": 5,
+   "chunks": [
+    3,
+    4
+   ],
+   "end_sample": 1927520,
+   "end_time": "2026-12-07T10:06:59.470000+05:30",
+   "gap_before_s": 3.29,
+   "index": 6,
+   "start_sample": 1885792,
+   "start_time": "2026-12-07T10:06:56.862000+05:30",
+   "utterance_id": "e263fd15bc2145008e6c60383769fc55",
+   "transcript": "Tramadol 50, IV in.",
+   "seq": 13,
+   "entry_ids": [
+    "1f7dd8e2012c4fa191b7a84df440a364"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 31.0,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 1957152
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "procedure",
+    "id": "5f73fb1e6c104fbeae0b4cf1d313b8a4",
+    "procedure": {
+     "value": "splinting",
+     "span": [
+      4,
+      10
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "splint"
+    },
+    "time": {
+     "value": "2026-12-07T10:05:14.968000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "detail": null,
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    4
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T10:05:14.968000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 1,
+    "start_sample": 255488,
+    "end_sample": 302336,
+    "start_time": "2026-12-07T10:05:14.968000+05:30",
+    "transcript": "The splint 300 milligrams, chew it.",
+    "utterance_id": "1796a4d82cf843ea9ecc5fda7b891644"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "1de54a7fc85242d49b36fcc8d9bd16e1",
+    "drug": {
+     "value": "aspirin",
+     "span": [
+      0,
+      7
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Aspirin"
+    },
+    "dose_value": {
+     "value": 300.0,
+     "span": [
+      8,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "300"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T10:05:19.872000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for aspirin has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for aspirin."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    5
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-07T10:05:19.872000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for aspirin has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for aspirin."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "given",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 2,
+    "start_sample": 333952,
+    "end_sample": 373632,
+    "start_time": "2026-12-07T10:05:19.872000+05:30",
+    "transcript": "Aspirin 300 tube given.",
+    "utterance_id": "6a4b3b190aa54d96a20412e85ce84b59"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "8babd747e1f94c47b1ce619010fc4a11",
+    "drug": {
+     "value": "spray",
+     "span": [
+      7,
+      12
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "spray"
+    },
+    "dose_value": {
+     "value": 400.0,
+     "span": [
+      13,
+      16
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "400"
+    },
+    "dose_unit": {
+     "value": "mcg",
+     "span": [
+      17,
+      27
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "micrograms"
+    },
+    "route": {
+     "value": "SL",
+     "span": [
+      28,
+      44
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "under the tongue"
+    },
+    "time": {
+     "value": "2026-12-07T10:05:44.888000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "drug_not_in_lexicon",
+      "field": "drug",
+      "severity": "high",
+      "message": "'spray' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    7
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T10:05:44.888000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "drug_not_in_lexicon",
+     "field": "drug",
+     "severity": "high",
+     "message": "'spray' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "drug_not_in_lexicon",
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 3,
+    "start_sample": 734208,
+    "end_sample": 775424,
+    "start_time": "2026-12-07T10:05:44.888000+05:30",
+    "transcript": "Ye and spray 400 micrograms under the tongue.",
+    "utterance_id": "cd88187765724632bee3716200f5b4a4"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "cb645b3a702f403588a159f3ebcb978f",
+    "drug": {
+     "value": "nitroglycerin",
+     "span": [
+      9,
+      12
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "GTN"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      0,
+      3
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "One"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "SL",
+     "span": [
+      13,
+      23
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "sublingual"
+    },
+    "time": {
+     "value": "2026-12-07T10:05:49.856000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for nitroglycerin has no unit."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    8
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T10:05:49.856000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for nitroglycerin has no unit."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 813696,
+    "end_sample": 858496,
+    "start_time": "2026-12-07T10:05:49.856000+05:30",
+    "transcript": "One past GTN sublingual, kibbin.",
+    "utterance_id": "249da5ff0ac24386bc498ab0345a92bc"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "9f6d84e45fd14508acb83268411158e0",
+    "drug": {
+     "value": "ketorolac",
+     "span": [
+      11,
+      19
+     ],
+     "confidence": 0.8888888888888888,
+     "source": "rules",
+     "raw": "tramadol"
+    },
+    "dose_value": {
+     "value": 50.0,
+     "span": [
+      20,
+      22
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "50"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      23,
+      25
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "mg"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      27,
+      29
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T10:06:49.976000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "sound_alike_drug",
+      "field": "drug",
+      "severity": "high",
+      "message": "Heard 'tramadol' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.80). Confirm only if it is this drug; otherwise reject and re-dictate."
+     },
+     {
+      "code": "dose_out_of_range",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "50 mg is outside the published adult dose range. Source: Pain Management p.94."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    11
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T10:06:49.976000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "sound_alike_drug",
+     "field": "drug",
+     "severity": "high",
+     "message": "Heard 'tramadol' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.80). Confirm only if it is this drug; otherwise reject and re-dictate."
+    },
+    {
+     "code": "dose_out_of_range",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "50 mg is outside the published adult dose range. Source: Pain Management p.94."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "sound_alike_drug",
+    "dose_out_of_range",
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1775616,
+    "end_sample": 1833216,
+    "start_time": "2026-12-07T10:06:49.976000+05:30",
+    "transcript": "Injection, tramadol 50 mg, IV slow.",
+    "utterance_id": "a3e78fb62dfb4d59b721f6d4e39df63f"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "1f7dd8e2012c4fa191b7a84df440a364",
+    "drug": {
+     "value": "ketorolac",
+     "span": [
+      0,
+      8
+     ],
+     "confidence": 0.8888888888888888,
+     "source": "rules",
+     "raw": "Tramadol"
+    },
+    "dose_value": {
+     "value": 50.0,
+     "span": [
+      9,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "50"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      13,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T10:06:56.862000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for ketorolac has no unit."
+     },
+     {
+      "code": "sound_alike_drug",
+      "field": "drug",
+      "severity": "high",
+      "message": "Heard 'Tramadol' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.80). Confirm only if it is this drug; otherwise reject and re-dictate."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry 9f6d84e4) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    13
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T10:06:56.862000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for ketorolac has no unit."
+    },
+    {
+     "code": "sound_alike_drug",
+     "field": "drug",
+     "severity": "high",
+     "message": "Heard 'Tramadol' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.80). Confirm only if it is this drug; otherwise reject and re-dictate."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry 9f6d84e4) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "sound_alike_drug",
+    "patient_unassigned",
+    "possible_duplicate",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 6,
+    "start_sample": 1885792,
+    "end_sample": 1927520,
+    "start_time": "2026-12-07T10:06:56.862000+05:30",
+    "transcript": "Tramadol 50, IV in.",
+    "utterance_id": "e263fd15bc2145008e6c60383769fc55"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

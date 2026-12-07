@@ -1,0 +1,631 @@
+{
+ "session_id": "58672985c6bb4150ac24bb27a708972f",
+ "started_at": "2026-12-07T13:19:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "cf7ce28c19e9d776d1a2faa778b85f49a18a9217f191ce3ba892e453359e7450",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T13:19:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "f80dc521485a0e22771e7f42b7dc50f92b29fa17f6bf911af39449672a476f44",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T13:20:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "2421564724374cb5e37e2defe95492f26de76e46960060b2af0fa3794a2470cd",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T13:20:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "951f16c851ca72437d53589ff2cb5e941245646750609ced728e51eeb771b3a9",
+   "samples": 225598,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T13:21:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.3779,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 154752,
+   "end_time": "2026-12-07T13:20:08.672000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-07T13:19:59.856000+05:30",
+   "utterance_id": "78d74f9ae8df40799c9272d367877f20",
+   "transcript": "Patient 1. Non-epileptic. Y says he admitted a Zalem 10 milligrams from the GP this morning.",
+   "seq": 3,
+   "entry_ids": [
+    "d8a9d769a8984e07ba6ea9c3e9ea9aab"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2181,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 450816,
+   "end_time": "2026-12-07T13:20:27.176000+05:30",
+   "gap_before_s": 16.25,
+   "index": 1,
+   "start_sample": 414720,
+   "start_time": "2026-12-07T13:20:24.920000+05:30",
+   "utterance_id": "71dc614e4a5848ef96630ff3e1898f84",
+   "transcript": "He is post-dictyl now breathing fine.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2781,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 864512,
+   "end_time": "2026-12-07T13:20:53.032000+05:30",
+   "gap_before_s": 22.86,
+   "index": 2,
+   "start_sample": 816640,
+   "start_time": "2026-12-07T13:20:50.040000+05:30",
+   "utterance_id": "2807ba135cd540a989f691e360daa054",
+   "transcript": "Shall I draw up to the PAM 10 milligrams vector?",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2292,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 936832,
+   "end_time": "2026-12-07T13:20:57.552000+05:30",
+   "gap_before_s": 1.85,
+   "index": 3,
+   "start_sample": 894080,
+   "start_time": "2026-12-07T13:20:54.880000+05:30",
+   "utterance_id": "c335bab57f734c1fa574f59472e59956",
+   "transcript": "No, hold it. Here, stop fitting.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2746,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1518336,
+   "end_time": "2026-12-07T13:21:33.896000+05:30",
+   "gap_before_s": 32.33,
+   "index": 4,
+   "start_sample": 1454080,
+   "start_time": "2026-12-07T13:21:29.880000+05:30",
+   "utterance_id": "ec685a3d149642448d5b4a511824f61a",
+   "transcript": "Leucose check then dextrose 10%, 250 ml IV.",
+   "seq": 10,
+   "entry_ids": [
+    "62298ac72d9b40568cca38ed62af82a7"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2197,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1636224,
+   "end_time": "2026-12-07T13:21:41.264000+05:30",
+   "gap_before_s": 4.02,
+   "index": 5,
+   "start_sample": 1582720,
+   "start_time": "2026-12-07T13:21:37.920000+05:30",
+   "utterance_id": "dc7c831a808a48078f2241683620494d",
+   "transcript": "10% dextrose 250, running AVE.",
+   "seq": 11,
+   "entry_ids": [
+    "c6bee4cd1ac74eecb6ea271e49d05822"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 13,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1665598
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "d8a9d769a8984e07ba6ea9c3e9ea9aab",
+      "drug": {
+       "value": "zalem",
+       "span": [
+        47,
+        52
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Zalem"
+      },
+      "dose_value": {
+       "value": 10.0,
+       "span": [
+        53,
+        55
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "10"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        56,
+        66
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-07T13:19:59.856000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for zalem."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Zalem' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      3
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-07T13:19:59.856000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for zalem."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Zalem' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "attention": [
+      "drug_not_in_lexicon"
+     ],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 0,
+      "start_sample": 13696,
+      "end_sample": 154752,
+      "start_time": "2026-12-07T13:19:59.856000+05:30",
+      "transcript": "Patient 1. Non-epileptic. Y says he admitted a Zalem 10 milligrams from the GP this morning.",
+      "utterance_id": "78d74f9ae8df40799c9272d367877f20"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "62298ac72d9b40568cca38ed62af82a7",
+    "drug": {
+     "value": "dextrose",
+     "span": [
+      19,
+      27
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "dextrose"
+    },
+    "dose_value": {
+     "value": 250.0,
+     "span": [
+      33,
+      36
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "250"
+    },
+    "dose_unit": {
+     "value": "ml",
+     "span": [
+      37,
+      39
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "ml"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      40,
+      42
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T13:21:29.880000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    10
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T13:21:29.880000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 1454080,
+    "end_sample": 1518336,
+    "start_time": "2026-12-07T13:21:29.880000+05:30",
+    "transcript": "Leucose check then dextrose 10%, 250 ml IV.",
+    "utterance_id": "ec685a3d149642448d5b4a511824f61a"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "c6bee4cd1ac74eecb6ea271e49d05822",
+    "drug": {
+     "value": "dextrose",
+     "span": [
+      4,
+      12
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "dextrose"
+    },
+    "dose_value": {
+     "value": 250.0,
+     "span": [
+      13,
+      16
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "250"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T13:21:37.920000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for dextrose has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for dextrose."
+     },
+     {
+      "code": "ambiguous_dose",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "Several numbers near dextrose and none has a unit; check the dose."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry 62298ac7) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    11
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T13:21:37.920000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for dextrose has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for dextrose."
+    },
+    {
+     "code": "ambiguous_dose",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "Several numbers near dextrose and none has a unit; check the dose."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry 62298ac7) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "ambiguous_dose",
+    "patient_unassigned",
+    "possible_duplicate",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1582720,
+    "end_sample": 1636224,
+    "start_time": "2026-12-07T13:21:37.920000+05:30",
+    "transcript": "10% dextrose 250, running AVE.",
+    "utterance_id": "dc7c831a808a48078f2241683620494d"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

@@ -1,0 +1,636 @@
+{
+ "session_id": "d5dc572cb73045f397fa449d44a6c519",
+ "started_at": "2026-12-07T15:29:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "049c6389d205ce00891d98056e78246f408c4084fe8ac8979594bf46e6dae893",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T15:29:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "eddcc73f649a586d8163a56953aad2ac4e23ea282a6bb40ce989b7123d8056f3",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T15:30:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "8f05322405765e787e75e54cdbff5a309ed27e2b8cdb1d7ebb6abf9860b052bb",
+   "samples": 415368,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T15:30:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2486,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 72320,
+   "end_time": "2026-12-07T15:30:03.520000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-07T15:29:59.888000+05:30",
+   "utterance_id": "c571b452744449e2827c383ca051bd84",
+   "transcript": "Control unit 4 at the address, flat 200 second floor.",
+   "seq": 3,
+   "entry_ids": [
+    "6667114f92354834a5d7fe79717698ae"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2533,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 393472,
+   "end_time": "2026-12-07T15:30:23.592000+05:30",
+   "gap_before_s": 16.34,
+   "index": 1,
+   "start_sample": 333824,
+   "start_time": "2026-12-07T15:30:19.864000+05:30",
+   "utterance_id": "68773c3a34a24fecad9d6d276751453c",
+   "transcript": "Patient 1824 on warfarin, five milligrams daily.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2097,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 771328,
+   "end_time": "2026-12-07T15:30:47.208000+05:30",
+   "gap_before_s": 21.26,
+   "index": 2,
+   "start_sample": 733696,
+   "start_time": "2026-12-07T15:30:44.856000+05:30",
+   "utterance_id": "3baf2d307e4147b980133ef74c65413f",
+   "transcript": "Bundensetron, 4mg, IV.",
+   "seq": 6,
+   "entry_ids": [
+    "834c29d4425c4459b47a17487ce9e16a"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.245,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 863616,
+   "end_time": "2026-12-07T15:30:52.976000+05:30",
+   "gap_before_s": 2.74,
+   "index": 3,
+   "start_sample": 815232,
+   "start_time": "2026-12-07T15:30:49.952000+05:30",
+   "utterance_id": "1157565d2e644c94bb5298e63bcf54c9",
+   "transcript": "For of ondansetron, IV in.",
+   "seq": 7,
+   "entry_ids": [
+    "5c382a1502234b0d83e634c525fb81d1"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2638,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1345536,
+   "end_time": "2026-12-07T15:31:23.096000+05:30",
+   "gap_before_s": 26.94,
+   "index": 4,
+   "start_sample": 1294592,
+   "start_time": "2026-12-07T15:31:19.912000+05:30",
+   "utterance_id": "9073d8d8d1f94d8fbe986e03ebf7716f",
+   "transcript": "10 minutes, the hospital is on bypass. Go into the second one.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 11,
+   "max_backlog_s": 31.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 1375368
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "6667114f92354834a5d7fe79717698ae",
+    "drug": {
+     "value": "ketorolac",
+     "span": [
+      0,
+      7
+     ],
+     "confidence": 0.8888888888888888,
+     "source": "rules",
+     "raw": "Control"
+    },
+    "dose_value": {
+     "value": 4.0,
+     "span": [
+      13,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "4"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T15:29:59.888000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for ketorolac has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for ketorolac."
+     },
+     {
+      "code": "ambiguous_dose",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "Several numbers near ketorolac and none has a unit; check the dose."
+     },
+     {
+      "code": "sound_alike_drug",
+      "field": "drug",
+      "severity": "high",
+      "message": "Heard 'Control' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.57). Confirm only if it is this drug; otherwise reject and re-dictate."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    3
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T15:29:59.888000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for ketorolac has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for ketorolac."
+    },
+    {
+     "code": "ambiguous_dose",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "Several numbers near ketorolac and none has a unit; check the dose."
+    },
+    {
+     "code": "sound_alike_drug",
+     "field": "drug",
+     "severity": "high",
+     "message": "Heard 'Control' \u2014 did you mean ketorolac? Matched by sound only (similarity 0.57). Confirm only if it is this drug; otherwise reject and re-dictate."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "ambiguous_dose",
+    "sound_alike_drug",
+    "patient_unassigned",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 0,
+    "start_sample": 14208,
+    "end_sample": 72320,
+    "start_time": "2026-12-07T15:29:59.888000+05:30",
+    "transcript": "Control unit 4 at the address, flat 200 second floor.",
+    "utterance_id": "c571b452744449e2827c383ca051bd84"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "834c29d4425c4459b47a17487ce9e16a",
+    "drug": {
+     "value": "ondansetron",
+     "span": [
+      0,
+      12
+     ],
+     "confidence": 0.875,
+     "source": "rules",
+     "raw": "Bundensetron"
+    },
+    "dose_value": {
+     "value": 4.0,
+     "span": [
+      14,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "4"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      15,
+      17
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "mg"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      19,
+      21
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T15:30:44.856000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "sound_alike_drug",
+      "field": "drug",
+      "severity": "high",
+      "message": "Heard 'Bundensetron' \u2014 did you mean ondansetron? Matched by sound only (similarity 0.78). Confirm only if it is this drug; otherwise reject and re-dictate."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    6
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T15:30:44.856000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "sound_alike_drug",
+     "field": "drug",
+     "severity": "high",
+     "message": "Heard 'Bundensetron' \u2014 did you mean ondansetron? Matched by sound only (similarity 0.78). Confirm only if it is this drug; otherwise reject and re-dictate."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "sound_alike_drug",
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 2,
+    "start_sample": 733696,
+    "end_sample": 771328,
+    "start_time": "2026-12-07T15:30:44.856000+05:30",
+    "transcript": "Bundensetron, 4mg, IV.",
+    "utterance_id": "3baf2d307e4147b980133ef74c65413f"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "5c382a1502234b0d83e634c525fb81d1",
+    "drug": {
+     "value": "ondansetron",
+     "span": [
+      7,
+      18
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "ondansetron"
+    },
+    "dose_value": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      20,
+      22
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-07T15:30:49.952000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "No dose stated for ondansetron."
+     },
+     {
+      "code": "repeat_too_soon",
+      "field": "time",
+      "severity": "high",
+      "message": "ondansetron repeated after 5 s; the published minimum interval is 21600 s."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     },
+     {
+      "code": "possible_duplicate",
+      "field": "drug",
+      "severity": "high",
+      "message": "The same drug or procedure was said within 20 s (entry 834c29d4) and could not safely be merged: one dose or two?"
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    7
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_value",
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T15:30:49.952000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "No dose stated for ondansetron."
+    },
+    {
+     "code": "repeat_too_soon",
+     "field": "time",
+     "severity": "high",
+     "message": "ondansetron repeated after 5 s; the published minimum interval is 21600 s."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    },
+    {
+     "code": "possible_duplicate",
+     "field": "drug",
+     "severity": "high",
+     "message": "The same drug or procedure was said within 20 s (entry 834c29d4) and could not safely be merged: one dose or two?"
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "repeat_too_soon",
+    "patient_unassigned",
+    "possible_duplicate"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_value",
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 3,
+    "start_sample": 815232,
+    "end_sample": 863616,
+    "start_time": "2026-12-07T15:30:49.952000+05:30",
+    "transcript": "For of ondansetron, IV in.",
+    "utterance_id": "1157565d2e644c94bb5298e63bcf54c9"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

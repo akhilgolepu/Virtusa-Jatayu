@@ -1,0 +1,429 @@
+{
+ "session_id": "83eb8b1ecb67418ca14c0ac88da94054",
+ "started_at": "2026-12-07T17:44:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "3beb55d9824973af93e88cc01e5fe5e8bcee6a6e2aa7dda3c2e186a5ecb82e25",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T17:44:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "39ac0e7796c21d8aecc01b5ded3d65a7868a21069b5deb48f072719113be4144",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T17:45:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "1e238e70d9d67aec177c5adfcf07684e095b502f4e54b547592f210ad703cabe",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T17:45:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "248df284f4c197c98601b08c27e5830a8dba9d436f7a29acb83561473a7cad46",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T17:46:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "963afbd961fbb21b5fda1ec80d23fd14225226c039e2cbfbd2bb9af837846eab",
+   "samples": 237722,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-07T17:46:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2969,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 92288,
+   "end_time": "2026-12-07T17:45:04.768000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-07T17:44:59.856000+05:30",
+   "utterance_id": "b23520d3bc5f49c88c4d0854cc130d49",
+   "transcript": "Three walking wounded, one boy trapped by the leg, one woman with a head wound.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2312,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 380160,
+   "end_time": "2026-12-07T17:45:22.760000+05:30",
+   "gap_before_s": 15.1,
+   "index": 1,
+   "start_sample": 333824,
+   "start_time": "2026-12-07T17:45:19.864000+05:30",
+   "utterance_id": "ea730db5d2cf48f18120d2e01fa633ab",
+   "transcript": "The boy, about 10, leg crushed, screaming.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.272,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 633600,
+   "end_time": "2026-12-07T17:45:38.600000+05:30",
+   "gap_before_s": 12.11,
+   "index": 2,
+   "start_sample": 573952,
+   "start_time": "2026-12-07T17:45:34.872000+05:30",
+   "utterance_id": "559b29280b2f46e5aaa8d6ce5f54d913",
+   "transcript": "For the boy, fentanyl intranasal, 30 micrograms.",
+   "seq": 6,
+   "entry_ids": [
+    "7cb3ce3f74864a9188382cf162ded84b"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.29,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 710528,
+   "end_time": "2026-12-07T17:45:43.408000+05:30",
+   "gap_before_s": 1.4,
+   "index": 3,
+   "start_sample": 656000,
+   "start_time": "2026-12-07T17:45:40+05:30",
+   "utterance_id": "14bde67fa46d4ee5bfd8139e500cdb12",
+   "transcript": "30 micrograms intranasal for the boy given.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2152,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1336832,
+   "end_time": "2026-12-07T17:46:22.552000+05:30",
+   "gap_before_s": 37.05,
+   "index": 4,
+   "start_sample": 1303296,
+   "start_time": "2026-12-07T17:46:20.456000+05:30",
+   "utterance_id": "ce00778e11a1402389b730dcbe6d0549",
+   "transcript": "The head wound, DCS13.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1899,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1565440,
+   "end_time": "2026-12-07T17:46:36.840000+05:30",
+   "gap_before_s": 12.45,
+   "index": 5,
+   "start_sample": 1536000,
+   "start_time": "2026-12-07T17:46:35+05:30",
+   "utterance_id": "157ef4a8141546a190efb06577140337",
+   "transcript": "Headdressing on the woman.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2292,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2128896,
+   "end_time": "2026-12-07T17:47:12.056000+05:30",
+   "gap_before_s": 33.06,
+   "index": 6,
+   "start_sample": 2094336,
+   "start_time": "2026-12-07T17:47:09.896000+05:30",
+   "utterance_id": "5a8950ff82c54198a15875efa8893636",
+   "transcript": "Back to the boys, splint the right way.",
+   "seq": 13,
+   "entry_ids": [
+    "331e5220faad49bbb75f6cfa8b02965e"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 31.0,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 2157722
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "7cb3ce3f74864a9188382cf162ded84b",
+    "drug": {
+     "value": "fentanyl",
+     "span": [
+      13,
+      21
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "fentanyl"
+    },
+    "dose_value": {
+     "value": 30.0,
+     "span": [
+      34,
+      36
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "30"
+    },
+    "dose_unit": {
+     "value": "mcg",
+     "span": [
+      37,
+      47
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "micrograms"
+    },
+    "route": {
+     "value": "IN",
+     "span": [
+      22,
+      32
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "intranasal"
+    },
+    "time": {
+     "value": "2026-12-07T17:45:34.872000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    6
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T17:45:34.872000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 2,
+    "start_sample": 573952,
+    "end_sample": 633600,
+    "start_time": "2026-12-07T17:45:34.872000+05:30",
+    "transcript": "For the boy, fentanyl intranasal, 30 micrograms.",
+    "utterance_id": "559b29280b2f46e5aaa8d6ce5f54d913"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "procedure",
+    "id": "331e5220faad49bbb75f6cfa8b02965e",
+    "procedure": {
+     "value": "splinting",
+     "span": [
+      18,
+      24
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "splint"
+    },
+    "time": {
+     "value": "2026-12-07T17:47:09.896000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "detail": null,
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    13
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T17:47:09.896000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 6,
+    "start_sample": 2094336,
+    "end_sample": 2128896,
+    "start_time": "2026-12-07T17:47:09.896000+05:30",
+    "transcript": "Back to the boys, splint the right way.",
+    "utterance_id": "5a8950ff82c54198a15875efa8893636"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

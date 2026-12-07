@@ -1,0 +1,532 @@
+{
+ "session_id": "02cbdbb17be6413f97b5af7494686017",
+ "started_at": "2026-12-07T03:14:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "eaa10c79a9b579adbd9a58d196dffcbffac732aa69088ca110820ee7c9317c93",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T03:14:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "79a2c5da7fc3961b20cd574573c108e627ebc638056b81424fc20410fc3c6b20",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T03:15:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "12936cb60fdcecc4ea249fc38cae82f38769bbd5266d7cd3cffa9b0722a49b5e",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T03:15:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "fdea578a820809f28d3f6f62d37f3206642561ec2ce15e0aa5b3ca215fd2e888",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T03:16:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "cd42bfff791e9439c1f718c4ca2ffe54009319132483edf2222f7bb93307da2f",
+   "samples": 401437,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-07T03:16:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2449,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 68224,
+   "end_time": "2026-12-07T03:15:03.264000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-07T03:14:59.888000+05:30",
+   "utterance_id": "18260558a44243709dcc0e0110998157",
+   "transcript": "Patient 1 unresponsive, snoring breathing sets 84.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1872,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 201472,
+   "end_time": "2026-12-07T03:15:11.592000+05:30",
+   "gap_before_s": 6.68,
+   "index": 1,
+   "start_sample": 175104,
+   "start_time": "2026-12-07T03:15:09.944000+05:30",
+   "utterance_id": "b5989278800a492fbafb9be93a473e30",
+   "transcript": "Suctioning the malt now.",
+   "seq": 4,
+   "entry_ids": [
+    "3589fc2d9d674bfc86708732d40c46ba"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2643,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 458624,
+   "end_time": "2026-12-07T03:15:27.664000+05:30",
+   "gap_before_s": 13.34,
+   "index": 2,
+   "start_sample": 414848,
+   "start_time": "2026-12-07T03:15:24.928000+05:30",
+   "utterance_id": "8e1c15ce3cd14d7a9437b3a967f2b384",
+   "transcript": "Nusopharyngeal airway in right nostril.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2668,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 699648,
+   "end_time": "2026-12-07T03:15:42.728000+05:30",
+   "gap_before_s": 12.26,
+   "index": 3,
+   "start_sample": 654848,
+   "start_time": "2026-12-07T03:15:39.928000+05:30",
+   "utterance_id": "6416936869874faba495bca7068803ed",
+   "transcript": "Start bagging him. Oxygen 15 liters on the bag.",
+   "seq": 7,
+   "entry_ids": [
+    "54a3d69021c54005ad0a57e0fe97fa8e",
+    "268d0ac6d82a4509858a60e9a3f2440f"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.219,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 780160,
+   "end_time": "2026-12-07T03:15:47.760000+05:30",
+   "gap_before_s": 2.33,
+   "index": 4,
+   "start_sample": 736896,
+   "start_time": "2026-12-07T03:15:45.056000+05:30",
+   "utterance_id": "2d9a618fa9574ab78e9c0f0bcfdfc411",
+   "transcript": "Bedwell mask going 15 liters.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1915,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2289664,
+   "end_time": "2026-12-07T03:17:22.104000+05:30",
+   "gap_before_s": 92.15,
+   "index": 5,
+   "start_sample": 2254592,
+   "start_time": "2026-12-07T03:17:19.912000+05:30",
+   "utterance_id": "ac7badacc08945859d2542eb9a8c1ed9",
+   "transcript": "Agile size 4 inserted.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 14,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 2321437
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "268d0ac6d82a4509858a60e9a3f2440f",
+      "drug": {
+       "value": "oxygen",
+       "span": [
+        19,
+        25
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Oxygen"
+      },
+      "dose_value": {
+       "value": 15.0,
+       "span": [
+        26,
+        28
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "15"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-07T03:15:39.928000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for oxygen has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for oxygen."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-07T03:15:39.928000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for oxygen has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for oxygen."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.0
+     },
+     "added_by_reviewer": false,
+     "attention": [
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 40.0,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 654848,
+      "end_sample": 699648,
+      "start_time": "2026-12-07T03:15:39.928000+05:30",
+      "transcript": "Start bagging him. Oxygen 15 liters on the bag.",
+      "utterance_id": "6416936869874faba495bca7068803ed"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "3589fc2d9d674bfc86708732d40c46ba",
+      "procedure": {
+       "value": "airway suction",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Suctioning"
+      },
+      "time": {
+       "value": "2026-12-07T03:15:09.944000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 83%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-07T03:15:09.944000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 83%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.83,
+      "gap_s": 10.1
+     },
+     "added_by_reviewer": false,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 10.1,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 175104,
+      "end_sample": 201472,
+      "start_time": "2026-12-07T03:15:09.944000+05:30",
+      "transcript": "Suctioning the malt now.",
+      "utterance_id": "b5989278800a492fbafb9be93a473e30"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "54a3d69021c54005ad0a57e0fe97fa8e",
+      "procedure": {
+       "value": "bag-valve-mask ventilation",
+       "span": [
+        6,
+        13
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "bagging"
+      },
+      "time": {
+       "value": "2026-12-07T03:15:39.928000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "ordered",
+     "time": "2026-12-07T03:15:39.928000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.0
+     },
+     "added_by_reviewer": false,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 40.0,
+      "intent": "ordered",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 654848,
+      "end_sample": 699648,
+      "start_time": "2026-12-07T03:15:39.928000+05:30",
+      "transcript": "Start bagging him. Oxygen 15 liters on the bag.",
+      "utterance_id": "6416936869874faba495bca7068803ed"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

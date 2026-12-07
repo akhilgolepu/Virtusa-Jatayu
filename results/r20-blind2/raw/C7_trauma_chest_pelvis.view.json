@@ -1,0 +1,624 @@
+{
+ "session_id": "669b3006536e4c8594712a098fc8e5c9",
+ "started_at": "2026-12-07T19:01:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "d992e58fa0107cdc93bad728618640adde5508882875c5f96631300ec470a079",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-07T19:01:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "c82eb9b9082bf798c1b6858558c47097aafd44585444ab032bd03d5d1ffc1fa1",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-07T19:02:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "c17cdc2626b8a65b2dc5cae8b6a1d045b319a369483d7716aeae048351c0b732",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-07T19:02:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "dbb74c0c64fc4128bd744aa4420b050754309cc7b41951bc392d0fee252d3b67",
+   "samples": 31926,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-07T19:03:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.27,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 97920,
+   "end_time": "2026-12-07T19:02:05.120000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 15232,
+   "start_time": "2026-12-07T19:01:59.952000+05:30",
+   "utterance_id": "9b3e45f5edcf4c0aada59a904dc3923b",
+   "transcript": "Patient one, rider, no helmet, struggling to breathe, pelvis unstable.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2722,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 388352,
+   "end_time": "2026-12-07T19:02:23.272000+05:30",
+   "gap_before_s": 14.74,
+   "index": 1,
+   "start_sample": 333824,
+   "start_time": "2026-12-07T19:02:19.864000+05:30",
+   "utterance_id": "7a99e1e927344c00acef315e30bedee2",
+   "transcript": "Needle decompression, bright chest, second intercostal space.",
+   "seq": 4,
+   "entry_ids": [
+    "8c70673f7c5f4601aa6c53a44dffca52"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3014,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 673536,
+   "end_time": "2026-12-07T19:02:41.096000+05:30",
+   "gap_before_s": 16.62,
+   "index": 2,
+   "start_sample": 654336,
+   "start_time": "2026-12-07T19:02:39.896000+05:30",
+   "utterance_id": "b04800da1cc241e7ae04826bbd3857a5",
+   "transcript": "pelvic binder",
+   "seq": 6,
+   "entry_ids": [
+    "ab6b3abc826143a9a5587ae00576cbf3"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1875,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1011712,
+   "end_time": "2026-12-07T19:03:02.232000+05:30",
+   "gap_before_s": 18.88,
+   "index": 3,
+   "start_sample": 975616,
+   "start_time": "2026-12-07T19:02:59.976000+05:30",
+   "utterance_id": "3b41def9a61c4b14b91312d45fb15b41",
+   "transcript": "IO access, left tibia.",
+   "seq": 8,
+   "entry_ids": [
+    "3bf3915ca4fe47b1b1ac24c723767155"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1892,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1317504,
+   "end_time": "2026-12-07T19:03:21.344000+05:30",
+   "gap_before_s": 17.62,
+   "index": 4,
+   "start_sample": 1293696,
+   "start_time": "2026-12-07T19:03:19.856000+05:30",
+   "utterance_id": "e0bbc2abf97b46aba82710cfeea183bd",
+   "transcript": "PXO and bromide.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2848,
+   "beam": 5,
+   "chunks": [
+    2,
+    3
+   ],
+   "end_sample": 1443040,
+   "end_time": "2026-12-07T19:03:29.190000+05:30",
+   "gap_before_s": 4.57,
+   "index": 5,
+   "start_sample": 1390560,
+   "start_time": "2026-12-07T19:03:25.910000+05:30",
+   "utterance_id": "b76e2d06333e489ea25dcbc5052d4f92",
+   "transcript": "tranexamic acid, one gram thudia, IO1.",
+   "seq": 11,
+   "entry_ids": [
+    "6f3ec64817664df7839bd0592e8635df"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 13,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1471926
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "8c70673f7c5f4601aa6c53a44dffca52",
+      "procedure": {
+       "value": "needle decompression",
+       "span": [
+        0,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Needle decompression"
+      },
+      "time": {
+       "value": "2026-12-07T19:02:19.864000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-07T19:02:19.864000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.67,
+      "gap_s": 19.9
+     },
+     "added_by_reviewer": false,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 19.9,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 333824,
+      "end_sample": 388352,
+      "start_time": "2026-12-07T19:02:19.864000+05:30",
+      "transcript": "Needle decompression, bright chest, second intercostal space.",
+      "utterance_id": "7a99e1e927344c00acef315e30bedee2"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "ab6b3abc826143a9a5587ae00576cbf3",
+      "procedure": {
+       "value": "pelvic binder",
+       "span": [
+        0,
+        13
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "pelvic binder"
+      },
+      "time": {
+       "value": "2026-12-07T19:02:39.896000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-07T19:02:39.896000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 39.9
+     },
+     "added_by_reviewer": false,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 39.9,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 654336,
+      "end_sample": 673536,
+      "start_time": "2026-12-07T19:02:39.896000+05:30",
+      "transcript": "pelvic binder",
+      "utterance_id": "b04800da1cc241e7ae04826bbd3857a5"
+     },
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "procedure",
+    "id": "3bf3915ca4fe47b1b1ac24c723767155",
+    "procedure": {
+     "value": "intraosseous access",
+     "span": [
+      0,
+      9
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IO access"
+    },
+    "time": {
+     "value": "2026-12-07T19:02:59.976000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "detail": null,
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    8
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T19:02:59.976000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 3,
+    "start_sample": 975616,
+    "end_sample": 1011712,
+    "start_time": "2026-12-07T19:02:59.976000+05:30",
+    "transcript": "IO access, left tibia.",
+    "utterance_id": "3b41def9a61c4b14b91312d45fb15b41"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "6f3ec64817664df7839bd0592e8635df",
+    "drug": {
+     "value": "tranexamic acid",
+     "span": [
+      0,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "tranexamic acid"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      17,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "one"
+    },
+    "dose_unit": {
+     "value": "g",
+     "span": [
+      21,
+      25
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "gram"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-07T19:03:25.910000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for tranexamic acid."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    11
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-07T19:03:25.910000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for tranexamic acid."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "attention": [
+    "patient_unassigned"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1390560,
+    "end_sample": 1443040,
+    "start_time": "2026-12-07T19:03:25.910000+05:30",
+    "transcript": "tranexamic acid, one gram thudia, IO1.",
+    "utterance_id": "b76e2d06333e489ea25dcbc5052d4f92"
+   },
+   "evidence": []
+  }
+ ],
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}
