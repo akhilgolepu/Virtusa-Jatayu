@@ -1,0 +1,48 @@
+# Round 22, part D1: DEV scenes for a return to a described person after patient one was named again (written by the team, not a blind set).
+# Committed, with the result of the build before any fix.
+# TEST DATA ONLY. Drugs and doses are for testing the software. This is not clinical guidance.
+#
+# Same format and scoring as scenes_newperson.yaml. P2 is the passenger, who never gets a number.
+# R1: the case from the round 21 packet. R2: the same with no word that points to the passenger. R3 (control): the pronoun means patient one.
+
+scenes:
+  - id: R1_she_is_the_passenger
+    setting: patient one is named again, then "she" is the passenger
+    noise: low engine
+    start_clock: "10:05"
+    lines:
+      - [1, 0, lead, "Patient one, driver, neck pain."]
+      - [2, 6, lead, "The passenger is bleeding from the scalp."]
+      - [3, 14, assist, "Patient one is stable."]
+      - [4, 20, lead, "She needs morphine, five milligrams IV."]
+      - [5, 28, assist, "Morphine five milligrams IV given."]
+    truth:
+      - {patient: P2, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [4, 5], via: unnamed_switch}
+    no_entry: []
+
+  - id: R2_no_word_points_to_her
+    setting: patient one is named again, then a drug for the passenger with no word that says so
+    noise: low engine
+    start_clock: "10:25"
+    lines:
+      - [1, 0, lead, "Patient one, driver, neck pain."]
+      - [2, 6, lead, "The passenger is bleeding from the scalp."]
+      - [3, 14, assist, "Patient one is stable."]
+      - [4, 22, lead, "Ondansetron four milligrams IV given."]
+    truth:
+      - {patient: P2, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [4], via: unnamed_switch}
+    no_entry: []
+
+  - id: R3_he_is_patient_one
+    setting: control, the pronoun is about patient one
+    noise: low engine
+    start_clock: "10:45"
+    lines:
+      - [1, 0, lead, "Patient one, driver, broken arm."]
+      - [2, 6, lead, "The passenger is walking around, no injuries."]
+      - [3, 14, assist, "Back to patient one."]
+      - [4, 20, lead, "He is still in a lot of pain."]
+      - [5, 27, assist, "Fentanyl fifty micrograms IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: fentanyl, dose: 50, unit: mcg, route: IV, intent: given, lines: [5], via: carry_over}
+    no_entry: []
