@@ -1,4 +1,4 @@
-# Scribe108: team handoff (updated 6 December 2026, after round 19)
+# Scribe108: team handoff (updated 7 December 2026, after round 20)
 
 For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
 
@@ -29,6 +29,15 @@ For the two teammates joining the build. Read this first, then `README.md` and `
 > errors are 0 on all three sets. Procedures found: 14 -> 19 of 28, 19 -> 20 of 26, 3 -> 6 of 7, for a small loss in drug
 > recall. The fixes were chosen on these sets, so the numbers are optimistic. Wrong patients are still warned about, not
 > prevented. Packet: `results/packets/round19/`. Still no real microphone test and no real dev recordings.
+>
+> **Round 20 (7 December): the evaluator's second blind set, first run, then fewer warnings.** Blind v2: 10 scenes, 29 truth
+> entries, synthetic voices that no earlier set used, build `1a70947`. **0 silent dangerous errors (4 with a warning), 24 of 29
+> entries found, 14 fully correct, 8.06 warned entries per 10.** It is a dev set now. Then, on all four sets: an unassigned
+> patient and unsure words are information and no longer warnings (7.47 to 5.92 warned per 10 over the four sets, still 0
+> silent); one press confirms the patient of every carried-over entry when the session has exactly one patient; every entry
+> plays its own audio with 1 s either side (checked in a headless browser only). **Known hole, not fixed:** a second person
+> who is only described ("the passenger") a few seconds after "patient one" is recorded as patient 1 with no warning. Also
+> open: tramadol is read as ketorolac (with a warning). Details: `results/packets/round20/README.md`.
 
 ## 1. What the project is
 
@@ -149,9 +158,9 @@ These come from the evaluator. Breaking one can cost a gate.
 1. **Round 15 (phase 0):** the confirm gate, RTF, Wi-Fi-off proof are done (mechanics accepted). **Still waiting:** real
    dev recordings. Once they exist: import them, run `python -m eval.real_wer`, and re-score route accuracy on them.
    Do not tune on those numbers before the evaluator reviews them.
-2. **Rounds 16-19 (phases 1-4):** built; quality not yet accepted. Results: `results/packets/round17/` to `round19/`.
-   **Waiting on the evaluator's verdict on round 19.** Open items: patient recall near 60% (flagged, not fixed), 7 to 8
-   of 10 entries still carry a warning, and the 139 procedure synonyms we wrote need a clinician to check them.
+2. **Rounds 16-20 (phases 1-4):** built; quality not yet accepted. Results: `results/packets/round17/` to `round20/`.
+   **Waiting on the evaluator's verdict on round 20.** Open items: the described second patient (above), tramadol read as
+   ketorolac, patient recall near 60% (flagged, not fixed), about 6 of 10 entries still carry a warning, and the 139 procedure synonyms we wrote need a clinician to check them.
 3. **Real microphone test:** follow `results/packets/round17/mic_checklist.md` in Chrome and Edge on a real device and
    fill in the log. No real-microphone result exists yet.
 4. **Phase 5:** mock scenes recorded by real people (team and friends, different from the dev speakers), using the

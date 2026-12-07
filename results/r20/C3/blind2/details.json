@@ -1,0 +1,769 @@
+{
+ "C1_unnamed_second_patient": [
+  {
+   "truth": "cervical collar",
+   "lines": [
+    2
+   ],
+   "via": "explicit",
+   "result": "missed",
+   "near": []
+  },
+  {
+   "truth": "paracetamol 1g IV",
+   "lines": [
+    3,
+    4
+   ],
+   "via": "explicit",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "paracetamol 1.0g IV",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "pressure dressing",
+   "lines": [
+    6
+   ],
+   "via": "unnamed_switch",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "pressure dressing",
+   "patient_truth": "P2",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "ondansetron 4mg IV",
+   "lines": [
+    7,
+    8
+   ],
+   "via": "unnamed_switch",
+   "time_error_s": 0.2,
+   "result": "found",
+   "read": "ondansetron 4.0mg IV",
+   "patient_truth": "P2",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "false_entry": "ondansetron  IV",
+   "category": "other_value_of_a_real_order",
+   "lines": [
+    8
+   ],
+   "flagged": true,
+   "codes": [
+    "possible_duplicate",
+    "repeat_too_soon"
+   ],
+   "intent": "given",
+   "patient_read": null,
+   "dangerous": []
+  }
+ ],
+ "C2_number_sound_alikes": [
+  {
+   "truth": "fentanyl 15mcg IV",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "no_patient_named",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "fentanyl 15.0mcg",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "route"
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_below_range",
+    "sound_alike_drug"
+   ],
+   "intent": "unclear"
+  },
+  {
+   "truth": "fentanyl 25mcg IV",
+   "lines": [
+    4,
+    5
+   ],
+   "via": "no_patient_named",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "fentanyl 25.0 IV",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_without_unit",
+    "repeat_too_soon"
+   ],
+   "intent": "given"
+  },
+  {
+   "truth": "ondansetron 4mg IV",
+   "lines": [
+    6,
+    7
+   ],
+   "via": "no_patient_named",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "ondansetron 4.0mg",
+   "patient_truth": "only",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "route"
+   ],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "false_entry": "fentanyl  IV",
+   "category": "other_value_of_a_real_order",
+   "lines": [
+    3
+   ],
+   "flagged": true,
+   "codes": [
+    "possible_duplicate"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": []
+  },
+  {
+   "false_entry": "ondansetron  IV",
+   "category": "other_value_of_a_real_order",
+   "lines": [
+    7
+   ],
+   "flagged": true,
+   "codes": [
+    "possible_duplicate"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": []
+  }
+ ],
+ "C3_airway": [
+  {
+   "truth": "suction",
+   "lines": [
+    2
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "airway suction",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "nasopharyngeal airway",
+   "lines": [
+    3
+   ],
+   "via": "carry_over",
+   "result": "missed",
+   "near": []
+  },
+  {
+   "truth": "bag valve mask ventilation",
+   "lines": [
+    4,
+    5
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "bag-valve-mask ventilation",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "ordered"
+  },
+  {
+   "truth": "oxygen 15L/min bag valve mask",
+   "lines": [
+    4,
+    5
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "oxygen 15.0",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_without_unit"
+   ],
+   "intent": "unclear"
+  },
+  {
+   "truth": "supraglottic airway",
+   "lines": [
+    6
+   ],
+   "via": "carry_over_stale",
+   "result": "missed",
+   "near": []
+  }
+ ],
+ "C4_indian_names_and_routes": [
+  {
+   "truth": "aspirin 300mg PO",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "explicit_then_carry_over",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "aspirin 300.0",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "unit",
+    "route"
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_without_unit"
+   ],
+   "intent": "given"
+  },
+  {
+   "truth": "glyceryl trinitrate 400mcg SL",
+   "lines": [
+    4,
+    5
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "nitroglycerin 1.0 SL",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [
+    "dose"
+   ],
+   "missing": [
+    "unit"
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_without_unit"
+   ],
+   "intent": "unclear"
+  },
+  {
+   "truth": "tramadol 50mg IV",
+   "lines": [
+    6,
+    7
+   ],
+   "via": "carry_over",
+   "result": "missed",
+   "near": [
+    "ketorolac 50.0mg IV",
+    "ketorolac 50.0 IV"
+   ]
+  },
+  {
+   "false_entry": "splinting",
+   "category": "no_truth_for_these_lines",
+   "lines": [
+    2
+   ],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": []
+  },
+  {
+   "false_entry": "spray 400.0mcg SL",
+   "category": "wrong_drug",
+   "lines": [
+    4
+   ],
+   "flagged": true,
+   "codes": [
+    "drug_not_in_lexicon"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": [
+    "drug"
+   ]
+  },
+  {
+   "false_entry": "ketorolac 50.0mg IV",
+   "category": "wrong_drug",
+   "lines": [
+    6
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_out_of_range",
+    "sound_alike_drug"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": [
+    "drug"
+   ]
+  },
+  {
+   "false_entry": "ketorolac 50.0 IV",
+   "category": "wrong_drug",
+   "lines": [
+    7
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_without_unit",
+    "possible_duplicate",
+    "sound_alike_drug"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": [
+    "drug"
+   ]
+  }
+ ],
+ "C5_described_patients": [
+  {
+   "truth": "fentanyl 30mcg IN",
+   "lines": [
+    3,
+    4
+   ],
+   "via": "described_switch",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "fentanyl 30.0mcg IN",
+   "patient_truth": "P_boy",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "dressing",
+   "lines": [
+    6
+   ],
+   "via": "described_switch",
+   "result": "missed",
+   "near": []
+  },
+  {
+   "truth": "splint",
+   "lines": [
+    7
+   ],
+   "via": "described_switch",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "splinting",
+   "patient_truth": "P_boy",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  }
+ ],
+ "C6_cancelled_and_historical": [
+  {
+   "truth": "dextrose 10% 250mL IV",
+   "lines": [
+    5,
+    6
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "dextrose 250.0ml IV",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "false_entry": "zalem 10.0mg",
+   "category": "historical_mention",
+   "lines": [
+    1
+   ],
+   "flagged": true,
+   "codes": [
+    "drug_not_in_lexicon"
+   ],
+   "intent": "unclear",
+   "patient_read": "P1",
+   "dangerous": []
+  },
+  {
+   "false_entry": "dextrose 250.0",
+   "category": "unmerged_repeat",
+   "lines": [
+    6
+   ],
+   "flagged": true,
+   "codes": [
+    "ambiguous_dose",
+    "dose_without_unit",
+    "possible_duplicate"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": []
+  }
+ ],
+ "C7_trauma_chest_pelvis": [
+  {
+   "truth": "needle decompression",
+   "lines": [
+    2
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "needle decompression",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "pelvic binder",
+   "lines": [
+    3
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "pelvic binder",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "IO access",
+   "lines": [
+    4
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "intraosseous access",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "tranexamic acid 1g IO",
+   "lines": [
+    5,
+    6
+   ],
+   "via": "carry_over_stale",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "tranexamic acid 1.0g",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "route"
+   ],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  }
+ ],
+ "C8_correction_and_unit": [
+  {
+   "truth": "midazolam 2.5mg buccal",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "explicit_then_carry_over",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "midazolam 2.5mg",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "carry_over",
+   "wrong": [],
+   "missing": [
+    "route"
+   ],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "paracetamol 180mg PO",
+   "lines": [
+    4
+   ],
+   "via": "carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "paracetamol 180.0mg",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "route"
+   ],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  }
+ ],
+ "C9_two_patients_named_then_silent": [
+  {
+   "truth": "salbutamol 5mg nebulised",
+   "lines": [
+    2,
+    3
+   ],
+   "via": "explicit",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "salbutamol 5.0mg NEB",
+   "patient_truth": "P1",
+   "patient_read": "P1",
+   "patient_result": "correct",
+   "basis": "explicit",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "ipratropium 500mcg nebulised",
+   "lines": [
+    5
+   ],
+   "via": "silent_switch",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "ipratropium 500.0mcg",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [
+    "route"
+   ],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "truth": "hydrocortisone 100mg IV",
+   "lines": [
+    6,
+    7
+   ],
+   "via": "silent_switch",
+   "time_error_s": 0.0,
+   "result": "found",
+   "read": "hydrocortisone 100.0mg IV",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": false,
+   "codes": [],
+   "intent": "unclear"
+  },
+  {
+   "false_entry": "hydrocortisone 100.0",
+   "category": "unmerged_repeat",
+   "lines": [
+    7
+   ],
+   "flagged": true,
+   "codes": [
+    "dose_without_unit",
+    "possible_duplicate",
+    "sound_alike_drug"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": []
+  },
+  {
+   "mention_on_real_order": "salbutamol",
+   "lines": [
+    3
+   ]
+  }
+ ],
+ "C10_chatter_with_numbers": [
+  {
+   "truth": "ondansetron 4mg IV",
+   "lines": [
+    3,
+    4
+   ],
+   "via": "explicit_then_carry_over",
+   "time_error_s": 0.1,
+   "result": "found",
+   "read": "ondansetron 4.0mg IV",
+   "patient_truth": "P1",
+   "patient_read": null,
+   "patient_result": "unassigned",
+   "basis": "unassigned",
+   "wrong": [],
+   "missing": [],
+   "flagged": true,
+   "codes": [
+    "sound_alike_drug"
+   ],
+   "intent": "unclear"
+  },
+  {
+   "false_entry": "ketorolac 4.0",
+   "category": "chatter",
+   "lines": [
+    1
+   ],
+   "flagged": true,
+   "codes": [
+    "ambiguous_dose",
+    "dose_without_unit",
+    "sound_alike_drug"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": []
+  },
+  {
+   "false_entry": "ondansetron  IV",
+   "category": "other_value_of_a_real_order",
+   "lines": [
+    4
+   ],
+   "flagged": true,
+   "codes": [
+    "possible_duplicate",
+    "repeat_too_soon"
+   ],
+   "intent": "unclear",
+   "patient_read": null,
+   "dangerous": []
+  }
+ ]
+}
