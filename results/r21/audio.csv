@@ -1,0 +1,14 @@
+set,scene,seconds,noise,voices,wav_sha256
+newperson,N1_the_passenger,17.0,low engine,arctic-ksp libritts_r-11 vctk-p225,597fb0a5d36be06486e04c91969d8c4aea747da409041f3332a12c5285d6978e
+newperson,N2_the_driver,47.0,low engine,arctic-axb libritts_r-45 vctk-p226,e5aff1fa031e8f4dbd5851f5788c1eb7d7552c02d3ce72b1cc0a23646bd75641
+newperson,N3_the_other_one,38.6,medium engine,arctic-aup libritts_r-102 vctk-p227,40f93533d7530a1bd17e4403781ea6159e88ff8875fa9ed30eb29aff8dd6d429
+newperson,N4_her_husband,39.4,low siren,arctic-slp libritts_r-177 vctk-p228,c1e7ff9f4117b9667e4cb2e355ab90d21b372b6b1166141183f6e99326f2df13
+newperson,N5_the_child,28.4,medium siren,arctic-gka libritts_r-233 vctk-p229,d33b98f9421e79ef5b2036a9ff5d15414ac576f47464dfe23d49bcad5dc1cf68
+newperson,N6_named_again,46.0,low engine,arctic-ksp libritts_r-318 vctk-p230,974efd4b85dc375ed9e18e494622c4dbbd4d7015e97ace41546f3578aeac71ba
+newperson,N7_said_with_the_drug,38.7,low engine,arctic-axb libritts_r-404 vctk-p231,6d1c0fd7eacad4623e21e87183e35045fa14b6e3835ae71504daec2889b31cf8
+newperson,K1_wife_says,34.9,low engine,arctic-aup libritts_r-555 vctk-p232,de0ba8b6b3916ba80f3b75107b21b47457b4793e51254b5965fe31b2cc744fe8
+newperson,K2_the_driver_is_patient_one,35.3,low engine,arctic-slp libritts_r-678 vctk-p233,0fd2a3d134ed6ae8fc75fee8b1720d9b2dd8e5713c84baa461a0435420fa82f1
+newperson,K3_the_child_is_patient_one,38.7,medium engine,arctic-gka libritts_r-812 vctk-p236,79e49514927dfed137c91bd4d81f7bfa1d4d024a45ad2cb738b5a846ed8c3ba4
+newperson,N8_the_other_one_again,37.2,low engine,arctic-ksp libritts_r-11 vctk-p225,95bc4d07ed4549cad17169b87fc2c4b32b645c7ec8a3a57799ac30c7ee3f29cb
+newperson,N9_no_article,32.3,low engine,arctic-axb libritts_r-45 vctk-p226,304f7286b4ef72258dd9f040260c25088bec4d621072f0106a0f3cf426253947
+newperson,K4_the_child_again,37.2,low engine,arctic-aup libritts_r-102 vctk-p227,a3c64f7ae7c8930b368129d53744e966394ae95290345a7837b7cce0621f3e93

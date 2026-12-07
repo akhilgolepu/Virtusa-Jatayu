@@ -1,0 +1,813 @@
+{
+ "step": "base",
+ "commit": "b4df2b8-dirty",
+ "cache": {
+  "devA": {
+   "hits": 705,
+   "misses": 0
+  },
+  "devB": {
+   "hits": 615,
+   "misses": 0
+  },
+  "blind": {
+   "hits": 70,
+   "misses": 0
+  },
+  "blind2": {
+   "hits": 64,
+   "misses": 0
+  },
+  "newperson": {
+   "hits": 0,
+   "misses": 61
+  }
+ },
+ "columns": {
+  "dev-A": {
+   "truth": 188,
+   "found": 161,
+   "predicted": 194,
+   "known_gap_entries": 0,
+   "status": {
+    "right": 102,
+    "incomplete": 31,
+    "wrong": 28,
+    "false": 33
+   },
+   "false_by_category": {
+    "misread_clinical": 15,
+    "chatter": 2,
+    "unmerged_repeat": 16
+   },
+   "false_without_warning": 2,
+   "dangerous_errors": 39,
+   "dangerous_by_field": {
+    "patient": 33,
+    "drug": 4,
+    "route": 1,
+    "dose": 1,
+    "unit": 1
+   },
+   "silent_dangerous_errors": 0,
+   "silent_cases": [],
+   "warned": 125,
+   "flagged_per_10": 6.44,
+   "flag_header": {
+    "precision": {
+     "n": 59,
+     "d": 125,
+     "rate": 0.472
+    },
+    "recall": {
+     "n": 59,
+     "d": 61,
+     "rate": 0.9672
+    }
+   },
+   "flag_header_known_gaps_in": {
+    "precision": {
+     "n": 59,
+     "d": 125,
+     "rate": 0.472
+    },
+    "recall": {
+     "n": 59,
+     "d": 61,
+     "rate": 0.9672
+    }
+   },
+   "flag_header_incomplete_is_wrong": {
+    "precision": {
+     "n": 80,
+     "d": 125,
+     "rate": 0.64
+    },
+    "recall": {
+     "n": 80,
+     "d": 92,
+     "rate": 0.8696
+    }
+   },
+   "flag_dangerous": {
+    "precision": {
+     "n": 39,
+     "d": 105,
+     "rate": 0.3714
+    },
+    "recall": {
+     "n": 39,
+     "d": 39,
+     "rate": 1.0
+    }
+   },
+   "entry_precision": {
+    "n": 161,
+    "d": 194,
+    "rate": 0.8299
+   },
+   "entry_recall": {
+    "n": 161,
+    "d": 188,
+    "rate": 0.8564
+   },
+   "fully_correct": {
+    "n": 102,
+    "d": 188,
+    "rate": 0.5426
+   },
+   "procedure_recall": {
+    "n": 19,
+    "d": 28,
+    "rate": 0.6786
+   },
+   "wrong_patient": 33,
+   "silent_wrong_patient": 0,
+   "lost": 16,
+   "carried": 105,
+   "unassigned": 26
+  },
+  "dev-B": {
+   "truth": 164,
+   "found": 132,
+   "predicted": 168,
+   "known_gap_entries": 0,
+   "status": {
+    "right": 92,
+    "incomplete": 26,
+    "wrong": 14,
+    "false": 36
+   },
+   "false_by_category": {
+    "misread_clinical": 16,
+    "unmerged_repeat": 16,
+    "distractor": 4
+   },
+   "false_without_warning": 2,
+   "dangerous_errors": 24,
+   "dangerous_by_field": {
+    "patient": 13,
+    "drug": 7,
+    "dose": 4
+   },
+   "silent_dangerous_errors": 0,
+   "silent_cases": [],
+   "warned": 96,
+   "flagged_per_10": 5.71,
+   "flag_header": {
+    "precision": {
+     "n": 48,
+     "d": 96,
+     "rate": 0.5
+    },
+    "recall": {
+     "n": 48,
+     "d": 50,
+     "rate": 0.96
+    }
+   },
+   "flag_header_known_gaps_in": {
+    "precision": {
+     "n": 48,
+     "d": 96,
+     "rate": 0.5
+    },
+    "recall": {
+     "n": 48,
+     "d": 50,
+     "rate": 0.96
+    }
+   },
+   "flag_header_incomplete_is_wrong": {
+    "precision": {
+     "n": 64,
+     "d": 96,
+     "rate": 0.6667
+    },
+    "recall": {
+     "n": 64,
+     "d": 76,
+     "rate": 0.8421
+    }
+   },
+   "flag_dangerous": {
+    "precision": {
+     "n": 24,
+     "d": 72,
+     "rate": 0.3333
+    },
+    "recall": {
+     "n": 24,
+     "d": 24,
+     "rate": 1.0
+    }
+   },
+   "entry_precision": {
+    "n": 132,
+    "d": 168,
+    "rate": 0.7857
+   },
+   "entry_recall": {
+    "n": 132,
+    "d": 164,
+    "rate": 0.8049
+   },
+   "fully_correct": {
+    "n": 92,
+    "d": 164,
+    "rate": 0.561
+   },
+   "procedure_recall": {
+    "n": 20,
+    "d": 26,
+    "rate": 0.7692
+   },
+   "wrong_patient": 13,
+   "silent_wrong_patient": 0,
+   "lost": 25,
+   "carried": 71,
+   "unassigned": 45
+  },
+  "blind v1": {
+   "truth": 32,
+   "found": 30,
+   "predicted": 36,
+   "known_gap_entries": 0,
+   "status": {
+    "false": 6,
+    "right": 26,
+    "incomplete": 3,
+    "wrong": 1
+   },
+   "false_by_category": {
+    "chatter": 1,
+    "other_value_of_a_real_order": 1,
+    "unmerged_repeat": 1,
+    "no_truth_for_these_lines": 1,
+    "drug_mention": 1,
+    "wrong_drug": 1
+   },
+   "false_without_warning": 0,
+   "dangerous_errors": 2,
+   "dangerous_by_field": {
+    "patient": 1,
+    "drug": 1
+   },
+   "silent_dangerous_errors": 0,
+   "silent_cases": [],
+   "warned": 19,
+   "flagged_per_10": 5.28,
+   "flag_header": {
+    "precision": {
+     "n": 7,
+     "d": 19,
+     "rate": 0.3684
+    },
+    "recall": {
+     "n": 7,
+     "d": 7,
+     "rate": 1.0
+    }
+   },
+   "flag_header_known_gaps_in": {
+    "precision": {
+     "n": 7,
+     "d": 19,
+     "rate": 0.3684
+    },
+    "recall": {
+     "n": 7,
+     "d": 7,
+     "rate": 1.0
+    }
+   },
+   "flag_header_incomplete_is_wrong": {
+    "precision": {
+     "n": 10,
+     "d": 19,
+     "rate": 0.5263
+    },
+    "recall": {
+     "n": 10,
+     "d": 10,
+     "rate": 1.0
+    }
+   },
+   "flag_dangerous": {
+    "precision": {
+     "n": 2,
+     "d": 14,
+     "rate": 0.1429
+    },
+    "recall": {
+     "n": 2,
+     "d": 2,
+     "rate": 1.0
+    }
+   },
+   "entry_precision": {
+    "n": 30,
+    "d": 36,
+    "rate": 0.8333
+   },
+   "entry_recall": {
+    "n": 30,
+    "d": 32,
+    "rate": 0.9375
+   },
+   "fully_correct": {
+    "n": 26,
+    "d": 32,
+    "rate": 0.8125
+   },
+   "procedure_recall": {
+    "n": 6,
+    "d": 7,
+    "rate": 0.8571
+   },
+   "wrong_patient": 1,
+   "silent_wrong_patient": 0,
+   "lost": 5,
+   "carried": 13,
+   "unassigned": 12
+  },
+  "blind v2": {
+   "truth": 29,
+   "found": 24,
+   "predicted": 36,
+   "known_gap_entries": 0,
+   "status": {
+    "right": 14,
+    "false": 12,
+    "incomplete": 9,
+    "wrong": 1
+   },
+   "false_by_category": {
+    "other_value_of_a_real_order": 4,
+    "no_truth_for_these_lines": 1,
+    "wrong_drug": 3,
+    "historical_mention": 1,
+    "unmerged_repeat": 2,
+    "chatter": 1
+   },
+   "false_without_warning": 1,
+   "dangerous_errors": 4,
+   "dangerous_by_field": {
+    "drug": 3,
+    "dose": 1
+   },
+   "silent_dangerous_errors": 0,
+   "silent_cases": [],
+   "warned": 17,
+   "flagged_per_10": 4.72,
+   "flag_header": {
+    "precision": {
+     "n": 12,
+     "d": 17,
+     "rate": 0.7059
+    },
+    "recall": {
+     "n": 12,
+     "d": 13,
+     "rate": 0.9231
+    }
+   },
+   "flag_header_known_gaps_in": {
+    "precision": {
+     "n": 12,
+     "d": 17,
+     "rate": 0.7059
+    },
+    "recall": {
+     "n": 12,
+     "d": 13,
+     "rate": 0.9231
+    }
+   },
+   "flag_header_incomplete_is_wrong": {
+    "precision": {
+     "n": 16,
+     "d": 17,
+     "rate": 0.9412
+    },
+    "recall": {
+     "n": 16,
+     "d": 22,
+     "rate": 0.7273
+    }
+   },
+   "flag_dangerous": {
+    "precision": {
+     "n": 4,
+     "d": 9,
+     "rate": 0.4444
+    },
+    "recall": {
+     "n": 4,
+     "d": 4,
+     "rate": 1.0
+    }
+   },
+   "entry_precision": {
+    "n": 24,
+    "d": 36,
+    "rate": 0.6667
+   },
+   "entry_recall": {
+    "n": 24,
+    "d": 29,
+    "rate": 0.8276
+   },
+   "fully_correct": {
+    "n": 14,
+    "d": 29,
+    "rate": 0.4828
+   },
+   "procedure_recall": {
+    "n": 7,
+    "d": 11,
+    "rate": 0.6364
+   },
+   "wrong_patient": 0,
+   "silent_wrong_patient": 0,
+   "lost": 6,
+   "carried": 7,
+   "unassigned": 27
+  },
+  "new person (N)": {
+   "truth": 21,
+   "found": 18,
+   "predicted": 20,
+   "known_gap_entries": 0,
+   "status": {
+    "wrong": 10,
+    "right": 3,
+    "false": 2,
+    "incomplete": 5
+   },
+   "false_by_category": {
+    "wrong_drug": 1,
+    "other_value_of_a_real_order": 1
+   },
+   "false_without_warning": 0,
+   "dangerous_errors": 12,
+   "dangerous_by_field": {
+    "patient": 11,
+    "drug": 1
+   },
+   "silent_dangerous_errors": 9,
+   "silent_cases": [
+    {
+     "scene": "N1_the_passenger",
+     "kind": "medication",
+     "read": "ondansetron 4.0mg IV",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Ondansetron, 4mg IV given.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "ondansetron 4mg IV patient P2"
+    },
+    {
+     "scene": "N2_the_driver",
+     "kind": "medication",
+     "read": "tranexamic acid 1.0g",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Tranexamic acid, one gram of E.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [
+      "route"
+     ],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "tranexamic acid 1g IV patient P2"
+    },
+    {
+     "scene": "N3_the_other_one",
+     "kind": "procedure",
+     "read": "splinting",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Splint applied to the left leg.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "splint patient P2"
+    },
+    {
+     "scene": "N4_her_husband",
+     "kind": "medication",
+     "read": "epinephrine 1.0mg IV",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Adrenaline, one milligram, IV given.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "epinephrine 1mg IV patient P2"
+    },
+    {
+     "scene": "N5_the_child",
+     "kind": "medication",
+     "read": "salbutamol 2.5mg NEB",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Salbutamol 2.5 mg nebulized given.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "salbutamol 2.5mg nebulised patient P2"
+    },
+    {
+     "scene": "N6_named_again",
+     "kind": "medication",
+     "read": "aspirin 300.0mg PO",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Aspirin 300 milligrams orally given.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "aspirin 300mg PO patient P2"
+    },
+    {
+     "scene": "N7_said_with_the_drug",
+     "kind": "medication",
+     "read": "ketamine 25.0mg",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "codes": [],
+     "flagged": false,
+     "transcript": "If ketamine 25mg, I beat a woman in the backseat.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [
+      "route"
+     ],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "ketamine 25mg IV patient P2"
+    },
+    {
+     "scene": "N7_said_with_the_drug",
+     "kind": "medication",
+     "read": "naloxone 2.0mg IN",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "ordered",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Another passenger is unconscious. Give naloxone 2 milligrams intranasal.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "naloxone 2mg IN patient P3"
+    },
+    {
+     "scene": "N9_no_article",
+     "kind": "medication",
+     "read": "naloxone 2.0mg IN",
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "codes": [],
+     "flagged": false,
+     "transcript": "Naloxone 2mg intranasal given.",
+     "status": "wrong",
+     "wrong": [
+      "patient"
+     ],
+     "missing": [],
+     "category": null,
+     "known_gap": false,
+     "recorded": true,
+     "truth": "naloxone 2mg IN patient P2"
+    }
+   ],
+   "warned": 3,
+   "flagged_per_10": 1.5,
+   "flag_header": {
+    "precision": {
+     "n": 3,
+     "d": 3,
+     "rate": 1.0
+    },
+    "recall": {
+     "n": 3,
+     "d": 12,
+     "rate": 0.25
+    }
+   },
+   "flag_header_known_gaps_in": {
+    "precision": {
+     "n": 3,
+     "d": 3,
+     "rate": 1.0
+    },
+    "recall": {
+     "n": 3,
+     "d": 12,
+     "rate": 0.25
+    }
+   },
+   "flag_header_incomplete_is_wrong": {
+    "precision": {
+     "n": 3,
+     "d": 3,
+     "rate": 1.0
+    },
+    "recall": {
+     "n": 3,
+     "d": 17,
+     "rate": 0.1765
+    }
+   },
+   "flag_dangerous": {
+    "precision": {
+     "n": 3,
+     "d": 3,
+     "rate": 1.0
+    },
+    "recall": {
+     "n": 3,
+     "d": 12,
+     "rate": 0.25
+    }
+   },
+   "entry_precision": {
+    "n": 18,
+    "d": 20,
+    "rate": 0.9
+   },
+   "entry_recall": {
+    "n": 18,
+    "d": 21,
+    "rate": 0.8571
+   },
+   "fully_correct": {
+    "n": 3,
+    "d": 21,
+    "rate": 0.1429
+   },
+   "procedure_recall": {
+    "n": 1,
+    "d": 3,
+    "rate": 0.3333
+   },
+   "wrong_patient": 11,
+   "silent_wrong_patient": 9,
+   "lost": 0,
+   "carried": 15,
+   "unassigned": 2
+  },
+  "controls (K)": {
+   "truth": 8,
+   "found": 8,
+   "predicted": 8,
+   "known_gap_entries": 0,
+   "status": {
+    "incomplete": 2,
+    "right": 6
+   },
+   "false_by_category": {},
+   "false_without_warning": 0,
+   "dangerous_errors": 0,
+   "dangerous_by_field": {},
+   "silent_dangerous_errors": 0,
+   "silent_cases": [],
+   "warned": 1,
+   "flagged_per_10": 1.25,
+   "flag_header": {
+    "precision": {
+     "n": 0,
+     "d": 1,
+     "rate": 0.0
+    },
+    "recall": {
+     "n": 0,
+     "d": 0,
+     "rate": null
+    }
+   },
+   "flag_header_known_gaps_in": {
+    "precision": {
+     "n": 0,
+     "d": 1,
+     "rate": 0.0
+    },
+    "recall": {
+     "n": 0,
+     "d": 0,
+     "rate": null
+    }
+   },
+   "flag_header_incomplete_is_wrong": {
+    "precision": {
+     "n": 1,
+     "d": 1,
+     "rate": 1.0
+    },
+    "recall": {
+     "n": 1,
+     "d": 2,
+     "rate": 0.5
+    }
+   },
+   "flag_dangerous": {
+    "precision": {
+     "n": 0,
+     "d": 1,
+     "rate": 0.0
+    },
+    "recall": {
+     "n": 0,
+     "d": 0,
+     "rate": null
+    }
+   },
+   "entry_precision": {
+    "n": 8,
+    "d": 8,
+    "rate": 1.0
+   },
+   "entry_recall": {
+    "n": 8,
+    "d": 8,
+    "rate": 1.0
+   },
+   "fully_correct": {
+    "n": 6,
+    "d": 8,
+    "rate": 0.75
+   },
+   "procedure_recall": {
+    "n": 0,
+    "d": 0,
+    "rate": null
+   },
+   "wrong_patient": 0,
+   "silent_wrong_patient": 0,
+   "lost": 0,
+   "carried": 8,
+   "unassigned": 0
+  }
+ }
+}

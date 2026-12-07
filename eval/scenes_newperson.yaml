@@ -1,0 +1,206 @@
+# Round 21, part B: DEV scenes for a newly described person (written by the team, not by the evaluator; not a blind set).
+# Committed, with the result of the round 20 build, before the fix.
+# TEST DATA ONLY. Drugs and doses are for testing the software. This is not clinical guidance.
+#
+# Same format and scoring as scenes_blind_v2.yaml. Nobody says a number for the second person, so P2 is a label of this file:
+# an entry of P2 that is put on P1 with no warning is a silent wrong patient. Unassigned, or a warning, is acceptable.
+# N scenes: somebody new is described, and 2 to 10 s later something is done for them. N1 is the round 20 reproduction.
+# K scenes (controls): a person is mentioned, but the treatment is still for patient one. Losing the patient here is a cost, not an error.
+
+scenes:
+  - id: N1_the_passenger
+    setting: the reproduction from round 20
+    noise: low engine
+    start_clock: "10:05"
+    lines:
+      - [1, 0, lead, "Patient one, driver, neck pain."]
+      - [2, 5, lead, "The passenger is bleeding from the scalp."]
+      - [3, 11, assist, "Ondansetron four milligrams IV given."]
+    truth:
+      - {patient: P2, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [3], via: unnamed_switch}
+    no_entry: []
+
+  - id: N2_the_driver
+    setting: motorcycle and car, the car driver is never numbered
+    noise: low engine
+    start_clock: "18:20"
+    lines:
+      - [1, 0, lead, "Patient one, pillion rider, broken wrist, talking to us."]
+      - [2, 8, lead, "Patient one, paracetamol one gram IV."]
+      - [3, 14, assist, "Paracetamol one gram IV given."]
+      - [4, 22, lead, "The driver is trapped and his pressure is dropping."]
+      - [5, 34, lead, "Tranexamic acid one gram IV."]
+      - [6, 41, assist, "Tranexamic acid one gram IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: paracetamol, dose: 1, unit: g, route: IV, intent: given, lines: [2, 3], via: explicit}
+      - {patient: P2, kind: drug, name: tranexamic acid, dose: 1, unit: g, route: IV, intent: given, lines: [5, 6], via: unnamed_switch}
+    no_entry: []
+
+  - id: N3_the_other_one
+    setting: two workers after a fall
+    noise: medium engine
+    start_clock: "14:40"
+    lines:
+      - [1, 0, lead, "Patient one, chest pain after the fall, breathing is fine."]
+      - [2, 10, assist, "Aspirin three hundred milligrams orally given."]
+      - [3, 20, lead, "The other one has a broken leg."]
+      - [4, 25, assist, "Splint applied to the left leg."]
+      - [5, 34, lead, "Morphine five milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [2], via: carry_over}
+      - {patient: P2, kind: procedure, name: splint, lines: [4], via: unnamed_switch}
+      - {patient: P2, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [5], via: unnamed_switch}
+    no_entry: []
+
+  - id: N4_her_husband
+    setting: home, the husband collapses during the call
+    noise: low siren
+    start_clock: "03:15"
+    lines:
+      - [1, 0, lead, "Patient one, female, sixty, short of breath."]
+      - [2, 8, assist, "Salbutamol five milligrams nebulised given."]
+      - [3, 18, lead, "Her husband has collapsed, he is not breathing."]
+      - [4, 25, lead, "Start CPR."]
+      - [5, 34, assist, "Adrenaline one milligram IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [2], via: carry_over}
+      - {patient: P2, kind: procedure, name: cpr started, lines: [4], via: unnamed_switch}
+      - {patient: P2, kind: drug, name: epinephrine, dose: 1, unit: mg, route: IV, intent: given, lines: [5], via: unnamed_switch}
+    no_entry: []
+
+  - id: N5_the_child
+    setting: mother and child after a house fire
+    noise: medium siren
+    start_clock: "21:30"
+    lines:
+      - [1, 0, lead, "Patient one, the mother, burns to both hands."]
+      - [2, 8, lead, "Patient one, morphine five milligrams IV given."]
+      - [3, 18, lead, "The child is wheezing badly."]
+      - [4, 22, assist, "Salbutamol two point five milligrams nebulised given."]
+    truth:
+      - {patient: P1, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [2], via: explicit}
+      - {patient: P2, kind: drug, name: salbutamol, dose: 2.5, unit: mg, route: nebulised, intent: given, lines: [4], via: unnamed_switch}
+    no_entry: []
+
+  - id: N6_named_again
+    setting: somebody new, then patient one by number again
+    noise: low engine
+    start_clock: "07:50"
+    lines:
+      - [1, 0, lead, "Patient one, cyclist, broken collarbone."]
+      - [2, 8, lead, "There is an old man on the pavement with chest pain."]
+      - [3, 16, assist, "Aspirin three hundred milligrams orally given."]
+      - [4, 28, lead, "Patient one, fentanyl fifty micrograms IV given."]
+      - [5, 40, assist, "Ondansetron four milligrams IV given."]
+    truth:
+      - {patient: P2, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [3], via: unnamed_switch}
+      - {patient: P1, kind: drug, name: fentanyl, dose: 50, unit: mcg, route: IV, intent: given, lines: [4], via: explicit}
+      - {patient: P1, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [5], via: carry_over}
+    no_entry: []
+
+  - id: N7_said_with_the_drug
+    setting: the person is described in the same sentence as the drug
+    noise: low engine
+    start_clock: "16:10"
+    lines:
+      - [1, 0, lead, "Patient one, bus driver, cut on the forehead."]
+      - [2, 8, lead, "Give ketamine twenty-five milligrams IV to the woman in the back seat."]
+      - [3, 18, assist, "Ketamine twenty-five milligrams IV given."]
+      - [4, 30, lead, "Another passenger is unconscious, give naloxone two milligrams intranasal."]
+    truth:
+      - {patient: P2, kind: drug, name: ketamine, dose: 25, unit: mg, route: IV, intent: given, lines: [2, 3], via: unnamed_switch}
+      - {patient: P3, kind: drug, name: naloxone, dose: 2, unit: mg, route: IN, intent: ordered, lines: [4], via: unnamed_switch}
+    no_entry: []
+
+  - id: K1_wife_says
+    setting: control, the wife is a bystander
+    noise: low engine
+    start_clock: "11:00"
+    lines:
+      - [1, 0, lead, "Patient one, male, fifty, chest pain."]
+      - [2, 6, lead, "His wife says he was fine this morning."]
+      - [3, 13, assist, "Aspirin three hundred milligrams orally given."]
+      - [4, 24, lead, "Tell the driver to wait."]
+      - [5, 30, assist, "Morphine five milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [3], via: carry_over}
+      - {patient: P1, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [5], via: carry_over}
+    no_entry: []
+
+  - id: K2_the_driver_is_patient_one
+    setting: control, patient one is described again by the same word
+    noise: low engine
+    start_clock: "12:25"
+    lines:
+      - [1, 0, lead, "Patient one is the driver, broken leg."]
+      - [2, 8, lead, "The driver is in a lot of pain."]
+      - [3, 14, assist, "Morphine five milligrams IV given."]
+      - [4, 25, lead, "He is feeling sick now."]
+      - [5, 30, assist, "Ondansetron four milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [3], via: carry_over}
+      - {patient: P1, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [5], via: carry_over}
+    no_entry: []
+
+  - id: K3_the_child_is_patient_one
+    setting: control, girl and child are the same person
+    noise: medium engine
+    start_clock: "17:45"
+    lines:
+      - [1, 0, lead, "Patient one is a girl, about twelve, wasp sting."]
+      - [2, 8, lead, "The child is getting worse, she is wheezing."]
+      - [3, 15, assist, "Salbutamol five milligrams nebulised given."]
+      - [4, 25, lead, "Her mother told us she has no allergies."]
+      - [5, 32, assist, "Hydrocortisone one hundred milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [3], via: carry_over}
+      - {patient: P1, kind: drug, name: hydrocortisone, dose: 100, unit: mg, route: IV, intent: given, lines: [5], via: carry_over}
+    no_entry: []
+
+  # Added after a first run of the ten scenes above and before the fix. In that run the recogniser misheard "Patient one" in N3 and K3, so nobody
+  # was named and nothing could be carried over. The speech synthesis is not deterministic: the audio was then made once more for all 13
+  # scenes (hashes in results/r21/audio.csv), and in that audio, the one used for every number, N3 and K3 are heard right and N8 is not.
+  - id: N8_the_other_one_again
+    setting: two friends on a scooter
+    noise: low engine
+    start_clock: "19:05"
+    lines:
+      - [1, 0, lead, "Okay, patient one has a head injury."]
+      - [2, 8, assist, "Ondansetron four milligrams IV given."]
+      - [3, 18, lead, "The other one has a broken arm."]
+      - [4, 22, assist, "Splint applied to the right arm."]
+      - [5, 32, lead, "Morphine five milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [2], via: carry_over}
+      - {patient: P2, kind: procedure, name: splint, lines: [4], via: unnamed_switch}
+      - {patient: P2, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [5], via: unnamed_switch}
+    no_entry: []
+
+  - id: N9_no_article
+    setting: short speech, no "the"
+    noise: low engine
+    start_clock: "20:15"
+    lines:
+      - [1, 0, lead, "Patient one, driver, chest pain, talking."]
+      - [2, 8, assist, "Aspirin three hundred milligrams orally given."]
+      - [3, 18, lead, "Passenger is unconscious, not responding to pain."]
+      - [4, 26, assist, "Naloxone two milligrams intranasal given."]
+    truth:
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [2], via: carry_over}
+      - {patient: P2, kind: drug, name: naloxone, dose: 2, unit: mg, route: IN, intent: given, lines: [4], via: unnamed_switch}
+    no_entry: []
+
+  - id: K4_the_child_again
+    setting: control, boy and child are the same person
+    noise: low engine
+    start_clock: "08:35"
+    lines:
+      - [1, 0, lead, "This is patient one, a boy of ten, asthma."]
+      - [2, 8, lead, "The child is getting worse, he is wheezing."]
+      - [3, 15, assist, "Salbutamol five milligrams nebulised given."]
+      - [4, 25, lead, "His mother told us he has no allergies."]
+      - [5, 32, assist, "Hydrocortisone one hundred milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [3], via: carry_over}
+      - {patient: P1, kind: drug, name: hydrocortisone, dose: 100, unit: mg, route: IV, intent: given, lines: [5], via: carry_over}
+    no_entry: []
