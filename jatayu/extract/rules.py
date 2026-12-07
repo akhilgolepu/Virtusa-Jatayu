@@ -59,6 +59,10 @@ ADMIN_VERBS = {"gave", "given", "give", "administered", "pushed", "push", "start
 # heard word's SPELLING against the drug's nearest name or alias, so only a near-identical spelling ("furosmide") passes
 # without it. Stated, not tuned: 0.95 is the existing LOW_CONFIDENCE line (eval/drug_identity.py has the dev numbers).
 SOUND_ACK_BELOW = 0.95
+# Round 22: a word that only SOUNDS like a lexicon drug must also be spelt at least this much like it (0-100) to be recorded as that drug in a
+# hands-free session. Chosen on every dev scene set (results/packets/round22/threshold_table.md): 37 of 43 correct matches kept and no
+# wrong guess; "tramadol" is 80.0 like "toradol" (ketorolac), and the next correct match is at 82.4. It was 88 in round 21.
+SOUND_SPELLING_MIN = 82
 # Round 11: the round-10 exemption for spelling variants of the generic name was removed (evaluator ruling). Every sound
 # match below SOUND_ACK_BELOW needs the tick again, generic-name variants and alias/brand variants alike.
 # Round 9 junk guard for the unknown-drug rule. A word this similar (rapidfuzz ratio, letters only) to a route or unit
@@ -152,7 +156,7 @@ class RulesExtractor:
 
     def __init__(self, lexicon: Lexicon, fuzzy_threshold: int = 88, never_guess: bool = False):
         """never_guess (round 21, hands-free sessions): a word that only SOUNDS like a lexicon drug, and is spelt less like it than
-        fuzzy_threshold, is recorded as heard with drug_not_in_lexicon. "tramadol" was recorded as ketorolac (brand toradol: the
+        SOUND_SPELLING_MIN, is recorded as heard with drug_not_in_lexicon. "tramadol" was recorded as ketorolac (brand toradol: the
         sound keys trmdl and trdl are 89% alike, the spellings 80%). Off: the nearest drug is recorded with sound_alike_drug, and
         confirming it needs the "did you mean" tick (the one-utterance screen)."""
         self.lexicon = lexicon
@@ -274,7 +278,7 @@ class RulesExtractor:
             return None
         joined = "".join(t.text for t in toks[i:best[2]])
         score = self._spelling(joined, best[1])
-        if self.never_guess and score * 100 < self.fuzzy_threshold:
+        if self.never_guess and score * 100 < SOUND_SPELLING_MIN:
             return Mention("drug", " ".join(t.text for t in toks[i:best[2]]), i, best[2], 1.0, known=False)
         return Mention("drug", best[1], i, best[2], min(best[0] / 100.0, FUZZY_CONFIDENCE_CAP), score=score)
 

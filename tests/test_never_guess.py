@@ -18,10 +18,15 @@ def read(lexicon, text, **kw):
     ("Injection, tramadol 50 mg, IV slow.", "tramadol"),  # blind v2, C4: was ketorolac
     ("Furospide 40mg intravenous administered.", "furospide"),  # devb-sc12 (furosemide): was midazolam
     ("Gave dies upon 10 milligrams, IV.", "dies upon"),  # devb-sc14 (diazepam): was aspirin
-    ("Gave Morphing 2.5 milligrams IV.", "morphing"),  # the cost: this was morphine, spelling 87.5 against 88
+    ("Gave norexone 0.4 milligrams IM.", "norexone"),  # the cost: this was naloxone, spelling 75 against 82
 ])
 def test_recorded_as_heard(lexicon, text, heard):
     assert read(lexicon, text, never_guess=True) == (heard, {"drug_not_in_lexicon"})
+
+
+@pytest.mark.parametrize("heard, drug", [("Morphing", "morphine"), ("Metazolam", "midazolam"), ("Ventanile", "fentanyl"), ("subutamol", "salbutamol")])
+def test_round_22_a_close_sound_match_is_kept_with_its_warning(lexicon, heard, drug):
+    assert read(lexicon, f"Gave {heard} 5 mg IV.", never_guess=True) == (drug, {"sound_alike_drug"})
 
 
 def test_a_match_above_the_spelling_threshold_is_kept(lexicon):
