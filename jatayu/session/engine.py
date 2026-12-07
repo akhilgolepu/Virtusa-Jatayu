@@ -284,7 +284,7 @@ class SessionEngine:
                     e = ENTRY.validate_python(raw)
                     m = s["entries"][e.id]
                     rt.priors.append(at.Prior(e.id, m["patient"], m["basis"], tuple(m["key"]) if m["key"] else None,
-                                              datetime.fromisoformat(m["segment_time"]), m["seg"], m["pos"]))
+                                              datetime.fromisoformat(m["segment_time"]), m["seg"], m["pos"], m.get("person")))
                     rt.history.append((m["patient"], e))
             elif r.event_type == "edit" and kind == "session_processed":
                 rt.processed_upto = max(rt.processed_upto, p["upto_sample"])
@@ -460,7 +460,7 @@ class SessionEngine:
             intent, iflags = at.intent(e, text)
             key, pos = at.merge_key(e, text), at.anchor(e)
             dec = at.merge_decision(key, a.patient, a.basis, idx, pos, t_start, rt.priors, all_mentions,
-                                    rt.settings.merge_s, nobody_named=not rt.somebody_named)
+                                    rt.settings.merge_s, nobody_named=not rt.somebody_named, person=a.person)
             extra = list(a.flags) + iflags + at.time_flags(e, t_start, text)
             if dec and dec[0] == "duplicate":
                 extra.append(at.duplicate_flag(dec[1], "drug" if e.kind == "medication" else "procedure"))
@@ -472,6 +472,8 @@ class SessionEngine:
                                                             "time": a.mention.time.isoformat()}}
             if any(f.code == "drug_not_in_lexicon" for f in e.flags) and e.drug.raw and hasattr(self.extractor, "suggest"):
                 m["suggestion"] = self.extractor.suggest(e.drug.raw)  # round 22: shown on the card, never the value until a reviewer takes it
+            if a.person is not None:
+                m["person"] = a.person
             if a.basis == "carry_over" and a.mention is not None:
                 gap = (t_start - a.mention.time).total_seconds()
                 m["carry_over"] = {"gap_s": round(gap, 1), "confidence": at.carry_confidence(gap, rt.settings.carry_over_s)}
@@ -480,7 +482,7 @@ class SessionEngine:
                 continue
             standing.append(e)
             meta[e.id] = m
-            rt.priors.append(at.Prior(e.id, a.patient, a.basis, key, t_start, idx, pos))
+            rt.priors.append(at.Prior(e.id, a.patient, a.basis, key, t_start, idx, pos, a.person))
             rt.history.append((a.patient, e))
         bundle = to_bundle(utt, standing, self.lexicon)
         validate_bundle(bundle)

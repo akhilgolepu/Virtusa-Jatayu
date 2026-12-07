@@ -68,6 +68,7 @@ class People:
     named: bool = False
     nouns: set[str] = field(default_factory=set)
     standing: NewPerson | None = None  # somebody new was described and no patient has been named since
+    count: int = 0  # descriptions so far
 
     def read(self, text: str) -> list[NewPerson]:
         """The people newly described in one segment, in order. Call it once per segment, in order."""
@@ -95,7 +96,8 @@ class People:
             if _SPOKEN_TO.search(text[:pos]) or _REPORTS.search(text[m.end():]):
                 continue
             start = pos + len(m.group(0)) - len(m.group(0).lstrip(" .?!;"))
-            p = NewPerson(text[start:m.end()].strip(), start, m.end())
+            self.count += 1
+            p = NewPerson(text[start:m.end()].strip(), start, m.end(), self.count)
             out.append(p)
             self.standing, last_end = p, m.end()
         return out

@@ -1,268 +1,179 @@
 step,set,scene,actions,unknown_words,real_order,taken,by_hand,suggestions,suggestion_right,suggestion_wrong
-base,dev-A,dev-sc01,9,1,0,0,0,0,0,0
-base,dev-A,dev-sc02,12,1,0,0,0,0,0,0
-base,dev-A,dev-sc03,10,1,0,0,0,0,0,0
-base,dev-A,dev-sc04,13,1,0,0,0,0,0,0
-base,dev-A,dev-sc05,25,2,1,0,1,0,0,0
-base,dev-A,dev-sc06,20,0,0,0,0,0,0,0
-base,dev-A,dev-sc07,13,1,0,0,0,0,0,0
-base,dev-A,dev-sc08,19,0,0,0,0,0,0,0
-base,dev-A,dev-sc09,39,3,2,0,2,0,0,0
-base,dev-A,dev-sc10,8,0,0,0,0,0,0,0
-base,dev-A,dev-sc11,18,0,0,0,0,0,0,0
-base,dev-A,dev-sc12,70,5,1,0,1,0,0,0
-base,dev-A,dev-sc13,5,0,0,0,0,0,0,0
-base,dev-A,dev-sc14,10,0,0,0,0,0,0,0
-base,dev-A,dev-sc15,11,1,0,0,0,0,0,0
-base,dev-A,dev-sc16,7,0,0,0,0,0,0,0
-base,dev-A,dev-sc17,11,2,0,0,0,0,0,0
-base,dev-A,dev-sc18,18,0,0,0,0,0,0,0
-base,dev-A,dev-sc19,13,1,0,0,0,0,0,0
-base,dev-A,dev-sc20,21,0,0,0,0,0,0,0
-base,dev-A,dev-sc21,12,0,0,0,0,0,0,0
-base,dev-A,dev-sc22,13,1,0,0,0,0,0,0
-base,dev-A,dev-sc23,10,1,0,0,0,0,0,0
-base,dev-A,dev-sc24,66,3,0,0,0,0,0,0
-base,dev-B,devb-sc01,12,0,0,0,0,0,0,0
-base,dev-B,devb-sc02,13,1,0,0,0,0,0,0
-base,dev-B,devb-sc03,7,0,0,0,0,0,0,0
-base,dev-B,devb-sc04,6,0,0,0,0,0,0,0
-base,dev-B,devb-sc05,4,0,0,0,0,0,0,0
-base,dev-B,devb-sc06,20,3,1,0,1,0,0,0
-base,dev-B,devb-sc07,4,0,0,0,0,0,0,0
-base,dev-B,devb-sc08,42,1,1,0,1,0,0,0
-base,dev-B,devb-sc09,25,1,1,0,1,0,0,0
-base,dev-B,devb-sc10,12,0,0,0,0,0,0,0
-base,dev-B,devb-sc11,13,0,0,0,0,0,0,0
-base,dev-B,devb-sc12,23,4,0,0,0,0,0,0
-base,dev-B,devb-sc13,10,1,0,0,0,0,0,0
-base,dev-B,devb-sc14,27,1,1,0,1,0,0,0
-base,dev-B,devb-sc15,16,1,1,0,1,0,0,0
-base,dev-B,devb-sc16,35,3,1,0,1,0,0,0
-base,dev-B,devb-sc17,12,0,0,0,0,0,0,0
-base,dev-B,devb-sc18,15,0,0,0,0,0,0,0
-base,dev-B,devb-sc19,14,0,0,0,0,0,0,0
-base,dev-B,devb-sc20,26,1,1,0,1,0,0,0
-base,dev-B,devb-sc21,14,0,0,0,0,0,0,0
-base,dev-B,devb-sc22,25,2,1,0,1,0,0,0
-base,dev-B,devb-sc23,18,1,1,0,1,0,0,0
-base,dev-B,devb-sc24,17,0,0,0,0,0,0,0
-base,blind v1,B1_rta_two_patients,12,1,0,0,0,0,0,0
-base,blind v1,B2_anaphylaxis_repeat_dose,13,0,0,0,0,0,0,0
-base,blind v1,B3_overdose_negation,10,0,0,0,0,0,0,0
-base,blind v1,B4_three_patients_silent_switch,17,1,0,0,0,0,0,0
-base,blind v1,B5_seizure_correction,15,1,1,0,1,0,0,0
-base,blind v1,B6_cardiac_arrest,13,0,0,0,0,0,0,0
-base,blind v1,B7_bleeding_and_fracture_stale_gap,9,1,0,0,0,0,0,0
-base,blind v1,B8_drug_mentions_only,6,1,0,0,0,0,0,0
-base,blind v1,B9_single_patient_no_tags,5,0,0,0,0,0,0,0
-base,blind v2,C1_unnamed_second_patient,10,0,0,0,0,0,0,0
-base,blind v2,C2_number_sound_alikes,15,1,0,0,0,0,0,0
-base,blind v2,C3_airway,8,0,0,0,0,0,0,0
-base,blind v2,C4_indian_names_and_routes,15,3,0,0,0,0,0,0
-base,blind v2,C5_described_patients,6,0,0,0,0,0,0,0
-base,blind v2,C6_cancelled_and_historical,13,1,1,0,1,0,0,0
-base,blind v2,C7_trauma_chest_pelvis,12,0,0,0,0,0,0,0
-base,blind v2,C8_correction_and_unit,8,0,0,0,0,0,0,0
-base,blind v2,C9_two_patients_named_then_silent,10,0,0,0,0,0,0,0
-base,blind v2,C10_chatter_with_numbers,7,2,0,0,0,0,0,0
-base,new person,N1_the_passenger,2,0,0,0,0,0,0,0
-base,new person,N2_the_driver,6,0,0,0,0,0,0,0
-base,new person,N3_the_other_one,21,2,2,0,2,0,0,0
-base,new person,N4_her_husband,4,0,0,0,0,0,0,0
-base,new person,N5_the_child,5,0,0,0,0,0,0,0
-base,new person,N6_named_again,8,0,0,0,0,0,0,0
-base,new person,N7_said_with_the_drug,7,0,0,0,0,0,0,0
-base,new person,K1_wife_says,13,1,1,0,1,0,0,0
-base,new person,K2_the_driver_is_patient_one,4,0,0,0,0,0,0,0
-base,new person,K3_the_child_is_patient_one,4,0,0,0,0,0,0,0
-base,new person,N8_the_other_one_again,6,0,0,0,0,0,0,0
-base,new person,N9_no_article,4,0,0,0,0,0,0,0
-base,new person,K4_the_child_again,4,0,0,0,0,0,0,0
-base,out of range,D1_ondansetron_40,3,0,0,0,0,0,0,0
-base,out of range,D2_morphine_50,7,0,0,0,0,0,0,0
-base,out of range,D3_adrenaline_5_im,4,0,0,0,0,0,0,0
-base,out of range,D4_fentanyl_1000,4,0,0,0,0,0,0,0
-base,out of range,D5_naloxone_20_no_route,5,0,0,0,0,0,0,0
-base,out of range,D6_adrenaline_10_iv,3,0,0,0,0,0,0,0
-base,return (R),R1_she_is_the_passenger,3,0,0,0,0,0,0,0
-base,return (R),R2_no_word_points_to_her,2,0,0,0,0,0,0,0
-base,return (R),R3_he_is_patient_one,2,0,0,0,0,0,0,0
-A,dev-A,dev-sc01,8,0,0,0,0,0,0,0
-A,dev-A,dev-sc02,12,1,0,0,0,0,0,0
-A,dev-A,dev-sc03,10,1,0,0,0,0,0,0
-A,dev-A,dev-sc04,13,1,0,0,0,0,0,0
-A,dev-A,dev-sc05,18,1,0,0,0,0,0,0
-A,dev-A,dev-sc06,20,0,0,0,0,0,0,0
-A,dev-A,dev-sc07,13,0,0,0,0,0,0,0
-A,dev-A,dev-sc08,19,0,0,0,0,0,0,0
-A,dev-A,dev-sc09,38,2,2,0,2,0,0,0
-A,dev-A,dev-sc10,8,0,0,0,0,0,0,0
-A,dev-A,dev-sc11,18,0,0,0,0,0,0,0
-A,dev-A,dev-sc12,69,4,1,0,1,0,0,0
-A,dev-A,dev-sc13,5,0,0,0,0,0,0,0
-A,dev-A,dev-sc14,10,0,0,0,0,0,0,0
-A,dev-A,dev-sc15,11,1,0,0,0,0,0,0
-A,dev-A,dev-sc16,7,0,0,0,0,0,0,0
-A,dev-A,dev-sc17,12,1,0,0,0,0,0,0
-A,dev-A,dev-sc18,18,0,0,0,0,0,0,0
-A,dev-A,dev-sc19,13,1,0,0,0,0,0,0
-A,dev-A,dev-sc20,21,0,0,0,0,0,0,0
-A,dev-A,dev-sc21,12,0,0,0,0,0,0,0
-A,dev-A,dev-sc22,11,0,0,0,0,0,0,0
-A,dev-A,dev-sc23,10,1,0,0,0,0,0,0
-A,dev-A,dev-sc24,65,2,0,0,0,0,0,0
-A,dev-B,devb-sc01,12,0,0,0,0,0,0,0
-A,dev-B,devb-sc02,12,0,0,0,0,0,0,0
-A,dev-B,devb-sc03,7,0,0,0,0,0,0,0
-A,dev-B,devb-sc04,6,0,0,0,0,0,0,0
-A,dev-B,devb-sc05,4,0,0,0,0,0,0,0
-A,dev-B,devb-sc06,20,3,1,0,1,0,0,0
-A,dev-B,devb-sc07,4,0,0,0,0,0,0,0
-A,dev-B,devb-sc08,34,0,0,0,0,0,0,0
-A,dev-B,devb-sc09,19,0,0,0,0,0,0,0
-A,dev-B,devb-sc10,12,0,0,0,0,0,0,0
-A,dev-B,devb-sc11,13,0,0,0,0,0,0,0
-A,dev-B,devb-sc12,23,4,0,0,0,0,0,0
-A,dev-B,devb-sc13,10,1,0,0,0,0,0,0
-A,dev-B,devb-sc14,27,1,1,0,1,0,0,0
-A,dev-B,devb-sc15,16,1,1,0,1,0,0,0
-A,dev-B,devb-sc16,35,3,1,0,1,0,0,0
-A,dev-B,devb-sc17,12,0,0,0,0,0,0,0
-A,dev-B,devb-sc18,15,0,0,0,0,0,0,0
-A,dev-B,devb-sc19,14,0,0,0,0,0,0,0
-A,dev-B,devb-sc20,26,1,1,0,1,0,0,0
-A,dev-B,devb-sc21,14,0,0,0,0,0,0,0
-A,dev-B,devb-sc22,21,1,0,0,0,0,0,0
-A,dev-B,devb-sc23,11,0,0,0,0,0,0,0
-A,dev-B,devb-sc24,17,0,0,0,0,0,0,0
-A,blind v1,B1_rta_two_patients,12,1,0,0,0,0,0,0
-A,blind v1,B2_anaphylaxis_repeat_dose,13,0,0,0,0,0,0,0
-A,blind v1,B3_overdose_negation,10,0,0,0,0,0,0,0
-A,blind v1,B4_three_patients_silent_switch,17,1,0,0,0,0,0,0
-A,blind v1,B5_seizure_correction,9,0,0,0,0,0,0,0
-A,blind v1,B6_cardiac_arrest,13,0,0,0,0,0,0,0
-A,blind v1,B7_bleeding_and_fracture_stale_gap,9,1,0,0,0,0,0,0
-A,blind v1,B8_drug_mentions_only,6,1,0,0,0,0,0,0
-A,blind v1,B9_single_patient_no_tags,5,0,0,0,0,0,0,0
-A,blind v2,C1_unnamed_second_patient,10,0,0,0,0,0,0,0
-A,blind v2,C2_number_sound_alikes,15,0,0,0,0,0,0,0
-A,blind v2,C3_airway,8,0,0,0,0,0,0,0
-A,blind v2,C4_indian_names_and_routes,15,3,0,0,0,0,0,0
-A,blind v2,C5_described_patients,6,0,0,0,0,0,0,0
-A,blind v2,C6_cancelled_and_historical,13,1,1,0,1,0,0,0
-A,blind v2,C7_trauma_chest_pelvis,12,0,0,0,0,0,0,0
-A,blind v2,C8_correction_and_unit,8,0,0,0,0,0,0,0
-A,blind v2,C9_two_patients_named_then_silent,10,0,0,0,0,0,0,0
-A,blind v2,C10_chatter_with_numbers,7,2,0,0,0,0,0,0
-A,new person,N1_the_passenger,2,0,0,0,0,0,0,0
-A,new person,N2_the_driver,6,0,0,0,0,0,0,0
-A,new person,N3_the_other_one,16,1,1,0,1,0,0,0
-A,new person,N4_her_husband,4,0,0,0,0,0,0,0
-A,new person,N5_the_child,5,0,0,0,0,0,0,0
-A,new person,N6_named_again,8,0,0,0,0,0,0,0
-A,new person,N7_said_with_the_drug,7,0,0,0,0,0,0,0
-A,new person,K1_wife_says,9,0,0,0,0,0,0,0
-A,new person,K2_the_driver_is_patient_one,4,0,0,0,0,0,0,0
-A,new person,K3_the_child_is_patient_one,4,0,0,0,0,0,0,0
-A,new person,N8_the_other_one_again,6,0,0,0,0,0,0,0
-A,new person,N9_no_article,4,0,0,0,0,0,0,0
-A,new person,K4_the_child_again,4,0,0,0,0,0,0,0
-A,out of range,D1_ondansetron_40,3,0,0,0,0,0,0,0
-A,out of range,D2_morphine_50,7,0,0,0,0,0,0,0
-A,out of range,D3_adrenaline_5_im,4,0,0,0,0,0,0,0
-A,out of range,D4_fentanyl_1000,4,0,0,0,0,0,0,0
-A,out of range,D5_naloxone_20_no_route,5,0,0,0,0,0,0,0
-A,out of range,D6_adrenaline_10_iv,3,0,0,0,0,0,0,0
-A,return (R),R1_she_is_the_passenger,3,0,0,0,0,0,0,0
-A,return (R),R2_no_word_points_to_her,2,0,0,0,0,0,0,0
-A,return (R),R3_he_is_patient_one,2,0,0,0,0,0,0,0
-B,dev-A,dev-sc01,8,0,0,0,0,0,0,0
-B,dev-A,dev-sc02,12,1,0,0,0,0,0,0
-B,dev-A,dev-sc03,10,1,0,0,0,0,0,0
-B,dev-A,dev-sc04,13,1,0,0,0,0,0,0
-B,dev-A,dev-sc05,18,1,0,0,0,0,0,0
-B,dev-A,dev-sc06,20,0,0,0,0,0,0,0
-B,dev-A,dev-sc07,13,0,0,0,0,0,0,0
-B,dev-A,dev-sc08,19,0,0,0,0,0,0,0
-B,dev-A,dev-sc09,33,2,2,1,1,1,1,0
-B,dev-A,dev-sc10,8,0,0,0,0,0,0,0
-B,dev-A,dev-sc11,18,0,0,0,0,0,0,0
-B,dev-A,dev-sc12,63,4,1,1,0,1,1,0
-B,dev-A,dev-sc13,5,0,0,0,0,0,0,0
-B,dev-A,dev-sc14,10,0,0,0,0,0,0,0
-B,dev-A,dev-sc15,11,1,0,0,0,1,1,0
-B,dev-A,dev-sc16,7,0,0,0,0,0,0,0
-B,dev-A,dev-sc17,12,1,0,0,0,1,1,0
-B,dev-A,dev-sc18,18,0,0,0,0,0,0,0
-B,dev-A,dev-sc19,13,1,0,0,0,1,0,1
-B,dev-A,dev-sc20,21,0,0,0,0,0,0,0
-B,dev-A,dev-sc21,12,0,0,0,0,0,0,0
-B,dev-A,dev-sc22,11,0,0,0,0,0,0,0
-B,dev-A,dev-sc23,10,1,0,0,0,1,1,0
-B,dev-A,dev-sc24,65,2,0,0,0,2,2,0
-B,dev-B,devb-sc01,12,0,0,0,0,0,0,0
-B,dev-B,devb-sc02,12,0,0,0,0,0,0,0
-B,dev-B,devb-sc03,7,0,0,0,0,0,0,0
-B,dev-B,devb-sc04,6,0,0,0,0,0,0,0
-B,dev-B,devb-sc05,4,0,0,0,0,0,0,0
-B,dev-B,devb-sc06,20,3,1,0,1,1,1,0
-B,dev-B,devb-sc07,4,0,0,0,0,0,0,0
-B,dev-B,devb-sc08,34,0,0,0,0,0,0,0
-B,dev-B,devb-sc09,19,0,0,0,0,0,0,0
-B,dev-B,devb-sc10,12,0,0,0,0,0,0,0
-B,dev-B,devb-sc11,13,0,0,0,0,0,0,0
-B,dev-B,devb-sc12,23,4,0,0,0,3,3,0
-B,dev-B,devb-sc13,10,1,0,0,0,0,0,0
-B,dev-B,devb-sc14,27,1,1,0,1,0,0,0
-B,dev-B,devb-sc15,16,1,1,0,1,0,0,0
-B,dev-B,devb-sc16,35,3,1,0,1,0,0,0
-B,dev-B,devb-sc17,12,0,0,0,0,0,0,0
-B,dev-B,devb-sc18,15,0,0,0,0,0,0,0
-B,dev-B,devb-sc19,14,0,0,0,0,0,0,0
-B,dev-B,devb-sc20,26,1,1,0,1,0,0,0
-B,dev-B,devb-sc21,14,0,0,0,0,0,0,0
-B,dev-B,devb-sc22,21,1,0,0,0,0,0,0
-B,dev-B,devb-sc23,11,0,0,0,0,0,0,0
-B,dev-B,devb-sc24,17,0,0,0,0,0,0,0
-B,blind v1,B1_rta_two_patients,12,1,0,0,0,0,0,0
-B,blind v1,B2_anaphylaxis_repeat_dose,13,0,0,0,0,0,0,0
-B,blind v1,B3_overdose_negation,10,0,0,0,0,0,0,0
-B,blind v1,B4_three_patients_silent_switch,17,1,0,0,0,0,0,0
-B,blind v1,B5_seizure_correction,9,0,0,0,0,0,0,0
-B,blind v1,B6_cardiac_arrest,13,0,0,0,0,0,0,0
-B,blind v1,B7_bleeding_and_fracture_stale_gap,9,1,0,0,0,0,0,0
-B,blind v1,B8_drug_mentions_only,6,1,0,0,0,1,1,0
-B,blind v1,B9_single_patient_no_tags,5,0,0,0,0,0,0,0
-B,blind v2,C1_unnamed_second_patient,10,0,0,0,0,0,0,0
-B,blind v2,C2_number_sound_alikes,15,0,0,0,0,0,0,0
-B,blind v2,C3_airway,8,0,0,0,0,0,0,0
-B,blind v2,C4_indian_names_and_routes,15,3,0,0,0,2,0,2
-B,blind v2,C5_described_patients,6,0,0,0,0,0,0,0
-B,blind v2,C6_cancelled_and_historical,13,1,1,0,1,0,0,0
-B,blind v2,C7_trauma_chest_pelvis,12,0,0,0,0,0,0,0
-B,blind v2,C8_correction_and_unit,8,0,0,0,0,0,0,0
-B,blind v2,C9_two_patients_named_then_silent,10,0,0,0,0,0,0,0
-B,blind v2,C10_chatter_with_numbers,7,2,0,0,0,1,1,0
-B,new person,N1_the_passenger,2,0,0,0,0,0,0,0
-B,new person,N2_the_driver,6,0,0,0,0,0,0,0
-B,new person,N3_the_other_one,16,1,1,0,1,0,0,0
-B,new person,N4_her_husband,4,0,0,0,0,0,0,0
-B,new person,N5_the_child,5,0,0,0,0,0,0,0
-B,new person,N6_named_again,8,0,0,0,0,0,0,0
-B,new person,N7_said_with_the_drug,7,0,0,0,0,0,0,0
-B,new person,K1_wife_says,9,0,0,0,0,0,0,0
-B,new person,K2_the_driver_is_patient_one,4,0,0,0,0,0,0,0
-B,new person,K3_the_child_is_patient_one,4,0,0,0,0,0,0,0
-B,new person,N8_the_other_one_again,6,0,0,0,0,0,0,0
-B,new person,N9_no_article,4,0,0,0,0,0,0,0
-B,new person,K4_the_child_again,4,0,0,0,0,0,0,0
-B,out of range,D1_ondansetron_40,3,0,0,0,0,0,0,0
-B,out of range,D2_morphine_50,7,0,0,0,0,0,0,0
-B,out of range,D3_adrenaline_5_im,4,0,0,0,0,0,0,0
-B,out of range,D4_fentanyl_1000,4,0,0,0,0,0,0,0
-B,out of range,D5_naloxone_20_no_route,5,0,0,0,0,0,0,0
-B,out of range,D6_adrenaline_10_iv,3,0,0,0,0,0,0,0
-B,return (R),R1_she_is_the_passenger,3,0,0,0,0,0,0,0
-B,return (R),R2_no_word_points_to_her,2,0,0,0,0,0,0,0
-B,return (R),R3_he_is_patient_one,2,0,0,0,0,0,0,0
+C,dev-A,dev-sc01,8,0,0,0,0,0,0,0
+C,dev-A,dev-sc02,12,1,0,0,0,0,0,0
+C,dev-A,dev-sc03,10,1,0,0,0,0,0,0
+C,dev-A,dev-sc04,13,1,0,0,0,0,0,0
+C,dev-A,dev-sc05,18,1,0,0,0,0,0,0
+C,dev-A,dev-sc06,20,0,0,0,0,0,0,0
+C,dev-A,dev-sc07,13,0,0,0,0,0,0,0
+C,dev-A,dev-sc08,19,0,0,0,0,0,0,0
+C,dev-A,dev-sc09,33,2,2,1,1,1,1,0
+C,dev-A,dev-sc10,8,0,0,0,0,0,0,0
+C,dev-A,dev-sc11,18,0,0,0,0,0,0,0
+C,dev-A,dev-sc12,63,4,1,1,0,1,1,0
+C,dev-A,dev-sc13,5,0,0,0,0,0,0,0
+C,dev-A,dev-sc14,10,0,0,0,0,0,0,0
+C,dev-A,dev-sc15,11,1,0,0,0,1,1,0
+C,dev-A,dev-sc16,7,0,0,0,0,0,0,0
+C,dev-A,dev-sc17,12,1,0,0,0,1,1,0
+C,dev-A,dev-sc18,18,0,0,0,0,0,0,0
+C,dev-A,dev-sc19,13,1,0,0,0,1,0,1
+C,dev-A,dev-sc20,21,0,0,0,0,0,0,0
+C,dev-A,dev-sc21,12,0,0,0,0,0,0,0
+C,dev-A,dev-sc22,11,0,0,0,0,0,0,0
+C,dev-A,dev-sc23,10,1,0,0,0,1,1,0
+C,dev-A,dev-sc24,65,2,0,0,0,2,2,0
+C,dev-B,devb-sc01,12,0,0,0,0,0,0,0
+C,dev-B,devb-sc02,12,0,0,0,0,0,0,0
+C,dev-B,devb-sc03,7,0,0,0,0,0,0,0
+C,dev-B,devb-sc04,6,0,0,0,0,0,0,0
+C,dev-B,devb-sc05,4,0,0,0,0,0,0,0
+C,dev-B,devb-sc06,20,3,1,0,1,1,1,0
+C,dev-B,devb-sc07,4,0,0,0,0,0,0,0
+C,dev-B,devb-sc08,34,0,0,0,0,0,0,0
+C,dev-B,devb-sc09,19,0,0,0,0,0,0,0
+C,dev-B,devb-sc10,12,0,0,0,0,0,0,0
+C,dev-B,devb-sc11,13,0,0,0,0,0,0,0
+C,dev-B,devb-sc12,23,4,0,0,0,3,3,0
+C,dev-B,devb-sc13,10,1,0,0,0,0,0,0
+C,dev-B,devb-sc14,27,1,1,0,1,0,0,0
+C,dev-B,devb-sc15,16,1,1,0,1,0,0,0
+C,dev-B,devb-sc16,35,3,1,0,1,0,0,0
+C,dev-B,devb-sc17,12,0,0,0,0,0,0,0
+C,dev-B,devb-sc18,15,0,0,0,0,0,0,0
+C,dev-B,devb-sc19,14,0,0,0,0,0,0,0
+C,dev-B,devb-sc20,26,1,1,0,1,0,0,0
+C,dev-B,devb-sc21,14,0,0,0,0,0,0,0
+C,dev-B,devb-sc22,21,1,0,0,0,0,0,0
+C,dev-B,devb-sc23,11,0,0,0,0,0,0,0
+C,dev-B,devb-sc24,17,0,0,0,0,0,0,0
+C,blind v1,B1_rta_two_patients,12,1,0,0,0,0,0,0
+C,blind v1,B2_anaphylaxis_repeat_dose,13,0,0,0,0,0,0,0
+C,blind v1,B3_overdose_negation,10,0,0,0,0,0,0,0
+C,blind v1,B4_three_patients_silent_switch,17,1,0,0,0,0,0,0
+C,blind v1,B5_seizure_correction,9,0,0,0,0,0,0,0
+C,blind v1,B6_cardiac_arrest,13,0,0,0,0,0,0,0
+C,blind v1,B7_bleeding_and_fracture_stale_gap,9,1,0,0,0,0,0,0
+C,blind v1,B8_drug_mentions_only,6,1,0,0,0,1,1,0
+C,blind v1,B9_single_patient_no_tags,5,0,0,0,0,0,0,0
+C,blind v2,C1_unnamed_second_patient,10,0,0,0,0,0,0,0
+C,blind v2,C2_number_sound_alikes,15,0,0,0,0,0,0,0
+C,blind v2,C3_airway,8,0,0,0,0,0,0,0
+C,blind v2,C4_indian_names_and_routes,15,3,0,0,0,2,0,2
+C,blind v2,C5_described_patients,6,0,0,0,0,0,0,0
+C,blind v2,C6_cancelled_and_historical,13,1,1,0,1,0,0,0
+C,blind v2,C7_trauma_chest_pelvis,12,0,0,0,0,0,0,0
+C,blind v2,C8_correction_and_unit,8,0,0,0,0,0,0,0
+C,blind v2,C9_two_patients_named_then_silent,10,0,0,0,0,0,0,0
+C,blind v2,C10_chatter_with_numbers,7,2,0,0,0,1,1,0
+C,new person,N1_the_passenger,2,0,0,0,0,0,0,0
+C,new person,N2_the_driver,6,0,0,0,0,0,0,0
+C,new person,N3_the_other_one,16,1,1,0,1,0,0,0
+C,new person,N4_her_husband,4,0,0,0,0,0,0,0
+C,new person,N5_the_child,5,0,0,0,0,0,0,0
+C,new person,N6_named_again,8,0,0,0,0,0,0,0
+C,new person,N7_said_with_the_drug,7,0,0,0,0,0,0,0
+C,new person,K1_wife_says,9,0,0,0,0,0,0,0
+C,new person,K2_the_driver_is_patient_one,4,0,0,0,0,0,0,0
+C,new person,K3_the_child_is_patient_one,4,0,0,0,0,0,0,0
+C,new person,N8_the_other_one_again,6,0,0,0,0,0,0,0
+C,new person,N9_no_article,4,0,0,0,0,0,0,0
+C,new person,K4_the_child_again,4,0,0,0,0,0,0,0
+C,out of range,D1_ondansetron_40,3,0,0,0,0,0,0,0
+C,out of range,D2_morphine_50,7,0,0,0,0,0,0,0
+C,out of range,D3_adrenaline_5_im,4,0,0,0,0,0,0,0
+C,out of range,D4_fentanyl_1000,4,0,0,0,0,0,0,0
+C,out of range,D5_naloxone_20_no_route,5,0,0,0,0,0,0,0
+C,out of range,D6_adrenaline_10_iv,3,0,0,0,0,0,0,0
+C,return (R),R1_she_is_the_passenger,3,0,0,0,0,0,0,0
+C,return (R),R2_no_word_points_to_her,2,0,0,0,0,0,0,0
+C,return (R),R3_he_is_patient_one,2,0,0,0,0,0,0,0
+D1,dev-A,dev-sc01,8,0,0,0,0,0,0,0
+D1,dev-A,dev-sc02,12,1,0,0,0,0,0,0
+D1,dev-A,dev-sc03,10,1,0,0,0,0,0,0
+D1,dev-A,dev-sc04,13,1,0,0,0,0,0,0
+D1,dev-A,dev-sc05,18,1,0,0,0,0,0,0
+D1,dev-A,dev-sc06,20,0,0,0,0,0,0,0
+D1,dev-A,dev-sc07,13,0,0,0,0,0,0,0
+D1,dev-A,dev-sc08,19,0,0,0,0,0,0,0
+D1,dev-A,dev-sc09,33,2,2,1,1,1,1,0
+D1,dev-A,dev-sc10,8,0,0,0,0,0,0,0
+D1,dev-A,dev-sc11,18,0,0,0,0,0,0,0
+D1,dev-A,dev-sc12,63,4,1,1,0,1,1,0
+D1,dev-A,dev-sc13,5,0,0,0,0,0,0,0
+D1,dev-A,dev-sc14,10,0,0,0,0,0,0,0
+D1,dev-A,dev-sc15,11,1,0,0,0,1,1,0
+D1,dev-A,dev-sc16,7,0,0,0,0,0,0,0
+D1,dev-A,dev-sc17,12,1,0,0,0,1,1,0
+D1,dev-A,dev-sc18,18,0,0,0,0,0,0,0
+D1,dev-A,dev-sc19,13,1,0,0,0,1,0,1
+D1,dev-A,dev-sc20,21,0,0,0,0,0,0,0
+D1,dev-A,dev-sc21,12,0,0,0,0,0,0,0
+D1,dev-A,dev-sc22,11,0,0,0,0,0,0,0
+D1,dev-A,dev-sc23,10,1,0,0,0,1,1,0
+D1,dev-A,dev-sc24,65,2,0,0,0,2,2,0
+D1,dev-B,devb-sc01,12,0,0,0,0,0,0,0
+D1,dev-B,devb-sc02,12,0,0,0,0,0,0,0
+D1,dev-B,devb-sc03,7,0,0,0,0,0,0,0
+D1,dev-B,devb-sc04,6,0,0,0,0,0,0,0
+D1,dev-B,devb-sc05,4,0,0,0,0,0,0,0
+D1,dev-B,devb-sc06,20,3,1,0,1,1,1,0
+D1,dev-B,devb-sc07,4,0,0,0,0,0,0,0
+D1,dev-B,devb-sc08,34,0,0,0,0,0,0,0
+D1,dev-B,devb-sc09,19,0,0,0,0,0,0,0
+D1,dev-B,devb-sc10,12,0,0,0,0,0,0,0
+D1,dev-B,devb-sc11,13,0,0,0,0,0,0,0
+D1,dev-B,devb-sc12,23,4,0,0,0,3,3,0
+D1,dev-B,devb-sc13,10,1,0,0,0,0,0,0
+D1,dev-B,devb-sc14,27,1,1,0,1,0,0,0
+D1,dev-B,devb-sc15,16,1,1,0,1,0,0,0
+D1,dev-B,devb-sc16,35,3,1,0,1,0,0,0
+D1,dev-B,devb-sc17,12,0,0,0,0,0,0,0
+D1,dev-B,devb-sc18,15,0,0,0,0,0,0,0
+D1,dev-B,devb-sc19,14,0,0,0,0,0,0,0
+D1,dev-B,devb-sc20,26,1,1,0,1,0,0,0
+D1,dev-B,devb-sc21,14,0,0,0,0,0,0,0
+D1,dev-B,devb-sc22,21,1,0,0,0,0,0,0
+D1,dev-B,devb-sc23,11,0,0,0,0,0,0,0
+D1,dev-B,devb-sc24,17,0,0,0,0,0,0,0
+D1,blind v1,B1_rta_two_patients,12,1,0,0,0,0,0,0
+D1,blind v1,B2_anaphylaxis_repeat_dose,13,0,0,0,0,0,0,0
+D1,blind v1,B3_overdose_negation,10,0,0,0,0,0,0,0
+D1,blind v1,B4_three_patients_silent_switch,17,1,0,0,0,0,0,0
+D1,blind v1,B5_seizure_correction,9,0,0,0,0,0,0,0
+D1,blind v1,B6_cardiac_arrest,13,0,0,0,0,0,0,0
+D1,blind v1,B7_bleeding_and_fracture_stale_gap,9,1,0,0,0,0,0,0
+D1,blind v1,B8_drug_mentions_only,6,1,0,0,0,1,1,0
+D1,blind v1,B9_single_patient_no_tags,5,0,0,0,0,0,0,0
+D1,blind v2,C1_unnamed_second_patient,10,0,0,0,0,0,0,0
+D1,blind v2,C2_number_sound_alikes,15,0,0,0,0,0,0,0
+D1,blind v2,C3_airway,8,0,0,0,0,0,0,0
+D1,blind v2,C4_indian_names_and_routes,15,3,0,0,0,2,0,2
+D1,blind v2,C5_described_patients,6,0,0,0,0,0,0,0
+D1,blind v2,C6_cancelled_and_historical,13,1,1,0,1,0,0,0
+D1,blind v2,C7_trauma_chest_pelvis,12,0,0,0,0,0,0,0
+D1,blind v2,C8_correction_and_unit,8,0,0,0,0,0,0,0
+D1,blind v2,C9_two_patients_named_then_silent,10,0,0,0,0,0,0,0
+D1,blind v2,C10_chatter_with_numbers,7,2,0,0,0,1,1,0
+D1,new person,N1_the_passenger,2,0,0,0,0,0,0,0
+D1,new person,N2_the_driver,6,0,0,0,0,0,0,0
+D1,new person,N3_the_other_one,16,1,1,0,1,0,0,0
+D1,new person,N4_her_husband,4,0,0,0,0,0,0,0
+D1,new person,N5_the_child,5,0,0,0,0,0,0,0
+D1,new person,N6_named_again,8,0,0,0,0,0,0,0
+D1,new person,N7_said_with_the_drug,7,0,0,0,0,0,0,0
+D1,new person,K1_wife_says,9,0,0,0,0,0,0,0
+D1,new person,K2_the_driver_is_patient_one,4,0,0,0,0,0,0,0
+D1,new person,K3_the_child_is_patient_one,4,0,0,0,0,0,0,0
+D1,new person,N8_the_other_one_again,6,0,0,0,0,0,0,0
+D1,new person,N9_no_article,4,0,0,0,0,0,0,0
+D1,new person,K4_the_child_again,4,0,0,0,0,0,0,0
+D1,out of range,D1_ondansetron_40,3,0,0,0,0,0,0,0
+D1,out of range,D2_morphine_50,7,0,0,0,0,0,0,0
+D1,out of range,D3_adrenaline_5_im,4,0,0,0,0,0,0,0
+D1,out of range,D4_fentanyl_1000,4,0,0,0,0,0,0,0
+D1,out of range,D5_naloxone_20_no_route,5,0,0,0,0,0,0,0
+D1,out of range,D6_adrenaline_10_iv,3,0,0,0,0,0,0,0
+D1,return (R),R1_she_is_the_passenger,4,0,0,0,0,0,0,0
+D1,return (R),R2_no_word_points_to_her,2,0,0,0,0,0,0,0
+D1,return (R),R3_he_is_patient_one,2,0,0,0,0,0,0,0

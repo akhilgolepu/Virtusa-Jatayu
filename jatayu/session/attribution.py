@@ -90,6 +90,7 @@ class NewPerson:
     words: str  # as heard: "The passenger"
     pos: int
     end: int
+    n: int = 0  # the how-manieth description of the session: entries with the same n rest on the same words
 
 
 @dataclass(frozen=True)
@@ -132,6 +133,7 @@ class Attribution:
     basis: Basis
     mention: Mention | None = None
     flags: list[Flag] = field(default_factory=list)
+    person: int | None = None  # NewPerson.n, if the entry is Unassigned because of that description
 
 
 def entry_region(entry: Entry) -> tuple[int, int] | None:
@@ -162,7 +164,7 @@ def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[
     region = entry_region(entry) or (pos, pos)
     person = next((p for p in described if p.pos >= region[1] and _FOR.search(text[region[1]:p.pos]) and p.pos - region[1] <= 25), None)
     if person:  # "ketamine 25 mg IV for the boy"
-        return Attribution(None, "unassigned", None, [_described_flag(person, prior + seg_mentions)])
+        return Attribution(None, "unassigned", None, [_described_flag(person, prior + seg_mentions)], person.n)
     before = [m for m in seg_mentions if m.end <= pos]
     person = next((p for p in reversed(described) if p.end <= pos), None)
     if person and before and before[-1].pos < person.pos:  # named, then somebody else was described, then the entry
@@ -181,7 +183,7 @@ def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[
         return Attribution(after[0].patient, "explicit", after[0])
     person = person or _in_sentence(text, region, described) or standing
     if person:
-        return Attribution(None, "unassigned", None, [_described_flag(person, prior + seg_mentions)])
+        return Attribution(None, "unassigned", None, [_described_flag(person, prior + seg_mentions)], person.n)
     if prior:
         last = prior[-1]
         if last.patient == UNREAD:
@@ -305,6 +307,7 @@ class Prior:
     time: datetime  # its segment's recording-clock time
     seg: int
     pos: int
+    person: int | None = None  # as in Attribution
 
 
 _SITE = re.compile(r"\b(left|right|arm|leg|chest|neck|thigh|groin|wrist|ankle|hand|foot|head|hip)\b", re.I)
@@ -341,13 +344,15 @@ def same_order(a: tuple, b: tuple) -> bool:
 
 def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: int, pos: int, seg_time: datetime,
                    priors: list[Prior], mentions: list[Mention], merge_s: float = MERGE_S,
-                   nobody_named: bool = False) -> tuple[str, str] | None:
+                   nobody_named: bool = False, person: int | None = None) -> tuple[str, str] | None:
     """("merge", prior id) | ("duplicate", prior id) | None, for a new entry against earlier standing entries.
 
     Only the same order can merge: an identical key, or one where a field was not read in one of the two and nothing
     contradicts (`same_order`). The same drug (or procedure) within the window whose dose, unit or route differs is never
     merged: it is kept and flagged possible_duplicate, unless the two were explicitly for different patients.
-    nobody_named: no patient was named, readably or not, in the whole session so far (a one-patient call with no tags)."""
+    nobody_named: no patient was named, readably or not, in the whole session so far (a one-patient call with no tags).
+    person: the description that the new entry is Unassigned for. An order and its confirmation that rest on the same description, with no
+    patient named in between, merge like two entries of one patient (round 22); the entry stays Unassigned."""
     if key is None:
         return None
     recent = [p for p in sorted(priors, key=lambda p: (p.seg, p.pos), reverse=True)
@@ -367,6 +372,8 @@ def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: in
             if patient == p.patient:
                 return ("merge", p.entry_id)
             return ("duplicate", p.entry_id) if basis != "explicit" else None
+        if patient is None and p.patient is None and person is not None and person == p.person:
+            return ("merge", p.entry_id)
         if nobody_named and patient is None and p.patient is None:  # no patient to confuse them with; it stays unassigned
             return ("merge", p.entry_id)
         return ("duplicate", p.entry_id)  # either one unassigned: ambiguous
