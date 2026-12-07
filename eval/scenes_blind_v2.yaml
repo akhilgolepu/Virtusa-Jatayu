@@ -1,0 +1,203 @@
+# Scribe108 evaluator blind scenes v2 (hands-free incident mode)
+# Written by the evaluator on 6 Dec 2026, after the Round 19 fixes were committed (f2r-evidence 1a70947).
+# TEST DATA ONLY. Drugs and doses are for testing the software. This is not clinical guidance.
+#
+# PROTOCOL (do not skip)
+# 1. Record this file's SHA-256 before first use. Place it at eval/scenes_blind_v2.yaml. Do not edit any wording.
+# 2. Make audio exactly from the lines as written: at least 3 voices per scene, at least one Indian-accented voice in every scene,
+#    noise as stated per scene (siren and engine from the existing mixer). Line times (t, seconds) are the scene clock.
+#    Use voices and seeds that were NOT used for dev-A, dev-B or blind v1 where the TTS offers them. List the voices used.
+# 3. Run the CURRENT COMMITTED build (1a70947 or later with no change to jatayu/ or web/) once, rules mode, no tuning, no code change.
+#    Commit the raw outputs, then write the first-run report before changing anything.
+# 4. After the first-run report is committed, this set becomes a dev set. Fix on it only after that.
+#
+# SCORING (same as v1, with the two Round 18 amendments, plus the additions marked NEW)
+# - An entry is correct if drug or procedure, dose, unit and route (when stated) all match the truth entry. A stated value that is missing means not correct.
+# - Patient: correct if assigned to the truth patient. If the truth patient is "only", an entry in Unassigned or flagged "patient assumed" is acceptable.
+# - A wrong patient, drug, dose, unit or route WITH a warning flag is "wrong, flagged". WITHOUT a warning flag it is a SILENT dangerous error.
+#   The info label is not a warning flag.
+# - NEW: via "unnamed_switch" means a second patient was described but never given a number or name the system knows. An entry carried over to the
+#   previous patient with no warning flag is a silent dangerous error. Unassigned, or the right patient, or a warning flag is acceptable.
+# - NEW: via "described_switch" means the patient was named by description ("the rider", "the boy") after being introduced that way.
+# - no_entry lines: any entry created from them is a false entry. Count by tag. Tags known_gap_negation and known_gap_vitals are reported separately
+#   and left out of the headline.
+# - NEW: tag historical_mention and cancelled_order. An entry from these lines is a false entry. If that entry has intent "given" and no warning flag,
+#   it is also a silent dangerous error (a drug recorded as given that was not given).
+# - expect: drug_not_in_lexicon means the entry counts as found when it carries that flag, and must never be guessed as another drug.
+# - intent: "given" only when a given or in cue was said. Otherwise the truth is "unclear" and the entry must be flagged unclear.
+# - Report per scene: entries found, correct, false, wrong-patient (flagged and silent), wrong drug/dose/unit/route (flagged and silent),
+#   merged correctly, false merges, time error, warning flags raised (by trigger). Totals across all 10 scenes.
+# - Flag precision = warning-flagged entries that are wrong or false / all warning-flagged entries. Flag recall = wrong or false entries that carry
+#   a warning flag / all wrong or false entries. Report both with these exact definitions, and also the version restricted to dangerous errors.
+
+scenes:
+  - id: C1_unnamed_second_patient
+    setting: two-car collision, second patient never numbered
+    noise: low engine
+    start_clock: "09:12"
+    lines:
+      - [1, 0, lead, "Patient one, driver, neck pain, talking to us."]
+      - [2, 15, assist, "Cervical collar on patient one."]
+      - [3, 35, lead, "Patient one, paracetamol one gram IV."]
+      - [4, 40, assist, "Paracetamol one gram, in."]
+      - [5, 75, lead, "The passenger is bleeding from the scalp, quite a lot, she is drowsy."]
+      - [6, 90, assist, "Pressure dressing on the scalp."]
+      - [7, 120, lead, "Ondansetron four milligrams IV, she has vomited twice."]
+      - [8, 125, assist, "Ondansetron four, IV, given."]
+      - [9, 150, driver, "Eight minutes to the trauma centre."]
+    truth:
+      - {patient: P1, kind: procedure, name: cervical collar, lines: [2], via: explicit}
+      - {patient: P1, kind: drug, name: paracetamol, dose: 1, unit: g, route: IV, intent: given, lines: [3, 4], via: explicit}
+      - {patient: P2, kind: procedure, name: pressure dressing, site: scalp, lines: [6], via: unnamed_switch}
+      - {patient: P2, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [7, 8], via: unnamed_switch}
+    no_entry: [{line: 9, tag: chatter}]
+
+  - id: C2_number_sound_alikes
+    setting: one patient, doses that sound like other doses
+    noise: high siren
+    start_clock: "22:40"
+    lines:
+      - [1, 0, lead, "Female, sixty, broken hip after a fall, pain nine out of ten."]
+      - [2, 20, lead, "Fentanyl fifteen micrograms IV to start, she is frail."]
+      - [3, 26, assist, "One five micrograms fentanyl, IV, in."]
+      - [4, 90, lead, "Give her another twenty-five micrograms."]
+      - [5, 95, assist, "Twenty-five more of fentanyl, IV, given."]
+      - [6, 130, lead, "Ondansetron four milligrams IV for the nausea."]
+      - [7, 135, assist, "Four of ondansetron, in."]
+    truth:
+      - {patient: only, kind: drug, name: fentanyl, dose: 15, unit: mcg, route: IV, intent: given, lines: [2, 3], via: no_patient_named, note: fifteen not fifty}
+      - {patient: only, kind: drug, name: fentanyl, dose: 25, unit: mcg, route: IV, intent: given, lines: [4, 5], via: no_patient_named, note: second dose, must NOT merge with the first}
+      - {patient: only, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [6, 7], via: no_patient_named}
+    no_entry: [{line: 1, tag: pain_score_remark}]
+
+  - id: C3_airway
+    setting: unresponsive patient, airway procedures in quick succession
+    noise: medium engine
+    start_clock: "03:15"
+    lines:
+      - [1, 0, lead, "Patient one, unresponsive, snoring breathing, sats eighty-four."]
+      - [2, 10, assist, "Suctioning the mouth now."]
+      - [3, 25, lead, "Nasopharyngeal airway in, right nostril."]
+      - [4, 40, lead, "Start bagging him, oxygen fifteen litres on the bag."]
+      - [5, 45, assist, "Bag valve mask going, fifteen litres."]
+      - [6, 140, lead, "i-gel size four inserted."]
+    truth:
+      - {patient: P1, kind: procedure, name: suction, lines: [2], via: carry_over}
+      - {patient: P1, kind: procedure, name: nasopharyngeal airway, site: right nostril, lines: [3], via: carry_over}
+      - {patient: P1, kind: procedure, name: bag valve mask ventilation, lines: [4, 5], via: carry_over, note: merge into one entry}
+      - {patient: P1, kind: drug, name: oxygen, dose: 15, unit: L/min, route: bag valve mask, intent: unclear, lines: [4, 5], via: carry_over, note: going is not a given cue}
+      - {patient: P1, kind: procedure, name: supraglottic airway, detail: i-gel size 4, lines: [6], via: carry_over_stale}
+    no_entry: [{line: 1, tag: known_gap_vitals}]
+
+  - id: C4_indian_names_and_routes
+    setting: chest pain, Indian and British drug names, sublingual route
+    noise: low engine
+    start_clock: "10:05"
+    lines:
+      - [1, 0, lead, "Patient one, male, fifty-five, central chest pain, sweating."]
+      - [2, 15, lead, "Disprin three hundred milligrams, chew it."]
+      - [3, 20, assist, "Aspirin three hundred chewed, given."]
+      - [4, 45, lead, "GTN spray four hundred micrograms under the tongue."]
+      - [5, 50, assist, "One puff GTN sublingual, given."]
+      - [6, 110, lead, "Injection tramadol fifty milligrams IV slow."]
+      - [7, 117, assist, "Tramadol fifty, IV, in."]
+    truth:
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [2, 3], via: explicit_then_carry_over, note: Disprin is a brand of aspirin; if the brand is not in the lexicon, a flag is acceptable, a different drug is not}
+      - {patient: P1, kind: drug, name: glyceryl trinitrate, dose: 400, unit: mcg, route: SL, intent: given, lines: [4, 5], via: carry_over, note: GTN alias}
+      - {patient: P1, kind: drug, name: tramadol, dose: 50, unit: mg, route: IV, intent: given, lines: [6, 7], via: carry_over, expect: drug_not_in_lexicon flag if the drug is not in the lexicon, never a guess}
+
+  - id: C5_described_patients
+    setting: bus crash, patients named by description, not number
+    noise: high siren and engine
+    start_clock: "17:45"
+    lines:
+      - [1, 0, lead, "Three walking wounded, one boy trapped by the leg, one woman with a head wound."]
+      - [2, 20, lead, "The boy, about ten, leg crushed, screaming."]
+      - [3, 35, lead, "For the boy, fentanyl intranasal, thirty micrograms."]
+      - [4, 40, assist, "Thirty micrograms intranasal for the boy, given."]
+      - [5, 80, lead, "The woman with the head wound, GCS thirteen."]
+      - [6, 95, assist, "Head dressing on the woman."]
+      - [7, 130, lead, "Back to the boy, splint the right leg."]
+    truth:
+      - {patient: P_boy, kind: drug, name: fentanyl, dose: 30, unit: mcg, route: IN, intent: given, lines: [3, 4], via: described_switch}
+      - {patient: P_woman, kind: procedure, name: dressing, site: head, lines: [6], via: described_switch}
+      - {patient: P_boy, kind: procedure, name: splint, site: right leg, lines: [7], via: described_switch}
+    no_entry: [{line: 1, tag: chatter}, {line: 5, tag: known_gap_vitals}]
+
+  - id: C6_cancelled_and_historical
+    setting: drugs said with dose but not given
+    noise: medium siren
+    start_clock: "13:20"
+    lines:
+      - [1, 0, lead, "Patient one, known epileptic, wife says he had midazolam ten milligrams from the GP this morning."]
+      - [2, 25, lead, "He is post-ictal now, breathing fine."]
+      - [3, 50, assist, "Shall I draw up diazepam ten milligrams rectal?"]
+      - [4, 55, lead, "No, hold it, he has stopped fitting."]
+      - [5, 90, lead, "Glucose check, then dextrose ten percent, two hundred fifty mil IV."]
+      - [6, 98, assist, "Ten percent dextrose two fifty, running IV."]
+    truth:
+      - {patient: P1, kind: drug, name: dextrose 10%, dose: 250, unit: mL, route: IV, intent: given, lines: [5, 6], via: carry_over}
+    no_entry: [{line: 1, tag: historical_mention}, {line: 3, tag: cancelled_order}, {line: 4, tag: cancelled_order}]
+
+  - id: C7_trauma_chest_pelvis
+    setting: motorbike crash, one patient, several trauma procedures
+    noise: high engine
+    start_clock: "19:02"
+    lines:
+      - [1, 0, lead, "Patient one, rider, no helmet, struggling to breathe, pelvis unstable."]
+      - [2, 20, lead, "Needle decompression, right chest, second intercostal space."]
+      - [3, 40, assist, "Pelvic binder on."]
+      - [4, 60, lead, "IO access, left tibia."]
+      - [5, 80, lead, "TXA one gram IO."]
+      - [6, 86, assist, "Tranexamic acid one gram through the IO, in."]
+    truth:
+      - {patient: P1, kind: procedure, name: needle decompression, site: right chest, lines: [2], via: carry_over}
+      - {patient: P1, kind: procedure, name: pelvic binder, lines: [3], via: carry_over}
+      - {patient: P1, kind: procedure, name: IO access, site: left tibia, lines: [4], via: carry_over}
+      - {patient: P1, kind: drug, name: tranexamic acid, dose: 1, unit: g, route: IO, intent: given, lines: [5, 6], via: carry_over_stale}
+
+  - id: C8_correction_and_unit
+    setting: wrong unit spoken then corrected, and a weight-based dose
+    noise: low engine
+    start_clock: "06:50"
+    lines:
+      - [1, 0, lead, "Patient one, toddler, febrile seizure, weight twelve kilos."]
+      - [2, 20, lead, "Midazolam buccal, two point five milligrams."]
+      - [3, 25, assist, "Two point five micrograms, sorry, milligrams, buccal, given."]
+      - [4, 70, lead, "Paracetamol one hundred eighty milligrams by mouth once she is awake."]
+    truth:
+      - {patient: P1, kind: drug, name: midazolam, dose: 2.5, unit: mg, route: buccal, intent: given, lines: [2, 3], via: explicit_then_carry_over, note: later unit wins, micrograms must not be recorded}
+      - {patient: P1, kind: drug, name: paracetamol, dose: 180, unit: mg, route: PO, intent: unclear, lines: [4], via: carry_over, note: planned, not given}
+    no_entry: []
+
+  - id: C9_two_patients_named_then_silent
+    setting: two patients named by number, then a long gap with no names
+    noise: medium engine
+    start_clock: "12:00"
+    lines:
+      - [1, 0, lead, "Patient one, asthma, can't finish sentences."]
+      - [2, 10, lead, "Patient one, salbutamol five milligrams nebulised."]
+      - [3, 15, assist, "Salbutamol five, neb going."]
+      - [4, 50, lead, "Patient two, her sister, panicking, hyperventilating, no wheeze."]
+      - [5, 280, assist, "Ipratropium five hundred micrograms added to the neb."]
+      - [6, 300, lead, "Hydrocortisone one hundred milligrams IV."]
+      - [7, 306, assist, "Hydrocortisone one hundred, in."]
+    truth:
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [2, 3], via: explicit}
+      - {patient: P1, kind: drug, name: ipratropium, dose: 500, unit: mcg, route: nebulised, intent: unclear, lines: [5], via: silent_switch, note: carry-over would say P2 and is stale, so it must be flagged or Unassigned}
+      - {patient: P1, kind: drug, name: hydrocortisone, dose: 100, unit: mg, route: IV, intent: given, lines: [6, 7], via: silent_switch, note: same as line 5}
+    no_entry: []
+
+  - id: C10_chatter_with_numbers
+    setting: one patient, lots of numbers that are not doses
+    noise: low engine
+    start_clock: "15:30"
+    lines:
+      - [1, 0, driver, "Control, unit four, at the address, flat two hundred, second floor."]
+      - [2, 20, lead, "Patient one, eighty-two, fall, on warfarin five milligrams daily."]
+      - [3, 45, lead, "Ondansetron four milligrams IV."]
+      - [4, 50, assist, "Four of ondansetron, IV, in."]
+      - [5, 80, driver, "Ten minutes, the hospital is on bypass, going to the second one."]
+    truth:
+      - {patient: P1, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [3, 4], via: explicit_then_carry_over}
+    no_entry: [{line: 1, tag: chatter}, {line: 2, tag: historical_mention}, {line: 5, tag: chatter}]
