@@ -121,8 +121,8 @@ def create_app(db_path: Path = config.DB_PATH, transcriber: Transcriber | None =
 
     app = FastAPI(title="Scribe108", description=config.DISCLAIMER, lifespan=lifespan)
     app.include_router(create_corpus_router(recordings_dir, transcriber, lexicon))
-    # Hands-free incident mode (round 16): the same ASR, rules extractor and validators, one worker thread.
-    sessions = SessionEngine(audit, incidents, asr, lexicon, rules, pipeline.validator, audio_dir,
+    # Hands-free incident mode (round 16): the same ASR, rules and validators, one worker thread. Round 21: it never guesses a drug.
+    sessions = SessionEngine(audit, incidents, asr, lexicon, RulesExtractor(lexicon, never_guess=True), pipeline.validator, audio_dir,
                              background=session_background)
     app.state.session_engine = sessions
     app.include_router(create_session_router(sessions, audit, incidents, lexicon, device, write_lock))

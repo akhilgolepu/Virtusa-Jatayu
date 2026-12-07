@@ -150,9 +150,13 @@ class Mention:
 class RulesExtractor:
     name = "rules"
 
-    def __init__(self, lexicon: Lexicon, fuzzy_threshold: int = 88):
+    def __init__(self, lexicon: Lexicon, fuzzy_threshold: int = 88, never_guess: bool = False):
+        """never_guess (round 21, hands-free sessions): a word that only SOUNDS like a lexicon drug, and is spelt less like it than
+        fuzzy_threshold, is recorded as heard with drug_not_in_lexicon. "tramadol" was recorded as ketorolac (brand toradol: the
+        sound keys trmdl and trdl are 89% alike, the spellings 80%). Off: the nearest drug is recorded with sound_alike_drug, and
+        confirming it needs the "did you mean" tick (the one-utterance screen)."""
         self.lexicon = lexicon
-        self.fuzzy_threshold = fuzzy_threshold
+        self.fuzzy_threshold, self.never_guess = fuzzy_threshold, never_guess
         # Phrases go through the same normaliser as transcripts, so "twelve lead" and "12 lead" match alike.
         self._by_first: dict[str, list[tuple[tuple[str, ...], str, str]]] = defaultdict(list)
         for phrase, kind, canon in lexicon.phrases():
@@ -269,8 +273,10 @@ class RulesExtractor:
         if best is None:
             return None
         joined = "".join(t.text for t in toks[i:best[2]])
-        return Mention("drug", best[1], i, best[2], min(best[0] / 100.0, FUZZY_CONFIDENCE_CAP),
-                       score=self._spelling(joined, best[1]))
+        score = self._spelling(joined, best[1])
+        if self.never_guess and score * 100 < self.fuzzy_threshold:
+            return Mention("drug", " ".join(t.text for t in toks[i:best[2]]), i, best[2], 1.0, known=False)
+        return Mention("drug", best[1], i, best[2], min(best[0] / 100.0, FUZZY_CONFIDENCE_CAP), score=score)
 
     def _spelling(self, heard: str, canon: str) -> float:
         """How alike the heard letters are to the recorded drug's nearest name or alias as WRITTEN (0-1). A phonetic
