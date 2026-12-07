@@ -34,6 +34,7 @@ def _view(c, sid):
     (["patient one fell", "for the boy, fentanyl"], None),
     (["patient one fell", "one woman with a head wound"], None),
     (["patient one fell", "now the other one"], None),
+    (["patient one fell", "Her husband has collapsed."], None),  # round 21
     (["patient one fell", "two patients here"], None),
     (["patient one fell", "three walking wounded"], None)])
 def test_only_patient(texts, who):

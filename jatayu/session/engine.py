@@ -49,6 +49,7 @@ from jatayu.output.fhir import to_bundle, validate_bundle
 from jatayu.session import attribution as at
 from jatayu.session import policy
 from jatayu.session import routes as rt_variants
+from jatayu.session.people import People
 from jatayu.session.segmenter import RATE, StreamSegmenter
 
 log = logging.getLogger(__name__)
@@ -111,6 +112,7 @@ class Runtime:
     timings: list[dict] = field(default_factory=list)
     prev_end: int | None = None  # end sample of the last written segment
     somebody_named: bool = False  # a patient tag, a garbled one, or "the other patient" was heard in the session so far
+    people: People = field(default_factory=People)  # round 21: who was described, and whether somebody new was since the last tag
     last_pause: datetime | None = None  # start of the segment that followed the latest pause longer than pause_s
 
     @property
@@ -273,6 +275,7 @@ class SessionEngine:
                     rt.last_pause = datetime.fromisoformat(s["segment"]["start_time"])
                 rt.prev_end = s["segment"]["end_sample"]
                 rt.somebody_named = rt.somebody_named or policy.names_somebody(p["utterance"]["raw_transcript"])
+                rt.people.read(p["utterance"]["raw_transcript"])
                 rt.mentions += [at.Mention(m["patient"], m["seg"], m["pos"], m["end"], datetime.fromisoformat(m["time"]))
                                 for m in s.get("mentions", [])]
                 from jatayu.incident import ENTRY
@@ -447,9 +450,11 @@ class SessionEngine:
         prior_mentions = list(rt.mentions)
         all_mentions = prior_mentions + mentions
         rt.somebody_named = rt.somebody_named or policy.names_somebody(text)
+        new_before = rt.people.standing
+        described = rt.people.read(text)
         standing, merged, meta = [], [], {}
         for e in entries:
-            a = at.attribute(e, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s, rt.last_pause)
+            a = at.attribute(e, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s, rt.last_pause, described, new_before)
             history = [x for p, x in rt.history if a.patient is None or p == a.patient]
             e = self.validator([e], history)[0]
             intent, iflags = at.intent(e, text)
@@ -484,6 +489,7 @@ class SessionEngine:
                                "gap_before_s": round(gap_s, 2)},
                    "mentions": [{"patient": m.patient, "seg": m.seg, "pos": m.pos, "end": m.end, "time": m.time.isoformat()}
                                 for m in mentions],
+                   "described": [{"words": p.words, "pos": p.pos} for p in described],
                    "entries": meta, "drug_mentions": drug_mentions}
         payload = {"type": "draft", "utterance": utt.model_dump(mode="json"),
                    "entries": [e.model_dump(mode="json") for e in standing], "bundle": bundle, "session": session,

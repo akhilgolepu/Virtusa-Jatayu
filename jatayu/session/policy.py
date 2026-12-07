@@ -29,6 +29,7 @@ import re
 from datetime import datetime
 
 from jatayu.session import attribution as at
+from jatayu.session.people import People
 
 ALWAYS = {"possible_duplicate", "patient_assumed", "time_mismatch", "time_unclear"}
 INFO_ONLY = {"intent_unclear", "field_missing", "patient_unassigned", "patient_unclear", "low_asr_confidence", "route_uncertain"}
@@ -81,6 +82,9 @@ def only_patient(transcripts: list[str | None]) -> str | None:
     texts = [t or "" for t in transcripts]
     named = {m.patient for t in texts for m in at.find_mentions(t, 0, _T)}
     if len(named) != 1 or more_than_one_patient(texts) or any(_SOMEBODY.search(t) or _DESCRIBED.search(t) for t in texts):
+        return None
+    people = People()
+    if any([people.read(t) for t in texts]):  # round 21: "her husband has collapsed" is another person too, "his wife says ..." is not
         return None
     return named.pop()
 

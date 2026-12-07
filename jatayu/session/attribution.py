@@ -15,6 +15,8 @@ Patients
                  A new tag always replaces the previous one (a tag resets carry-over). Round 17: every carry-over entry
                  carries the flag patient_assumed (with its confidence, which falls with the time since the tag) and
                  cannot be confirmed until the reviewer confirms the patient;
+                 Round 21: a newly described person ("the passenger is bleeding", "her husband has collapsed"; see people.py) also
+                 ends carry-over, until a patient is named. So does one in the same sentence as the entry, or "for the boy";
     unassigned   otherwise, or "both/all/each patients" in the segment. Never assigned automatically.
 
 Entry creation (round 17)
@@ -44,6 +46,7 @@ Time
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Literal
@@ -67,6 +70,7 @@ _TAG_ORD = re.compile(r"\b(first|second|third)\s+patient\b", re.I)
 _TAG_UNREAD = re.compile(r"(?<!the )(?<!this )(?<!our )(?<!that )(?<!a )\bpatient\s+(?:to|too|tu|tool|tube|won|wan|tree|free)\b",
                          re.I)
 UNREAD = "?"
+EPOCH = datetime(2026, 1, 1)  # for callers that need only the positions of the tags, not their times
 _MANY = re.compile(r"\b(both|all|each|every)\s+(?:of\s+the\s+|the\s+)?patients\b", re.I)
 _FOR = re.compile(r"\b(for|to|on|into)\s*$", re.I)
 _GIVEN = re.compile(r"\b(given|gave|pushed|administered|started|went in|is in|has been given|injected)\b", re.I)
@@ -78,6 +82,14 @@ _UNREAD_TIME = re.compile(
     r"|\b(?:[01]\d|2[0-3])[0-5]\d\s+hours\b"
     r"|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\s+o'?\s?clock\b"
     r"|\b(?:half|quarter)\s+(?:past|to)\s+\w+\b", re.I)
+
+
+@dataclass(frozen=True)
+class NewPerson:
+    """Somebody described and not numbered (found by people.People)."""
+    words: str  # as heard: "The passenger"
+    pos: int
+    end: int
 
 
 @dataclass(frozen=True)
@@ -138,24 +150,38 @@ def anchor(entry: Entry) -> int:
 
 
 def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[Mention], seg_time: datetime,
-              window_s: float = WINDOW_S, last_pause: datetime | None = None) -> Attribution:
+              window_s: float = WINDOW_S, last_pause: datetime | None = None, described: Sequence[NewPerson] = (),
+              standing: NewPerson | None = None) -> Attribution:
+    """described: the people newly described in this segment. standing: one described in an earlier segment, with no patient
+    named since (people.People)."""
     pos = anchor(entry)
     if _MANY.search(text):
         return Attribution(None, "unassigned", None, [Flag(
             code="patient_unclear", field=None, severity="medium",
             message="Said for more than one patient: assign it in review.")])
+    region = entry_region(entry) or (pos, pos)
+    person = next((p for p in described if p.pos >= region[1] and _FOR.search(text[region[1]:p.pos]) and p.pos - region[1] <= 25), None)
+    if person:  # "ketamine 25 mg IV for the boy"
+        return Attribution(None, "unassigned", None, [_described_flag(person, prior + seg_mentions)])
     before = [m for m in seg_mentions if m.end <= pos]
+    person = next((p for p in reversed(described) if p.end <= pos), None)
+    if person and before and before[-1].pos < person.pos:  # named, then somebody else was described, then the entry
+        before = []
+    elif before:
+        person = None
     if before and before[-1].patient == UNREAD:
         return Attribution(None, "unassigned", None, [_unreadable_flag()])
     if before:
         return Attribution(before[-1].patient, "explicit", before[-1])
-    region = entry_region(entry) or (pos, pos)
     after = [m for m in seg_mentions if m.pos >= region[1] and _FOR.search(text[region[1]:m.pos])
              and m.pos - region[1] <= 25]
     if after and after[0].patient == UNREAD:
         return Attribution(None, "unassigned", None, [_unreadable_flag()])
     if after:
         return Attribution(after[0].patient, "explicit", after[0])
+    person = person or _in_sentence(text, region, described) or standing
+    if person:
+        return Attribution(None, "unassigned", None, [_described_flag(person, prior + seg_mentions)])
     if prior:
         last = prior[-1]
         if last.patient == UNREAD:
@@ -171,6 +197,19 @@ def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[
     return Attribution(None, "unassigned", None, [Flag(
         code="patient_unassigned", field=None, severity="medium",
         message=f"No patient named in the last {window_s:g} s: assign it in review (never assigned automatically).")])
+
+
+def _in_sentence(text: str, region: tuple[int, int], described: Sequence[NewPerson]) -> NewPerson | None:
+    s0 = max([0] + [m.end() for m in _SENT.finditer(text) if m.end() <= region[0]])
+    s1 = min([m.start() for m in _SENT.finditer(text) if m.start() >= region[1]], default=len(text))
+    return next((p for p in described if s0 <= p.pos < s1), None)
+
+
+def _described_flag(person: NewPerson, mentions: list[Mention]) -> Flag:
+    last = next((m.patient for m in reversed(mentions) if m.patient != UNREAD), None)
+    return Flag(code="patient_unclear", field=None, severity="medium",
+                message=f"Somebody new was described (\"{person.words}\"){f' after patient {last[1:]} was named' if last else ''}: "
+                        "this may be for them. Assign it in review (never assigned automatically).")
 
 
 def carry_confidence(gap_s: float, window_s: float = WINDOW_S) -> float:

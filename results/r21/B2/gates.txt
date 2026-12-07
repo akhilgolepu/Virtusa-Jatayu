@@ -1,0 +1,5 @@
+typed blind v1 (offtemplate) core F1 0.906
+Piper dev entity F1 0.6462
+full suite: FAILED tests/test_api.py::test_llm_only_needs_the_experimental_switch - asser...
+1 failed, 799 passed, 12 xfailed, 1 warning in 186.49s (0:03:06)
+full suite, second run of the same code: 800 passed, 12 xfailed (the test that failed in the first run uses the language model in /api/utterances; it passes alone 3 of 3)
