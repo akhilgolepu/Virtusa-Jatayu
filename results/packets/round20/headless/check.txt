@@ -1,0 +1,37 @@
+
+## C3_airway
+ok   3 entries on the screen
+ok   every entry has a play button
+ok   entry 1 (oxygen): words 2.80 s, played 4.80 s of 4.80 s to the end, rms 0.055
+ok   entry 2 (airway suction): words 1.65 s, played 3.65 s of 3.65 s to the end, rms 0.046
+ok   entry 3 (bag-valve-mask ventilation): words 2.80 s, played 4.80 s of 4.80 s to the end, rms 0.055
+     one confirm offered: 1  per-entry patient questions: 0  warnings: 1
+ok   the one confirm is shown exactly when the server offers it
+ok   no per-entry patient question beside it
+ok   one press set the patient of 3 entries
+ok   the entries themselves are still unconfirmed
+ok   no page errors 
+
+## C1_unnamed_second_patient
+ok   4 entries on the screen
+ok   every entry has a play button
+ok   entry 1 (ondansetron): words 2.58 s, played 4.58 s of 4.58 s to the end, rms 0.073
+ok   entry 2 (pressure dressing): words 1.94 s, played 3.94 s of 3.94 s to the end, rms 0.077
+ok   entry 3 (ondansetron): words 4.14 s, played 6.14 s of 6.14 s to the end, rms 0.045
+ok   entry 4 (paracetamol): words 2.74 s, played 4.74 s of 4.74 s to the end, rms 0.056
+     one confirm offered: 0  per-entry patient questions: 1  warnings: 1
+ok   the one confirm is shown exactly when the server offers it
+ok   no page errors 
+
+## C9_two_patients_named_then_silent
+ok   4 entries on the screen
+ok   every entry has a play button
+ok   entry 1 (hydrocortisone): words 1.94 s, played 3.94 s of 3.94 s to the end, rms 0.065
+ok   entry 2 (ipratropium): words 2.99 s, played 4.99 s of 4.99 s to the end, rms 0.066
+ok   entry 3 (hydrocortisone): words 3.25 s, played 5.25 s of 5.25 s to the end, rms 0.082
+ok   entry 4 (salbutamol): words 3.98 s, played 5.98 s of 5.98 s to the end, rms 0.087
+     one confirm offered: 0  per-entry patient questions: 0  warnings: 1
+ok   the one confirm is shown exactly when the server offers it
+ok   no page errors 
+
+all checks passed
