@@ -48,7 +48,7 @@ dev-B,devb-sc22,11,False,0,5,5,16,5,0
 dev-B,devb-sc23,5,True,3,3,2,9,1,0
 dev-B,devb-sc24,10,False,0,3,3,14,0,0
 blind v1,B1_rta_two_patients,6,False,0,1,1,11,1,0
-blind v1,B2_anaphylaxis_repeat_dose,4,False,0,4,4,10,2,0
+blind v1,B2_anaphylaxis_repeat_dose,4,True,2,4,3,10,2,0
 blind v1,B3_overdose_negation,3,False,0,3,3,7,3,0
 blind v1,B4_three_patients_silent_switch,6,False,0,1,1,16,0,0
 blind v1,B5_seizure_correction,3,False,0,2,2,7,1,0
