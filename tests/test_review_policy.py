@@ -25,20 +25,37 @@ def test_more_than_one_patient():
 
 
 def test_intent_and_missing_values_are_never_warnings_and_safety_flags_always_are():
-    assert policy.warnings([_flag("intent_unclear"), _flag("field_missing", "high")], "P1", True) == []
-    for code, sev in [("dose_out_of_range", "high"), ("drug_not_in_lexicon", "high"), ("low_asr_confidence", "low"), ("route_uncertain", "medium")]:
-        assert policy.warnings([_flag(code, sev)], "P1", False) == [code]
-    assert policy.warnings([_flag("time_not_stated", "low")], "P1", True) == []
-    assert policy.warnings([], None, False) == ["patient_unassigned"]
+    assert policy.warnings([_flag("intent_unclear"), _flag("field_missing", "high")], True) == []
+    for code, sev in [("dose_out_of_range", "high"), ("drug_not_in_lexicon", "high"), ("sound_alike_drug", "high"), ("possible_duplicate", "medium")]:
+        assert policy.warnings([_flag(code, sev)], False) == [code]
+    assert policy.warnings([_flag("time_not_stated", "low")], True) == []
+
+
+@pytest.mark.parametrize("code", ["patient_unassigned", "patient_unclear", "low_asr_confidence", "route_uncertain"])
+def test_round_20_information_is_no_warning_and_does_not_hide_one(code):
+    assert policy.warnings([_flag(code)], True) == []
+    assert policy.warnings([_flag(code), _flag("drug_not_in_lexicon", "high")], True) == ["drug_not_in_lexicon"]
+
+
+def test_an_unassigned_entry_is_no_warning_but_cannot_be_confirmed(tmp_path):
+    _, c, _ = make(tmp_path, ["aspirin 300 mg PO given", "x", "y", "z", "w"])
+    sid = start(c)
+    send(c, sid, 0, wav_bytes(_stream(1)))
+    c.post(f"/api/sessions/{sid}/end")
+    v = c.get(f"/api/sessions/{sid}").json()
+    (e,) = v["unassigned"]
+    assert e["attention"] == [] and "patient_unassigned" in [f["code"] for f in e["flags"]]  # the message stays on the card
+    r = _confirm(c, sid, e)
+    assert r.status_code == 409 and [b["code"] for b in r.json()["detail"]["session"]] == ["patient_unassigned"]
 
 
 def test_a_number_without_a_unit_is_a_warning():
-    assert policy.warnings([_flag("field_missing", "high")], "P1", False, True) == ["dose_without_unit"]
+    assert policy.warnings([_flag("field_missing", "high")], False, True) == ["dose_without_unit"]
 
 
 def test_a_carried_over_patient_warns_only_if_there_may_be_another():
-    assert policy.warnings([_flag("patient_assumed")], "P1", True) == ["patient_assumed"]
-    assert policy.warnings([_flag("patient_assumed")], "P1", False) == []
+    assert policy.warnings([_flag("patient_assumed")], True) == ["patient_assumed"]
+    assert policy.warnings([_flag("patient_assumed")], False) == []
 
 
 def test_one_patient_session_has_no_carry_over_warning_but_the_label_and_the_confirm_gate_stay(tmp_path):
@@ -79,9 +96,9 @@ def _naloxone(tmp_path, texts):
     return [e for e in entries(c.get(f"/api/sessions/{sid}").json()) if (e["entry"].get("drug") or {}).get("value") == "naloxone"]
 
 
-def test_a_repeated_order_merges_when_nobody_was_ever_named_and_stays_a_warning(tmp_path):
+def test_a_repeated_order_merges_when_nobody_was_ever_named_and_stays_unassigned(tmp_path):
     (e,) = _naloxone(tmp_path, ["naloxone 2 mg intranasal", "naloxone 2 mg intranasal given"])
-    assert e["patient"] is None and len(e["evidence"]) == 1 and "patient_unassigned" in e["attention"] and e["intent"] == "given"
+    assert e["patient"] is None and len(e["evidence"]) == 1 and e["intent"] == "given"
 
 
 @pytest.mark.parametrize("first", ["both patients, naloxone 2 mg intranasal", "Patient treat, naloxone 2 mg intranasal",

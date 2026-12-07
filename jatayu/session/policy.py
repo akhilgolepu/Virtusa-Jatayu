@@ -10,11 +10,18 @@ WARNING (the entry needs a look): every high or medium flag and every code in AL
                     ("25-minute rinse", "0.3 nitrams"), so the number, the drug and the patient beside them may be too;
   patient_assumed   a carried-over patient is a warning only if more than one patient may be present in the session: two
                     patients were named, or a tag was heard whose number could not be read. With one patient named and no
-                    unread tag there is nobody else to confuse them with, and the info label says it was carried over.
+                    unread tag there is nobody else to confuse them with, and the info label says it was carried over;
+  patient_unassigned, patient_unclear   (round 20) no patient was recorded, so none is wrong. The entry stands in the
+                    Unassigned section, and it cannot be confirmed until the reviewer has assigned it;
+  low_asr_confidence, route_uncertain   (round 20) the words were unsure. On the four scene sets these pointed at wrong
+                    entries less often than an entry picked at random would (25% and 24% against 30%).
+The last four are shown on the card as information, with their message. In all four sets none of them was the only warning
+on a dangerous error, alone or together (eval/r20_policy.py). possible_duplicate, sound_alike_drug and dose_out_of_range meet
+the same test and stay warnings: see KEPT in that file.
 The confirm gate does not depend on this: a carried-over patient, an unassigned one and an unclear intent are still
 settled by the reviewer before the entry can be confirmed.
 
-The choice was made on dev-A, dev-B and blind v1 by the sweep in eval/r19_policy.py. Warning only on "signs of a switch"
+The choice about carry-over was made on dev-A, dev-B and blind v1 by the sweep in eval/r19_policy.py. Warning only on "signs of a switch"
 (an old tag, a switch phrase, a high-alert drug) let wrong-patient entries through: crews switch patients with no cue."""
 from __future__ import annotations
 
@@ -23,9 +30,8 @@ from datetime import datetime
 
 from jatayu.session import attribution as at
 
-ALWAYS = {"low_asr_confidence", "possible_duplicate", "patient_unassigned", "patient_unclear", "patient_assumed",
-          "time_mismatch", "time_unclear", "route_uncertain"}
-INFO_ONLY = {"intent_unclear", "field_missing"}
+ALWAYS = {"possible_duplicate", "patient_assumed", "time_mismatch", "time_unclear"}
+INFO_ONLY = {"intent_unclear", "field_missing", "patient_unassigned", "patient_unclear", "low_asr_confidence", "route_uncertain"}
 
 # "patient" (or what the recogniser writes for it) followed by a word that is no number: "patient treat", "Haitian tube".
 # "the patient ..." is ordinary speech, and so is a verb after it.
@@ -61,12 +67,10 @@ def more_than_one_patient(transcripts: list[str | None]) -> bool:
     return len(named) > 1 or any(unread_tag(t) for t in texts)
 
 
-def warnings(flags: list[dict], patient: str | None, several: bool, number_without_unit: bool = False) -> list[str]:
+def warnings(flags: list[dict], several: bool, number_without_unit: bool = False) -> list[str]:
     """The codes that make this entry a warning, from the flags that still apply after review."""
     out = [f["code"] for f in flags if f["code"] not in INFO_ONLY and (f["severity"] in ("high", "medium") or f["code"] in ALWAYS)
            and (f["code"] != "patient_assumed" or several)]
-    if patient is None and "patient_unassigned" not in out:
-        out.append("patient_unassigned")
     if number_without_unit:
         out.append("dose_without_unit")
     return out

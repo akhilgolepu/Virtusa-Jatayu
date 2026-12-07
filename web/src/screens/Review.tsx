@@ -8,6 +8,8 @@ const BASIS = { explicit: "named", carry_over: "carried over", unassigned: "unas
 const FIELD: Record<string, string> = { drug: "drug", dose_value: "dose", dose_unit: "unit", route: "route", time: "time", procedure: "procedure" };
 // Round 19: what is a fact about every entry (info label) and what is a warning. The server decides (jatayu/session/policy.py).
 const infoCodes = (se: SessionEntry) => ["intent_unclear", "field_missing", "patient_assumed"].filter((c) => !se.attention.includes(c));
+// Round 20: still on the card with their message, as information and not as a warning.
+const NOTES = ["patient_unassigned", "patient_unclear", "low_asr_confidence", "route_uncertain"];
 
 function InfoLabel({ se }: { se: SessionEntry }) {
   const i = se.info;
@@ -30,7 +32,8 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
   const blocked = !settled && !se.patient ? "assign a patient first" : assumed ? "confirm the patient first"
     : !settled && se.intent === "unclear" ? "set ordered or given first" : "";
   // The card shows the flags that still apply after review; edits and confirms go through the incident endpoints.
-  const state: EntryState = { entry: { ...se.entry, flags: se.flags }, status: se.status, history: se.history,
+  const flags = se.flags.map((f) => (NOTES.includes(f.code) ? { ...f, severity: "low" as const } : f));
+  const state: EntryState = { entry: { ...se.entry, flags }, status: se.status, history: se.history,
     utterance_id: se.segment.utterance_id, unknown: se.unknown, missing_required: se.missing_required };
   const run = (p: Promise<unknown>) => p.then(() => { setError(""); onChange(); }).catch(() => setError("Could not save that."));
 
