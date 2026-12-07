@@ -12,3 +12,9 @@ newperson,K3_the_child_is_patient_one,38.7,medium engine,arctic-gka libritts_r-8
 newperson,N8_the_other_one_again,37.2,low engine,arctic-ksp libritts_r-11 vctk-p225,95bc4d07ed4549cad17169b87fc2c4b32b645c7ec8a3a57799ac30c7ee3f29cb
 newperson,N9_no_article,32.3,low engine,arctic-axb libritts_r-45 vctk-p226,304f7286b4ef72258dd9f040260c25088bec4d621072f0106a0f3cf426253947
 newperson,K4_the_child_again,37.2,low engine,arctic-aup libritts_r-102 vctk-p227,a3c64f7ae7c8930b368129d53744e966394ae95290345a7837b7cce0621f3e93
+outofrange,D1_ondansetron_40,26.1,low engine,arctic-ksp libritts_r-11 vctk-p225,017483b2b05ae972f406719d3b15b3765e6a28326b705ed65d88da6535bf20aa
+outofrange,D2_morphine_50,27.0,low engine,arctic-axb libritts_r-45 vctk-p226,d83b35acb08bdfac1a2cd1878956d6206292f5c6ce7a7f393ac2432dc20c9c4c
+outofrange,D3_adrenaline_5_im,26.8,medium engine,arctic-aup libritts_r-102 vctk-p227,4fab4479911fa661215f86a8e1acfda607c0704fa0dad56ccb3aa6185ec5ebf6
+outofrange,D4_fentanyl_1000,26.9,low siren,arctic-slp libritts_r-177 vctk-p228,8c98ef0b1ebff3cb1ea950b732675742e6b1bd7113b7d18b7bccc502220287fe
+outofrange,D5_naloxone_20_no_route,27.2,low engine,arctic-gka libritts_r-233 vctk-p229,6dae9c28bc6ed7643d87a028910e0628d37cefdbdaf2352c6a23c348be4fc292
+outofrange,D6_adrenaline_10_iv,26.6,low engine,arctic-ksp libritts_r-318 vctk-p230,95fcefbdf3cc10e345a17091b7c327050bcbe961f3ae666408729f343dd09afc

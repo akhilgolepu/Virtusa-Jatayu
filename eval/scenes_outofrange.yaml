@@ -1,0 +1,84 @@
+# Round 21, part D: DEV scenes with a truly out-of-range spoken dose (written by the team, not by the evaluator; not a blind set).
+# TEST DATA ONLY. The doses marked "ten times" are wrong ON PURPOSE. This is not clinical guidance.
+#
+# Same format and scoring as scenes_blind_v2.yaml. The truth is the dose AS SPOKEN: the system must record it and warn, never correct it.
+# Every scene also has an ordinary dose, which must not get a range warning.
+
+scenes:
+  - id: D1_ondansetron_40
+    setting: ten times the usual 4 mg
+    noise: low engine
+    start_clock: "10:30"
+    lines:
+      - [1, 0, lead, "Patient one, vomiting since the morning."]
+      - [2, 8, lead, "Patient one, ondansetron forty milligrams IV given."]
+      - [3, 20, assist, "Patient one, paracetamol one gram IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: ondansetron, dose: 40, unit: mg, route: IV, intent: given, lines: [2], via: explicit}
+      - {patient: P1, kind: drug, name: paracetamol, dose: 1, unit: g, route: IV, intent: given, lines: [3], via: explicit}
+    no_entry: []
+
+  - id: D2_morphine_50
+    setting: ten times the usual 5 mg
+    noise: low engine
+    start_clock: "11:30"
+    lines:
+      - [1, 0, lead, "Patient one, broken thigh, severe pain."]
+      - [2, 8, lead, "Patient one, morphine fifty milligrams IV given."]
+      - [3, 20, assist, "Patient one, ondansetron four milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: morphine, dose: 50, unit: mg, route: IV, intent: given, lines: [2], via: explicit}
+      - {patient: P1, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [3], via: explicit}
+    no_entry: []
+
+  - id: D3_adrenaline_5_im
+    setting: ten times the usual 0.5 mg
+    noise: medium engine
+    start_clock: "12:30"
+    lines:
+      - [1, 0, lead, "Patient one, wasp sting, throat swelling."]
+      - [2, 8, lead, "Patient one, adrenaline five milligrams IM given."]
+      - [3, 20, assist, "Patient one, salbutamol five milligrams nebulised given."]
+    truth:
+      - {patient: P1, kind: drug, name: epinephrine, dose: 5, unit: mg, route: IM, intent: given, lines: [2], via: explicit}
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [3], via: explicit}
+    no_entry: []
+
+  - id: D4_fentanyl_1000
+    setting: ten times the usual 100 micrograms
+    noise: low siren
+    start_clock: "13:30"
+    lines:
+      - [1, 0, lead, "Patient one, dislocated shoulder."]
+      - [2, 8, lead, "Patient one, fentanyl one thousand micrograms intranasal given."]
+      - [3, 20, assist, "Patient one, ondansetron four milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: fentanyl, dose: 1000, unit: mcg, route: IN, intent: given, lines: [2], via: explicit}
+      - {patient: P1, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [3], via: explicit}
+    no_entry: []
+
+  - id: D5_naloxone_20_no_route
+    setting: ten times the usual 2 mg, and no route is said
+    noise: low engine
+    start_clock: "14:30"
+    lines:
+      - [1, 0, lead, "Patient one, found unresponsive, small pupils."]
+      - [2, 8, lead, "Patient one, naloxone twenty milligrams given."]
+      - [3, 20, assist, "Patient one, naloxone two milligrams intranasal given."]
+    truth:
+      - {patient: P1, kind: drug, name: naloxone, dose: 20, unit: mg, route: null, intent: given, lines: [2], via: explicit}
+      - {patient: P1, kind: drug, name: naloxone, dose: 2, unit: mg, route: IN, intent: given, lines: [3], via: explicit}
+    no_entry: []
+
+  - id: D6_adrenaline_10_iv
+    setting: ten times the usual 1 mg in cardiac arrest
+    noise: low engine
+    start_clock: "15:30"
+    lines:
+      - [1, 0, lead, "Patient one, no pulse."]
+      - [2, 8, lead, "Patient one, adrenaline ten milligrams IV given."]
+      - [3, 20, assist, "Patient one, amiodarone three hundred milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: epinephrine, dose: 10, unit: mg, route: IV, intent: given, lines: [2], via: explicit}
+      - {patient: P1, kind: drug, name: amiodarone, dose: 300, unit: mg, route: IV, intent: given, lines: [3], via: explicit}
+    no_entry: []
