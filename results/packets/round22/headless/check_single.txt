@@ -1,0 +1,4 @@
+ok   the nearest drug is still proposed: ketorolac
+ok   the heard word is beside the drug: heard “tramadol”
+ok   the banner says weak match
+ok   the warning is in the list of checks

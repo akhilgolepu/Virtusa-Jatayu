@@ -91,6 +91,7 @@ class NewPerson:
     pos: int
     end: int
     n: int = 0  # the how-manieth description of the session: entries with the same n rest on the same words
+    earlier: str = ""  # round 22: words is a pronoun ("She") that may mean somebody described before the last tag: "The passenger"
 
 
 @dataclass(frozen=True)
@@ -209,6 +210,10 @@ def _in_sentence(text: str, region: tuple[int, int], described: Sequence[NewPers
 
 def _described_flag(person: NewPerson, mentions: list[Mention]) -> Flag:
     last = next((m.patient for m in reversed(mentions) if m.patient != UNREAD), None)
+    if person.earlier:
+        return Flag(code="patient_unclear", field=None, severity="medium",
+                    message=f"\"{person.words}\" may be patient {last[1:] if last else '?'} or the person described earlier (\"{person.earlier}\"): "
+                            "assign it in review (never assigned automatically).")
     return Flag(code="patient_unclear", field=None, severity="medium",
                 message=f"Somebody new was described (\"{person.words}\"){f' after patient {last[1:]} was named' if last else ''}: "
                         "this may be for them. Assign it in review (never assigned automatically).")
