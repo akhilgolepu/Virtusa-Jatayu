@@ -25,6 +25,7 @@ def _view(c, sid):
 @pytest.mark.parametrize("texts,who", [
     (["patient one fell", "give aspirin", "back to patient 1", None], "P1"),
     (["Patient two, chest pain", "his wife says he was fine this morning"], "P2"),
+    (["Patient one is a girl, about six."], "P1"),  # "one" is the tag's own number
     (["give aspirin"], None),  # nobody was named
     (["patient one fell", "patient two is breathing"], None),
     (["patient one fell", "Patient treat, sulfate"], None),  # a tag that could not be read

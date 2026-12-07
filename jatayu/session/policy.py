@@ -70,7 +70,7 @@ def more_than_one_patient(transcripts: list[str | None]) -> bool:
 _PEOPLE = (r"passenger|driver|rider|pillion|cyclist|biker|pedestrian|boy|girl|man|woman|lady|gentleman|guy|child|kid|baby|infant|toddler|"
            r"mother|father|mum|dad|sister|brother|son|daughter|husband|wife|casualty|victim")
 # somebody described and not numbered: "the passenger is bleeding", "one woman with a head wound", "back to the boy", "the other one"
-_DESCRIBED = re.compile(rf"\b(?:the|another|other|one|second|third)\s+(?:\w+\s+){{0,2}}(?:{_PEOPLE})\b|\b(?:men|women|boys|girls|children|casualties|victims|wounded)\b"
+_DESCRIBED = re.compile(rf"\b(?:the|another|other|(?<!patient )one|second|third)\s+(?:\w+\s+){{0,2}}(?:{_PEOPLE})\b|\b(?:men|women|boys|girls|children|casualties|victims|wounded)\b"
                         r"|\bthe\s+other\s+one\b", re.I)
 
 
