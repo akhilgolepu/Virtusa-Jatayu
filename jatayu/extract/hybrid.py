@@ -175,7 +175,7 @@ class HybridExtractor:
         for r in rules_entries:
             r_anchor = getattr(r, "drug", None) or getattr(r, "procedure", None)
             if r_anchor is not None and r_anchor.span == anchor.span:
-                out = [f for f in r.flags if f.code in CONTEXT_CODES | {"dose_range_stated", "sound_alike_drug"}]
+                out = [f for f in r.flags if f.code in CONTEXT_CODES | {"dose_range_stated", "sound_alike_drug", "weak_drug_match"}]
                 own = None if any(f.code in ("time_borrowed", "time_not_stated") for f in r.flags) else r.time.span
                 if time is not None and time.span != own:
                     out.append(Flag(code="time_borrowed", field="time", severity="medium",

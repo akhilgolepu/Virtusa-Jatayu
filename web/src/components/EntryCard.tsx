@@ -54,6 +54,7 @@ export function EntryCard({ incident, state, n, lexicon, onChange, blocked, info
   const letters = (s: string | null | undefined) => (s ?? "").toLowerCase().replace(/[^a-z]/g, "");
   const heard = e.kind === "medication" && e.drug.raw && letters(e.drug.raw) !== letters(e.drug.value) ? e.drug.raw : null;
   const soundAlike = e.flags.find((f) => f.code === "sound_alike_drug");
+  const weak = e.flags.some((f) => f.code === "weak_drug_match"); // round 22: the spelling is under the line for a sound match
 
   async function save() {
     setBusy("save"); setError("");
@@ -114,7 +115,7 @@ export function EntryCard({ incident, state, n, lexicon, onChange, blocked, info
       </div>
       {soundAlike && e.kind === "medication" && !settled && (
         <p class="banner did-you-mean" data-tone="bad" role="note">
-          ▲ Heard <b>“{e.drug.raw}”</b> — did you mean <b>{e.drug.value}</b>? Matched by sound only. Confirm only if it is
+          ▲ {weak && <b>Weak match. </b>}Heard <b>“{e.drug.raw}”</b> — did you mean <b>{e.drug.value}</b>? Matched by sound only{weak && ", and the two are not spelt alike: it may be a drug that is not in the list"}. Confirm only if it is
           this drug; otherwise reject and re-dictate.
         </p>
       )}

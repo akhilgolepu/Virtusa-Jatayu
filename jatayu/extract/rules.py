@@ -98,6 +98,14 @@ def sound_alike_flag(heard: str | None, recorded: str, score: float) -> Flag:
                         "Confirm only if it is this drug; otherwise reject and re-dictate.")
 
 
+def weak_match_flag(heard: str | None, recorded: str, score: float) -> Flag:
+    """Round 22, single-utterance screen: the nearest drug is still proposed, but the spelling is under the line (SOUND_SPELLING_MIN) below
+    which a hands-free session records the heard word instead. Medium: shown beside sound_alike_drug, whose tick already covers it."""
+    return Flag(code="weak_drug_match", field="drug", severity="medium",
+                message=f"Weak match: heard '{heard}', which is spelt only {score * 100:.0f}% like {recorded} (line: {SOUND_SPELLING_MIN}%). "
+                        "It may be a drug that is not in the list.")
+
+
 def phonetic_key(word: str) -> str:
     """A crude English/Indian-English sound key: c/k/q, s/z, f/ph/v, i/y and doubled letters collapse; vowels after the
     first letter drop. Enough to match "ketool" to "ketorol" or "adenol card" to "adenocard", never used unflagged."""
@@ -508,6 +516,8 @@ class RulesExtractor:
                                       f"two (\"two hundred\" is heard as \"to 100\"). Check it against the audio."))
         if anchor.known and anchor.score is not None and anchor.score < SOUND_ACK_BELOW:
             flags.append(sound_alike_flag(drug.raw, anchor.canon, anchor.score))
+            if anchor.score * 100 < SOUND_SPELLING_MIN:
+                flags.append(weak_match_flag(drug.raw, anchor.canon, anchor.score))
         elif anchor.known and anchor.confidence < LOW_CONFIDENCE:
             flags.append(Flag(code="low_confidence", field="drug", severity="medium",
                               message=f"Drug name matched approximately ({anchor.confidence:.2f})."))
