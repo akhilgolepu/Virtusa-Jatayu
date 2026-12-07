@@ -8,7 +8,8 @@
   POST /api/sessions/{sid}/end                       End
   GET  /api/sessions/{sid}/status                    received / processed / backlog / beam (+ silent alerts if on)
   GET  /api/sessions/{sid}                           the review view: per-patient timelines, unassigned, segments
-  GET  /api/sessions/{sid}/audio?start=&end=         the audio of a sample range (a segment), WAV
+  GET  /api/sessions/{sid}/audio?start=&end=&pad_s=  the audio of a sample range (a segment), WAV; pad_s adds up to 5 s on
+                                                     either side, as far as the recording goes (the review screen: 1 s)
   POST /api/sessions/{sid}/entries                   reviewer adds an entry the system missed (round 17): patient, drug,
                                                      dose, route, intent, time, linked to a time in the recording
   POST /api/sessions/{sid}/entries/{eid}/patient     reviewer assigns or confirms a patient (P1..P9)
@@ -175,12 +176,15 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
         return v
 
     @r.get("/{sid}/audio")
-    def audio(sid: str, start: int, end: int):
+    def audio(sid: str, start: int, end: int, pad_s: float = 0.0):
         _view(sid)
+        if not 0 <= pad_s <= 5:
+            raise HTTPException(422, "pad_s must be 0 to 5")
         if not 0 <= start < end or end - start > 16000 * 120:
             raise HTTPException(422, "give 0 <= start < end, at most 120 s")
         try:
-            return Response(engine.segment_audio(sid, start, end), media_type="audio/wav")
+            pad = int(pad_s * 16000)  # segment_audio stops at the end of the recording
+            return Response(engine.segment_audio(sid, max(0, start - pad), end + pad), media_type="audio/wav")
         except SessionError as exc:
             raise _err(exc) from exc
 

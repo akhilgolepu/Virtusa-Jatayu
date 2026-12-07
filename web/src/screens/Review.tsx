@@ -8,6 +8,8 @@ const BASIS = { explicit: "named", carry_over: "carried over", unassigned: "unas
 const FIELD: Record<string, string> = { drug: "drug", dose_value: "dose", dose_unit: "unit", route: "route", time: "time", procedure: "procedure" };
 // Round 19: what is a fact about every entry (info label) and what is a warning. The server decides (jatayu/session/policy.py).
 const infoCodes = (se: SessionEntry) => ["intent_unclear", "field_missing", "patient_assumed"].filter((c) => !se.attention.includes(c));
+// Round 20: an entry's own audio is played with a second either side, so that a number at the edge of the segment is heard.
+const PAD_S = 1;
 // Round 20: still on the card with their message, as information and not as a warning.
 const NOTES = ["patient_unassigned", "patient_unclear", "low_asr_confidence", "route_uncertain"];
 
@@ -23,7 +25,7 @@ function InfoLabel({ se }: { se: SessionEntry }) {
 const SOURCE = { spoken: "spoken time", recording_clock: "recording clock", user: "edited time" };
 
 function Review1({ view, se, n, lexicon, play, onChange }: {
-  view: SessionView; se: SessionEntry; n: number; lexicon: Lexicon | null; play: (c: Clip) => void; onChange: () => void;
+  view: SessionView; se: SessionEntry; n: number; lexicon: Lexicon | null; play: (c: Clip, padS?: number) => void; onChange: () => void;
 }) {
   const sid = view.session_id;
   const [error, setError] = useState("");
@@ -49,12 +51,14 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
         {!settled && se.attention.length > 0 && <span class="label warning-label">▲ check: {[...new Set(se.attention)].join(", ").replaceAll("_", " ")}</span>}
       </div>
       <div class="row">
-        <button class="btn btn-ghost" onClick={() => play(se.segment)} disabled={view.audio_deleted}>▶ Hear it</button>
+        <button class="btn" onClick={() => play(se.segment, PAD_S)} disabled={view.audio_deleted || se.segment.start_sample == null}
+                aria-label={`Play the audio of entry ${n}`} title={view.audio_deleted ? "the audio was deleted after review" : "the words of this entry, with 1 second either side"}>▶ Hear it</button>
         <q class="muted">{se.segment.transcript}</q>
       </div>
       {se.evidence.map((x) => (
         <div class="row" key={x.utterance_id}>
-          <button class="btn btn-ghost" onClick={() => play(x)} disabled={view.audio_deleted}>▶ Repeat ({x.intent})</button>
+          <button class="btn btn-ghost" onClick={() => play(x, PAD_S)} disabled={view.audio_deleted}
+                  aria-label={`Play a repeat of entry ${n}`}>▶ Repeat ({x.intent})</button>
           <q class="muted">{x.transcript}</q>
         </div>
       ))}
@@ -186,9 +190,9 @@ export function Review({ id }: { id: string }) {
   }, [processing, refresh]);
 
   if (!view) return <p class="muted">{error || "Loading…"}</p>;
-  const play = (c: Clip) => {
+  const play = (c: Clip, padS = 0) => {
     if (!audio.current) return;
-    audio.current.src = sessions.audio(id, c);
+    audio.current.src = sessions.audio(id, c, padS);
     audio.current.play().catch(() => setError("Could not play the audio."));
   };
   const all = [...view.unassigned, ...view.patients.flatMap((p) => p.entries)];

@@ -60,5 +60,5 @@ export const sessions = {
     dose_unit?: string | null; route?: string | null; from_mention?: string | null }) => call<{ entry_id: string }>(`/api/sessions/${sid}/entries`, json(body)),
   retention: (sid: string, retention: string) => call(`/api/sessions/${sid}/retention`, json({ retention })),
   reviewComplete: (sid: string) => call<{ audio_deleted: number }>(`/api/sessions/${sid}/review_complete`, { method: "POST" }),
-  audio: (sid: string, c: Clip) => `/api/sessions/${sid}/audio?start=${c.start_sample}&end=${c.end_sample}`,
+  audio: (sid: string, c: Clip, padS = 0) => `/api/sessions/${sid}/audio?start=${c.start_sample}&end=${c.end_sample}${padS ? `&pad_s=${padS}` : ""}`,
 };
