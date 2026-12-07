@@ -67,6 +67,24 @@ def more_than_one_patient(transcripts: list[str | None]) -> bool:
     return len(named) > 1 or any(unread_tag(t) for t in texts)
 
 
+_PEOPLE = (r"passenger|driver|rider|pillion|cyclist|biker|pedestrian|boy|girl|man|woman|lady|gentleman|guy|child|kid|baby|infant|toddler|"
+           r"mother|father|mum|dad|sister|brother|son|daughter|husband|wife|casualty|victim")
+# somebody described and not numbered: "the passenger is bleeding", "one woman with a head wound", "back to the boy", "the other one"
+_DESCRIBED = re.compile(rf"\b(?:the|another|other|one|second|third)\s+(?:\w+\s+){{0,2}}(?:{_PEOPLE})\b|\b(?:men|women|boys|girls|children|casualties|victims|wounded)\b"
+                        r"|\bthe\s+other\s+one\b", re.I)
+
+
+def only_patient(transcripts: list[str | None]) -> str | None:
+    """The one patient of the session, if exactly one was named and nothing that was said points to another: no tag that could
+    not be read, no "other patient", nobody described without a number. Broad on purpose: a needless hit (the driver who is
+    patient one) costs the reviewer the shortcut, a miss could put a second person's entries on the first."""
+    texts = [t or "" for t in transcripts]
+    named = {m.patient for t in texts for m in at.find_mentions(t, 0, _T)}
+    if len(named) != 1 or more_than_one_patient(texts) or any(_SOMEBODY.search(t) or _DESCRIBED.search(t) for t in texts):
+        return None
+    return named.pop()
+
+
 def warnings(flags: list[dict], several: bool, number_without_unit: bool = False) -> list[str]:
     """The codes that make this entry a warning, from the flags that still apply after review."""
     out = [f["code"] for f in flags if f["code"] not in INFO_ONLY and (f["severity"] in ("high", "medium") or f["code"] in ALWAYS)

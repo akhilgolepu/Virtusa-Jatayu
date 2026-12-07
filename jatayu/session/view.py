@@ -133,6 +133,7 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     order = lambda e: (e["status"] in ("confirmed", "rejected"), not e["attention"], e["time"] or "")  # noqa: E731
     for lst in [*by_patient.values(), unassigned]:
         lst.sort(key=order)
+    finished = end is not None and any(e.get("type") == "session_processed" for e in events)
     retention = start["settings"]["retention"]
     for e in events:
         if e.get("type") == "retention":
@@ -141,10 +142,21 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             "settings": {**start["settings"], "retention": retention}, "consent": start.get("consent"),
             "chunks": chunks, "segments": segments, "events": events,
             "patients": [{"patient": p, "label": f"Unidentified patient {p[1:]}", "entries": by_patient[p]} for p in named],
-            "unassigned": unassigned,
+            "unassigned": unassigned, "one_patient": one_patient(entries, segments, finished),
             "drug_mentions": [{**d, "handled": d["id"] in added_from} for d in drug_mentions],
             "audio_deleted": any(e.get("type") == "audio_deleted" for e in events),
             "review_complete": any(e.get("type") == "review_complete" for e in events)}
+
+
+def one_patient(entries: list[dict], segments: list[dict], finished: bool) -> dict | None:
+    """Round 20: one confirm for every carried-over entry, offered only when the whole session has been read, exactly one patient
+    was named, nothing said points to another (policy.only_patient) and the reviewer has not put an entry on anybody else.
+    Unassigned entries are not part of it: the system never had a patient for them, so the reviewer assigns each one."""
+    who = policy.only_patient([s["transcript"] for s in segments]) if finished else None
+    if who is None or any(e["patient"] not in (None, who) for e in entries):
+        return None
+    ids = [e["entry"]["id"] for e in entries if e["basis"] == "carry_over" and e["status"] not in ("confirmed", "rejected")]
+    return {"patient": who, "entry_ids": ids} if len(ids) > 1 else None
 
 
 def confirm_blockers(view: dict, entry_ids: list[str]) -> list[dict]:

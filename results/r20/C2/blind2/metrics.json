@@ -1,0 +1,131 @@
+{
+ "label": "blind v2 (dev), C2",
+ "scenes": 10,
+ "counts": {
+  "correct": 14,
+  "correction_old_value_recorded": 0,
+  "false": 12,
+  "false_chatter": 1,
+  "false_historical_mention": 1,
+  "false_known_gap": 0,
+  "false_no_truth_for_these_lines": 1,
+  "false_other_value_of_a_real_order": 4,
+  "false_unmerged_repeat": 2,
+  "false_wrong_drug": 3,
+  "found": 24,
+  "intent_correct": 5,
+  "intent_unclear_when_given": 12,
+  "mentions": 1,
+  "mentions_on_a_real_order": 1,
+  "merge_expected": 16,
+  "merged_correctly": 10,
+  "missed": 5,
+  "patient_correct": 8,
+  "patient_unassigned": 16,
+  "pred": 36,
+  "pred_flagged": 17,
+  "procedures": 11,
+  "procedures_found": 7,
+  "right_but_incomplete": 9,
+  "route_missing": 7,
+  "route_missing_no_code": 1,
+  "truth": 29,
+  "wrong_entry": 1
+ },
+ "silent_dangerous": {
+  "entries_predicted": 36,
+  "entries_flagged": 17,
+  "dangerous_errors": 4,
+  "dangerous_errors_by_field": {
+   "patient": 0,
+   "drug": 3,
+   "dose": 1,
+   "unit": 0,
+   "route": 0
+  },
+  "silent_dangerous_errors": 0,
+  "silent_by_field": {
+   "patient": 0,
+   "drug": 0,
+   "dose": 0,
+   "unit": 0,
+   "route": 0
+  },
+  "silent_dangerous_errors_no_flag_about_values": 0,
+  "flag_recall": 1.0,
+  "flag_recall_about_values": 1.0,
+  "flag_precision": 0.4444,
+  "flagged_entries_per_10": 4.72,
+  "wrong_route": 0,
+  "wrong_route_flagged": 0,
+  "wrong_route_unflagged": 0,
+  "missing_values": 11,
+  "silent_cases": [],
+  "all_dangerous": [
+   {
+    "scene": "C4_indian_names_and_routes",
+    "entry": "line [4, 5] glyceryl trinitrate",
+    "origin": "matched",
+    "wrong": [
+     "dose"
+    ],
+    "flagged": true,
+    "codes": [
+     "dose_without_unit"
+    ],
+    "said": "glyceryl trinitrate 400mcg SL patient P1",
+    "read": "nitroglycerin 1.0  SL patient None"
+   },
+   {
+    "scene": "C4_indian_names_and_routes",
+    "entry": "line [4, 5] said glyceryl trinitrate, read spray",
+    "origin": "wrong_drug",
+    "wrong": [
+     "drug"
+    ],
+    "flagged": true,
+    "codes": [
+     "drug_not_in_lexicon"
+    ],
+    "said": "glyceryl trinitrate",
+    "read": "spray 400.0 mcg SL patient None"
+   },
+   {
+    "scene": "C4_indian_names_and_routes",
+    "entry": "line [6, 7] said tramadol, read ketorolac",
+    "origin": "wrong_drug",
+    "wrong": [
+     "drug"
+    ],
+    "flagged": true,
+    "codes": [
+     "dose_out_of_range",
+     "sound_alike_drug"
+    ],
+    "said": "tramadol",
+    "read": "ketorolac 50.0 mg IV patient None"
+   },
+   {
+    "scene": "C4_indian_names_and_routes",
+    "entry": "line [6, 7] said tramadol, read ketorolac",
+    "origin": "wrong_drug",
+    "wrong": [
+     "drug"
+    ],
+    "flagged": true,
+    "codes": [
+     "dose_without_unit",
+     "possible_duplicate",
+     "sound_alike_drug"
+    ],
+    "said": "tramadol",
+    "read": "ketorolac 50.0  IV patient None"
+   }
+  ]
+ },
+ "time_error": {
+  "n": 24,
+  "median_s": 0.1,
+  "max_s": 0.2
+ }
+}

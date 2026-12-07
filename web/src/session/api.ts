@@ -25,6 +25,7 @@ export type SessionView = {
   counts?: { from_recording: number; added_by_reviewer: number };
   drug_mentions: DrugMention[]; lexicon: { drugs: string[]; routes: string[] };
   patients: { patient: string; label: string; entries: SessionEntry[] }[]; unassigned: SessionEntry[];
+  one_patient: { patient: string; entry_ids: string[] } | null; // round 20: one confirm for every carried-over entry
   segments: (Clip & { index: number; start_time: string; entry_ids: string[]; merged_into: string[] })[];
   audio_deleted: boolean; review_complete: boolean; status: Status | null; alerts: NonNullable<Status["alerts"]>;
 };
@@ -53,6 +54,7 @@ export const sessions = {
   status: (sid: string) => call<Status>(`/api/sessions/${sid}/status`),
   view: (sid: string) => call<SessionView>(`/api/sessions/${sid}`),
   assign: (sid: string, eid: string, patient: string) => call(`/api/sessions/${sid}/entries/${eid}/patient`, json({ patient })),
+  onePatient: (sid: string, offer: { patient: string; entry_ids: string[] }) => call(`/api/sessions/${sid}/one_patient`, json(offer)),
   intent: (sid: string, eid: string, intent: string) => call(`/api/sessions/${sid}/entries/${eid}/intent`, json({ intent })),
   addEntry: (sid: string, body: { patient: string; drug: string; intent: string; audio_s: number; dose_value?: number | null;
     dose_unit?: string | null; route?: string | null; from_mention?: string | null }) => call<{ entry_id: string }>(`/api/sessions/${sid}/entries`, json(body)),

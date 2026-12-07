@@ -1,0 +1,68 @@
+set,scene,entries,one_confirm_offered,entries_it_covers,patient_actions_before,patient_actions_after,other_actions,unassigned,covered_with_wrong_patient
+dev-A,dev-sc01,5,True,3,3,1,7,0,0
+dev-A,dev-sc02,6,False,0,4,4,13,0,0
+dev-A,dev-sc03,4,False,0,3,3,6,1,0
+dev-A,dev-sc04,5,False,0,3,3,10,1,0
+dev-A,dev-sc05,9,True,6,5,1,17,0,0
+dev-A,dev-sc06,11,False,0,2,2,18,0,0
+dev-A,dev-sc07,8,False,0,3,3,10,4,0
+dev-A,dev-sc08,12,False,0,5,5,14,2,0
+dev-A,dev-sc09,8,True,6,3,1,20,0,0
+dev-A,dev-sc10,4,False,0,2,2,6,2,0
+dev-A,dev-sc11,9,False,0,4,4,14,0,0
+dev-A,dev-sc12,25,False,0,14,14,46,2,0
+dev-A,dev-sc13,1,False,0,1,1,4,1,0
+dev-A,dev-sc14,3,False,0,2,2,8,0,0
+dev-A,dev-sc15,6,False,0,3,3,8,5,0
+dev-A,dev-sc16,3,False,0,2,2,5,1,0
+dev-A,dev-sc17,3,True,2,3,2,11,1,0
+dev-A,dev-sc18,9,False,0,5,5,13,2,0
+dev-A,dev-sc19,7,False,0,2,2,11,0,0
+dev-A,dev-sc20,13,False,0,5,5,16,2,0
+dev-A,dev-sc21,7,True,5,5,1,11,0,0
+dev-A,dev-sc22,5,False,0,4,4,7,1,0
+dev-A,dev-sc23,6,False,0,2,2,8,0,0
+dev-A,dev-sc24,25,False,0,17,17,48,1,0
+dev-B,devb-sc01,6,False,0,3,3,9,1,0
+dev-B,devb-sc02,4,True,3,4,2,10,1,0
+dev-B,devb-sc03,3,False,0,2,2,5,1,0
+dev-B,devb-sc04,3,False,0,2,2,4,1,0
+dev-B,devb-sc05,2,False,0,2,2,2,1,0
+dev-B,devb-sc06,6,False,0,3,3,11,5,0
+dev-B,devb-sc07,3,False,0,1,1,3,3,0
+dev-B,devb-sc08,16,True,4,7,4,30,3,0
+dev-B,devb-sc09,8,False,0,4,4,15,0,0
+dev-B,devb-sc10,6,True,4,6,3,9,2,0
+dev-B,devb-sc11,7,True,5,5,2,11,1,0
+dev-B,devb-sc12,14,False,0,6,6,17,3,0
+dev-B,devb-sc13,4,False,0,2,2,8,1,0
+dev-B,devb-sc14,9,True,6,6,1,17,0,0
+dev-B,devb-sc15,5,False,0,1,1,6,2,0
+dev-B,devb-sc16,11,False,0,5,5,22,7,0
+dev-B,devb-sc17,4,False,0,3,3,9,0,0
+dev-B,devb-sc18,10,False,0,2,2,13,0,0
+dev-B,devb-sc19,5,False,0,3,3,11,0,0
+dev-B,devb-sc20,8,False,0,3,3,14,4,0
+dev-B,devb-sc21,8,False,0,2,2,12,3,0
+dev-B,devb-sc22,11,False,0,5,5,16,5,0
+dev-B,devb-sc23,5,True,3,3,2,9,1,0
+dev-B,devb-sc24,10,False,0,3,3,14,0,0
+blind v1,B1_rta_two_patients,6,False,0,1,1,11,1,0
+blind v1,B2_anaphylaxis_repeat_dose,4,False,0,4,4,10,2,0
+blind v1,B3_overdose_negation,3,False,0,3,3,7,3,0
+blind v1,B4_three_patients_silent_switch,6,False,0,1,1,16,0,0
+blind v1,B5_seizure_correction,3,False,0,2,2,7,1,0
+blind v1,B6_cardiac_arrest,5,True,2,4,3,10,2,0
+blind v1,B7_bleeding_and_fracture_stale_gap,4,False,0,2,2,7,1,0
+blind v1,B8_drug_mentions_only,3,True,3,1,1,5,0,0
+blind v1,B9_single_patient_no_tags,2,False,0,2,2,3,2,0
+blind v2,C1_unnamed_second_patient,4,False,0,3,3,7,3,0
+blind v2,C2_number_sound_alikes,5,False,0,3,3,12,5,0
+blind v2,C3_airway,3,True,3,3,1,7,0,0
+blind v2,C4_indian_names_and_routes,6,False,0,2,2,10,6,0
+blind v2,C5_described_patients,2,False,0,2,2,4,2,0
+blind v2,C6_cancelled_and_historical,3,False,0,1,1,4,2,0
+blind v2,C7_trauma_chest_pelvis,4,True,2,4,3,9,2,0
+blind v2,C8_correction_and_unit,2,False,0,2,2,6,1,0
+blind v2,C9_two_patients_named_then_silent,4,False,0,2,2,8,3,0
+blind v2,C10_chatter_with_numbers,3,False,0,1,1,5,3,0

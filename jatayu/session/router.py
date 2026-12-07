@@ -12,6 +12,8 @@
   POST /api/sessions/{sid}/entries                   reviewer adds an entry the system missed (round 17): patient, drug,
                                                      dose, route, intent, time, linked to a time in the recording
   POST /api/sessions/{sid}/entries/{eid}/patient     reviewer assigns or confirms a patient (P1..P9)
+  POST /api/sessions/{sid}/one_patient               reviewer confirms the patient of every carried-over entry at once
+                                                     (round 20); refused unless the view offers it (`one_patient`)
   POST /api/sessions/{sid}/entries/{eid}/intent      reviewer sets ordered / given
   POST /api/sessions/{sid}/retention                 keep | delete_after_review
   POST /api/sessions/{sid}/review_complete           every entry confirmed or rejected; deletes the audio if the
@@ -54,6 +56,11 @@ class StartIn(BaseModel):
 
 class PatientIn(BaseModel):
     patient: str
+
+
+class OnePatientIn(BaseModel):
+    patient: str
+    entry_ids: list[str]  # the entries the reviewer saw: if the offer has changed since, nothing is written
 
 
 class IntentIn(BaseModel):
@@ -191,6 +198,20 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
         if not _PATIENT.match(body.patient):
             raise HTTPException(422, "patient must be P1..P9")
         return _review_write(sid, eid, {"type": "assign_patient", "patient": body.patient})
+
+    @r.post("/{sid}/one_patient")
+    def one_patient(sid: str, body: OnePatientIn):
+        with write_lock:
+            offer = _view(sid)["one_patient"]
+            if offer is None:
+                raise HTTPException(409, "more than one patient may be present, or the session is not finished: confirm the patient of each entry")
+            if body.patient != offer["patient"] or set(body.entry_ids) != set(offer["entry_ids"]):
+                raise HTTPException(409, "stale: the entries changed since they were shown")
+            state = incident_state(audit, sid)
+            rows = [audit.append("edit", sid, {"type": "assign_patient", "patient": offer["patient"], "entry_id": eid,
+                                               "one_confirm_for": len(offer["entry_ids"])}, supersedes_seq=state.entries[eid].history[-1])
+                    for eid in offer["entry_ids"]]
+        return {"seqs": [r.seq for r in rows]}
 
     @r.post("/{sid}/entries/{eid}/intent")
     def set_intent(sid: str, eid: str, body: IntentIn):

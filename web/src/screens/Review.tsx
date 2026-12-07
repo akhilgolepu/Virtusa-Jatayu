@@ -58,7 +58,7 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
           <q class="muted">{x.transcript}</q>
         </div>
       ))}
-      {assumed && (
+      {assumed && !view.one_patient?.entry_ids.includes(se.entry.id) && (
         <div class="banner" data-tone={se.attention.includes("patient_assumed") ? "bad" : undefined} role="group" aria-label="Confirm the patient">
           <b>{se.attention.includes("patient_assumed") ? "Patient assumed, and more than one patient may be present." : "Patient carried over."}</b> Nobody was named for this entry. Patient {se.patient!.slice(1)} was named {Math.round(se.carry_over?.gap_s ?? 0)} s earlier
           (confidence {Math.round((se.carry_over?.confidence ?? 0) * 100)}%). Which patient was it?
@@ -87,6 +87,27 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
       )}
       {error && <p role="alert" class="banner" data-tone="bad">{error}</p>}
       <EntryCard key={se.entry.id + se.history.length} incident={sid} state={state} n={n} lexicon={lexicon} onChange={onChange} blocked={blocked} info={infoCodes(se)} />
+    </div>
+  );
+}
+
+/** Round 20: one patient in the whole session, so one question instead of one per entry. The server decides when. */
+function OnePatient({ view, offer, onChange }: { view: SessionView; offer: NonNullable<SessionView["one_patient"]>; onChange: () => void }) {
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const n = offer.patient.slice(1);
+  const confirm = () => {
+    setBusy(true);
+    sessions.onePatient(view.session_id, offer).then(() => setError("")).catch(() => setError("Could not save that: check the entries again.")).finally(() => { setBusy(false); onChange(); });
+  };
+  return (
+    <div class="banner" role="group" aria-label="Confirm the patient of all carried-over entries">
+      <b>Only patient {n} was named in this session.</b> For {offer.entry_ids.length} entries below nobody was named, and patient {n} was carried over.
+      If any of them was somebody else, change that entry's patient first.
+      <div class="row">
+        <button class="btn btn-primary" onClick={confirm} disabled={busy}>✓ All {offer.entry_ids.length} carried-over entries are Patient {n}</button>
+      </div>
+      {error && <span role="alert">{error}</span>}
     </div>
   );
 }
@@ -218,6 +239,7 @@ export function Review({ id }: { id: string }) {
                 </span>
               )}
             </div>
+            {view.one_patient?.patient === p.patient && <OnePatient view={view} offer={view.one_patient} onChange={refresh} />}
             {p.entries.length ? p.entries.map(item) : <p class="muted">Named, but nothing recorded for this patient.</p>}
           </section>
         );
