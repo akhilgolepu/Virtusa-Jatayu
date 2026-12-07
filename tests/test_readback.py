@@ -55,9 +55,11 @@ def test_round10_drug_first_slow_heard_word_and_unit_in_full():
 @pytest.mark.models
 def test_synthesize_entry_says_the_drug_slower():
     e = MedicationEntry(drug=_f("epinephrine"), dose_value=_f(0.3), dose_unit=_f("mg"), route=_f("IM"), time=_f(T))
-    slow = synthesize_readback("Drug: Epinephrine.", DRUG_LENGTH_SCALE)
-    fast = synthesize_readback("Drug: Epinephrine.", 1.0)
     frames = lambda b: wave.open(io.BytesIO(b)).getnframes()  # noqa: E731
-    assert frames(slow) > 1.3 * frames(fast)
+    # Piper draws its durations at random: one slow and one normal rendering are within a factor 1.3 in about 6% of runs
+    # (300 x 300 pairs), which failed this test now and then. Eight of each, without the cache, never were (20,000 draws).
+    total = lambda scale: sum(frames(synthesize_readback.__wrapped__("Drug: Epinephrine.", scale)) for _ in range(8))  # noqa: E731
+    assert total(DRUG_LENGTH_SCALE) > 1.3 * total(1.0)
+    slow = synthesize_readback("Drug: Epinephrine.", DRUG_LENGTH_SCALE)  # the rendering synthesize_entry uses (cached)
     with wave.open(io.BytesIO(synthesize_entry(e))) as w:
         assert (w.getframerate(), w.getnchannels()) == (16000, 1) and w.getnframes() > frames(slow)
