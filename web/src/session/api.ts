@@ -16,13 +16,15 @@ export type SessionEntry = {
   info: { basis: string; named_s_ago: number | null; intent: string; not_stated: string[] }; unconfirmed: boolean; segment: Clip & { index: number; utterance_id: string };
   evidence: (Clip & { utterance_id: string; intent: string })[];
   carry_over: { gap_s: number; confidence: number } | null; added_by_reviewer: boolean;
+  suggestion: { heard: string; drug: string; name: string; similarity: number } | null; // round 22: never the value until the reviewer takes it
+  accepted_suggestion: { heard: string; drug: string; similarity: number } | null;
 };
 export type DrugMention = { id: string; drug: string | null; raw: string | null; segment: number; start_sample: number; end_sample: number;
   start_time: string; transcript: string; code: string; message: string; handled: boolean };
 export type SessionView = {
   session_id: string; started_at: string; ended: boolean;
   settings: { carry_over_s: number; pause_s?: number; merge_s: number; retention: string; silent_dose_alert: boolean };
-  counts?: { from_recording: number; added_by_reviewer: number };
+  counts?: { from_recording: number; accepted_suggestion: number; added_by_reviewer: number };
   drug_mentions: DrugMention[]; lexicon: { drugs: string[]; routes: string[] };
   patients: { patient: string; label: string; entries: SessionEntry[] }[]; unassigned: SessionEntry[];
   one_patient: { patient: string; entry_ids: string[] } | null; // round 20: one confirm for every carried-over entry
@@ -56,6 +58,7 @@ export const sessions = {
   assign: (sid: string, eid: string, patient: string) => call(`/api/sessions/${sid}/entries/${eid}/patient`, json({ patient })),
   onePatient: (sid: string, offer: { patient: string; entry_ids: string[] }) => call(`/api/sessions/${sid}/one_patient`, json(offer)),
   intent: (sid: string, eid: string, intent: string) => call(`/api/sessions/${sid}/entries/${eid}/intent`, json({ intent })),
+  acceptSuggestion: (sid: string, eid: string, drug: string) => call(`/api/sessions/${sid}/entries/${eid}/accept_suggestion`, json({ drug })),
   addEntry: (sid: string, body: { patient: string; drug: string; intent: string; audio_s: number; dose_value?: number | null;
     dose_unit?: string | null; route?: string | null; from_mention?: string | null }) => call<{ entry_id: string }>(`/api/sessions/${sid}/entries`, json(body)),
   retention: (sid: string, retention: string) => call(`/api/sessions/${sid}/retention`, json({ retention })),

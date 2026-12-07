@@ -10,7 +10,10 @@ Effective values:
   time      a spoken time if there is one, else the recording-clock time of the first utterance that said "given",
             else of the entry's own utterance.
 Confirm is blocked (session check) while the patient is unassigned or the intent unclear; the required-field gate and
-the high-flag ticks apply as everywhere."""
+the high-flag ticks apply as everywhere.
+
+Round 22: an entry whose drug is not in the lexicon may carry a `suggestion` (the drug spelt most like the heard word). It is never the value:
+the entry changes only when the reviewer takes it, which is its own row in the chain (accept_suggestion)."""
 from __future__ import annotations
 
 import json
@@ -72,6 +75,8 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             review[p["entry_id"]]["patient"] = p["patient"]
         elif kind == "set_intent":
             review[p["entry_id"]]["intent"] = p["intent"]
+        elif kind == "accept_suggestion":
+            review[p["entry_id"]]["accepted"] = {k: p[k] for k in ("heard", "drug", "similarity")}
         elif kind in ("asr_mode", "retention", "review_complete", "audio_deleted", "session_processed"):
             events.append({"seq": r.seq, **p})
     if start is None:
@@ -114,6 +119,9 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             "unknown": s.unknown, "missing_required": missing,
             "patient": patient, "basis": basis, "intent": intent, "time": t, "time_source": tsrc, "flags": flags,
             "carry_over": m.get("carry_over"), "added_by_reviewer": added,
+            # round 22: the nearest lexicon drug, while the drug is an unknown word; and what the reviewer took, while it still is the drug
+            "suggestion": m.get("suggestion") if any(f["code"] == "drug_not_in_lexicon" for f in flags) else None,
+            "accepted_suggestion": rv["accepted"] if rv.get("accepted") and s.entry.drug.value == rv["accepted"]["drug"] else None,
             "attention": policy.warnings(flags, several, number_without_unit),  # warnings only; the info label is on every entry
             "info": policy.info_label(basis, m.get("carry_over"), intent, missing), "unconfirmed": s.status != "confirmed",
             "segment": {"index": seg.get("index", m["seg"]), "start_sample": seg.get("start_sample"),

@@ -16,6 +16,7 @@
   POST /api/sessions/{sid}/one_patient               reviewer confirms the patient of every carried-over entry at once
                                                      (round 20); refused unless the view offers it (`one_patient`)
   POST /api/sessions/{sid}/entries/{eid}/intent      reviewer sets ordered / given
+  POST /api/sessions/{sid}/entries/{eid}/accept_suggestion   reviewer takes the suggested drug for an unknown word (round 22)
   POST /api/sessions/{sid}/retention                 keep | delete_after_review
   POST /api/sessions/{sid}/review_complete           every entry confirmed or rejected; deletes the audio if the
                                                      retention says so (the chain keeps every hash)
@@ -36,7 +37,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 
 from jatayu.audit import AuditLog
-from jatayu.incident import incident_state
+from jatayu.incident import apply_user_edit, incident_state
 from jatayu.session import outputs
 from jatayu.session.engine import CHUNK_S, CONSENT_TEXT, CONSENT_VERSION, RETENTION, SessionEngine, SessionError, Settings
 from jatayu.session.view import alerts, is_session, session_view
@@ -66,6 +67,10 @@ class OnePatientIn(BaseModel):
 
 class IntentIn(BaseModel):
     intent: str
+
+
+class AcceptIn(BaseModel):
+    drug: str  # the suggestion the reviewer saw: if it is another one now, nothing is written
 
 
 class AddEntryIn(BaseModel):
@@ -222,6 +227,26 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
         if body.intent not in ("ordered", "given"):
             raise HTTPException(422, "intent must be ordered or given")
         return _review_write(sid, eid, {"type": "set_intent", "intent": body.intent})
+
+    @r.post("/{sid}/entries/{eid}/accept_suggestion")
+    def accept_suggestion(sid: str, eid: str, body: AcceptIn):
+        with write_lock:
+            v = _view(sid)
+            e = _entry(v, eid)
+            if e["status"] in ("confirmed", "rejected"):
+                raise HTTPException(409, f"the entry is already {e['status']}")
+            s = e["suggestion"]
+            if s is None or s["drug"] != body.drug:
+                raise HTTPException(409, "there is no such suggestion for this entry now")
+            current = incident_state(audit, sid).entries[eid]
+            old = current.entry
+            entry = apply_user_edit(old, old.model_copy(update={"drug": old.drug.model_copy(update={"value": s["drug"]})}))
+            entry = entry.model_copy(update={"drug": entry.drug.model_copy(update={"raw": old.drug.raw})})  # the heard word is never lost
+            others = {x["entry"]["id"] for p in v["patients"] if p["patient"] == e["patient"] for x in p["entries"] if x["status"] != "rejected"} - {eid}
+            entry = engine.validator([entry], [x.entry for i, x in incident_state(audit, sid).entries.items() if i in others])[0]
+            row = audit.append("edit", sid, {"type": "accept_suggestion", "entry_id": eid, "heard": old.drug.raw, "drug": s["drug"],
+                                             "similarity": s["similarity"], "entry": entry.model_dump(mode="json")}, supersedes_seq=current.history[-1])
+        return {"seq": row.seq, "entry": entry.model_dump(mode="json")}
 
     @r.post("/{sid}/entries")
     def add_entry(sid: str, body: AddEntryIn):

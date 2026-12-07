@@ -470,6 +470,8 @@ class SessionEngine:
                  "time_source": "spoken" if (e.time is not None and e.time.span is not None) else "recording_clock",
                  "mention": None if a.mention is None else {"patient": a.mention.patient, "seg": a.mention.seg,
                                                             "time": a.mention.time.isoformat()}}
+            if any(f.code == "drug_not_in_lexicon" for f in e.flags) and e.drug.raw and hasattr(self.extractor, "suggest"):
+                m["suggestion"] = self.extractor.suggest(e.drug.raw)  # round 22: shown on the card, never the value until a reviewer takes it
             if a.basis == "carry_over" and a.mention is not None:
                 gap = (t_start - a.mention.time).total_seconds()
                 m["carry_over"] = {"gap_s": round(gap, 1), "confidence": at.carry_confidence(gap, rt.settings.carry_over_s)}

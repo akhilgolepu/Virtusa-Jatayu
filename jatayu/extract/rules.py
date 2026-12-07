@@ -63,6 +63,9 @@ SOUND_ACK_BELOW = 0.95
 # hands-free session. Chosen on every dev scene set (results/packets/round22/threshold_table.md): 37 of 43 correct matches kept and no
 # wrong guess; "tramadol" is 80.0 like "toradol" (ketorolac), and the next correct match is at 82.4. It was 88 in round 21.
 SOUND_SPELLING_MIN = 82
+# Round 22: an unknown word is offered as "did you mean X?" on the review card only if it is spelt at least this much like X. On the dev scene
+# sets the nearest drug is nearly always the right one from 70 up and mostly a wrong one below ("Control" -> nitroglycerin).
+SUGGEST_MIN = 70
 # Round 11: the round-10 exemption for spelling variants of the generic name was removed (evaluator ruling). Every sound
 # match below SOUND_ACK_BELOW needs the tick again, generic-name variants and alias/brand variants alike.
 # Round 9 junk guard for the unknown-drug rule. A word this similar (rapidfuzz ratio, letters only) to a route or unit
@@ -290,6 +293,14 @@ class RulesExtractor:
 
         h = "".join(c for c in heard.lower() if c.isalpha())
         return max((fuzz.ratio(h, t) for t in self._drug_spellings.get(canon, ())), default=0.0) / 100.0
+
+    def suggest(self, heard: str) -> dict | None:
+        """The lexicon drug whose name or alias is spelt most like an unknown word, for the reviewer to accept or ignore. Never a value."""
+        from rapidfuzz import fuzz
+
+        h = "".join(c for c in heard.lower() if c.isalpha())
+        score, drug, name = max(((fuzz.ratio(h, t), canon, t) for canon, names in self._drug_spellings.items() for t in names), default=(0, "", ""))
+        return {"heard": heard, "drug": drug, "name": name, "similarity": round(score, 1)} if score >= SUGGEST_MIN else None
 
     # ---- segmentation ---------------------------------------------------------------------
     @staticmethod

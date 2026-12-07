@@ -48,6 +48,7 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
           {se.status === "confirmed" ? "confirmed" : se.status === "rejected" ? "rejected" : "unconfirmed"}</span>
         <InfoLabel se={se} />
         {se.added_by_reviewer && <span class="label" data-reason="added_by_reviewer">ADDED BY REVIEWER</span>}
+        {se.accepted_suggestion && <span class="label" data-reason="accepted_suggestion">ACCEPTED SUGGESTION</span>}
         {!settled && se.attention.length > 0 && <span class="label warning-label">▲ check: {[...new Set(se.attention)].join(", ").replaceAll("_", " ")}</span>}
       </div>
       <div class="row">
@@ -86,6 +87,15 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
             {(["ordered", "given"] as const).map((v) => (
               <button key={v} aria-pressed={se.intent === v} onClick={() => run(sessions.intent(sid, se.entry.id, v))}>{v}</button>
             ))}
+          </div>
+        </div>
+      )}
+      {se.suggestion && !settled && (
+        <div class="banner" role="group" aria-label="Drug suggestion">
+          <b>“{se.suggestion.heard}” is not in the drug list.</b> The closest name in it
+          is {se.suggestion.name === se.suggestion.drug ? "below" : `“${se.suggestion.name}”`}, by spelling only. Listen first; if it is another drug, leave it or reject it.
+          <div class="row">
+            <button class="btn" onClick={() => run(sessions.acceptSuggestion(sid, se.entry.id, se.suggestion!.drug))}>Did you mean {se.suggestion.drug}?</button>
           </div>
         </div>
       )}
@@ -218,7 +228,7 @@ export function Review({ id }: { id: string }) {
       </div>
       <p class="label">
         {new Date(view.started_at).toLocaleString()} · {view.patients.length} patient{view.patients.length === 1 ? "" : "s"} · {all.length} entr{all.length === 1 ? "y" : "ies"}
-        {view.counts && ` · ${view.counts.from_recording} from the recording, ${view.counts.added_by_reviewer} added by reviewer`}
+        {view.counts && ` · ${view.counts.from_recording} from the recording, ${view.counts.accepted_suggestion} accepted suggestion${view.counts.accepted_suggestion === 1 ? "" : "s"}, ${view.counts.added_by_reviewer} added by reviewer`}
         {processing ? ` · still processing (${view.status ? view.status.backlog_s.toFixed(0) : "?"} s behind)` : ""}
         {!view.ended ? " · session not ended" : ""}
       </p>
