@@ -1,0 +1,76 @@
+set,trigger,entries_warned,wrong_or_false,dangerous,only_warning_on,only_warning_on_wrong_or_false,only_warning_on_dangerous
+dev-A,patient_assumed,83,42,34,39,19,18
+dev-A,low_asr_confidence,31,7,3,7,1,0
+dev-A,route_uncertain,30,7,6,7,0,0
+dev-A,patient_unassigned,26,9,0,6,0,0
+dev-A,possible_duplicate,20,16,7,0,0,0
+dev-A,dose_out_of_range,17,5,2,1,0,0
+dev-A,dose_without_unit,14,6,2,3,1,1
+dev-A,drug_not_in_lexicon,12,12,4,3,3,2
+dev-A,sound_alike_drug,11,2,0,2,0,0
+dev-A,patient_unclear,6,1,0,0,0,0
+dev-A,duplicate_dose,6,6,0,0,0,0
+dev-A,dose_below_range,2,2,2,0,0,0
+dev-A,ambiguous_dose,2,0,0,0,0,0
+dev-A,repeat_too_soon,2,2,0,0,0,0
+dev-A,route_not_allowed,1,1,0,0,0,0
+dev-A,unit_not_allowed,1,1,1,0,0,0
+dev-B,patient_unassigned,45,20,5,6,0,0
+dev-B,patient_assumed,41,22,14,15,10,8
+dev-B,low_asr_confidence,29,8,4,7,0,0
+dev-B,dose_below_range,21,7,5,7,2,1
+dev-B,patient_unclear,17,9,2,0,0,0
+dev-B,possible_duplicate,17,15,3,0,0,0
+dev-B,sound_alike_drug,15,3,1,3,0,0
+dev-B,dose_out_of_range,14,3,0,2,0,0
+dev-B,route_uncertain,13,3,2,1,0,0
+dev-B,dose_without_unit,12,6,2,2,1,1
+dev-B,drug_not_in_lexicon,11,11,4,1,1,1
+dev-B,duplicate_dose,8,8,0,0,0,0
+dev-B,repeat_too_soon,3,3,0,0,0,0
+dev-B,route_not_allowed,2,2,1,0,0,0
+dev-B,possible_misheard_number,2,2,2,1,1,1
+dev-B,low_confidence,2,1,0,0,0,0
+blind v1,patient_unassigned,12,1,0,7,0,0
+blind v1,dose_without_unit,9,6,2,3,1,0
+blind v1,patient_assumed,6,3,1,1,0,0
+blind v1,possible_duplicate,3,2,0,1,0,0
+blind v1,drug_not_in_lexicon,3,2,1,1,0,0
+blind v1,low_asr_confidence,3,1,1,0,0,0
+blind v1,ambiguous_dose,2,2,0,0,0,0
+blind v1,sound_alike_drug,2,1,0,0,0,0
+blind v1,time_unclear,2,0,0,1,0,0
+blind v1,possible_not_given,2,0,0,0,0,0
+blind v1,low_confidence,2,1,0,0,0,0
+blind v1,route_uncertain,2,1,0,0,0,0
+blind v1,route_not_allowed,1,1,0,0,0,0
+blind v2,patient_unassigned,27,12,4,11,1,0
+blind v2,dose_without_unit,8,5,2,1,0,0
+blind v2,possible_duplicate,7,7,1,0,0,0
+blind v2,sound_alike_drug,6,4,2,0,0,0
+blind v2,repeat_too_soon,3,2,0,0,0,0
+blind v2,drug_not_in_lexicon,2,2,1,1,1,0
+blind v2,ambiguous_dose,2,2,0,0,0,0
+blind v2,dose_below_range,1,0,0,0,0,0
+blind v2,low_asr_confidence,1,0,0,0,0,0
+blind v2,dose_out_of_range,1,1,1,0,0,0
+all,patient_assumed,130,67,49,55,29,26
+all,patient_unassigned,110,42,9,30,1,0
+all,low_asr_confidence,64,16,8,14,1,0
+all,possible_duplicate,47,40,11,1,0,0
+all,route_uncertain,45,11,8,8,0,0
+all,dose_without_unit,43,23,8,9,3,2
+all,sound_alike_drug,34,10,3,5,0,0
+all,dose_out_of_range,32,9,3,3,0,0
+all,drug_not_in_lexicon,28,27,10,6,5,3
+all,dose_below_range,24,9,7,7,2,1
+all,patient_unclear,23,10,2,0,0,0
+all,duplicate_dose,14,14,0,0,0,0
+all,repeat_too_soon,8,7,0,0,0,0
+all,ambiguous_dose,6,4,0,0,0,0
+all,route_not_allowed,4,4,1,0,0,0
+all,low_confidence,4,2,0,0,0,0
+all,possible_misheard_number,2,2,2,1,1,1
+all,time_unclear,2,0,0,1,0,0
+all,possible_not_given,2,0,0,0,0,0
+all,unit_not_allowed,1,1,1,0,0,0
