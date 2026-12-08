@@ -142,23 +142,24 @@ def losses(rows: list[dict], lex, x) -> tuple[list[dict], Counter]:
 
 def report(tag: str, o: dict, label: str) -> str:
     real, piper = o["real"], o["piper"]
+    who = "real" if label.startswith("DEV (real)") else "synthetic stand-in"  # a test of this runner never prints the word "real" beside a number
     def line(name, s):
         h, d = s["drug_recall"]
         return f"| {name} | {s['clips']} | {s['wer']:.3f} / {s['wer_raw']:.3f} ({s['words']} words) | {h} of {d} | {s['entity']['micro']['f1']:.3f} | {s['dangerous_r10']['count']} of {s['dangerous_r10']['denominator']} |"
-    L = [f"# Real-speech baseline (`{tag}`, commit `{o['commit']}`)", "", f"**{label}** Same prompts, same recogniser, same rules for both. Nothing was tuned. Not a headline number.", "",
+    L = [f"# Real-speech baseline{'' if who == 'real' else ', test of the runner'} (`{tag}`, commit `{o['commit']}`)", "", f"**{label}** Same prompts, same recogniser, same rules for both. Nothing was tuned. Not a headline number.", "",
          "Import: " + "; ".join(f"{s}: {v['added']} new clips" + (f", rejected: {', '.join(v['rejected'])}" if v["rejected"] else "") for s, v in o["import"].items()) + ".", "",
          "| | Clips | WER normalised / raw | Drug names heard | Entity F1 | Dangerous errors (wrong drug included) |", "|---|---|---|---|---|---|",
-         line("Piper dev, same prompts", piper["all"]), line("**Real dev, all**", real["all"])]
-    L += [line(f"real, {k}", v) for k, v in sorted(real.items()) if k != "all"]
-    L += ["", "| Field | Real P / R / F1 (gold) | Piper P / R / F1 (gold) |", "|---|---|---|"]
+         line("Piper dev, same prompts", piper["all"]), line(f"**{who.capitalize()}, all**", real["all"])]
+    L += [line(f"{who}, {k}", v) for k, v in sorted(real.items()) if k != "all"]
+    L += ["", f"| Field | {who.capitalize()} P / R / F1 (gold) | Piper P / R / F1 (gold) |", "|---|---|---|"]
     cell = lambda v: f"{v['precision']:.3f} / {v['recall']:.3f} / {v['f1']:.3f} ({v['gold']})"  # noqa: E731
     L += [f"| {f} | {cell(real['all']['entity']['per_field'][f])} | {cell(piper['all']['entity']['per_field'][f])} |" for f in real["all"]["entity"]["per_field"]]
     w = real["all"]["wrong_drug"]
     n = real["all"]["not_stated"]
-    L += ["", f"Entries with a wrong drug on real dev: {w['all']}. Matched by sound and needing a tick: {w['sound_matched_needs_a_tick']}; another check to tick: {w['other_flag_to_tick']}; "
-          f"**nothing to tick: {w['no_flag_to_tick']}**.", "", "Not stated on real dev: " + ", ".join(f"{f} {v['count']} of {v['denominator']}" for f, v in n.items()) + ".", "",
-          f"Latency, real clips, decode to checked entries: median {real['all']['latency_s']['p50']} s, p95 {real['all']['latency_s']['p95']} s (n = {real['all']['latency_s']['n']}, {o['asr_device']}).", "",
-          f"Piper dev entity F1 on all {o['piper_dev_check']['clips']} saved transcripts: {o['piper_dev_check']['f1']} (the rounds before: 0.6462).", "", "## The 15 worst prompts", "",
+    L += ["", f"Entries with a wrong drug ({who}): {w['all']}. Matched by sound and needing a tick: {w['sound_matched_needs_a_tick']}; another check to tick: {w['other_flag_to_tick']}; "
+          f"**nothing to tick: {w['no_flag_to_tick']}**.", "", f"Not stated ({who}): " + ", ".join(f"{f} {v['count']} of {v['denominator']}" for f, v in n.items()) + ".", "",
+          f"Latency, {who} clips, decode to checked entries: median {real['all']['latency_s']['p50']} s, p95 {real['all']['latency_s']['p95']} s (n = {real['all']['latency_s']['n']}, {o['asr_device']}).", "",
+          f"Piper dev entity F1 on all {o['piper_dev_check']['clips']} saved transcripts: {o['piper_dev_check']['f1']} (0.6462 at freeze-r22, 0.6404 since the comma fix of round 23).", "", "## The 15 worst prompts", "",
           "| Clip | Fields lost | WER | Said | Heard |", "|---|---|---|---|---|"]
     L += [f"| {x['clip']} | {', '.join(f'{k} {v}' for k, v in x['fields_lost'].items()) or 'none'} | {x['wer']} | {x['said']} | {x['heard'].strip()} |" for x in o["worst"][:15]]
     L += ["", "## The 5 largest causes", "", "Counted by the runner: a field that is read from the sentence as written but not from the transcript is put on the recogniser. The fix is a candidate and is not applied.", "",

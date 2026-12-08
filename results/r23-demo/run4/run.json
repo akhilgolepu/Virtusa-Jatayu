@@ -1,0 +1,93 @@
+{
+ "run": 4,
+ "seconds": 79.4,
+ "steps": [
+  {
+   "step": "Network off",
+   "pass": true,
+   "detail": "only a loopback interface, no route; a connect to 1.1.1.1 fails (OSError)"
+  },
+  {
+   "step": "Cold start",
+   "pass": true,
+   "detail": "pre-flight and server in 7.2 s, 9 checks passed"
+  },
+  {
+   "step": "Mic check",
+   "pass": true,
+   "detail": "Level is fine. Peak -0 dBFS, average -19 dBFS over 5.0 s. Fake Default Audio Input: 16000 Hz context, browser converts from the 48000 Hz device, no conversion here."
+  },
+  {
+   "step": "Start",
+   "pass": true,
+   "detail": "consent accepted, recording"
+  },
+  {
+   "step": "Forced kill",
+   "pass": true,
+   "detail": "server process killed with SIGKILL at 24 s; the page goes on recording and says that the audio is kept"
+  },
+  {
+   "step": "Recovery",
+   "pass": true,
+   "detail": "server up again 13.5 s after the kill, buffered audio sent by 14.1 s"
+  },
+  {
+   "step": "End, review screen",
+   "pass": true,
+   "detail": "review screen after 0.22 s, every entry there after 2.24 s"
+  },
+  {
+   "step": "Hands-free capture, no audio lost",
+   "pass": false,
+   "detail": "55.8 s stored, timer 0:55; Unassigned: morphine 5 mg IV (unassigned, given); P1: nitrostat 400 mcg SL (explicit, given); P1: aspirin 300 mg PO (explicit, given)"
+  },
+  {
+   "step": "Named switch",
+   "pass": false,
+   "detail": "aspirin on P1, paracetamol on undefined, both named"
+  },
+  {
+   "step": "New person goes to Unassigned",
+   "pass": true,
+   "detail": "Somebody new was described (\"another woman\") after patient 1 was named: this may be for them. Assign it in review (never assigned automatically)."
+  },
+  {
+   "step": "\"Sounds like\" chip",
+   "pass": true,
+   "detail": "main text \"nitrostat\", chip \"sounds like nitroglycerin (nitro)\""
+  },
+  {
+   "step": "Play button",
+   "pass": true,
+   "detail": "4.4 s played to the end"
+  },
+  {
+   "step": "Review and confirm",
+   "pass": true,
+   "detail": "4 of 4 confirmed, 0 ticks, 0 routes entered by hand, 1 accepted suggestion"
+  },
+  {
+   "step": "Per-patient export",
+   "pass": true,
+   "detail": "PDF and JSON, P1: aspirin + nitroglycerin ; P2: morphine + paracetamol "
+  },
+  {
+   "step": "Audit chain after the kill",
+   "pass": true,
+   "detail": "18 rows verified"
+  },
+  {
+   "step": "No request left the laptop",
+   "pass": true,
+   "detail": "0 requests to another host, 0 page errors "
+  }
+ ],
+ "times": {
+  "cold_start_s": 7.21,
+  "restart_s": 13.47,
+  "kill_to_recovered_s": 14.09,
+  "end_to_review_s": 0.22,
+  "end_to_all_entries_s": 2.24
+ }
+}

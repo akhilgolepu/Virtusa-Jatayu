@@ -1,0 +1,1958 @@
+{
+ "commit": "24846a7-dirty",
+ "label": "TEST OF THE RUNNER ON SYNTHETIC VOICES, not real speech.",
+ "import": {
+  "S01": {
+   "added": 0,
+   "rejected": []
+  },
+  "S02": {
+   "added": 0,
+   "rejected": []
+  },
+  "S03": {
+   "added": 0,
+   "rejected": []
+  }
+ },
+ "asr_device": "cuda",
+ "real": {
+  "all": {
+   "clips": 60,
+   "clips_scored_for_entries": 60,
+   "wer": 0.3122,
+   "wer_raw": 0.5592,
+   "words": 410,
+   "drug_recall": [
+    35,
+    60
+   ],
+   "entity": {
+    "micro": {
+     "tp": 152,
+     "gold": 236,
+     "pred": 169,
+     "precision": 0.8994,
+     "recall": 0.6441,
+     "f1": 0.7506
+    },
+    "per_field": {
+     "drug": {
+      "tp": 47,
+      "gold": 60,
+      "pred": 50,
+      "precision": 0.94,
+      "recall": 0.7833,
+      "f1": 0.8545
+     },
+     "dose_value": {
+      "tp": 34,
+      "gold": 48,
+      "pred": 38,
+      "precision": 0.8947,
+      "recall": 0.7083,
+      "f1": 0.7907
+     },
+     "dose_unit": {
+      "tp": 28,
+      "gold": 48,
+      "pred": 31,
+      "precision": 0.9032,
+      "recall": 0.5833,
+      "f1": 0.7089
+     },
+     "route": {
+      "tp": 27,
+      "gold": 44,
+      "pred": 30,
+      "precision": 0.9,
+      "recall": 0.6136,
+      "f1": 0.7297
+     },
+     "time": {
+      "tp": 11,
+      "gold": 31,
+      "pred": 15,
+      "precision": 0.7333,
+      "recall": 0.3548,
+      "f1": 0.4783
+     },
+     "procedure": {
+      "tp": 5,
+      "gold": 5,
+      "pred": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 1,
+    "denominator": 59,
+    "rate": 0.0169,
+    "uncaught_by_kind": {
+     "status (not given recorded as given)": 1
+    },
+    "errors_by_kind": {
+     "wrong drug": 3,
+     "omitted dose/unit/route (shown as not stated; not counted)": 14,
+     "wrong dose/unit/route": 1,
+     "status (not given recorded as given)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 10,
+     "denominator": 54,
+     "rate": 0.1852
+    },
+    "dose_value": {
+     "count": 1,
+     "denominator": 39,
+     "rate": 0.0256
+    },
+    "dose_unit": {
+     "count": 8,
+     "denominator": 39,
+     "rate": 0.2051
+    },
+    "route": {
+     "count": 7,
+     "denominator": 37,
+     "rate": 0.1892
+    },
+    "time": {
+     "count": 9,
+     "denominator": 23,
+     "rate": 0.3913
+    }
+   },
+   "latency_s": {
+    "n": 60,
+    "p50": 0.2399,
+    "p95": 0.3431,
+    "mean": 0.2511
+   },
+   "wrong_drug": {
+    "all": 3,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 3,
+    "no_flag_to_tick": 0
+   }
+  },
+  "speaker S01": {
+   "clips": 20,
+   "clips_scored_for_entries": 20,
+   "wer": 0.3043,
+   "wer_raw": 0.5379,
+   "words": 138,
+   "drug_recall": [
+    12,
+    20
+   ],
+   "entity": {
+    "micro": {
+     "tp": 50,
+     "gold": 80,
+     "pred": 59,
+     "precision": 0.8475,
+     "recall": 0.625,
+     "f1": 0.7194
+    },
+    "per_field": {
+     "drug": {
+      "tp": 14,
+      "gold": 20,
+      "pred": 16,
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.7778
+     },
+     "dose_value": {
+      "tp": 11,
+      "gold": 16,
+      "pred": 13,
+      "precision": 0.8462,
+      "recall": 0.6875,
+      "f1": 0.7586
+     },
+     "dose_unit": {
+      "tp": 10,
+      "gold": 16,
+      "pred": 12,
+      "precision": 0.8333,
+      "recall": 0.625,
+      "f1": 0.7143
+     },
+     "route": {
+      "tp": 10,
+      "gold": 16,
+      "pred": 12,
+      "precision": 0.8333,
+      "recall": 0.625,
+      "f1": 0.7143
+     },
+     "time": {
+      "tp": 3,
+      "gold": 10,
+      "pred": 4,
+      "precision": 0.75,
+      "recall": 0.3,
+      "f1": 0.4286
+     },
+     "procedure": {
+      "tp": 2,
+      "gold": 2,
+      "pred": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 20,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "wrong drug": 2,
+     "omitted dose/unit/route (shown as not stated; not counted)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 4,
+     "denominator": 18,
+     "rate": 0.2222
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 13,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 1,
+     "denominator": 13,
+     "rate": 0.0769
+    },
+    "route": {
+     "count": 1,
+     "denominator": 13,
+     "rate": 0.0769
+    },
+    "time": {
+     "count": 5,
+     "denominator": 8,
+     "rate": 0.625
+    }
+   },
+   "latency_s": {
+    "n": 20,
+    "p50": 0.2389,
+    "p95": 0.3215,
+    "mean": 0.2477
+   },
+   "wrong_drug": {
+    "all": 2,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 2,
+    "no_flag_to_tick": 0
+   }
+  },
+  "device laptop (/record page)": {
+   "clips": 40,
+   "clips_scored_for_entries": 40,
+   "wer": 0.3179,
+   "wer_raw": 0.5529,
+   "words": 280,
+   "drug_recall": [
+    23,
+    40
+   ],
+   "entity": {
+    "micro": {
+     "tp": 98,
+     "gold": 160,
+     "pred": 110,
+     "precision": 0.8909,
+     "recall": 0.6125,
+     "f1": 0.7259
+    },
+    "per_field": {
+     "drug": {
+      "tp": 30,
+      "gold": 40,
+      "pred": 32,
+      "precision": 0.9375,
+      "recall": 0.75,
+      "f1": 0.8333
+     },
+     "dose_value": {
+      "tp": 21,
+      "gold": 32,
+      "pred": 24,
+      "precision": 0.875,
+      "recall": 0.6562,
+      "f1": 0.75
+     },
+     "dose_unit": {
+      "tp": 18,
+      "gold": 32,
+      "pred": 20,
+      "precision": 0.9,
+      "recall": 0.5625,
+      "f1": 0.6923
+     },
+     "route": {
+      "tp": 16,
+      "gold": 29,
+      "pred": 18,
+      "precision": 0.8889,
+      "recall": 0.5517,
+      "f1": 0.6809
+     },
+     "time": {
+      "tp": 9,
+      "gold": 23,
+      "pred": 12,
+      "precision": 0.75,
+      "recall": 0.3913,
+      "f1": 0.5143
+     },
+     "procedure": {
+      "tp": 4,
+      "gold": 4,
+      "pred": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 1,
+    "denominator": 40,
+    "rate": 0.025,
+    "uncaught_by_kind": {
+     "status (not given recorded as given)": 1
+    },
+    "errors_by_kind": {
+     "wrong drug": 2,
+     "omitted dose/unit/route (shown as not stated; not counted)": 9,
+     "wrong dose/unit/route": 1,
+     "status (not given recorded as given)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 8,
+     "denominator": 36,
+     "rate": 0.2222
+    },
+    "dose_value": {
+     "count": 1,
+     "denominator": 25,
+     "rate": 0.04
+    },
+    "dose_unit": {
+     "count": 5,
+     "denominator": 25,
+     "rate": 0.2
+    },
+    "route": {
+     "count": 5,
+     "denominator": 23,
+     "rate": 0.2174
+    },
+    "time": {
+     "count": 6,
+     "denominator": 17,
+     "rate": 0.3529
+    }
+   },
+   "latency_s": {
+    "n": 40,
+    "p50": 0.2438,
+    "p95": 0.3431,
+    "mean": 0.2536
+   },
+   "wrong_drug": {
+    "all": 2,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 2,
+    "no_flag_to_tick": 0
+   }
+  },
+  "noise quiet": {
+   "clips": 10,
+   "clips_scored_for_entries": 10,
+   "wer": 0.3425,
+   "wer_raw": 0.5921,
+   "words": 73,
+   "drug_recall": [
+    6,
+    10
+   ],
+   "entity": {
+    "micro": {
+     "tp": 29,
+     "gold": 46,
+     "pred": 34,
+     "precision": 0.8529,
+     "recall": 0.6304,
+     "f1": 0.725
+    },
+    "per_field": {
+     "drug": {
+      "tp": 8,
+      "gold": 10,
+      "pred": 9,
+      "precision": 0.8889,
+      "recall": 0.8,
+      "f1": 0.8421
+     },
+     "dose_value": {
+      "tp": 7,
+      "gold": 10,
+      "pred": 8,
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.7778
+     },
+     "dose_unit": {
+      "tp": 5,
+      "gold": 10,
+      "pred": 6,
+      "precision": 0.8333,
+      "recall": 0.5,
+      "f1": 0.625
+     },
+     "route": {
+      "tp": 6,
+      "gold": 9,
+      "pred": 7,
+      "precision": 0.8571,
+      "recall": 0.6667,
+      "f1": 0.75
+     },
+     "time": {
+      "tp": 3,
+      "gold": 7,
+      "pred": 4,
+      "precision": 0.75,
+      "recall": 0.4286,
+      "f1": 0.5455
+     },
+     "procedure": {
+      "tp": 0,
+      "gold": 0,
+      "pred": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 10,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "wrong drug": 1,
+     "omitted dose/unit/route (shown as not stated; not counted)": 4
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 1,
+     "denominator": 10,
+     "rate": 0.1
+    },
+    "dose_value": {
+     "count": 1,
+     "denominator": 9,
+     "rate": 0.1111
+    },
+    "dose_unit": {
+     "count": 3,
+     "denominator": 9,
+     "rate": 0.3333
+    },
+    "route": {
+     "count": 1,
+     "denominator": 8,
+     "rate": 0.125
+    },
+    "time": {
+     "count": 2,
+     "denominator": 6,
+     "rate": 0.3333
+    }
+   },
+   "latency_s": {
+    "n": 10,
+    "p50": 0.2439,
+    "p95": 0.2939,
+    "mean": 0.2519
+   },
+   "wrong_drug": {
+    "all": 1,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 1,
+    "no_flag_to_tick": 0
+   }
+  },
+  "accent in": {
+   "clips": 60,
+   "clips_scored_for_entries": 60,
+   "wer": 0.3122,
+   "wer_raw": 0.5592,
+   "words": 410,
+   "drug_recall": [
+    35,
+    60
+   ],
+   "entity": {
+    "micro": {
+     "tp": 152,
+     "gold": 236,
+     "pred": 169,
+     "precision": 0.8994,
+     "recall": 0.6441,
+     "f1": 0.7506
+    },
+    "per_field": {
+     "drug": {
+      "tp": 47,
+      "gold": 60,
+      "pred": 50,
+      "precision": 0.94,
+      "recall": 0.7833,
+      "f1": 0.8545
+     },
+     "dose_value": {
+      "tp": 34,
+      "gold": 48,
+      "pred": 38,
+      "precision": 0.8947,
+      "recall": 0.7083,
+      "f1": 0.7907
+     },
+     "dose_unit": {
+      "tp": 28,
+      "gold": 48,
+      "pred": 31,
+      "precision": 0.9032,
+      "recall": 0.5833,
+      "f1": 0.7089
+     },
+     "route": {
+      "tp": 27,
+      "gold": 44,
+      "pred": 30,
+      "precision": 0.9,
+      "recall": 0.6136,
+      "f1": 0.7297
+     },
+     "time": {
+      "tp": 11,
+      "gold": 31,
+      "pred": 15,
+      "precision": 0.7333,
+      "recall": 0.3548,
+      "f1": 0.4783
+     },
+     "procedure": {
+      "tp": 5,
+      "gold": 5,
+      "pred": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 1,
+    "denominator": 59,
+    "rate": 0.0169,
+    "uncaught_by_kind": {
+     "status (not given recorded as given)": 1
+    },
+    "errors_by_kind": {
+     "wrong drug": 3,
+     "omitted dose/unit/route (shown as not stated; not counted)": 14,
+     "wrong dose/unit/route": 1,
+     "status (not given recorded as given)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 10,
+     "denominator": 54,
+     "rate": 0.1852
+    },
+    "dose_value": {
+     "count": 1,
+     "denominator": 39,
+     "rate": 0.0256
+    },
+    "dose_unit": {
+     "count": 8,
+     "denominator": 39,
+     "rate": 0.2051
+    },
+    "route": {
+     "count": 7,
+     "denominator": 37,
+     "rate": 0.1892
+    },
+    "time": {
+     "count": 9,
+     "denominator": 23,
+     "rate": 0.3913
+    }
+   },
+   "latency_s": {
+    "n": 60,
+    "p50": 0.2399,
+    "p95": 0.3431,
+    "mean": 0.2511
+   },
+   "wrong_drug": {
+    "all": 3,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 3,
+    "no_flag_to_tick": 0
+   }
+  },
+  "noise fan": {
+   "clips": 10,
+   "clips_scored_for_entries": 10,
+   "wer": 0.24,
+   "wer_raw": 0.481,
+   "words": 75,
+   "drug_recall": [
+    9,
+    12
+   ],
+   "entity": {
+    "micro": {
+     "tp": 29,
+     "gold": 43,
+     "pred": 30,
+     "precision": 0.9667,
+     "recall": 0.6744,
+     "f1": 0.7945
+    },
+    "per_field": {
+     "drug": {
+      "tp": 10,
+      "gold": 12,
+      "pred": 10,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+     },
+     "dose_value": {
+      "tp": 7,
+      "gold": 9,
+      "pred": 7,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "f1": 0.875
+     },
+     "dose_unit": {
+      "tp": 5,
+      "gold": 9,
+      "pred": 5,
+      "precision": 1.0,
+      "recall": 0.5556,
+      "f1": 0.7143
+     },
+     "route": {
+      "tp": 5,
+      "gold": 9,
+      "pred": 5,
+      "precision": 1.0,
+      "recall": 0.5556,
+      "f1": 0.7143
+     },
+     "time": {
+      "tp": 2,
+      "gold": 4,
+      "pred": 3,
+      "precision": 0.6667,
+      "recall": 0.5,
+      "f1": 0.5714
+     },
+     "procedure": {
+      "tp": 0,
+      "gold": 0,
+      "pred": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 9,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "omitted dose/unit/route (shown as not stated; not counted)": 3
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 2,
+     "denominator": 9,
+     "rate": 0.2222
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 7,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 2,
+     "denominator": 7,
+     "rate": 0.2857
+    },
+    "route": {
+     "count": 2,
+     "denominator": 7,
+     "rate": 0.2857
+    },
+    "time": {
+     "count": 0,
+     "denominator": 3,
+     "rate": 0.0
+    }
+   },
+   "latency_s": {
+    "n": 10,
+    "p50": 0.236,
+    "p95": 0.3679,
+    "mean": 0.2613
+   },
+   "wrong_drug": {
+    "all": 0,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 0,
+    "no_flag_to_tick": 0
+   }
+  },
+  "noise siren-playback": {
+   "clips": 10,
+   "clips_scored_for_entries": 10,
+   "wer": 0.2973,
+   "wer_raw": 0.5432,
+   "words": 74,
+   "drug_recall": [
+    4,
+    10
+   ],
+   "entity": {
+    "micro": {
+     "tp": 23,
+     "gold": 45,
+     "pred": 31,
+     "precision": 0.7419,
+     "recall": 0.5111,
+     "f1": 0.6053
+    },
+    "per_field": {
+     "drug": {
+      "tp": 6,
+      "gold": 10,
+      "pred": 8,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667
+     },
+     "dose_value": {
+      "tp": 6,
+      "gold": 10,
+      "pred": 8,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667
+     },
+     "dose_unit": {
+      "tp": 6,
+      "gold": 10,
+      "pred": 8,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667
+     },
+     "route": {
+      "tp": 5,
+      "gold": 10,
+      "pred": 7,
+      "precision": 0.7143,
+      "recall": 0.5,
+      "f1": 0.5882
+     },
+     "time": {
+      "tp": 0,
+      "gold": 5,
+      "pred": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "procedure": {
+      "tp": 0,
+      "gold": 0,
+      "pred": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 10,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "wrong drug": 2,
+     "omitted dose/unit/route (shown as not stated; not counted)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 2,
+     "denominator": 10,
+     "rate": 0.2
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 8,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 0,
+     "denominator": 8,
+     "rate": 0.0
+    },
+    "route": {
+     "count": 1,
+     "denominator": 8,
+     "rate": 0.125
+    },
+    "time": {
+     "count": 4,
+     "denominator": 4,
+     "rate": 1.0
+    }
+   },
+   "latency_s": {
+    "n": 10,
+    "p50": 0.2582,
+    "p95": 0.3139,
+    "mean": 0.2598
+   },
+   "wrong_drug": {
+    "all": 2,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 2,
+    "no_flag_to_tick": 0
+   }
+  },
+  "noise fast": {
+   "clips": 10,
+   "clips_scored_for_entries": 10,
+   "wer": 0.2875,
+   "wer_raw": 0.593,
+   "words": 80,
+   "drug_recall": [
+    9,
+    13
+   ],
+   "entity": {
+    "micro": {
+     "tp": 35,
+     "gold": 49,
+     "pred": 38,
+     "precision": 0.9211,
+     "recall": 0.7143,
+     "f1": 0.8046
+    },
+    "per_field": {
+     "drug": {
+      "tp": 12,
+      "gold": 13,
+      "pred": 12,
+      "precision": 1.0,
+      "recall": 0.9231,
+      "f1": 0.96
+     },
+     "dose_value": {
+      "tp": 8,
+      "gold": 10,
+      "pred": 9,
+      "precision": 0.8889,
+      "recall": 0.8,
+      "f1": 0.8421
+     },
+     "dose_unit": {
+      "tp": 6,
+      "gold": 10,
+      "pred": 6,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75
+     },
+     "route": {
+      "tp": 7,
+      "gold": 9,
+      "pred": 7,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "f1": 0.875
+     },
+     "time": {
+      "tp": 2,
+      "gold": 7,
+      "pred": 4,
+      "precision": 0.5,
+      "recall": 0.2857,
+      "f1": 0.3636
+     },
+     "procedure": {
+      "tp": 0,
+      "gold": 0,
+      "pred": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 10,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "omitted dose/unit/route (shown as not stated; not counted)": 4,
+     "wrong dose/unit/route": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 1,
+     "denominator": 10,
+     "rate": 0.1
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 9,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 3,
+     "denominator": 9,
+     "rate": 0.3333
+    },
+    "route": {
+     "count": 1,
+     "denominator": 8,
+     "rate": 0.125
+    },
+    "time": {
+     "count": 3,
+     "denominator": 7,
+     "rate": 0.4286
+    }
+   },
+   "latency_s": {
+    "n": 10,
+    "p50": 0.2455,
+    "p95": 0.4072,
+    "mean": 0.27
+   },
+   "wrong_drug": {
+    "all": 0,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 0,
+    "no_flag_to_tick": 0
+   }
+  },
+  "noise street": {
+   "clips": 10,
+   "clips_scored_for_entries": 10,
+   "wer": 0.2456,
+   "wer_raw": 0.4912,
+   "words": 57,
+   "drug_recall": [
+    7,
+    8
+   ],
+   "entity": {
+    "micro": {
+     "tp": 22,
+     "gold": 27,
+     "pred": 22,
+     "precision": 1.0,
+     "recall": 0.8148,
+     "f1": 0.898
+    },
+    "per_field": {
+     "drug": {
+      "tp": 7,
+      "gold": 8,
+      "pred": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333
+     },
+     "dose_value": {
+      "tp": 4,
+      "gold": 5,
+      "pred": 4,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+     },
+     "dose_unit": {
+      "tp": 4,
+      "gold": 5,
+      "pred": 4,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+     },
+     "route": {
+      "tp": 2,
+      "gold": 3,
+      "pred": 2,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+     },
+     "time": {
+      "tp": 3,
+      "gold": 4,
+      "pred": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571
+     },
+     "procedure": {
+      "tp": 2,
+      "gold": 2,
+      "pred": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 1,
+    "denominator": 10,
+    "rate": 0.1,
+    "uncaught_by_kind": {
+     "status (not given recorded as given)": 1
+    },
+    "errors_by_kind": {
+     "omitted dose/unit/route (shown as not stated; not counted)": 1,
+     "status (not given recorded as given)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 1,
+     "denominator": 8,
+     "rate": 0.125
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 4,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 0,
+     "denominator": 4,
+     "rate": 0.0
+    },
+    "route": {
+     "count": 1,
+     "denominator": 3,
+     "rate": 0.3333
+    },
+    "time": {
+     "count": 0,
+     "denominator": 2,
+     "rate": 0.0
+    }
+   },
+   "latency_s": {
+    "n": 10,
+    "p50": 0.2425,
+    "p95": 0.2731,
+    "mean": 0.2353
+   },
+   "wrong_drug": {
+    "all": 0,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 0,
+    "no_flag_to_tick": 0
+   }
+  },
+  "noise mumbled": {
+   "clips": 10,
+   "clips_scored_for_entries": 10,
+   "wer": 0.5098,
+   "wer_raw": 0.6731,
+   "words": 51,
+   "drug_recall": [
+    0,
+    7
+   ],
+   "entity": {
+    "micro": {
+     "tp": 14,
+     "gold": 26,
+     "pred": 14,
+     "precision": 1.0,
+     "recall": 0.5385,
+     "f1": 0.7
+    },
+    "per_field": {
+     "drug": {
+      "tp": 4,
+      "gold": 7,
+      "pred": 4,
+      "precision": 1.0,
+      "recall": 0.5714,
+      "f1": 0.7273
+     },
+     "dose_value": {
+      "tp": 2,
+      "gold": 4,
+      "pred": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     },
+     "dose_unit": {
+      "tp": 2,
+      "gold": 4,
+      "pred": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     },
+     "route": {
+      "tp": 2,
+      "gold": 4,
+      "pred": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     },
+     "time": {
+      "tp": 1,
+      "gold": 4,
+      "pred": 1,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+     },
+     "procedure": {
+      "tp": 3,
+      "gold": 3,
+      "pred": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 10,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "omitted dose/unit/route (shown as not stated; not counted)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 3,
+     "denominator": 7,
+     "rate": 0.4286
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 2,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 0,
+     "denominator": 2,
+     "rate": 0.0
+    },
+    "route": {
+     "count": 1,
+     "denominator": 3,
+     "rate": 0.3333
+    },
+    "time": {
+     "count": 0,
+     "denominator": 1,
+     "rate": 0.0
+    }
+   },
+   "latency_s": {
+    "n": 10,
+    "p50": 0.2224,
+    "p95": 0.2794,
+    "mean": 0.2283
+   },
+   "wrong_drug": {
+    "all": 0,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 0,
+    "no_flag_to_tick": 0
+   }
+  },
+  "speaker S02": {
+   "clips": 20,
+   "clips_scored_for_entries": 20,
+   "wer": 0.331,
+   "wer_raw": 0.5676,
+   "words": 142,
+   "drug_recall": [
+    11,
+    20
+   ],
+   "entity": {
+    "micro": {
+     "tp": 48,
+     "gold": 80,
+     "pred": 51,
+     "precision": 0.9412,
+     "recall": 0.6,
+     "f1": 0.7328
+    },
+    "per_field": {
+     "drug": {
+      "tp": 16,
+      "gold": 20,
+      "pred": 16,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+     },
+     "dose_value": {
+      "tp": 10,
+      "gold": 16,
+      "pred": 11,
+      "precision": 0.9091,
+      "recall": 0.625,
+      "f1": 0.7407
+     },
+     "dose_unit": {
+      "tp": 8,
+      "gold": 16,
+      "pred": 8,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     },
+     "route": {
+      "tp": 6,
+      "gold": 13,
+      "pred": 6,
+      "precision": 1.0,
+      "recall": 0.4615,
+      "f1": 0.6316
+     },
+     "time": {
+      "tp": 6,
+      "gold": 13,
+      "pred": 8,
+      "precision": 0.75,
+      "recall": 0.4615,
+      "f1": 0.5714
+     },
+     "procedure": {
+      "tp": 2,
+      "gold": 2,
+      "pred": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 1,
+    "denominator": 20,
+    "rate": 0.05,
+    "uncaught_by_kind": {
+     "status (not given recorded as given)": 1
+    },
+    "errors_by_kind": {
+     "omitted dose/unit/route (shown as not stated; not counted)": 8,
+     "wrong dose/unit/route": 1,
+     "status (not given recorded as given)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 4,
+     "denominator": 18,
+     "rate": 0.2222
+    },
+    "dose_value": {
+     "count": 1,
+     "denominator": 12,
+     "rate": 0.0833
+    },
+    "dose_unit": {
+     "count": 4,
+     "denominator": 12,
+     "rate": 0.3333
+    },
+    "route": {
+     "count": 4,
+     "denominator": 10,
+     "rate": 0.4
+    },
+    "time": {
+     "count": 1,
+     "denominator": 9,
+     "rate": 0.1111
+    }
+   },
+   "latency_s": {
+    "n": 20,
+    "p50": 0.2646,
+    "p95": 0.3679,
+    "mean": 0.2596
+   },
+   "wrong_drug": {
+    "all": 0,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 0,
+    "no_flag_to_tick": 0
+   }
+  },
+  "speaker S03": {
+   "clips": 20,
+   "clips_scored_for_entries": 20,
+   "wer": 0.3,
+   "wer_raw": 0.5725,
+   "words": 130,
+   "drug_recall": [
+    12,
+    20
+   ],
+   "entity": {
+    "micro": {
+     "tp": 54,
+     "gold": 76,
+     "pred": 59,
+     "precision": 0.9153,
+     "recall": 0.7105,
+     "f1": 0.8
+    },
+    "per_field": {
+     "drug": {
+      "tp": 17,
+      "gold": 20,
+      "pred": 18,
+      "precision": 0.9444,
+      "recall": 0.85,
+      "f1": 0.8947
+     },
+     "dose_value": {
+      "tp": 13,
+      "gold": 16,
+      "pred": 14,
+      "precision": 0.9286,
+      "recall": 0.8125,
+      "f1": 0.8667
+     },
+     "dose_unit": {
+      "tp": 10,
+      "gold": 16,
+      "pred": 11,
+      "precision": 0.9091,
+      "recall": 0.625,
+      "f1": 0.7407
+     },
+     "route": {
+      "tp": 11,
+      "gold": 15,
+      "pred": 12,
+      "precision": 0.9167,
+      "recall": 0.7333,
+      "f1": 0.8148
+     },
+     "time": {
+      "tp": 2,
+      "gold": 8,
+      "pred": 3,
+      "precision": 0.6667,
+      "recall": 0.25,
+      "f1": 0.3636
+     },
+     "procedure": {
+      "tp": 1,
+      "gold": 1,
+      "pred": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 19,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "wrong drug": 1,
+     "omitted dose/unit/route (shown as not stated; not counted)": 5
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 2,
+     "denominator": 18,
+     "rate": 0.1111
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 14,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 3,
+     "denominator": 14,
+     "rate": 0.2143
+    },
+    "route": {
+     "count": 2,
+     "denominator": 14,
+     "rate": 0.1429
+    },
+    "time": {
+     "count": 3,
+     "denominator": 6,
+     "rate": 0.5
+    }
+   },
+   "latency_s": {
+    "n": 20,
+    "p50": 0.2362,
+    "p95": 0.4072,
+    "mean": 0.246
+   },
+   "wrong_drug": {
+    "all": 1,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 1,
+    "no_flag_to_tick": 0
+   }
+  },
+  "device phone": {
+   "clips": 20,
+   "clips_scored_for_entries": 20,
+   "wer": 0.3,
+   "wer_raw": 0.5725,
+   "words": 130,
+   "drug_recall": [
+    12,
+    20
+   ],
+   "entity": {
+    "micro": {
+     "tp": 54,
+     "gold": 76,
+     "pred": 59,
+     "precision": 0.9153,
+     "recall": 0.7105,
+     "f1": 0.8
+    },
+    "per_field": {
+     "drug": {
+      "tp": 17,
+      "gold": 20,
+      "pred": 18,
+      "precision": 0.9444,
+      "recall": 0.85,
+      "f1": 0.8947
+     },
+     "dose_value": {
+      "tp": 13,
+      "gold": 16,
+      "pred": 14,
+      "precision": 0.9286,
+      "recall": 0.8125,
+      "f1": 0.8667
+     },
+     "dose_unit": {
+      "tp": 10,
+      "gold": 16,
+      "pred": 11,
+      "precision": 0.9091,
+      "recall": 0.625,
+      "f1": 0.7407
+     },
+     "route": {
+      "tp": 11,
+      "gold": 15,
+      "pred": 12,
+      "precision": 0.9167,
+      "recall": 0.7333,
+      "f1": 0.8148
+     },
+     "time": {
+      "tp": 2,
+      "gold": 8,
+      "pred": 3,
+      "precision": 0.6667,
+      "recall": 0.25,
+      "f1": 0.3636
+     },
+     "procedure": {
+      "tp": 1,
+      "gold": 1,
+      "pred": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 0,
+    "denominator": 19,
+    "rate": 0.0,
+    "uncaught_by_kind": {},
+    "errors_by_kind": {
+     "wrong drug": 1,
+     "omitted dose/unit/route (shown as not stated; not counted)": 5
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 2,
+     "denominator": 18,
+     "rate": 0.1111
+    },
+    "dose_value": {
+     "count": 0,
+     "denominator": 14,
+     "rate": 0.0
+    },
+    "dose_unit": {
+     "count": 3,
+     "denominator": 14,
+     "rate": 0.2143
+    },
+    "route": {
+     "count": 2,
+     "denominator": 14,
+     "rate": 0.1429
+    },
+    "time": {
+     "count": 3,
+     "denominator": 6,
+     "rate": 0.5
+    }
+   },
+   "latency_s": {
+    "n": 20,
+    "p50": 0.2362,
+    "p95": 0.4072,
+    "mean": 0.246
+   },
+   "wrong_drug": {
+    "all": 1,
+    "sound_matched_needs_a_tick": 0,
+    "other_flag_to_tick": 1,
+    "no_flag_to_tick": 0
+   }
+  }
+ },
+ "piper": {
+  "all": {
+   "clips": 60,
+   "clips_scored_for_entries": 60,
+   "wer": 0.4317,
+   "wer_raw": 0.652,
+   "words": 410,
+   "drug_recall": [
+    37,
+    60
+   ],
+   "entity": {
+    "micro": {
+     "tp": 115,
+     "gold": 236,
+     "pred": 147,
+     "precision": 0.7823,
+     "recall": 0.4873,
+     "f1": 0.6005
+    },
+    "per_field": {
+     "drug": {
+      "tp": 41,
+      "gold": 60,
+      "pred": 48,
+      "precision": 0.8542,
+      "recall": 0.6833,
+      "f1": 0.7593
+     },
+     "dose_value": {
+      "tp": 23,
+      "gold": 48,
+      "pred": 33,
+      "precision": 0.697,
+      "recall": 0.4792,
+      "f1": 0.5679
+     },
+     "dose_unit": {
+      "tp": 18,
+      "gold": 48,
+      "pred": 26,
+      "precision": 0.6923,
+      "recall": 0.375,
+      "f1": 0.4865
+     },
+     "route": {
+      "tp": 19,
+      "gold": 44,
+      "pred": 24,
+      "precision": 0.7917,
+      "recall": 0.4318,
+      "f1": 0.5588
+     },
+     "time": {
+      "tp": 10,
+      "gold": 31,
+      "pred": 12,
+      "precision": 0.8333,
+      "recall": 0.3226,
+      "f1": 0.4651
+     },
+     "procedure": {
+      "tp": 4,
+      "gold": 5,
+      "pred": 4,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+     }
+    }
+   },
+   "dangerous_r10": {
+    "count": 2,
+    "denominator": 59,
+    "rate": 0.0339,
+    "uncaught_by_kind": {
+     "wrong dose/unit/route": 1,
+     "wrong drug": 1
+    },
+    "errors_by_kind": {
+     "wrong drug": 7,
+     "omitted dose/unit/route (shown as not stated; not counted)": 15,
+     "wrong dose/unit/route": 3,
+     "status (not given recorded as given)": 1
+    }
+   },
+   "not_stated": {
+    "drug": {
+     "count": 12,
+     "denominator": 54,
+     "rate": 0.2222
+    },
+    "dose_value": {
+     "count": 5,
+     "denominator": 37,
+     "rate": 0.1351
+    },
+    "dose_unit": {
+     "count": 11,
+     "denominator": 37,
+     "rate": 0.2973
+    },
+    "route": {
+     "count": 9,
+     "denominator": 33,
+     "rate": 0.2727
+    },
+    "time": {
+     "count": 11,
+     "denominator": 22,
+     "rate": 0.5
+    }
+   },
+   "latency_s": {
+    "n": 60,
+    "p50": 0.241,
+    "p95": 0.408,
+    "mean": 0.2532
+   },
+   "wrong_drug": {
+    "all": 7,
+    "sound_matched_needs_a_tick": 1,
+    "other_flag_to_tick": 5,
+    "no_flag_to_tick": 1
+   }
+  }
+ },
+ "piper_dev_check": {
+  "clips": 480,
+  "f1": 0.6404
+ },
+ "worst": [
+  {
+   "clip": "real-dev-S02-cdce3e85",
+   "prompt": "mx07-0-010",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1,
+    "time": 2
+   },
+   "wer": 0.312,
+   "said": "pcm eight hundred mg i.v. right now then Naloxone zero point six milligram in the nose five mins ago",
+   "heard": "PCM-800MG-IV right now then naloxone 0.6 mg in the nose five minutes ago."
+  },
+  {
+   "clip": "real-dev-S02-b12dc425",
+   "prompt": "mb07-0-008",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1,
+    "time": 1
+   },
+   "wer": 0.429,
+   "said": "o2, one lpm, inhaled, ten minutes ago",
+   "heard": "Out to 1 LBM, inhaled 10 minutes ago."
+  },
+  {
+   "clip": "real-dev-S02-e93eb726",
+   "prompt": "mb07-1-018",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1,
+    "time": 1
+   },
+   "wer": 0.4,
+   "said": "Lorazepam one mgs given under the tongue a minute ago",
+   "heard": "Lorazepam1NGS given unto the tongue a minute ago."
+  },
+  {
+   "clip": "real-dev-S01-51aaa24e",
+   "prompt": "mb07-0-016",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1,
+    "time": 1
+   },
+   "wer": 0.286,
+   "said": "medrol, 100 milligrams, iv, five mins ago",
+   "heard": "Maydol 100 milligrams, IV, five minutes ago."
+  },
+  {
+   "clip": "real-dev-S03-3b610fbe",
+   "prompt": "hi01-1-019",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "time": 1
+   },
+   "wer": 0.714,
+   "said": "ativan 1 milligram chadhaya at 10 12",
+   "heard": "Add a van 1 milligram chat here at 10-12."
+  },
+  {
+   "clip": "real-dev-S01-ab1eb745",
+   "prompt": "hi01-2-007",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1
+   },
+   "wer": 0.571,
+   "said": "five hundred cc Ringer lactate iv de diya",
+   "heard": "500 cc vinger lactate, irididia."
+  },
+  {
+   "clip": "real-dev-S03-089efa9b",
+   "prompt": "hi01-0-001",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1
+   },
+   "wer": 0.5,
+   "said": "epipen 15 micrograms i.v. de diya",
+   "heard": "Epipin 15 micrograms, IV to dear."
+  },
+  {
+   "clip": "real-dev-S01-6cdde169",
+   "prompt": "hi01-2-012",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1
+   },
+   "wer": 0.429,
+   "said": "15 milligramme Ketorol into the vein chadhaya",
+   "heard": "15 milligram ketoal into the vein chad hair."
+  },
+  {
+   "clip": "real-dev-S01-d740be0d",
+   "prompt": "mm02-2-005",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1
+   },
+   "wer": 0.375,
+   "said": "um 25 milligrams uh Ketalar up the nose",
+   "heard": "Arm 25 milligrams of keto up the nose."
+  },
+  {
+   "clip": "real-dev-S03-4521bbd3",
+   "prompt": "mc01-0-016",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1,
+    "route": 1
+   },
+   "wer": 0.167,
+   "said": "Epi 5, no, fifty mgs nebs",
+   "heard": "Happy 5, no 50 MGS nebs."
+  },
+  {
+   "clip": "real-dev-S01-9c7ba8d5",
+   "prompt": "cn04-1-004",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1
+   },
+   "wer": 0.8,
+   "said": "on home Versed five mg",
+   "heard": "On-home West Fight MG."
+  },
+  {
+   "clip": "real-dev-S02-3cbc48cb",
+   "prompt": "cn04-1-006",
+   "fields_lost": {
+    "drug": 1,
+    "dose_value": 1,
+    "dose_unit": 1
+   },
+   "wer": 0.5,
+   "said": "on home Ringer lactate five hundred milliliter",
+   "heard": "Unholing a lactate 500 milliliter."
+  },
+  {
+   "clip": "real-dev-S02-957a9b1e",
+   "prompt": "mx07-1-007",
+   "fields_lost": {
+    "dose_value": 1,
+    "dose_unit": 1,
+    "time": 1
+   },
+   "wer": 0.357,
+   "said": "1 min ago fentanil sixty mcg intranasally, at 10 10 Ketorol 15 milligrams iv",
+   "heard": "1 minute ago, fentanyl-60, MCG intranasally, at 1010, ketorol, 15 milligrams, IV."
+  },
+  {
+   "clip": "real-dev-S01-9522f35a",
+   "prompt": "mi02-1-013",
+   "fields_lost": {
+    "drug": 1,
+    "route": 1
+   },
+   "wer": 0.667,
+   "said": "efcorlin intramuscularly given",
+   "heard": "Have quarreline intramuscularly given."
+  },
+  {
+   "clip": "real-dev-S03-e7cf0c1f",
+   "prompt": "tc01-1-012",
+   "fields_lost": {
+    "route": 1,
+    "time": 1
+   },
+   "wer": 0.429,
+   "said": "Nacl 2500 millilitre intraosseous at 10 43",
+   "heard": "NaCl 2500 milliliter intrasease at 1043."
+  }
+ ],
+ "causes": [
+  [
+   [
+    "recogniser",
+    "dose_unit"
+   ],
+   20
+  ],
+  [
+   [
+    "recogniser",
+    "time"
+   ],
+   20
+  ],
+  [
+   [
+    "recogniser",
+    "route"
+   ],
+   17
+  ],
+  [
+   [
+    "recogniser",
+    "dose_value"
+   ],
+   14
+  ],
+  [
+   [
+    "recogniser",
+    "drug"
+   ],
+   13
+  ]
+ ]
+}
