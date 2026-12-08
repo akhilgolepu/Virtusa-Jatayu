@@ -26,6 +26,7 @@ The choice about carry-over was made on dev-A, dev-B and blind v1 by the sweep i
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from datetime import datetime
 
 from jatayu.session import attribution as at
@@ -50,6 +51,26 @@ def unread_tag(text: str) -> bool:
         return True
     return any(m.group(1).lower() not in _NOT_ANOTHER and not any(f.pos <= m.start() < f.end for f in found)
                for m in _TAGLIKE.finditer(text))
+
+
+# round 24. How "patient one" is misheard, and what follows "patient" in ordinary speech.
+_LIKE_ONE = {"on", "once", "ones", "one", "when", "won", "wan", "1"}
+_ORDINARY = (_NOT_ANOTHER - _LIKE_ONE) | {
+    "looks", "looking", "says", "said", "reports", "states", "denies", "feels", "seems", "needs", "still", "also", "not", "complains", "complaining", "stable",
+    "conscious", "unconscious", "awake", "alert", "breathing", "responding", "the", "to", "will", "can", "does", "did", "just", "getting", "became", "are"}
+
+
+def may_name_another(text: str, patient: str | None) -> bool:
+    """A patient's name that was not read and may be somebody else's than `patient`. "Patient once" is a misheard "patient one": somebody else
+    unless the patient is P1."""
+    found = at.find_mentions(text, 0, _T)
+    return any(w not in _ORDINARY and not (w in _LIKE_ONE and patient == "P1") and not any(f.pos <= m.start() < f.end for f in found)
+               for m in _TAGLIKE.finditer(text) for w in [m.group(1).lower()])
+
+
+def two_doses(p: at.Prior, basis: at.Basis, seg: int, pos: int, texts: Mapping[int, str]) -> bool:
+    """Whether what was said between an entry and its repeat speaks against joining them."""
+    return basis != "explicit" and may_name_another(at.said_between(p, seg, pos, texts), p.patient)
 
 
 _SOMEBODY = re.compile(r"\b(?:both|all|each|every|two|three|four|several|other|another|next)\s+(?:of\s+the\s+|the\s+)?patients?\b"

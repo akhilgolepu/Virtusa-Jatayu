@@ -38,6 +38,7 @@ import wave
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -111,6 +112,7 @@ class Runtime:
     finished: bool = False  # ended and everything processed
     timings: list[dict] = field(default_factory=list)
     prev_end: int | None = None  # end sample of the last written segment
+    texts: dict[int, str] = field(default_factory=dict)  # what was heard, by segment
     somebody_named: bool = False  # a patient tag, a garbled one, or "the other patient" was heard in the session so far
     people: People = field(default_factory=People)  # round 21: who was described, and whether somebody new was since the last tag
     last_pause: datetime | None = None  # start of the segment that followed the latest pause longer than pause_s
@@ -274,6 +276,7 @@ class SessionEngine:
                 if rt.prev_end is not None and (s["segment"]["start_sample"] - rt.prev_end) / RATE > rt.settings.pause_s:
                     rt.last_pause = datetime.fromisoformat(s["segment"]["start_time"])
                 rt.prev_end = s["segment"]["end_sample"]
+                rt.texts[s["segment"]["index"]] = p["utterance"]["raw_transcript"]
                 rt.somebody_named = rt.somebody_named or policy.names_somebody(p["utterance"]["raw_transcript"])
                 rt.people.read(p["utterance"]["raw_transcript"])
                 rt.mentions += [at.Mention(m["patient"], m["seg"], m["pos"], m["end"], datetime.fromisoformat(m["time"]))
@@ -449,6 +452,7 @@ class SessionEngine:
         mentions = at.find_mentions(text, idx, t_start, words)
         prior_mentions = list(rt.mentions)
         all_mentions = prior_mentions + mentions
+        rt.texts[idx] = text
         rt.somebody_named = rt.somebody_named or policy.names_somebody(text)
         new_before = rt.people.standing
         described = rt.people.read(text)
@@ -460,7 +464,8 @@ class SessionEngine:
             intent, iflags = at.intent(e, text)
             key, pos = at.merge_key(e, text), at.anchor(e)
             dec = at.merge_decision(key, a.patient, a.basis, idx, pos, t_start, rt.priors, all_mentions,
-                                    rt.settings.merge_s, nobody_named=not rt.somebody_named, person=a.person)
+                                    rt.settings.merge_s, nobody_named=not rt.somebody_named, person=a.person,
+                                    unsure=partial(policy.two_doses, basis=a.basis, seg=idx, pos=pos, texts=rt.texts))
             extra = list(a.flags) + iflags + at.time_flags(e, t_start, text)
             if dec and dec[0] == "duplicate":
                 extra.append(at.duplicate_flag(dec[1], "drug" if e.kind == "medication" else "procedure"))

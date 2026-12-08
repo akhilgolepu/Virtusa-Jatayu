@@ -36,6 +36,8 @@ Repeats (closed-loop orders)
       merged entry stays unassigned and is still a warning;
     - otherwise, if the patient is ambiguous (either entry unassigned, or the later one only carried over while the earlier
       belongs to another patient), both entries are kept and the later one is flagged possible_duplicate;
+    - round 24: if a patient's name was misheard between the two ("Patient once says ..." after a dose for patient 3), the later one is kept
+      and flagged possible_duplicate, unless it names the same patient itself;
     - the same drug within the window with a different or unread dose or route is kept and flagged
       possible_duplicate, never merged.
 
@@ -46,7 +48,7 @@ Time
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Literal
@@ -347,9 +349,24 @@ def same_order(a: tuple, b: tuple) -> bool:
     return (a[1] is not None and a[1] == b[1]) or (a[3] is not None and a[3] == b[3])
 
 
+_STOP = re.compile(r"[.?!;](?!\d)")  # the end of a sentence, not the point in "0.5 mg"
+
+
+def said_between(p: Prior, seg: int, pos: int, texts: Mapping[int, str]) -> str:
+    """Everything said after the earlier entry's sentence, up to the end of the new entry's. In one sentence: from the earlier entry on."""
+    def stop(s: int, at: int) -> int:
+        m = _STOP.search(texts[s], at)
+        return m.end() if m else len(texts[s])
+    start, end = stop(p.seg, p.pos), stop(seg, pos)
+    if p.seg == seg:
+        return texts[seg][start if start <= pos else p.pos:end]
+    return " . ".join([texts[p.seg][start:], *(texts.get(i, "") for i in range(p.seg + 1, seg)), texts[seg][:end]])
+
+
 def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: int, pos: int, seg_time: datetime,
                    priors: list[Prior], mentions: list[Mention], merge_s: float = MERGE_S,
-                   nobody_named: bool = False, person: int | None = None) -> tuple[str, str] | None:
+                   nobody_named: bool = False, person: int | None = None,
+                   unsure: Callable[[Prior], bool] = lambda p: False) -> tuple[str, str] | None:
     """("merge", prior id) | ("duplicate", prior id) | None, for a new entry against earlier standing entries.
 
     Only the same order can merge: an identical key, or one where a field was not read in one of the two and nothing
@@ -357,7 +374,8 @@ def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: in
     merged: it is kept and flagged possible_duplicate, unless the two were explicitly for different patients.
     nobody_named: no patient was named, readably or not, in the whole session so far (a one-patient call with no tags).
     person: the description that the new entry is Unassigned for. An order and its confirmation that rest on the same description, with no
-    patient named in between, merge like two entries of one patient (round 22); the entry stays Unassigned."""
+    patient named in between, merge like two entries of one patient (round 22); the entry stays Unassigned.
+    unsure: something said between the two speaks against joining them (round 24, policy.two_doses): both are kept, the later one flagged."""
     if key is None:
         return None
     recent = [p for p in sorted(priors, key=lambda p: (p.seg, p.pos), reverse=True)
@@ -375,12 +393,12 @@ def merge_decision(key: tuple | None, patient: str | None, basis: Basis, seg: in
             return ("duplicate", p.entry_id) if basis != "explicit" else None
         if patient is not None and p.patient is not None:
             if patient == p.patient:
-                return ("merge", p.entry_id)
+                return ("duplicate" if unsure(p) else "merge", p.entry_id)
             return ("duplicate", p.entry_id) if basis != "explicit" else None
         if patient is None and p.patient is None and person is not None and person == p.person:
-            return ("merge", p.entry_id)
+            return ("duplicate" if unsure(p) else "merge", p.entry_id)
         if nobody_named and patient is None and p.patient is None:  # no patient to confuse them with; it stays unassigned
-            return ("merge", p.entry_id)
+            return ("duplicate" if unsure(p) else "merge", p.entry_id)
         return ("duplicate", p.entry_id)  # either one unassigned: ambiguous
     return None
 
