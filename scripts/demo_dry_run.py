@@ -1,6 +1,6 @@
 """Dry runs of the scripted hands-free demo (docs/DEMO_SCRIPT.md), each from a cold start and with no network.
 
-    python -m scripts.demo_dry_run build                               # the synthetic audio, data/scenes/demo24 (git-ignored), made once
+    python -m scripts.demo_dry_run build                               # the synthetic audio, data/scenes/demo (git-ignored), made once
     python -m scripts.demo_dry_run run --runs 5 --playwright <folder>  # results/<tag>/report.md, per step and run
 
 A cold start here is: a fresh copy of the COMMITTED code in an empty folder (git archive of HEAD, the models linked), so a new database and no
@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-YAML, SCENE, ID = ROOT / "docs/demo/two_patients.yaml", ROOT / "data/scenes/demo24", "demo_two_patients"
+YAML, SCENE, ID = ROOT / "docs/demo/two_patients.yaml", ROOT / "data/scenes/demo23", "demo_two_patients"
 PORT = 8031
 KILL_AT = 24  # seconds after Start: after the second drug, before the first 30 s of audio are sent
 
@@ -71,7 +71,7 @@ def build() -> int:
     if wav.exists():
         raise SystemExit(f"{wav} exists: the speech synthesis is not deterministic, so the audio is made once")
     sc, rng, asr = yaml.safe_load(YAML.read_text(encoding="utf-8")), random.Random(23), Transcriber(lexicon=Lexicon.load())
-    want = [[e["patient"], *e["read"], e.get("intent", "given")] for e in sc["entries"]]
+    want = [[e["patient"], *e["read"], "given"] for e in sc["entries"]]
     SCENE.mkdir(parents=True, exist_ok=True)
     for n in range(1, 61):
         who = {"lead": rng.choice(b2.INDIAN), "assist": rng.choice(b2.US + b2.gb_voices())}
@@ -179,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("part", choices=["build", "run"])
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--playwright", type=Path)
-    ap.add_argument("--tag", default="r24-demo")
+    ap.add_argument("--tag", default="r23-demo")
     ap.add_argument("--inside", type=int, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.part == "build":

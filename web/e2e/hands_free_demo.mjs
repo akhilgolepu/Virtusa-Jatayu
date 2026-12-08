@@ -71,7 +71,7 @@ const main = async () => {
   step("End, review screen", v0, `review screen after ${times.end_to_review_s.toFixed(2)} s, every entry there after ${times.end_to_all_entries_s.toFixed(2)} s`);
   const got = all(v0).map((e) => `${e.patient ?? "Unassigned"}: ${name(e)} ${e.entry.dose_value.value} ${e.entry.dose_unit.value} ${e.entry.route.value} (${e.basis}, ${e.intent})`);
   const lost = (Math.abs(v0.status.received_s - (Number(said.split(":")[0]) * 60 + Number(said.split(":")[1]))));
-  step("Hands-free capture, no audio lost", all(v0).length === 4 && all(v0).every((e) => !e.missing_required.length && e.intent === (e.entry.drug.value === "nitroglycerin" ? "unclear" : "given")) && lost <= 2, `${v0.status.received_s.toFixed(1)} s stored, timer ${said}; ${got.join("; ")}`);
+  step("Hands-free capture, no audio lost", all(v0).length === 4 && all(v0).every((e) => !e.missing_required.length && e.intent === "given") && lost <= 2, `${v0.status.received_s.toFixed(1)} s stored, timer ${said}; ${got.join("; ")}`);
   await p.screenshot({ path: `${a.out}/4_review.png`, fullPage: true });
   // 5 what the review shows
   const find = (v, d) => all(v).find((e) => name(e) === d || e.suggestion?.drug === d || e.accepted_suggestion?.drug === d);
@@ -80,9 +80,8 @@ const main = async () => {
   const why = U?.flags.find((f) => f.code === "patient_unclear")?.message ?? "";
   step("New person goes to Unassigned", U && U.patient === null && why.includes("Somebody new"), why);
   const card = (d) => p.locator(".review-item", { has: p.locator("h3.drug-name", { hasText: new RegExp(`^${d}$`, "i") }) });
-  const gtn = card("nitroglycerin"), confirm = gtn.getByRole("button", { name: "Confirm", exact: true });
-  step("GTN: the app asks for patient and given", C?.patient === "P1" && C.basis === "carry_over" && C.intent === "unclear" && C.attention.includes("patient_assumed") && (await confirm.isDisabled()),
-    `${C?.patient}, ${C?.basis}, intent ${C?.intent}, warning ${C?.attention.join(", ")}; Confirm is off until both are set`);
+  const chip = p.locator(".chip");
+  step("\"Sounds like\" chip", C?.suggestion && name(C) === C.suggestion.heard.toLowerCase() && (await chip.count()) === 1 && /sounds like nitroglycerin/.test(await chip.innerText()), `main text "${C?.suggestion?.heard}", chip "${await chip.innerText().catch(() => "none")}"`);
   // 6 check each number with the play button, before anything is confirmed
   const played = [];
   for (const e of all(v0)) {
@@ -96,10 +95,8 @@ const main = async () => {
   }
   step("Check each number: play button on every entry", played.length === 4 && played.every((x) => x.ended && x.rms > 0.005), `${played.map((x) => x.s.toFixed(1)).join(" + ")} s played to the end`);
   // 7 review and confirm
-  await gtn.getByRole("button", { name: /Patient 1: confirm/ }).click();
-  await until(async () => find(await get(`/api/sessions/${sid}`), "nitroglycerin").basis !== "carry_over", 5);
-  await gtn.getByRole("group", { name: "Ordered or given" }).getByRole("button", { name: "given" }).click();
-  await until(async () => find(await get(`/api/sessions/${sid}`), "nitroglycerin").intent === "given", 5);
+  await chip.click();
+  await p.getByText("ACCEPTED SUGGESTION", { exact: true }).waitFor({ timeout: 5000 });
   await card(a.described).getByLabel("Assign patient").selectOption("P2");
   await until(async () => find(await get(`/api/sessions/${sid}`), a.described).patient === "P2", 5);
   // what the script tells the presenter to do if a value was misheard: enter it with Edit (the capture step above has failed then)
@@ -121,7 +118,7 @@ const main = async () => {
     await card(d).locator('article[data-status="confirmed"]').waitFor({ timeout: 5000 }).catch(() => {});
   }
   const v1 = await get(`/api/sessions/${sid}`);
-  step("Review and confirm", all(v1).length === 4 && all(v1).every((e) => e.status === "confirmed"), `${all(v1).filter((e) => e.status === "confirmed").length} of 4 confirmed, ${ticks} ticks, ${edited} routes entered by hand`);
+  step("Review and confirm", all(v1).length === 4 && all(v1).every((e) => e.status === "confirmed") && v1.counts.accepted_suggestion === 1, `4 of 4 confirmed, ${ticks} ticks, ${edited} routes entered by hand, ${v1.counts.accepted_suggestion} accepted suggestion`);
   await p.screenshot({ path: `${a.out}/6_confirmed.png`, fullPage: true });
   // 8 per-patient export
   const want = { P1: ["aspirin", "nitroglycerin"], P2: [a.described, a.second] }, out = [];

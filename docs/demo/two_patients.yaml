@@ -4,13 +4,13 @@ noise: low engine
 lines:  # seconds after Start, who, words
   - [1, lead, "Patient one is the driver, with chest pain."]
   - [7, lead, "We gave patient one aspirin orally, three hundred milligrams."]
-  - [16, assist, "GTN spray, four hundred micrograms, under the tongue."]
+  - [16, assist, "We gave patient one Nitrostat, four hundred micrograms, under the tongue."]
   - [28, lead, "There is another woman in the car. She has a broken leg."]
   - [36, assist, "I gave morphine, five milligrams, intravenous."]
   - [44, lead, "Patient two is the woman in the car."]
   - [50, assist, "We gave patient two paracetamol, one gram, intravenous."]
 entries:  # in the order they are said, as the review screen must show them
   - {patient: P1, name: aspirin, read: [aspirin, 300.0, mg, PO]}
-  - {patient: P1, name: nitroglycerin, read: [nitroglycerin, 400.0, mcg, SL], intent: unclear}  # the line says neither "gave" nor "given"
+  - {patient: P1, name: nitroglycerin, read: ["suggested: nitroglycerin", 400.0, mcg, SL]}
   - {patient: null, name: morphine, read: [morphine, 5.0, mg, IV]}
   - {patient: P2, name: paracetamol, read: [paracetamol, 1.0, g, IV]}
