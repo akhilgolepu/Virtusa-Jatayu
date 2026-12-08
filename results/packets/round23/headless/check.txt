@@ -1,0 +1,20 @@
+
+## C10_chatter_with_numbers
+ok   1 suggestion(s) on the screen, as in the view
+ok   before the tap the stored drug is the heard word "bundensetron"; suggested: ondansetron
+ok   main text "Bundensetron" (28 px), chip "sounds like ondansetron" (14 px)
+ok   one tap: the drug is now ondansetron, heard "Bundensetron"
+ok   the entry itself is still unconfirmed
+ok   counted separately: {"from_recording":2,"accepted_suggestion":1,"added_by_reviewer":0}
+ok   the suggestion is gone from the card
+ok   no page errors 
+
+## C4_indian_names_and_routes
+ok   2 suggestion(s) on the screen, as in the view
+ok   before the tap the stored drug is the heard word "tramadol"; suggested: ketorolac
+ok   before the tap the stored drug is the heard word "tramadol"; suggested: ketorolac
+ok   main text "tramadol" (28 px), chip "sounds like ketorolac (toradol)" (14 px)
+ok   main text "Tramadol" (28 px), chip "sounds like ketorolac (toradol)" (14 px)
+ok   no page errors 
+
+all checks passed

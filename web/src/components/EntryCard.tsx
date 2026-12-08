@@ -24,10 +24,11 @@ function Field({ label, value, user }: { label: string; value: string; user?: bo
   );
 }
 
-export function EntryCard({ incident, state, n, lexicon, onChange, blocked, info = [] }: {
+export function EntryCard({ incident, state, n, lexicon, onChange, blocked, info = [], soundsLike }: {
   incident: string; state: EntryState; n: number; lexicon: Lexicon | null; onChange: () => void;
   blocked?: string; // hands-free review: patient not assigned or intent unclear
   info?: string[]; // hands-free review: codes shown in the info label, not as a flag (they still need their tick or value to confirm)
+  soundsLike?: { heard: string; drug: string; name: string; use: () => void }; // hands-free review: the heard word is not in the drug list
 }) {
   const e = state.entry;
   const [editing, setEditing] = useState(false);
@@ -47,7 +48,8 @@ export function EntryCard({ incident, state, n, lexicon, onChange, blocked, info
   const unknown = state.unknown ?? [];
   const shown = (name: string, v: string) => (unknown.includes(name) ? "unknown (marked)" : v);
 
-  const title = e.kind === "medication" ? e.drug.value ?? "Unknown drug" : e.procedure.value ?? "Procedure";
+  // Round 23: for a drug that is not in the list the main text is the word as heard, and the nearest drug is only a chip.
+  const title = e.kind === "medication" ? (soundsLike?.heard ?? e.drug.value) ?? "Unknown drug" : e.procedure.value ?? "Procedure";
   const drugInfo = e.kind === "medication" ? lexicon?.drugs.find((d) => d.name === e.drug.value) : undefined;
   // Round 9: the word as heard is never hidden. It shows next to the recorded drug whenever the two differ; a drug
   // matched only by sound (sound_alike_drug) also gets a "did you mean ...?" box and must be ticked to confirm.
@@ -110,6 +112,13 @@ export function EntryCard({ incident, state, n, lexicon, onChange, blocked, info
           {e.kind === "medication" && <span class="label">Drug</span>}
           <h3 class={e.kind === "medication" ? "drug-name" : undefined}>{title}</h3>
           {heard && <span class="heard" title="the word as the recogniser heard it">heard “{heard}”</span>}
+          {soundsLike && (
+            <div class="row" role="group" aria-label="Drug suggestion">
+              <button class="chip" onClick={soundsLike.use} title={`Record ${soundsLike.drug} instead of “${soundsLike.heard}”`}>
+                sounds like {soundsLike.drug}{soundsLike.name !== soundsLike.drug && ` (${soundsLike.name})`}</button>
+              <span class="muted">Not recorded. Listen first, then tap only if it is right.</span>
+            </div>
+          )}
         </div>
         <span class="status" data-status={state.status}>{state.status}</span>
       </div>

@@ -90,17 +90,9 @@ function Review1({ view, se, n, lexicon, play, onChange }: {
           </div>
         </div>
       )}
-      {se.suggestion && !settled && (
-        <div class="banner" role="group" aria-label="Drug suggestion">
-          <b>“{se.suggestion.heard}” is not in the drug list.</b> The closest name in it
-          is {se.suggestion.name === se.suggestion.drug ? "below" : `“${se.suggestion.name}”`}, by spelling only. Listen first; if it is another drug, leave it or reject it.
-          <div class="row">
-            <button class="btn" onClick={() => run(sessions.acceptSuggestion(sid, se.entry.id, se.suggestion!.drug))}>Did you mean {se.suggestion.drug}?</button>
-          </div>
-        </div>
-      )}
       {error && <p role="alert" class="banner" data-tone="bad">{error}</p>}
-      <EntryCard key={se.entry.id + se.history.length} incident={sid} state={state} n={n} lexicon={lexicon} onChange={onChange} blocked={blocked} info={infoCodes(se)} />
+      <EntryCard key={se.entry.id + se.history.length} incident={sid} state={state} n={n} lexicon={lexicon} onChange={onChange} blocked={blocked} info={infoCodes(se)}
+                 soundsLike={settled || !se.suggestion ? undefined : { ...se.suggestion, use: () => run(sessions.acceptSuggestion(sid, se.entry.id, se.suggestion!.drug)) }} />
     </div>
   );
 }

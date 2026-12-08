@@ -85,3 +85,13 @@ def test_a_dose_edit_keeps_the_mark_and_a_drug_edit_drops_it(tmp_path):
         x[field]["value"] = value
         assert c.post(f"/api/incidents/{sid}/entries/{x['id']}/edit", json={"entry": x}).status_code == 200
         assert bool(entries(view(c, sid))[0]["accepted_suggestion"]) is marked
+
+
+def test_the_card_shows_the_heard_word_and_the_lexicon_drug_only_as_a_chip():
+    """Round 23: wording only. The chip is the one control that takes the suggestion."""
+    from pathlib import Path
+
+    web = Path(__file__).resolve().parents[1] / "web/src"
+    card, review = (web / "components/EntryCard.tsx").read_text(), (web / "screens/Review.tsx").read_text()
+    assert "soundsLike?.heard ?? e.drug.value" in card and 'class="chip" onClick={soundsLike.use}' in card and "sounds like {soundsLike.drug}" in card
+    assert review.count("acceptSuggestion(") == 1 and "Did you mean" not in review
