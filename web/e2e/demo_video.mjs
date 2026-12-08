@@ -1,4 +1,4 @@
-// Backup video of the demo's TYPED path (docs/demo_script.md, fallback for "screen fails"). Synthetic sentences only.
+// Backup video of the demo's TYPED path (docs/demo_script_single_utterance.md, fallback for "screen fails"). Synthetic sentences only.
 // Run against a THROWAWAY server (its own temp database), never the demo database:
 //   node web/e2e/demo_video.mjs http://127.0.0.1:8767 <out dir>      (needs Playwright's chromium installed once)
 // Writes <out dir>/*.webm (Playwright screen recording, no audio) and prints its path.

@@ -22,7 +22,7 @@ same thing on camera, on the real laptop.
 | 2 | The taskbar network icon (no connection). In a terminal, run `ping -c 2 1.1.1.1`. | It fails: "Network is unreachable". |
 | 3 | `./start_demo.sh`: the pre-flight PASS lines, including `offline … sockets blocked`. | "Speech, extraction and the voice were just checked with the network blocked." |
 | 4 | The app header: "offline · asr cuda". | |
-| 5 | The demo flow from `docs/demo_script.md`: speak, check the entries, a high flag and its tick, mark a missing field unknown, confirm, PDF, audit verify. | |
+| 5 | The demo flow from `docs/demo_script_single_utterance.md`: speak, check the entries, a high flag and its tick, mark a missing field unknown, confirm, PDF, audit verify. | |
 | 6 | Again, `ping -c 2 1.1.1.1` still fails. Then open `results/r15-wifi-off/report.md` with its 0 outbound attempts. | "The same flow was also run with a socket log: zero attempts to reach the network." |
 
 ## After

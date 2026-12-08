@@ -1,4 +1,4 @@
-# Scribe108: team handoff (updated 8 December 2026, after round 22: feature freeze)
+# Scribe108: team handoff (updated 8 December 2026, after round 23: demo ready to rehearse)
 
 For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
 
@@ -56,6 +56,14 @@ For the two teammates joining the build. Read this first, then `README.md` and `
 > Unassigned. **Known limit (scene R2):** if no word points to the passenger ("Ondansetron four milligrams IV given"), the drug still goes on
 > patient 1 with no warning. That is the one silent dangerous error on the dev scenes. All limits: `docs/KNOWN_LIMITS.md`. No real microphone
 > test and no real dev recordings. Packet: `results/packets/round22/README.md`.
+>
+> **Round 23 (8 December): the demo and the evidence.** `docs/DEMO_SCRIPT.md` is a 3-minute demo for three people with the exact words to say.
+> It ran 5 of 5 times from a cold start with no network and a forced kill in the middle, **with synthetic voices in a headless browser. Nobody has
+> done it with a real microphone yet: that is the next thing to do.** Expect misheard lines: only 11 of 30 synthetic voice pairs were
+> understood completely, and the script says what to do then. `docs/RESULTS.md` has all results on one page; quote only its first
+> table. On the review card, an unknown drug now shows the heard word with a small "sounds like X" chip. Three bugs were fixed: an unknown drug before
+> a comma was dropped, the mic check called normal speech "too loud", and the review screen could miss the last drug. When S01 to S03 have
+> recorded, run `python -m scripts.run_real_baseline`. Packet: `results/packets/round23/README.md`.
 
 ## 1. What the project is
 
@@ -176,10 +184,10 @@ These come from the evaluator. Breaking one can cost a gate.
 1. **Round 15 (phase 0):** the confirm gate, RTF, Wi-Fi-off proof are done (mechanics accepted). **Still waiting:** real
    dev recordings. Once they exist: import them, run `python -m eval.real_wer`, and re-score route accuracy on them.
    Do not tune on those numbers before the evaluator reviews them.
-2. **Rounds 16-22 (phases 1-4):** built and frozen (`freeze-r22`); quality not yet accepted. Results: `results/packets/round17/` to `round22/`.
-   **Waiting on the evaluator's verdict on round 22.** No new features: bug fixes, recordings and the demo only. Open limits, each with its
+2. **Rounds 16-22 (phases 1-4):** built and frozen (`freeze-r22`); quality not yet accepted. Results: `results/packets/round17/` to `round23/`.
+   **Waiting on the evaluator's verdict on round 23.** No new features: bug fixes, recordings and the demo only. Open limits, each with its
    scene: `docs/KNOWN_LIMITS.md`. The 139 procedure synonyms we wrote still need a clinician to check them.
-3. **Real microphone test:** follow `results/packets/round17/mic_checklist.md` in Chrome and Edge on a real device and
+3. **Real microphone test:** rehearse `docs/DEMO_SCRIPT.md` on the demo laptop, and follow `results/packets/round17/mic_checklist.md` in Chrome and Edge on a real device and
    fill in the log. No real-microphone result exists yet.
 4. **Phase 5:** mock scenes recorded by real people (team and friends, different from the dev speakers), using the
    remote-collection server. The usability test of the review screen.
