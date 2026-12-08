@@ -23,12 +23,40 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-YAML, SCENE, ID = ROOT / "docs/demo/two_patients.yaml", ROOT / "data/scenes/demo", "demo_two_patients_2"
+YAML, SCENE, ID = ROOT / "docs/demo/two_patients.yaml", ROOT / "data/scenes/demo23", "demo_two_patients"
 PORT = 8031
 KILL_AT = 24  # seconds after Start: after the second drug, before the first 30 s of audio are sent
 
 
+def read_back(wav: Path, asr) -> list[list]:
+    """[patient, drug or suggested drug, dose, unit, route, intent] of every entry the session engine makes of the file, in order."""
+    from datetime import datetime, timedelta
+
+    from fastapi.testclient import TestClient
+
+    from eval import r20
+    from eval import scenes as es
+    from jatayu.session.engine import Settings
+
+    pcm = es.np.frombuffer(wav.read_bytes()[44:], "<i2")
+    app = es.app_at(Path(tempfile.mkdtemp()), asr)
+    engine, t0 = app.state.session_engine, datetime.now().astimezone()
+    sid = engine.start(consent=True, settings=Settings(), started_at=t0)["session_id"]
+    for i in range((len(pcm) + es.CHUNK - 1) // es.CHUNK):
+        part = pcm[i * es.CHUNK:(i + 1) * es.CHUNK]
+        engine.add_chunk(sid, i, es.wav_bytes(part), t0 + timedelta(seconds=30 * i), partial=len(part) < es.CHUNK)
+    es.finish(engine, sid, [])
+    out = []
+    for e in sorted(r20.all_entries(TestClient(app).get(f"/api/sessions/{sid}").json()), key=lambda e: e["segment"]["start_sample"]):
+        x = e["entry"]
+        name = f"suggested: {e['suggestion']['drug']}" if e["suggestion"] else (x.get("drug") or x.get("procedure"))["value"]
+        out.append([e["patient"], name, *((x.get(f) or {}).get("value") for f in ("dose_value", "dose_unit", "route")), e["intent"]])
+    return out
+
+
 def build() -> int:
+    """Pairs of synthetic voices in a fixed order (the seed), until one recording is read without a mistake. The number of tries is kept: it says
+    how likely it is that a speaker is understood in every line."""
     import random
 
     import numpy as np
@@ -36,24 +64,37 @@ def build() -> int:
 
     from datagen.scenes import _noise_track, _speech, write_wav
     from eval import blind2_scenes as b2
+    from jatayu.asr import Transcriber
+    from jatayu.lexicon import Lexicon
 
-    if (SCENE / f"{ID}.wav").exists():
-        raise SystemExit(f"{SCENE} exists: the speech synthesis is not deterministic, so the audio is made once")
-    sc = yaml.safe_load(YAML.read_text(encoding="utf-8"))
-    voices = {v.id: v for v in b2.INDIAN + b2.US}
-    parts = [(int(t * b2.RATE), _speech(voices[sc["voices"][who]], text)) for t, who, text in sc["lines"]]
-    length = max(at + len(x) for at, x in parts) + 2 * b2.RATE
-    y = np.zeros(length, np.float32)
-    for at, x in parts:
-        y[at:at + len(x)] += x
-    kinds, snr = b2.parse_noise(sc["noise"])
-    track = _noise_track(kinds[0], length, random.Random(23))
-    speech = float(np.mean(np.concatenate([x for _, x in parts]) ** 2))
-    y = y + track * np.sqrt(speech / (float(np.mean(track ** 2)) * 10 ** (snr / 10)))
-    y *= 0.35 / float(np.abs(y).max())  # as loud as a speaker near the microphone; the browser's own gain control comes on top
+    wav = SCENE / f"{ID}.wav"
+    if wav.exists():
+        raise SystemExit(f"{wav} exists: the speech synthesis is not deterministic, so the audio is made once")
+    sc, rng, asr = yaml.safe_load(YAML.read_text(encoding="utf-8")), random.Random(23), Transcriber(lexicon=Lexicon.load())
+    want = [[e["patient"], *e["read"], "given"] for e in sc["entries"]]
     SCENE.mkdir(parents=True, exist_ok=True)
-    write_wav(SCENE / f"{ID}.wav", y.astype(np.float32))
-    meta = {"duration_s": round(length / b2.RATE, 1), "entries": sc["entries"], "wav_sha256": b2.sha256(SCENE / f"{ID}.wav"), "yaml_sha256": b2.sha256(YAML)}
+    for n in range(1, 61):
+        who = {"lead": rng.choice(b2.INDIAN), "assist": rng.choice(b2.US + b2.gb_voices())}
+        parts = [(int(t * b2.RATE), _speech(who[r], text)) for t, r, text in sc["lines"]]
+        length = max(at + len(x) for at, x in parts) + 2 * b2.RATE
+        y = np.zeros(length, np.float32)
+        for at, x in parts:
+            y[at:at + len(x)] += x
+        kinds, snr = b2.parse_noise(sc["noise"])
+        track = _noise_track(kinds[0], length, rng)
+        speech = float(np.mean(np.concatenate([x for _, x in parts]) ** 2))
+        y = y + track * np.sqrt(speech / (float(np.mean(track ** 2)) * 10 ** (snr / 10)))
+        y *= 0.35 / float(np.abs(y).max())  # as loud as a speaker near the microphone; the browser's own gain control comes on top
+        trial = Path(tempfile.mkdtemp()) / "trial.wav"
+        write_wav(trial, y.astype(np.float32))
+        got = read_back(trial, asr)
+        print(f"try {n}: {who['lead'].id} + {who['assist'].id}: {'all right' if got == want else [g for g in got if g not in want]}", flush=True)
+        if got == want:
+            break
+    else:
+        raise SystemExit("no pair of voices is read without a mistake")
+    shutil.copy(trial, wav)
+    meta = {"duration_s": round(length / b2.RATE, 1), "voices": {k: v.id for k, v in who.items()}, "tries": n, "entries": sc["entries"], "wav_sha256": b2.sha256(wav), "yaml_sha256": b2.sha256(YAML)}
     (SCENE / f"{ID}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(meta)
     return 0
