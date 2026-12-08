@@ -1,0 +1,5411 @@
+[
+ {
+  "pair": 0,
+  "voices": {
+   "lead": "vctk-p236",
+   "assist": "ryan"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient one is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitro-stacked 400 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient one is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 1,
+  "voices": {
+   "lead": "libritts_r-177",
+   "assist": "vctk-p248"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin or 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient one metrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "metrostat",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug metrostat"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin or 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "3": {
+    "heard": "GTN spray 400 micrograms under the town.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "spray",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug spray",
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 2,
+  "voices": {
+   "lead": "arctic-slp",
+   "assist": "libritts_r-11"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient 1 aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient is the woman in the car.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "Ketamine spray 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "spray",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug spray"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient is the woman in the car.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 3,
+  "voices": {
+   "lead": "vctk-p225",
+   "assist": "vctk-p251"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tone.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg in tardines.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol 1g intravenous. Thanks.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms, under the towel.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol 1g intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 4,
+  "voices": {
+   "lead": "vctk-p225",
+   "assist": "vctk-p229"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 5,
+  "voices": {
+   "lead": "vctk-p226",
+   "assist": "vctk-p232"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin, nore, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat, 400 micrograms, under the tone.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2 paracetamol, 1 gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin, nore, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2 paracetamol, 1 gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 6,
+  "voices": {
+   "lead": "vctk-p248",
+   "assist": "libritts_r-11"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient 1 aspirin orally, 300 mg.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient 1 aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "Heating spray, 400 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 7,
+  "voices": {
+   "lead": "vctk-p230",
+   "assist": "libritts_r-233"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tone.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "Yeet and spray, 400 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 8,
+  "voices": {
+   "lead": "libritts_r-812",
+   "assist": "vctk-p233"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patients to paracetamol one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 9,
+  "voices": {
+   "lead": "libritts_r-0",
+   "assist": "vctk-p233"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one extra start, 400 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5 mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "DTN spray, 400 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5 mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 10,
+  "voices": {
+   "lead": "vctk-p248",
+   "assist": "arctic-aup"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient one is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient 1 aspirin early, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient one night to stat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "stat",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug stat"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg into venus.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient one is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient 1 aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg into venus.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol, 1 gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 11,
+  "voices": {
+   "lead": "kusal",
+   "assist": "l2arctic-TNI"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one metrostead for 100 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams in tourniquets.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     },
+     {
+      "patient": null,
+      "drug": "tourniquet",
+      "suggested": null,
+      "dose": null,
+      "unit": null,
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "2 entries",
+     "no route",
+     "drug tourniquet",
+     "no dose",
+     "no unit",
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one ground intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": null,
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "dose_without_unit"
+      ]
+     }
+    ],
+    "wrong": [
+     "no unit"
+    ]
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "duty lens spray, 400 made programs, amiodetron.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "amiodetron",
+      "suggested": "amiodarone",
+      "dose": 400.0,
+      "unit": null,
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed",
+       "dose_without_unit"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug amiodarone",
+     "no unit",
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams in tourniquets.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     },
+     {
+      "patient": null,
+      "drug": "tourniquet",
+      "suggested": null,
+      "dose": null,
+      "unit": null,
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "2 entries",
+     "no route",
+     "drug tourniquet",
+     "no dose",
+     "no unit",
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one ground intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": null,
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "dose_without_unit"
+      ]
+     }
+    ],
+    "wrong": [
+     "no unit"
+    ]
+   }
+  }
+ },
+ {
+  "pair": 12,
+  "voices": {
+   "lead": "alan",
+   "assist": "vctk-p227"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave the patient one extra step, 400 micrograms under the tonne.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams in Trevenis.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient to paracetamol one gram intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no patient"
+    ]
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tonne.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams in Trevenis.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient to paracetamol one gram intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no patient"
+    ]
+   }
+  }
+ },
+ {
+  "pair": 13,
+  "voices": {
+   "lead": "vctk-p226",
+   "assist": "vctk-p228"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one natural step, 400 micrograms, under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 14,
+  "voices": {
+   "lead": "libritts_r-45",
+   "assist": "l2arctic-RRBI"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We did patient one night for start, 400 microbrands, and adetron.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "It is morphing 5 milligrams in tourniquets.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": [
+       "sound_alike_drug"
+      ]
+     },
+     {
+      "patient": null,
+      "drug": "tourniquet",
+      "suggested": null,
+      "dose": null,
+      "unit": null,
+      "route": null,
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "2 entries",
+     "no route",
+     "intent unclear",
+     "drug tourniquet",
+     "no dose",
+     "no unit",
+     "no route",
+     "intent unclear"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol, 1 gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "Chitian spray for 100 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "It is morphing 5 milligrams in tourniquets.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": [
+       "sound_alike_drug"
+      ]
+     },
+     {
+      "patient": null,
+      "drug": "tourniquet",
+      "suggested": null,
+      "dose": null,
+      "unit": null,
+      "route": null,
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "2 entries",
+     "no route",
+     "intent unclear",
+     "drug tourniquet",
+     "no dose",
+     "no unit",
+     "no route",
+     "intent unclear"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one crumb, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": null,
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "dose_without_unit"
+      ]
+     }
+    ],
+    "wrong": [
+     "no unit"
+    ]
+   }
+  }
+ },
+ {
+  "pair": 15,
+  "voices": {
+   "lead": "libritts_r-678",
+   "assist": "arctic-ksp"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat for 100 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol 1g intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "spray",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug spray"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol 1g intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 16,
+  "voices": {
+   "lead": "vctk-p233",
+   "assist": "alan"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 17,
+  "voices": {
+   "lead": "l2arctic-RRBI",
+   "assist": "ryan"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver you've just been.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We take patient one aspect already. / 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one ground, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": null,
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "dose_without_unit"
+      ]
+     }
+    ],
+    "wrong": [
+     "no unit"
+    ]
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver you've just been.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We take patient one aspect already. / 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tone.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is a woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one ground, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": null,
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "dose_without_unit"
+      ]
+     }
+    ],
+    "wrong": [
+     "no unit"
+    ]
+   }
+  }
+ },
+ {
+  "pair": 18,
+  "voices": {
+   "lead": "libritts_r-404",
+   "assist": "libritts_r-102"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "He and spray 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "spray",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug spray"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 19,
+  "voices": {
+   "lead": "arctic-aup",
+   "assist": "l2arctic-RRBI"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient one is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one night was tagged 400 micrograms under the tunnel.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "tagged",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug tagged",
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams into the industry.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patients two paracetamol, one gram, into minutes.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": null,
+      "intent": "given",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient one is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray for 100 micrograms adutatone.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 100.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "dose_below_range",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "dose 100.0",
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams into the industry.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient to paracetamol one gram into rinse.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no patient",
+     "no route"
+    ]
+   }
+  }
+ },
+ {
+  "pair": 20,
+  "voices": {
+   "lead": "libritts_r-233",
+   "assist": "vctk-p226"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "The gay patient won aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no patient",
+     "intent unclear"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient 1 nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "The gay patient won aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no patient",
+     "intent unclear"
+    ]
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no patient"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 21,
+  "voices": {
+   "lead": "libritts_r-318",
+   "assist": "ryan"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 mg. ... ...",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Haitian too is the woman in the car.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 mg. ends.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Haitian too is the woman in the car.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 22,
+  "voices": {
+   "lead": "libritts_r-177",
+   "assist": "vctk-p225"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tone.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. He has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I cave morphine, 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "unclear",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "intent unclear"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol, 1 gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the term.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. He has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2-paracetamol, 1 gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 23,
+  "voices": {
+   "lead": "vctk-p228",
+   "assist": "libritts_r-11"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient, too, is the woman in the car.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "Ketamine spray, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "ketamine",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "unit_not_allowed",
+       "route_not_allowed",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug ketamine"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine five milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient, too, is the woman in the car.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 24,
+  "voices": {
+   "lead": "vctk-p236",
+   "assist": "vctk-p251"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one asping orally, 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tone.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one asping orally, 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "GTN spray, 400 micrograms under the town.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": null,
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 25,
+  "voices": {
+   "lead": "vctk-p236",
+   "assist": "arctic-ksp"
+  },
+  "before": {
+   "1": {
+    "heard": "Haitian one is the driver with chest pain.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "2": {
+    "heard": "We gave patient one asping orally, 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Haitian one is the driver with chest pain.",
+    "entries": [],
+    "wrong": [
+     "number not read"
+    ]
+   },
+   "2": {
+    "heard": "We gave patient one asping orally, 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "GTN spray 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "spray",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug spray"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 milligrams intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2 paracetamol 1 gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 26,
+  "voices": {
+   "lead": "libritts_r-555",
+   "assist": "libritts_r-678"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostack, 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostack",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug nitrostack"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2 paracetamol, 1 gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "Heian spray, 400 micrograms under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There's another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine, 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2 paracetamol, 1 gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 27,
+  "voices": {
+   "lead": "alan",
+   "assist": "vctk-p227"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient one is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one extra stack, 400 micrograms, under the tongue.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 mg in Trevenas.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "DTN's Bay, 400 micrograms under the tonne.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5 mg in Trevenas.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": null,
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "no route"
+    ]
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol, one gram, intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 28,
+  "voices": {
+   "lead": "libritts_r-102",
+   "assist": "libritts_r-177"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "We gave patient one nitrostat 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "nitrostat",
+      "suggested": "nitroglycerin",
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     }
+    ],
+    "wrong": []
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient 2 paracetamol 1 gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient 1 is the driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "We gave patient one aspirin orally, 300 milligrams.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "aspirin",
+      "suggested": null,
+      "dose": 300.0,
+      "unit": "mg",
+      "route": "PO",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "3": {
+    "heard": "Union spray 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "spray",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug spray"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a broken leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two paracetamol one gram intravenous.",
+    "entries": [
+     {
+      "patient": "P2",
+      "drug": "paracetamol",
+      "suggested": null,
+      "dose": 1.0,
+      "unit": "g",
+      "route": "IV",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   }
+  }
+ },
+ {
+  "pair": 29,
+  "voices": {
+   "lead": "l2arctic-TNI",
+   "assist": "arctic-gka"
+  },
+  "before": {
+   "1": {
+    "heard": "Patient one is a driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "With their patients, one aspect orally, 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "We gave patient one nitro stack 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "stack",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "given",
+      "basis": "explicit",
+      "warned": [
+       "drug_not_in_lexicon"
+      ]
+     },
+     {
+      "patient": "P1",
+      "drug": "nitroglycerin",
+      "suggested": null,
+      "dose": null,
+      "unit": null,
+      "route": null,
+      "intent": "given",
+      "basis": "explicit",
+      "warned": []
+     }
+    ],
+    "wrong": [
+     "2 entries",
+     "drug stack",
+     "no dose",
+     "no unit",
+     "no route"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a perfect leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two pairs at a mall, one gram intravenous.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   }
+  },
+  "after": {
+   "1": {
+    "heard": "Patient one is a driver with chest pain.",
+    "entries": [],
+    "wrong": []
+   },
+   "2": {
+    "heard": "With their patients, one aspect orally, 300 milligrams.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   },
+   "3": {
+    "heard": "GTN spray 400 micrograms under the tongue.",
+    "entries": [
+     {
+      "patient": "P1",
+      "drug": "spray",
+      "suggested": null,
+      "dose": 400.0,
+      "unit": "mcg",
+      "route": "SL",
+      "intent": "unclear",
+      "basis": "carry_over",
+      "warned": [
+       "drug_not_in_lexicon",
+       "patient_assumed"
+      ]
+     }
+    ],
+    "wrong": [
+     "drug spray"
+    ]
+   },
+   "4": {
+    "heard": "There is another woman in the car. She has a perfect leg.",
+    "entries": [],
+    "wrong": []
+   },
+   "5": {
+    "heard": "I gave morphine 5mg intravenous.",
+    "entries": [
+     {
+      "patient": null,
+      "drug": "morphine",
+      "suggested": null,
+      "dose": 5.0,
+      "unit": "mg",
+      "route": "IV",
+      "intent": "given",
+      "basis": "unassigned",
+      "warned": []
+     }
+    ],
+    "wrong": []
+   },
+   "6": {
+    "heard": "Patient 2 is the woman in the car.",
+    "entries": [],
+    "wrong": []
+   },
+   "7": {
+    "heard": "We gave patient two pairs at a mall, one gram intravenous.",
+    "entries": [],
+    "wrong": [
+     "0 entries"
+    ]
+   }
+  }
+ }
+]
