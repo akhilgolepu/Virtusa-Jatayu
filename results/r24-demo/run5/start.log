@@ -1,0 +1,40 @@
+Scribe108 demo pre-flight — Decision-support demo, not a clinical device.
+[32mPASS[0m  gpu      NVIDIA GeForce RTX 5060, 1438/8151 MiB used; torch CUDA True, CTranslate2 CUDA devices 1
+[32mPASS[0m  models   all present; lexicon 36 drugs
+[32mPASS[0m  config   extractor rules, LLM-only off, ASR cuda/int8_float16
+[32mPASS[0m  offline  HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1; ASR and voice checks run with outbound sockets blocked
+[32mPASS[0m  asr      cuda: “Gave 0.3 milligrams of adrenaline IM two minutes ago.” (2.0 s incl. load)
+[32mPASS[0m  voice    3.2 s of speech from en_US-lessac-medium.onnx
+[32mPASS[0m  audit    no demo database yet (a new one is created)
+[32mPASS[0m  port     127.0.0.1:8031 free
+[32mPASS[0m  remote   no remote recording server or tunnel running
+[32mPre-flight passed.[0m
+INFO:     Started server process [13418]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8031 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50258 - "GET /api/health HTTP/1.1" 200 OK
+Demo running at http://localhost:8031 (Ctrl-C to stop)
+INFO:     127.0.0.1:50260 - "GET /session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50260 - "GET /assets/index-BIUkT5fj.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50262 - "GET /assets/index-Dc60mFro.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50262 - "GET /assets/archivo-latin-500-normal-CGugC8dq.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50260 - "GET /assets/uncut-sans-latin-400-normal-Bh4SDAJ9.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50268 - "GET /assets/uncut-sans-latin-500-normal-Cu9XZGSZ.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50282 - "GET /assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50282 - "GET /api/sessions/consent HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50268 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50260 - "GET /api/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "POST /api/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50294 - "GET /api/sessions/d4671ca2388c472db5bc519db969f544/status HTTP/1.1" 200 OK

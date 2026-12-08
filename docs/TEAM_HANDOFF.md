@@ -1,4 +1,4 @@
-# Scribe108: team handoff (updated 8 December 2026, after round 23: demo ready to rehearse)
+# Scribe108: team handoff (updated 8 December 2026, after round 24: demo ready to rehearse)
 
 For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
 
@@ -64,6 +64,13 @@ For the two teammates joining the build. Read this first, then `README.md` and `
 > table. On the review card, an unknown drug now shows the heard word with a small "sounds like X" chip. Three bugs were fixed: an unknown drug before
 > a comma was dropped, the mic check called normal speech "too loud", and the review screen could miss the last drug. When S01 to S03 have
 > recorded, run `python -m scripts.run_real_baseline`. Packet: `results/packets/round23/README.md`.
+>
+> **Round 24 (8 December): bug fixes and a new demo line.** (1) Two equal doses are no longer joined if a second dose was spoken of ("another",
+> "again", "second", "repeat", "more") or if a patient's name was misheard between them. Both are kept, the later one with the warning "possible
+> duplicate". (2) "GTN spray 400 micrograms" is no longer recorded as a drug called "spray". (3) Line 3 of the demo is now "GTN spray, four hundred
+> micrograms, under the tongue." **Use the new `docs/DEMO_SCRIPT.md`.** It has a new step: play every number before you confirm, because a misheard
+> number can have no warning (aspirin 300 read as 200). With synthetic voices the new line is understood less often than the old one (10 of 30 pairs
+> against 18 of 30), so rehearse it. Still no real microphone test and no dev recordings. Packet: `results/packets/round24/README.md`.
 
 ## 1. What the project is
 
