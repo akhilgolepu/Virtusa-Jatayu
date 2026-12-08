@@ -32,6 +32,8 @@ REPEAT_CUES = {"another", "again", "repeat", "repeated"}  # "then another 2 mg":
 
 MASS_UNITS = {"mg", "mcg", "g", "units", "mmol", "mEq"}
 VOLUME_UNITS = {"ml"}
+# The form a drug comes in: no drug of its own right after one ("GTN spray 400 micrograms" was recorded as a drug called spray)
+DOSE_FORMS = {"spray", "sprays", "tablet", "tablets", "capsule", "capsules", "ampoule", "ampoules", "autoinjector", "inhaler", "syrup"}
 # Words that are never a drug name when a number follows them: vital signs, quantities, verbs, time words, Hinglish.
 NOT_DRUG_WORDS = {"pulse", "pressure", "rate", "heart", "resp", "respiratory", "temp", "temperature", "weight", "weighs",
                   "kilos", "kilo", "kgs", "years", "year", "aged", "score", "glasgow", "dose", "doses", "dosage", "total",
@@ -243,6 +245,8 @@ class RulesExtractor:
         if (i in blocked or toks[i].kind != "word" or not w.isalpha() or len(w) < 4 or w in self._known_words
                 or w in NOT_DRUG_WORDS or w in ENGLISH_WORDS or w in NEGATION_CUES | HOME_MED_CUES | MEASUREMENT_CUES
                 or w in CORRECTIONS or i + 1 >= len(toks) or i + 1 in blocked):
+            return False
+        if after_drug and w in DOSE_FORMS:
             return False
         if self._route_like(w):  # round 9: a misheard route or unit ("evipush", "intramascula") is not a drug
             return False
