@@ -1,4 +1,4 @@
-# Scribe108: team handoff (updated 8 December 2026, after round 24: demo ready to rehearse)
+# Scribe108: team handoff (updated 8 December 2026, after round 25: demo ready to rehearse)
 
 For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
 
@@ -71,6 +71,10 @@ For the two teammates joining the build. Read this first, then `README.md` and `
 > micrograms, under the tongue." **Use the new `docs/DEMO_SCRIPT.md`.** It has a new step: play every number before you confirm, because a misheard
 > number can have no warning (aspirin 300 read as 200). With synthetic voices the new line is understood less often than the old one (10 of 30 pairs
 > against 18 of 30), so rehearse it. Still no real microphone test and no dev recordings. Packet: `results/packets/round24/README.md`.
+>
+> **Round 25 (8 December): the demo says Nitrostat again.** Line 3 is "We gave patient one Nitrostat, four hundred micrograms, under the tongue.", **not
+> the GTN line of round 24.** The step that plays every number before confirming stays. No app code changed. 4 of 5 dry runs passed every step; in one
+> the route of morphine was misheard and had to be entered by hand. Practise that too. Packet: `results/packets/round25/README.md`.
 
 ## 1. What the project is
 

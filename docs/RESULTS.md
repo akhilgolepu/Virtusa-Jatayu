@@ -1,6 +1,6 @@
 # Scribe108: results on one page
 
-Hands-free mode, rules only, offline. State: 8 December 2026, round 24. Every number here was written by a script into `results/`. **All speech is synthetic. Nothing here says how the system does with real people in a real ambulance.**
+Hands-free mode, rules only, offline. State: 8 December 2026, round 25 (the app is the round 24 build). Every number here was written by a script into `results/`. **All speech is synthetic. Nothing here says how the system does with real people in a real ambulance.**
 
 **How to read the columns.** *Entries found*: how many of the drugs and procedures that were really said have an entry. *Fully correct*: patient, drug, dose, unit and route all right. *Silent dangerous error*: a wrong patient, drug, dose, unit or route with no warning on the entry. *Warned per 10*: how many of 10 entries ask the reviewer to look closer.
 
@@ -36,15 +36,23 @@ Sources: `results/r18-blind/`, `results/r20-blind2/`.
 
 Wrong patients are warned about, not prevented: 33 of 201 entries on dev-A. Source: `results/r22/r24-form/`.
 
+**What round 24 changed in joining repeated orders:**
+
+| | Result |
+|---|---|
+| A patient's name misheard between two equal doses | Fixed. **dev-B: false merges 1 to 0**, and the lost ketamine dose is found (132 to 133 entries). It stands on the wrong patient, with warnings. Cost: one right merge on dev-A (43 to 42 of 57) |
+| "Another adrenaline 1 mg" right after the first dose | Fixed. **Covered by unit tests only:** no scene set has such a pair |
+| **dev-A: two splints become one entry** | **Not fixed.** The one false merge left on the seven sets |
+
 ## 3. Real speech
 
 **Not yet measured.** There are no dev recordings. When they exist, one command imports them and runs the baseline: `python -m scripts.run_real_baseline`. No test with a real microphone was run.
 
 ## 4. The demo
 
-The scripted demo ran end to end from a cold start, with no network and with a forced kill in the middle: 5 of 5 runs on the current build, with one pair of synthetic voices that is understood, in a headless browser. The review screen appears 0.2 seconds after End. Source: `results/r24-demo/report.md`, script: `docs/DEMO_SCRIPT.md`.
+The scripted demo ran end to end from a cold start, with no network and with a forced kill in the middle: 5 runs on the current build, with one recording of synthetic voices, in a headless browser. **4 of 5 passed every step.** In the fifth "intravenous" was heard as "in Trevenas", so morphine had no route until it was entered by hand. The app did not fill it in and did not allow a confirm without it. No audio was lost in any run. The review screen appears 0.2 seconds after End. Source: `results/r25-demo/report.md`, script: `docs/DEMO_SCRIPT.md`.
 
-**With other voices the lines are often misheard.** Over 30 random pairs of synthetic voices all four drug lines were fully right in 6. **One silent dangerous error is known on the demo lines: aspirin 300 mg read as 200 mg** (1 of 30 pairs in round 23, not seen again in round 24). The script therefore plays every number before anything is confirmed. Source: `results/r24-lines-2/table.md`.
+**With other voices the lines are often misheard.** Over 30 random pairs of synthetic voices all four drug lines were fully right in 10. **One silent dangerous error is known on the demo lines: aspirin 300 mg read as 200 mg** (the recogniser misheard the number; 1 of 30 pairs in round 23, not seen again in round 24). The script therefore plays every number before anything is confirmed. Source: `results/r24-lines-2/table.md`.
 
 ## 5. What it cannot do
 

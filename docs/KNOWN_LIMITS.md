@@ -1,6 +1,6 @@
-# Known limits (feature freeze `freeze-r22`, updated in round 24)
+# Known limits (feature freeze `freeze-r22`, updated in round 25)
 
-One line per limit, with the scene that shows it. All scenes are dev scenes with synthetic voices: `dev-sc` (dev-A), `devb-sc` (dev-B), `B` (blind v1), `C` (blind v2), `N` and `K` (new person), `D` (out of range), `R` (return). "Silent" means no warning on the entry. Counts are from the round 24 build. Later rounds fix bugs only.
+One line per limit, with the scene that shows it. All scenes are dev scenes with synthetic voices: `dev-sc` (dev-A), `devb-sc` (dev-B), `B` (blind v1), `C` (blind v2), `N` and `K` (new person), `D` (out of range), `R` (return). "Silent" means no warning on the entry. Counts are from the round 24 build; round 25 changed no app code. Later rounds fix bugs only.
 
 ## Wrong with no warning
 
@@ -11,8 +11,10 @@ One line per limit, with the scene that shows it. All scenes are dev scenes with
 | A person noun that is not in the list ("the security guard"), or one that the recogniser garbles, is not seen as somebody new. | no audio scene; checked on typed text in the freeze build |
 | A false entry without a warning: "The label says amiodarone is 150 milligrams per vial" makes an entry. | devb-sc17, devb-sc23 |
 | A false entry without a warning: saline, tourniquet, and splinting ("Disprin" heard as "The splint"). | dev-sc06, dev-sc09, C4 |
-| **A drug name heard as ordinary words makes no entry and no warning**: "GTN spray" heard as "DTN spray" or "heating spray". The transcript has it, and the reviewer can add it by hand. | the demo lines: 6 of 30 synthetic voice pairs (`results/r24-lines-2/`) |
-| **The same order said twice for one patient within 20 seconds is one entry, also if two were meant**, unless a second dose was spoken of ("again", "another", "second", "repeat", "more"): two splints. The same happens if the second dose was for another patient and no name was heard in between, not even a garbled one. | dev-sc19 |
+| **A drug name heard as ordinary words makes no entry and no warning**: "Nitrostat" heard as "nitrous that" or "extra stat". The transcript has it, and the reviewer can add it by hand. | the demo line: no entry with 5 and 8 of 30 synthetic voice pairs in two samples, some of them because of the number (`results/r24-lines-2/`, `results/r24-lines/`) |
+| **False merge, not fixed: two splints become one entry.** The same sentence said twice for one patient within 20 seconds, with no word that speaks of a second one. Nothing tells it from an order that is repeated back. | dev-sc19 (dev-A) |
+| **Two equal doses for two patients within 20 seconds still become one entry if no name at all is heard between them.** Fixed in round 24 for a name that was misheard ("Patient once says ..."): both doses are kept. The recovered dose stands on the wrong patient, with warnings, and the reviewer must move it. | devb-sc03 (dev-B) shows the fixed case |
+| Two equal doses with "again", "another", "second", "repeat" or "more" are kept apart since round 24. **This is covered by unit tests only:** no scene set has such a pair, so it was never tried on speech. | no audio scene; `tests/test_merge_repeat_cue.py` |
 | "That is the second one" in a new sentence after the repeated order does not count as such a word. | no audio scene; by the rule |
 
 ## ASR number errors
@@ -22,7 +24,7 @@ A number that is misheard as another usual number looks normal. No check can see
 | Limit | Scene |
 |---|---|
 | **Silent dangerous error: aspirin 300 mg read as 200 mg, with no warning** ("three hundred milligrams" heard as "200 milligrams"). | the demo lines, round 23: 1 of 30 voice pairs (`results/packets/round23/lines/30_voice_pairs.txt`, pair 24). Not seen again in the 120 recordings of round 24 |
-| "Four hundred" heard as "for 100". With GTN the entry says 100 and has a warning (dose below the range, or no unit), or there is no entry. With another drug 100 may be a usual dose. | the demo lines: 4 of 60 recordings of the GTN line (`results/r24-lines/`, `results/r24-lines-2/`) |
+| "Four hundred" heard as "for 100". "Nitrostat for 100 micrograms" makes no entry. With "GTN spray" the entry says 100 and has a warning, or there is no entry. With another drug 100 may be a usual dose. | the Nitrostat line: 6 of 60 recordings; the GTN line of round 24: 4 of 60 (`results/r24-lines/`, `results/r24-lines-2/`) |
 | "One gram" heard as "one ground" or "one crumb": the number has no unit, and a warning. | the demo lines |
 
 ## Patients
@@ -51,7 +53,7 @@ A number that is misheard as another usual number looks normal. No check can see
 
 | Limit | Scene |
 |---|---|
-| The route is lost when the recogniser garbles it ("IV" as "OB", "IO" as "IO1", "neb" as "nav", "mouth once" as "MATH1"). | C2, C7, C8, C9 |
+| The route is lost when the recogniser garbles it ("IV" as "OB", "IO" as "IO1", "neb" as "nav", "mouth once" as "MATH1", "intravenous" as "in Trevenas"). The same recording can be read right in one run and wrong in the next. The field stays empty and Confirm is off until it is filled or marked unknown. | C2, C7, C8, C9; demo dry run 5 of round 25 |
 | There is no buccal route, and "chew" is not a word for by mouth. | C8, C4 |
 | "Litres" without "per minute" is not read as a flow rate. | C3 |
 | A number of puffs is read as the dose ("One puff GTN": dose 1, with a warning). | C4 |

@@ -4,7 +4,7 @@
 
 One incident with two patients: a driver with chest pain, and a woman who is first only described and later becomes patient two. The network is off from the first second.
 
-> **Not yet done with a real microphone.** With these lines it was run 5 times with synthetic voices in headless Chromium (`results/packets/round25/README.md`). Rehearse it at least twice on the demo laptop, with the people who will speak, and fill in `results/packets/round17/mic_checklist.md`.
+> **Not yet done with a real microphone.** This version was run 5 times with synthetic voices in headless Chromium (`results/packets/round25/README.md`). Four runs passed every step. In one, "intravenous" was misheard and the route of morphine had to be entered by hand. Rehearse it at least twice on the demo laptop, with the people who will speak, and fill in `results/packets/round17/mic_checklist.md`.
 
 ## People
 

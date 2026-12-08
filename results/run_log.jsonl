@@ -279,3 +279,4 @@
 {"timestamp": "2026-12-08T15:18:35.348564+05:30", "commit": "b795990-dirty", "dirty": true, "dirty_paths": ["jatayu/extract/rules.py", "tests/test_dose_form_word.py"], "runner": "eval.run", "split": "dev", "tag": "r22-r24-form-piper-dev", "mode": "audio", "extractor": "rules", "limit": 0}
 {"timestamp": "2026-12-08T15:21:09.214255+05:30", "commit": "05a8229", "dirty": false, "dirty_paths": [], "runner": "eval.r24_lines", "split": "demo lines, synthetic", "tag": "r24-lines-2", "n": 30}
 {"timestamp": "2026-12-08T15:24:33.398055+05:30", "commit": "087783f", "dirty": false, "dirty_paths": [], "runner": "scripts.demo_dry_run", "split": "demo, synthetic", "tag": "r24-demo", "n": 5}
+{"timestamp": "2026-12-08T15:37:11.038773+05:30", "commit": "035419b", "dirty": false, "dirty_paths": [], "runner": "scripts.demo_dry_run", "split": "demo, synthetic", "tag": "r25-demo", "n": 5}
