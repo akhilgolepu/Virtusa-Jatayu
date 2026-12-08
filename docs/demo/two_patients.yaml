@@ -1,0 +1,18 @@
+# The spoken lines of docs/DEMO_SCRIPT.md, for the synthetic dry runs (python -m scripts.demo_dry_run build). TEST DATA ONLY, not clinical guidance.
+# The two voices were picked because the recogniser understands them: with random pairs of synthetic voices all four entries are right in 13 of 30.
+id: demo_two_patients
+voices: {lead: arctic-slp, assist: libritts_r-11}
+noise: low engine
+lines:  # seconds after Start, who, words
+  - [1, lead, "Patient one is the driver, with chest pain."]
+  - [7, lead, "We gave patient one aspirin, three hundred milligrams, by mouth."]
+  - [16, assist, "Patient one. I gave Nitrostat, four hundred micrograms, under the tongue."]
+  - [28, lead, "There is another woman in the car. She has a broken leg."]
+  - [36, assist, "I gave morphine, five milligrams, intravenous."]
+  - [44, lead, "Patient two is the woman in the car."]
+  - [50, assist, "We gave patient two paracetamol, one gram, intravenous."]
+entries:  # in the order they are said
+  - {patient: P1, name: aspirin}
+  - {patient: P1, name: nitroglycerin}
+  - {patient: null, name: morphine}
+  - {patient: P2, name: paracetamol}
