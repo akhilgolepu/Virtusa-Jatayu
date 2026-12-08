@@ -2,6 +2,22 @@ import socket
 
 import pytest
 
+import llm_failure_log
+
+
+@pytest.fixture(autouse=True)
+def _llm_calls(request, monkeypatch):
+    """Keeps what the language model was asked and answered, for the failure log (llm_failure_log.py)."""
+    request.node.llm_calls = []
+    llm_failure_log.record(monkeypatch, request.node.llm_calls)
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    report = (yield).get_result()
+    calls = getattr(item, "llm_calls", None)
+    if report.failed and calls:
+        report.sections.append(("language model calls", f"written to {llm_failure_log.write(item.nodeid, report, calls)}"))
 
 
 def pytest_collection_modifyitems(config, items):
