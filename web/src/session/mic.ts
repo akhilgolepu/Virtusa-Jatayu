@@ -108,11 +108,13 @@ export type Check = { seconds: number; peakDb: number; rmsDb: number; clipped: b
 
 /** Judges a test recording: too quiet, clipping, or fine. */
 export function judge(samples: Float32Array): Pick<Check, "peakDb" | "rmsDb" | "clipped" | "verdict" | "tone"> {
-  let peak = 0;
-  for (let i = 0; i < samples.length; i++) peak = Math.max(peak, Math.abs(samples[i]));
+  let peak = 0, full = 0;
+  for (let i = 0; i < samples.length; i++) { const v = Math.abs(samples[i]); peak = Math.max(peak, v); if (v >= 0.99) full++; }
   const peakDb = peak > 0 ? 20 * Math.log10(peak) : -100;
   const rmsDb = levelDb(samples);
-  const clipped = peak >= 0.99;
+  // Round 23: Chrome's automatic gain overshoots on the first word after silence (5 samples at full scale in 5 s of normal speech), and one
+  // such sample was called clipping. Speech that is really clipped has 200 and more.
+  const clipped = full > samples.length / 1000;
   if (peak < 1e-4) return { peakDb, rmsDb, clipped, verdict: "Silence. The microphone is muted or the wrong device is selected.", tone: "bad" };
   if (clipped) return { peakDb, rmsDb, clipped, verdict: "Too loud: the sound is clipping. Lower the input volume or move back.", tone: "warn" };
   if (peakDb < -30) return { peakDb, rmsDb, clipped, verdict: "Very quiet. Move closer or raise the input volume, or the words may not be heard.", tone: "warn" };

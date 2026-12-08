@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test:resample": "tsc src/session/resample.ts --target es2020 --module es2020 --moduleResolution bundler --outDir .test-build --skipLibCheck && node test/resample.test.mjs"
+    "test:resample": "tsc src/session/resample.ts --target es2020 --module es2020 --moduleResolution bundler --outDir .test-build --skipLibCheck && node test/resample.test.mjs",
+    "test:mic": "esbuild src/session/mic.ts --bundle --format=esm --outfile=.test-build/mic.js --log-level=error && node test/mic.test.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "5.3.0",

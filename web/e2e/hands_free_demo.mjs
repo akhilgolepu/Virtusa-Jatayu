@@ -15,7 +15,7 @@ const until = async (f, s, every = 100) => { const t = now(); for (;;) { const v
 const server = () => readdirSync("/proc").filter((p) => /^\d+$/.test(p)).find((p) => { try {
   return readFileSync(`/proc/${p}/cmdline`, "utf8").includes("uvicorn\0jatayu.api:app") && readlinkSync(`/proc/${p}/cwd`) === a.tree; } catch { return false; } });
 
-const b = await chromium.launch({ args: ["--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${a.wav}%noloop`] });
+const b = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${a.wav}%noloop`] });
 const ctx = await b.newContext({ permissions: ["microphone"], viewport: { width: 1280, height: 900 }, acceptDownloads: true });
 const p = await ctx.newPage();
 const offsite = [], errs = [];
@@ -70,8 +70,8 @@ const main = async () => {
   const name = (e) => e.entry.drug.value;
   step("End, review screen", v0, `review screen after ${times.end_to_review_s.toFixed(2)} s, every entry there after ${times.end_to_all_entries_s.toFixed(2)} s`);
   const got = all(v0).map((e) => `${e.patient ?? "Unassigned"}: ${name(e)} ${e.entry.dose_value.value} ${e.entry.dose_unit.value} ${e.entry.route.value} (${e.basis}, ${e.intent})`);
-  const lost = (now(), Math.abs(v0.status.received_s - (Number(said.split(":")[0]) * 60 + Number(said.split(":")[1]))));
-  step("Hands-free capture, no audio lost", all(v0).length === 4 && lost <= 2, `${v0.status.received_s.toFixed(1)} s stored, timer ${said}; ${got.join("; ")}`);
+  const lost = (Math.abs(v0.status.received_s - (Number(said.split(":")[0]) * 60 + Number(said.split(":")[1]))));
+  step("Hands-free capture, no audio lost", all(v0).length === 4 && all(v0).every((e) => !e.missing_required.length && e.intent === "given") && lost <= 2, `${v0.status.received_s.toFixed(1)} s stored, timer ${said}; ${got.join("; ")}`);
   await p.screenshot({ path: `${a.out}/4_review.png`, fullPage: true });
   // 5 what the review shows
   const find = (v, d) => all(v).find((e) => name(e) === d || e.suggestion?.drug === d || e.accepted_suggestion?.drug === d);
