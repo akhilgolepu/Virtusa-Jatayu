@@ -218,7 +218,7 @@ class RulesExtractor:
             if hit is None and toks[i].kind == "word" and toks[i].text not in self._known_words:
                 hit = self._phonetic(toks, i, blocked)
             if hit is None and self._unknown_drug(nt, i, blocked, after_dose=bool(out) and out[-1].kind == "unit"
-                                                  and out[-1].j == i):
+                                                  and out[-1].j == i, after_drug=bool(out) and out[-1].kind == "drug" and i - out[-1].j <= 1):
                 hit = Mention("drug", toks[i].text, i, i + 1, 1.0, known=False)
             if hit:
                 out.append(hit)
@@ -235,7 +235,7 @@ class RulesExtractor:
                 return Mention(kind, canon, i, i + 1, 1.0)
         return None
 
-    def _unknown_drug(self, nt, i: int, blocked: set[int], after_dose: bool = False) -> bool:
+    def _unknown_drug(self, nt, i: int, blocked: set[int], after_dose: bool = False, after_drug: bool = False) -> bool:
         """A drug-like word the lexicon does not know, directly followed by a dose, a unit or a route ("gave tramadol
         50 mg IV"): it becomes an entry with the word as spoken and a drug_not_in_lexicon flag — never dropped."""
         toks = nt.tokens
@@ -256,6 +256,9 @@ class RulesExtractor:
             return nxt.kind == "number" and i + 2 not in blocked and "unit" in follows_at(i + 2)
         if nxt.kind == "number":
             return True
+        if nxt.text == "," and not after_drug and i + 2 < len(toks) and toks[i + 2].kind == "number" and not {i + 2, i + 3} & blocked:
+            return "unit" in follows_at(i + 3)  # round 23: "gave diclofenac, 75 mg, IM" was dropped; a comma needs the full dose pattern after it, and no
+            # drug right before ("midazolam buccal, 2.5 mg")
         follows = follows_at(i + 1)
         # a route alone after a word is often a body site ("tibial IO"): only after an administration verb or a dose
         # ("gave X IV", "1 g X IV")
