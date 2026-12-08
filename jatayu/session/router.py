@@ -170,11 +170,11 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
 
     @r.get("/{sid}")
     def view(sid: str):
-        v = _view(sid)
         try:
-            v["status"] = engine.status(sid)
+            status = engine.status(sid)  # before the entries: the screen stops asking once this says finished, so they must be at least as new
         except SessionError:
-            v["status"] = None
+            status = None
+        v = _view(sid) | {"status": status}
         v["alerts"] = alerts(v)
         v["counts"] = outputs.counts(v)
         v["lexicon"] = {"drugs": sorted(lexicon.drug_names()), "routes": lexicon.route_codes()}
