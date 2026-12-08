@@ -38,6 +38,8 @@ Repeats (closed-loop orders)
       belongs to another patient), both entries are kept and the later one is flagged possible_duplicate;
     - round 24: if a patient's name was misheard between the two ("Patient once says ..." after a dose for patient 3), the later one is kept
       and flagged possible_duplicate, unless it names the same patient itself;
+    - round 24: nor are they merged if a second dose was spoken of ("another", "again", "second", "repeat", "more") after the first one's
+      sentence and up to the end of the later one's: the later one is kept and flagged possible_duplicate;
     - the same drug within the window with a different or unread dose or route is kept and flagged
       possible_duplicate, never merged.
 

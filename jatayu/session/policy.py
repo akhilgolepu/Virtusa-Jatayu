@@ -68,9 +68,20 @@ def may_name_another(text: str, patient: str | None) -> bool:
                for m in _TAGLIKE.finditer(text) for w in [m.group(1).lower()])
 
 
+# said about a second dose. Not: "patient one again", "say again", "hold this for a second", "second patient", "no more", "more than"
+_REPEAT = re.compile(r"\b(?:(?<!say )again|another|(?<!for a )(?<!in a )(?<!just a )(?<!wait a )(?<!one )second(?!\s+patient)|repeat(?:ed|ing)?"
+                     r"|(?<!no )more(?!\s+than))\b", re.I)
+
+
+def repeat_cue(text: str) -> bool:
+    tags = at.find_mentions(text, 0, _T)
+    return any(not (m.group(0).lower() == "again" and any(0 <= m.start() - t.end <= 2 for t in tags)) for m in _REPEAT.finditer(text))
+
+
 def two_doses(p: at.Prior, basis: at.Basis, seg: int, pos: int, texts: Mapping[int, str]) -> bool:
     """Whether what was said between an entry and its repeat speaks against joining them."""
-    return basis != "explicit" and may_name_another(at.said_between(p, seg, pos, texts), p.patient)
+    said = at.said_between(p, seg, pos, texts)
+    return repeat_cue(said) or (basis != "explicit" and may_name_another(said, p.patient))
 
 
 _SOMEBODY = re.compile(r"\b(?:both|all|each|every|two|three|four|several|other|another|next)\s+(?:of\s+the\s+|the\s+)?patients?\b"
