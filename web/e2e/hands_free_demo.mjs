@@ -96,6 +96,17 @@ const main = async () => {
   await p.getByText("ACCEPTED SUGGESTION", { exact: true }).waitFor({ timeout: 5000 });
   await card(a.described).getByLabel("Assign patient").selectOption("P2");
   await until(async () => find(await get(`/api/sessions/${sid}`), a.described).patient === "P2", 5);
+  // what the script tells the presenter to do if a value was misheard: enter it with Edit (the capture step above has failed then)
+  const route = { aspirin: "PO", nitroglycerin: "SL", [a.described]: "IV", [a.second]: "IV" };
+  let edited = 0;
+  for (const e of all(await get(`/api/sessions/${sid}`)).filter((e) => e.missing_required.includes("route"))) {
+    const c = card(name(e));
+    await c.getByRole("button", { name: "Edit" }).click();
+    await c.locator("form label", { hasText: "Route" }).locator("select").selectOption(route[name(e)]);
+    await c.locator("form").getByRole("button", { name: "Save" }).click();
+    await c.getByText("Required before confirming").waitFor({ state: "detached", timeout: 5000 });
+    edited++;
+  }
   let ticks = 0;
   for (const d of ["aspirin", "nitroglycerin", a.described, a.second]) {
     await card(d).getByRole("button", { name: "Confirm", exact: true }).click();
@@ -104,7 +115,7 @@ const main = async () => {
     await card(d).locator('article[data-status="confirmed"]').waitFor({ timeout: 5000 }).catch(() => {});
   }
   const v1 = await get(`/api/sessions/${sid}`);
-  step("Review and confirm", all(v1).length === 4 && all(v1).every((e) => e.status === "confirmed") && v1.counts.accepted_suggestion === 1, `4 of 4 confirmed, ${ticks} ticks, ${v1.counts.accepted_suggestion} accepted suggestion`);
+  step("Review and confirm", all(v1).length === 4 && all(v1).every((e) => e.status === "confirmed") && v1.counts.accepted_suggestion === 1, `4 of 4 confirmed, ${ticks} ticks, ${edited} routes entered by hand, ${v1.counts.accepted_suggestion} accepted suggestion`);
   await p.screenshot({ path: `${a.out}/6_confirmed.png`, fullPage: true });
   // 8 per-patient export
   const want = { P1: ["aspirin", "nitroglycerin"], P2: [a.described, a.second] }, out = [];

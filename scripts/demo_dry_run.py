@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-YAML, SCENE, ID = ROOT / "docs/demo/two_patients.yaml", ROOT / "data/scenes/demo", "demo_two_patients"
+YAML, SCENE, ID = ROOT / "docs/demo/two_patients.yaml", ROOT / "data/scenes/demo", "demo_two_patients_2"
 PORT = 8031
 KILL_AT = 24  # seconds after Start: after the second drug, before the first 30 s of audio are sent
 
@@ -50,7 +50,7 @@ def build() -> int:
     track = _noise_track(kinds[0], length, random.Random(23))
     speech = float(np.mean(np.concatenate([x for _, x in parts]) ** 2))
     y = y + track * np.sqrt(speech / (float(np.mean(track ** 2)) * 10 ** (snr / 10)))
-    y *= min(1.0, 0.95 / float(np.abs(y).max()))
+    y *= 0.35 / float(np.abs(y).max())  # as loud as a speaker near the microphone; the browser's own gain control comes on top
     SCENE.mkdir(parents=True, exist_ok=True)
     write_wav(SCENE / f"{ID}.wav", y.astype(np.float32))
     meta = {"duration_s": round(length / b2.RATE, 1), "entries": sc["entries"], "wav_sha256": b2.sha256(SCENE / f"{ID}.wav"), "yaml_sha256": b2.sha256(YAML)}
