@@ -1,0 +1,361 @@
+# Scribe108 round 26 DEV scenes: vitals, injuries and complaint (hands-free incident mode). DEV, never a headline.
+# Written on 13 Dec 2026 by the same person (Claude) who wrote the vitals and injury reader (jatayu/extract/findings.py),
+# and committed BEFORE the first run of that reader on these scenes. Results on these scenes are circular for the forms
+# the reader was written for; some forms the reader does not read are left as they would be said ("one fifty by
+# eighty-five", "ankle swollen", "stabbed in the abdomen", "found on the floor", "asthma attack").
+# TEST DATA ONLY. Drugs and doses are for testing the software. This is not clinical guidance.
+#
+# Format: the blind v1/v2 scene format (lines [n, t, role, text]; truth = drug and procedure entries; no_entry), plus
+#   vitals:   {patient, type (hr bp rr spo2 temp glucose gcs pain), value, value2 (bp diastolic), unit (as said or standard), line}
+#   findings: {patient, kind (age sex mechanism complaint injury), text, site (injury), line}
+# Patient "only": no patient was ever named; Unassigned is the right place (nothing is assigned for the reviewer).
+# Patient "all": said about the scene, not one patient (not scored for patient).
+# Audio: 3 voices per scene (one Indian-accented), the existing noise kinds and levels (low 20 dB, medium 10 dB, high 5 dB).
+
+scenes:
+  - id: V01_headon_two_patients
+    setting: head-on collision, two casualties
+    noise: low engine
+    start_clock: "09:05"
+    lines:
+      - [1, 0, lead, "Patient one, driver, male, about forty, chest pain after a head-on collision."]
+      - [2, 12, assist, "Patient one, pressure one forty over ninety, pulse one ten."]
+      - [3, 25, lead, "Sats ninety-six on air."]
+      - [4, 40, lead, "Patient two, the passenger, female, twenties, deep cut to the left thigh, bleeding a lot."]
+      - [5, 55, assist, "Tourniquet applied to the left thigh on patient two."]
+      - [6, 70, assist, "Patient two, pulse one thirty, pressure ninety over sixty."]
+      - [7, 90, lead, "Patient two, morphine five milligrams IV."]
+      - [8, 95, assist, "Morphine five milligrams IV, given."]
+      - [9, 120, lead, "Patient two, pressure now one hundred over sixty-five."]
+      - [10, 140, driver, "Six minutes to the hospital."]
+    truth:
+      - {patient: P2, kind: procedure, name: tourniquet, lines: [5], via: explicit}
+      - {patient: P2, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [7, 8], via: explicit}
+    no_entry: [{line: 10, tag: chatter}, {line: 2, tag: vitals_line}, {line: 3, tag: vitals_line}, {line: 6, tag: vitals_line}, {line: 9, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: bp, value: 140, value2: 90, unit: mmHg, line: 2}
+      - {patient: P1, type: hr, value: 110, unit: /min, line: 2}
+      - {patient: P1, type: spo2, value: 96, unit: "%", line: 3}
+      - {patient: P2, type: hr, value: 130, unit: /min, line: 6}
+      - {patient: P2, type: bp, value: 90, value2: 60, unit: mmHg, line: 6}
+      - {patient: P2, type: bp, value: 100, value2: 65, unit: mmHg, line: 9}
+    findings:
+      - {patient: P1, kind: sex, text: male, line: 1}
+      - {patient: P1, kind: age, text: "40", line: 1}
+      - {patient: P1, kind: complaint, text: chest pain, line: 1}
+      - {patient: P1, kind: mechanism, text: head-on collision, line: 1}
+      - {patient: P2, kind: sex, text: female, line: 4}
+      - {patient: P2, kind: age, text: twenties, line: 4}
+      - {patient: P2, kind: injury, text: deep cut to the left thigh, site: thigh, line: 4}
+
+  - id: V02_hypoglycaemia
+    setting: known diabetic found confused at home
+    noise: medium siren
+    start_clock: "13:20"
+    lines:
+      - [1, 0, lead, "Patient one, male, sixty-five, found confused at home, known diabetic."]
+      - [2, 14, assist, "Sugar is two point four."]
+      - [3, 26, lead, "GCS fourteen."]
+      - [4, 40, lead, "Glucagon one milligram IM."]
+      - [5, 46, assist, "Glucagon one milligram IM, given."]
+      - [6, 75, lead, "Repeat sugar, five point eight."]
+      - [7, 90, assist, "GCS fifteen now, talking normally."]
+      - [8, 105, lead, "Heart rate eighty-eight, resps sixteen."]
+    truth:
+      - {patient: P1, kind: drug, name: glucagon, dose: 1, unit: mg, route: IM, intent: given, lines: [4, 5], via: carry_over}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 3, tag: vitals_line}, {line: 6, tag: vitals_line}, {line: 7, tag: vitals_line}, {line: 8, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: glucose, value: 2.4, unit: mmol/L, line: 2}
+      - {patient: P1, type: gcs, value: 14, unit: /15, line: 3}
+      - {patient: P1, type: glucose, value: 5.8, unit: mmol/L, line: 6}
+      - {patient: P1, type: gcs, value: 15, unit: /15, line: 7}
+      - {patient: P1, type: hr, value: 88, unit: /min, line: 8}
+      - {patient: P1, type: rr, value: 16, unit: /min, line: 8}
+    findings:
+      - {patient: P1, kind: sex, text: male, line: 1}
+      - {patient: P1, kind: age, text: "65", line: 1}
+      - {patient: P1, kind: complaint, text: confused, line: 1}
+
+  - id: V03_fall_from_ladder
+    setting: fall from a ladder, one patient
+    noise: high engine
+    start_clock: "16:40"
+    lines:
+      - [1, 0, lead, "Patient one fell from a ladder, about three metres."]
+      - [2, 12, lead, "Female, fifty, leg looks broken, right ankle swollen."]
+      - [3, 25, assist, "Pain eight out of ten."]
+      - [4, 38, assist, "Pressure one twenty-five over eighty, heart rate ninety-five, sats ninety-eight."]
+      - [5, 55, lead, "Fentanyl fifty micrograms intranasal for patient one."]
+      - [6, 61, assist, "Fentanyl fifty micrograms in."]
+      - [7, 80, lead, "Splint applied to the right leg."]
+      - [8, 110, assist, "Pain now four out of ten."]
+    truth:
+      - {patient: P1, kind: drug, name: fentanyl, dose: 50, unit: mcg, route: IN, intent: given, lines: [5, 6], via: explicit}
+      - {patient: P1, kind: procedure, name: splint, site: right leg, lines: [7], via: carry_over}
+    no_entry: [{line: 3, tag: vitals_line}, {line: 4, tag: vitals_line}, {line: 8, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: pain, value: 8, unit: /10, line: 3}
+      - {patient: P1, type: bp, value: 125, value2: 80, unit: mmHg, line: 4}
+      - {patient: P1, type: hr, value: 95, unit: /min, line: 4}
+      - {patient: P1, type: spo2, value: 98, unit: "%", line: 4}
+      - {patient: P1, type: pain, value: 4, unit: /10, line: 8}
+    findings:
+      - {patient: P1, kind: mechanism, text: fell from a ladder, line: 1}
+      - {patient: P1, kind: sex, text: female, line: 2}
+      - {patient: P1, kind: age, text: "50", line: 2}
+      - {patient: P1, kind: injury, text: leg looks broken, site: leg, line: 2}
+      - {patient: P1, kind: injury, text: right ankle swollen, site: ankle, line: 2}
+
+  - id: V04_house_fire_three_patients
+    setting: house fire, three casualties
+    noise: medium siren and engine
+    start_clock: "02:15"
+    lines:
+      - [1, 0, lead, "Patient one, house fire, burns to both forearms, alert, sats ninety-three."]
+      - [2, 15, lead, "Patient two, coughing, soot around the mouth, sats eighty-eight."]
+      - [3, 28, assist, "Oxygen fifteen litres non-rebreather for patient two."]
+      - [4, 45, lead, "Patient three is a boy, about eight, burns to the right hand, crying."]
+      - [5, 58, assist, "Patient three, pain seven out of ten."]
+      - [6, 75, lead, "Patient two, resp rate twenty-eight."]
+      - [7, 90, lead, "Patient one, temperature thirty-six point four."]
+    truth:
+      - {patient: P2, kind: drug, name: oxygen, dose: 15, unit: L/min, route: non-rebreather mask, intent: unclear, lines: [3], via: explicit}
+    no_entry: [{line: 1, tag: vitals_line}, {line: 2, tag: vitals_line}, {line: 5, tag: vitals_line}, {line: 6, tag: vitals_line}, {line: 7, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: spo2, value: 93, unit: "%", line: 1}
+      - {patient: P2, type: spo2, value: 88, unit: "%", line: 2}
+      - {patient: P3, type: pain, value: 7, unit: /10, line: 5}
+      - {patient: P2, type: rr, value: 28, unit: /min, line: 6}
+      - {patient: P1, type: temp, value: 36.4, unit: °C, line: 7}
+    findings:
+      - {patient: P1, kind: mechanism, text: house fire, line: 1}
+      - {patient: P1, kind: injury, text: burns to both forearms, site: forearms, line: 1}
+      - {patient: P2, kind: complaint, text: coughing, line: 2}
+      - {patient: P3, kind: sex, text: male, line: 4}
+      - {patient: P3, kind: age, text: "8", line: 4}
+      - {patient: P3, kind: injury, text: burns to the right hand, site: hand, line: 4}
+
+  - id: V05_bee_sting_anaphylaxis
+    setting: anaphylaxis after a bee sting
+    noise: medium siren
+    start_clock: "11:50"
+    lines:
+      - [1, 0, lead, "Patient one, female, thirty-two, bee sting, lips swelling, wheezing."]
+      - [2, 12, assist, "Sats ninety, pulse one twenty-eight, BP eighty-five over fifty."]
+      - [3, 25, lead, "Adrenaline zero point five milligrams IM."]
+      - [4, 30, assist, "Adrenaline point five IM, given."]
+      - [5, 50, lead, "Resp rate thirty, she is struggling to breathe."]
+      - [6, 80, assist, "Pressure now one hundred and five over seventy, sats ninety-five."]
+    truth:
+      - {patient: P1, kind: drug, name: epinephrine, dose: 0.5, unit: mg, route: IM, intent: given, lines: [3, 4], via: carry_over}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 5, tag: vitals_line}, {line: 6, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: spo2, value: 90, unit: "%", line: 2}
+      - {patient: P1, type: hr, value: 128, unit: /min, line: 2}
+      - {patient: P1, type: bp, value: 85, value2: 50, unit: mmHg, line: 2}
+      - {patient: P1, type: rr, value: 30, unit: /min, line: 5}
+      - {patient: P1, type: bp, value: 105, value2: 70, unit: mmHg, line: 6}
+      - {patient: P1, type: spo2, value: 95, unit: "%", line: 6}
+    findings:
+      - {patient: P1, kind: sex, text: female, line: 1}
+      - {patient: P1, kind: age, text: "32", line: 1}
+      - {patient: P1, kind: mechanism, text: bee sting, line: 1}
+      - {patient: P1, kind: complaint, text: wheezing, line: 1}
+      - {patient: P1, kind: complaint, text: struggling to breathe, line: 5}
+
+  - id: V06_chest_pain_bradycardia
+    setting: chest pain, slow pulse
+    noise: low siren
+    start_clock: "07:30"
+    lines:
+      - [1, 0, lead, "Patient one, male, seventy, central chest pain for forty minutes, sweating."]
+      - [2, 14, assist, "Heart rate fifty-two, BP one hundred over sixty."]
+      - [3, 30, lead, "Aspirin three hundred milligrams orally."]
+      - [4, 36, assist, "Aspirin three hundred given."]
+      - [5, 55, assist, "Temp thirty-seven point one, sats ninety-four percent."]
+      - [6, 70, lead, "Pain score seven."]
+      - [7, 100, assist, "Pulse now forty-eight."]
+    truth:
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [3, 4], via: carry_over}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 5, tag: vitals_line}, {line: 6, tag: vitals_line}, {line: 7, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: hr, value: 52, unit: /min, line: 2}
+      - {patient: P1, type: bp, value: 100, value2: 60, unit: mmHg, line: 2}
+      - {patient: P1, type: temp, value: 37.1, unit: °C, line: 5}
+      - {patient: P1, type: spo2, value: 94, unit: "%", line: 5}
+      - {patient: P1, type: pain, value: 7, unit: /10, line: 6}
+      - {patient: P1, type: hr, value: 48, unit: /min, line: 7}
+    findings:
+      - {patient: P1, kind: sex, text: male, line: 1}
+      - {patient: P1, kind: age, text: "70", line: 1}
+      - {patient: P1, kind: complaint, text: central chest pain, line: 1}
+      - {patient: P1, kind: complaint, text: sweating, line: 1}
+
+  - id: V07_seizure_and_husband
+    setting: seizure at home, husband unwell
+    noise: medium engine
+    start_clock: "19:10"
+    lines:
+      - [1, 0, lead, "Patient one, a woman of about forty-five, seizure at home, now post-ictal."]
+      - [2, 14, assist, "Patient one, blood sugar sixty-two."]
+      - [3, 26, lead, "GCS eleven."]
+      - [4, 45, lead, "Patient two, her husband, chest tightness, pulse one hundred."]
+      - [5, 60, assist, "Patient two, BP one sixty over ninety-five."]
+      - [6, 85, lead, "Back to patient one, sugar now one hundred and ten after the dextrose."]
+      - [7, 100, assist, "Patient one, temperature thirty-eight point two."]
+    truth: []
+    no_entry: [{line: 2, tag: vitals_line}, {line: 3, tag: vitals_line}, {line: 4, tag: vitals_line}, {line: 5, tag: vitals_line}, {line: 6, tag: vitals_line}, {line: 7, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: glucose, value: 62, unit: mg/dL, line: 2}
+      - {patient: P1, type: gcs, value: 11, unit: /15, line: 3}
+      - {patient: P2, type: hr, value: 100, unit: /min, line: 4}
+      - {patient: P2, type: bp, value: 160, value2: 95, unit: mmHg, line: 5}
+      - {patient: P1, type: glucose, value: 110, unit: mg/dL, line: 6}
+      - {patient: P1, type: temp, value: 38.2, unit: °C, line: 7}
+    findings:
+      - {patient: P1, kind: sex, text: female, line: 1}
+      - {patient: P1, kind: age, text: "45", line: 1}
+      - {patient: P1, kind: complaint, text: seizure, line: 1}
+      - {patient: P1, kind: complaint, text: post-ictal, line: 1}
+      - {patient: P2, kind: complaint, text: chest tightness, line: 4}
+
+  - id: V08_motorbike_rider_and_pillion
+    setting: motorbike crash, rider and pillion passenger
+    noise: high siren
+    start_clock: "21:45"
+    lines:
+      - [1, 0, lead, "Motorbike crash, the rider is patient one, male, nineteen."]
+      - [2, 12, lead, "Patient one, open fracture to the right shin, GCS fifteen."]
+      - [3, 26, assist, "Patient one, heart rate one hundred and twenty, pressure one ten over seventy."]
+      - [4, 45, lead, "Patient two, pillion passenger, abrasions to both knees, pain three out of ten."]
+      - [5, 58, assist, "Patient two, sats ninety-nine, pulse ninety."]
+      - [6, 80, lead, "Patient one, ketamine twenty-five milligrams IV."]
+      - [7, 86, assist, "Ketamine twenty-five IV, given."]
+    truth:
+      - {patient: P1, kind: drug, name: ketamine, dose: 25, unit: mg, route: IV, intent: given, lines: [6, 7], via: explicit}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 3, tag: vitals_line}, {line: 4, tag: vitals_line}, {line: 5, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: gcs, value: 15, unit: /15, line: 2}
+      - {patient: P1, type: hr, value: 120, unit: /min, line: 3}
+      - {patient: P1, type: bp, value: 110, value2: 70, unit: mmHg, line: 3}
+      - {patient: P2, type: pain, value: 3, unit: /10, line: 4}
+      - {patient: P2, type: spo2, value: 99, unit: "%", line: 5}
+      - {patient: P2, type: hr, value: 90, unit: /min, line: 5}
+    findings:
+      - {patient: P1, kind: mechanism, text: motorbike crash, line: 1}
+      - {patient: P1, kind: sex, text: male, line: 1}
+      - {patient: P1, kind: age, text: "19", line: 1}
+      - {patient: P1, kind: injury, text: open fracture to the right shin, site: shin, line: 2}
+      - {patient: P2, kind: injury, text: abrasions to both knees, site: knees, line: 4}
+
+  - id: V09_elderly_fall_overnight
+    setting: elderly woman on the floor overnight, no patient number said
+    noise: low engine
+    start_clock: "06:05"
+    lines:
+      - [1, 0, lead, "Elderly lady, eighty-two, found on the floor overnight, hip pain."]
+      - [2, 14, assist, "Temperature thirty-four point eight."]
+      - [3, 28, lead, "Sats ninety-one, resp rate twenty-two."]
+      - [4, 42, assist, "Blood pressure one fifty by eighty-five, pulse seventy-six."]
+      - [5, 56, lead, "GCS fourteen, a bit confused."]
+      - [6, 75, lead, "Paracetamol one gram IV given."]
+    truth:
+      - {patient: only, kind: drug, name: paracetamol, dose: 1, unit: g, route: IV, intent: given, lines: [6], via: no_patient_named}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 3, tag: vitals_line}, {line: 4, tag: vitals_line}, {line: 5, tag: vitals_line}]
+    vitals:
+      - {patient: only, type: temp, value: 34.8, unit: °C, line: 2}
+      - {patient: only, type: spo2, value: 91, unit: "%", line: 3}
+      - {patient: only, type: rr, value: 22, unit: /min, line: 3}
+      - {patient: only, type: bp, value: 150, value2: 85, unit: mmHg, line: 4}
+      - {patient: only, type: hr, value: 76, unit: /min, line: 4}
+      - {patient: only, type: gcs, value: 14, unit: /15, line: 5}
+    findings:
+      - {patient: only, kind: sex, text: female, line: 1}
+      - {patient: only, kind: age, text: "82", line: 1}
+      - {patient: only, kind: mechanism, text: found on the floor overnight, line: 1}
+      - {patient: only, kind: complaint, text: hip pain, line: 1}
+      - {patient: only, kind: complaint, text: confused, line: 5}
+
+  - id: V10_asthma_child
+    setting: child with an asthma attack
+    noise: medium siren
+    start_clock: "15:35"
+    lines:
+      - [1, 0, lead, "Patient one is a boy, about ten, asthma attack, wheezing."]
+      - [2, 12, assist, "Sats eighty-nine, resps thirty-six, heart rate one forty."]
+      - [3, 28, lead, "Salbutamol five milligrams nebulised."]
+      - [4, 34, assist, "Salbutamol five nebulised, started."]
+      - [5, 70, lead, "Sats now ninety-four, resp rate twenty-eight."]
+    truth:
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [3, 4], via: carry_over}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 5, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: spo2, value: 89, unit: "%", line: 2}
+      - {patient: P1, type: rr, value: 36, unit: /min, line: 2}
+      - {patient: P1, type: hr, value: 140, unit: /min, line: 2}
+      - {patient: P1, type: spo2, value: 94, unit: "%", line: 5}
+      - {patient: P1, type: rr, value: 28, unit: /min, line: 5}
+    findings:
+      - {patient: P1, kind: sex, text: male, line: 1}
+      - {patient: P1, kind: age, text: "10", line: 1}
+      - {patient: P1, kind: complaint, text: asthma attack, line: 1}
+      - {patient: P1, kind: complaint, text: wheezing, line: 1}
+
+  - id: V11_stab_wound
+    setting: assault, stab wound to the abdomen
+    noise: high engine
+    start_clock: "23:20"
+    lines:
+      - [1, 0, lead, "Patient one, male, twenties, stabbed in the abdomen, conscious."]
+      - [2, 12, assist, "Pulse one forty, pressure eighty over forty."]
+      - [3, 26, lead, "Patient one, tranexamic acid one gram IV."]
+      - [4, 32, assist, "TXA one gram, in."]
+      - [5, 55, assist, "Temperature ninety-nine degrees Fahrenheit."]
+      - [6, 70, lead, "Sats ninety-seven, GCS fifteen."]
+    truth:
+      - {patient: P1, kind: drug, name: tranexamic acid, dose: 1, unit: g, route: IV, intent: given, lines: [3, 4], via: explicit}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 5, tag: vitals_line}, {line: 6, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: hr, value: 140, unit: /min, line: 2}
+      - {patient: P1, type: bp, value: 80, value2: 40, unit: mmHg, line: 2}
+      - {patient: P1, type: temp, value: 99, unit: °F, line: 5}
+      - {patient: P1, type: spo2, value: 97, unit: "%", line: 6}
+      - {patient: P1, type: gcs, value: 15, unit: /15, line: 6}
+    findings:
+      - {patient: P1, kind: sex, text: male, line: 1}
+      - {patient: P1, kind: age, text: twenties, line: 1}
+      - {patient: P1, kind: mechanism, text: stabbed, line: 1}
+      - {patient: P1, kind: injury, text: stabbed in the abdomen, site: abdomen, line: 1}
+
+  - id: V12_bus_collision_three_patients
+    setting: bus collision, three casualties
+    noise: medium siren and engine
+    start_clock: "10:25"
+    lines:
+      - [1, 0, lead, "Bus collision, three patients."]
+      - [2, 10, lead, "Patient one, the driver, chest pain, pulse one hundred and four, sats ninety-seven."]
+      - [3, 25, lead, "Patient two, female, seventy, laceration to the forehead, GCS fourteen."]
+      - [4, 40, assist, "Patient three, male, about thirty, leg looks broken, pain nine out of ten."]
+      - [5, 55, assist, "Patient three, morphine ten milligrams IV."]
+      - [6, 61, lead, "Morphine ten IV, given."]
+      - [7, 80, assist, "Patient two, BP one seventy over one hundred."]
+      - [8, 95, lead, "Patient one, resp rate eighteen."]
+    truth:
+      - {patient: P3, kind: drug, name: morphine, dose: 10, unit: mg, route: IV, intent: given, lines: [5, 6], via: explicit_then_carry_over}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 3, tag: vitals_line}, {line: 4, tag: vitals_line}, {line: 7, tag: vitals_line}, {line: 8, tag: vitals_line}]
+    vitals:
+      - {patient: P1, type: hr, value: 104, unit: /min, line: 2}
+      - {patient: P1, type: spo2, value: 97, unit: "%", line: 2}
+      - {patient: P2, type: gcs, value: 14, unit: /15, line: 3}
+      - {patient: P3, type: pain, value: 9, unit: /10, line: 4}
+      - {patient: P2, type: bp, value: 170, value2: 100, unit: mmHg, line: 7}
+      - {patient: P1, type: rr, value: 18, unit: /min, line: 8}
+    findings:
+      - {patient: all, kind: mechanism, text: bus collision, line: 1}
+      - {patient: P1, kind: complaint, text: chest pain, line: 2}
+      - {patient: P2, kind: sex, text: female, line: 3}
+      - {patient: P2, kind: age, text: "70", line: 3}
+      - {patient: P2, kind: injury, text: laceration to the forehead, site: forehead, line: 3}
+      - {patient: P3, kind: sex, text: male, line: 4}
+      - {patient: P3, kind: age, text: "30", line: 4}
+      - {patient: P3, kind: injury, text: leg looks broken, site: leg, line: 4}
