@@ -43,6 +43,8 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     evidence: dict[str, list[dict]] = defaultdict(list)
     review: dict[str, dict] = defaultdict(dict)
     mentions, drug_mentions, added_from = [], [], set()
+    found: list[dict] = []  # round 26: vitals, complaint, mechanism, injuries, age, sex
+    found_review: dict[str, dict] = defaultdict(dict)
     for r in rows:
         p = json.loads(r.payload_json)
         kind = p.get("type")
@@ -54,6 +56,9 @@ def session_view(audit: AuditLog, sid: str) -> dict:
         if r.event_type == "draft" and "session" in p:
             s, utt = p["session"], p["utterance"]
             drug_mentions += s.get("drug_mentions", [])
+            found += [{**f, "transcript": utt["raw_transcript"], "utterance_id": utt["id"],
+                       "start_sample": s["segment"]["start_sample"], "end_sample": s["segment"]["end_sample"]}
+                      for f in s.get("findings", [])]
             segments.append({**s["segment"], "utterance_id": utt["id"], "transcript": utt["raw_transcript"],
                              "seq": r.seq, "entry_ids": [e["id"] for e in p["entries"]],
                              "merged_into": [m["into"] for m in p.get("merged", [])]})
@@ -75,6 +80,11 @@ def session_view(audit: AuditLog, sid: str) -> dict:
             review[p["entry_id"]]["patient"] = p["patient"]
         elif kind == "set_intent":
             review[p["entry_id"]]["intent"] = p["intent"]
+        elif kind == "finding_review":
+            if p.get("patient"):
+                found_review[p["finding_id"]]["patient"] = p["patient"]
+            if p.get("status"):
+                found_review[p["finding_id"]]["status"] = p["status"]
         elif kind == "accept_suggestion":
             review[p["entry_id"]]["accepted"] = {k: p[k] for k in ("heard", "drug", "similarity")}
         elif kind in ("asr_mode", "retention", "review_complete", "audio_deleted", "session_processed"):
@@ -142,6 +152,11 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     for lst in [*by_patient.values(), unassigned]:
         lst.sort(key=order)
     finished = end is not None and any(e.get("type") == "session_processed" for e in events)
+    facts = [fold_finding(f, found_review.get(f["id"], {}), several) for f in found]
+    for f in facts:
+        if f["patient"] and f["patient"] not in by_patient:
+            by_patient[f["patient"]] = []
+    named = sorted(by_patient, key=lambda p: int(p[1:]))
     retention = start["settings"]["retention"]
     for e in events:
         if e.get("type") == "retention":
@@ -149,11 +164,22 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     return {"session_id": sid, "started_at": start["started_at"], "ended": end is not None,
             "settings": {**start["settings"], "retention": retention}, "consent": start.get("consent"),
             "chunks": chunks, "segments": segments, "events": events,
-            "patients": [{"patient": p, "label": f"Unidentified patient {p[1:]}", "entries": by_patient[p]} for p in named],
-            "unassigned": unassigned, "one_patient": one_patient(entries, segments, finished),
+            "patients": [{"patient": p, "label": f"Unidentified patient {p[1:]}", "entries": by_patient[p],
+                          "findings": [f for f in facts if f["patient"] == p]} for p in named],
+            "unassigned": unassigned, "unassigned_findings": [f for f in facts if not f["patient"]], "one_patient": one_patient(entries, segments, finished),
             "drug_mentions": [{**d, "handled": d["id"] in added_from} for d in drug_mentions],
             "audio_deleted": any(e.get("type") == "audio_deleted" for e in events),
             "review_complete": any(e.get("type") == "review_complete" for e in events)}
+
+
+def fold_finding(f: dict, rv: dict, several: bool = False) -> dict:
+    """Round 26: a finding as reviewed. Patient: the reviewer's, else the one read from the words. Status: confirmed or
+    rejected by the reviewer, else unconfirmed. attention: the warnings (patient, as for an entry; and the vital's own)."""
+    patient = rv.get("patient", f["patient"])
+    flags = [x for x in f["flags"] if not ("patient" in rv and x["code"] in RESOLVED_BY_REVIEW["patient"])]
+    return {**f, "patient": patient, "basis": "reviewer" if "patient" in rv else f["basis"], "flags": flags,
+            "status": rv.get("status", "unconfirmed"),
+            "attention": policy.warnings(flags, several) + [w["code"] for w in f.get("warnings", [])]}
 
 
 def one_patient(entries: list[dict], segments: list[dict], finished: bool) -> dict | None:

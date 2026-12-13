@@ -17,6 +17,9 @@
                                                      (round 20); refused unless the view offers it (`one_patient`)
   POST /api/sessions/{sid}/entries/{eid}/intent      reviewer sets ordered / given
   POST /api/sessions/{sid}/entries/{eid}/accept_suggestion   reviewer takes the suggested drug for an unknown word (round 22)
+  POST /api/sessions/{sid}/findings/{fid}/review     reviewer confirms or rejects a vital / injury / complaint (round 26),
+                                                     and/or sets its patient
+  GET  /api/sessions/{sid}/patients/{P}/handover     the ATMIST handover of one patient (round 26), from its bundle
   POST /api/sessions/{sid}/retention                 keep | delete_after_review
   POST /api/sessions/{sid}/review_complete           every entry confirmed or rejected; deletes the audio if the
                                                      retention says so (the chain keeps every hash)
@@ -67,6 +70,11 @@ class OnePatientIn(BaseModel):
 
 class IntentIn(BaseModel):
     intent: str
+
+
+class FindingIn(BaseModel):  # round 26: confirm or reject a finding, and/or set its patient
+    status: str | None = None
+    patient: str | None = None
 
 
 class AcceptIn(BaseModel):
@@ -317,6 +325,34 @@ def create_session_router(engine: SessionEngine, audit: AuditLog, incidents, lex
             raise HTTPException(409, {"missing_required": blocked,
                                       "message": "export blocked: a required field is empty; enter it or mark it unknown"})
         return v, outputs.patient_bundle(v, patient, lexicon, device)
+
+    @r.post("/{sid}/findings/{fid}/review")
+    def review_finding(sid: str, fid: str, body: FindingIn):
+        if body.status not in (None, "confirmed", "rejected") or (body.status is None and body.patient is None):
+            raise HTTPException(422, "give status confirmed or rejected, and/or a patient")
+        if body.patient is not None and not _PATIENT.match(body.patient):
+            raise HTTPException(422, "patient must be P1..P9")
+        with write_lock:
+            v = _view(sid)
+            f = next((x for x in [*[y for p in v["patients"] for y in p["findings"]], *v["unassigned_findings"]]
+                      if x["id"] == fid), None)
+            if f is None:
+                raise HTTPException(404, "unknown finding")
+            if f["status"] != "unconfirmed":
+                raise HTTPException(409, f"the finding is already {f['status']}")
+            if body.status == "confirmed" and not (body.patient or f["patient"]):
+                raise HTTPException(409, "assign a patient before confirming (never assigned automatically)")
+            row = audit.append("edit", sid, {"type": "finding_review", "finding_id": fid,
+                                             **({"status": body.status} if body.status else {}),
+                                             **({"patient": body.patient} if body.patient else {})})
+        return {"seq": row.seq}
+
+    @r.get("/{sid}/patients/{patient}/handover")
+    def patient_handover(sid: str, patient: str):
+        """Round 26: read-only, from the same validated bundle as the JSON export (no export gate: nothing leaves)."""
+        v = _view(sid)
+        _patient_entries(v, patient)
+        return outputs.handover_of(outputs.patient_bundle(v, patient, lexicon, device))
 
     @r.get("/{sid}/patients/{patient}/bundle")
     def patient_bundle(sid: str, patient: str):

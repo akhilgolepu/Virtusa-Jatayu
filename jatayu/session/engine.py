@@ -45,6 +45,7 @@ import numpy as np
 
 from jatayu.audio import decode_to_16k
 from jatayu.audit import AuditLog, sha256_hex
+from jatayu.extract import findings as fx
 from jatayu.models import Entry, Utterance
 from jatayu.output.fhir import to_bundle, validate_bundle
 from jatayu.session import attribution as at
@@ -60,7 +61,7 @@ CONSENT_TEXT = ("Hands-free mode records everything said from Start until End. T
                 "device and are used only to draft the patient record for review. Nothing is sent anywhere.")
 RETENTION = ("keep", "delete_after_review")
 SESSION_EVENTS = {"session_start", "chunk", "session_end", "asr_mode", "assign_patient", "set_intent", "retention",
-                  "review_complete", "audio_deleted"}
+                  "review_complete", "audio_deleted", "finding_review"}
 
 
 class SessionError(Exception):
@@ -431,6 +432,15 @@ class SessionEngine:
             entries = [rt_variants.apply(e, variants, text) for e in entries]
         else:
             entries = []
+        # round 26: vitals never make a drug entry ("glucose 5.6" is a reading, not dextrose; "oxygen saturation 94" is not oxygen given).
+        # A drug whose word is inside the words of a vital is dropped; the chain row keeps what was dropped (session.not_drugs).
+        vital_spans = [f.span for f in fx.read_vitals(text)] if text.strip() else []
+        not_drugs = []
+        for e in list(entries):
+            if e.kind == "medication" and e.drug.span and any(a <= e.drug.span[0] < b for a, b in vital_spans):
+                entries.remove(e)
+                not_drugs.append({"drug": e.drug.value, "raw": e.drug.raw, "span": list(e.drug.span), "segment": idx,
+                                  "message": "Read as a vital sign, not a drug: no entry."})
         # round 17: a drug named with no dose, no route and no action word makes no entry; it is listed as a mention
         kept, drug_mentions = [], []
         for e in entries:
@@ -489,6 +499,7 @@ class SessionEngine:
             meta[e.id] = m
             rt.priors.append(at.Prior(e.id, a.patient, a.basis, key, t_start, idx, pos, a.person))
             rt.history.append((a.patient, e))
+        found = read_findings(text, idx, t_start, words, mentions, prior_mentions, rt, described, new_before, utt.id)
         bundle = to_bundle(utt, standing, self.lexicon)
         validate_bundle(bundle)
         session = {"segment": {"index": idx, "start_sample": seg.start, "end_sample": seg.end,
@@ -499,7 +510,7 @@ class SessionEngine:
                    "mentions": [{"patient": m.patient, "seg": m.seg, "pos": m.pos, "end": m.end, "time": m.time.isoformat()}
                                 for m in mentions],
                    "described": [{"words": p.words, "pos": p.pos} for p in described],
-                   "entries": meta, "drug_mentions": drug_mentions}
+                   "entries": meta, "drug_mentions": drug_mentions, "findings": found, "not_drugs": not_drugs}
         payload = {"type": "draft", "utterance": utt.model_dump(mode="json"),
                    "entries": [e.model_dump(mode="json") for e in standing], "bundle": bundle, "session": session,
                    "merged": merged}
@@ -586,6 +597,27 @@ class SessionEngine:
             parts.append(_read_wav(path)[lo - c.offset:hi - c.offset])
         pcm = np.clip(np.concatenate(parts) * 32768.0, -32768, 32767).astype("<i2") if parts else np.zeros(0, "<i2")
         return _wav16(pcm)
+
+
+def read_findings(text: str, idx: int, t_start: datetime, words: list[dict], mentions: list[at.Mention],
+                  prior_mentions: list[at.Mention], rt: Runtime, described, new_before, utt_id: str) -> list[dict]:
+    """Round 26: vitals, complaint, mechanism, injuries, age and sex said in this segment, each with its patient (the same
+    rules as an entry: explicit, carry-over or unassigned), the time it was said and its words. They make no entry."""
+    out = []
+    for f in fx.read(text):
+        a = at.attribute_at(f.span[0], f.span, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s,
+                            rt.last_pause, described, new_before)
+        w = next((w for w in words if w.get("start_char", -1) <= f.span[0] < w.get("end_char", -1) + 1), None)
+        said = t_start + timedelta(seconds=w["start_s"]) if w and "start_s" in w else t_start
+        d = {"id": f"{utt_id}:f{len(out)}", **f.as_dict(), "display": f.display(), "patient": a.patient, "basis": a.basis,
+             "flags": [x.model_dump() for x in a.flags], "segment": idx, "time": said.isoformat()}
+        if a.person is not None:
+            d["person"] = a.person
+        if a.basis == "carry_over" and a.mention is not None:
+            gap = (t_start - a.mention.time).total_seconds()
+            d["carry_over"] = {"gap_s": round(gap, 1), "confidence": at.carry_confidence(gap, rt.settings.carry_over_s)}
+        out.append(d)
+    return out
 
 
 def chunk_paths(engine: SessionEngine, sid: str) -> Sequence[Path]:

@@ -62,6 +62,15 @@
               },
               {
                 "$ref": "#/$defs/communication"
+              },
+              {
+                "$ref": "#/$defs/observation"
+              },
+              {
+                "$ref": "#/$defs/condition"
+              },
+              {
+                "$ref": "#/$defs/composition"
               }
             ]
           }
@@ -380,6 +389,313 @@
             ],
             "properties": {
               "contentString": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Round 26: a vital sign (LOINC code), or the age, sex or mechanism said for the patient (free text). Read from the words as heard; status preliminary until a reviewer confirms it (final) or rejects it (entered-in-error). Provenance: the finding id, the words and their [start, end) span in the utterance.",
+      "required": [
+        "resourceType",
+        "status",
+        "subject",
+        "code",
+        "effectiveDateTime",
+        "extension"
+      ],
+      "properties": {
+        "resourceType": {
+          "const": "Observation"
+        },
+        "status": {
+          "enum": [
+            "preliminary",
+            "final",
+            "entered-in-error"
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "category": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "code": {
+          "$ref": "#/$defs/codeableConcept"
+        },
+        "effectiveDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valueQuantity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "valueString": {
+          "type": "string"
+        },
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "valueQuantity"
+            ],
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/codeableConcept"
+              },
+              "valueQuantity": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "extension": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Round 26: a complaint or an injury, free text as said (no code yet), with the body site as said.",
+      "required": [
+        "resourceType",
+        "subject",
+        "code",
+        "verificationStatus",
+        "recordedDate",
+        "extension"
+      ],
+      "properties": {
+        "resourceType": {
+          "const": "Condition"
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "category": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "verificationStatus": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "enum": [
+                "unconfirmed",
+                "confirmed",
+                "entered-in-error"
+              ]
+            }
+          }
+        },
+        "code": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          }
+        },
+        "bodySite": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "recordedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "extension": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Round 26: the ATMIST handover of one patient, built from the other resources of this bundle only (read-only).",
+      "required": [
+        "resourceType",
+        "status",
+        "type",
+        "subject",
+        "date",
+        "author",
+        "title",
+        "section",
+        "extension"
+      ],
+      "properties": {
+        "resourceType": {
+          "const": "Composition"
+        },
+        "status": {
+          "enum": [
+            "preliminary",
+            "final"
+          ]
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          }
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "title": {
+          "type": "string"
+        },
+        "section": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "code",
+              "text"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "code": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  }
+                }
+              },
+              "text": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "div"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "generated"
+                  },
+                  "div": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "extension": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "url",
+              "valueString"
+            ],
+            "properties": {
+              "url": {
+                "const": "urn:jatayu:handover"
+              },
+              "valueString": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "author": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "display"
+            ],
+            "properties": {
+              "display": {
                 "type": "string"
               }
             }

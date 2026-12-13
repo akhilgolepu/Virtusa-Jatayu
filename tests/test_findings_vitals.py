@@ -1,0 +1,81 @@
+"""Round 26, part A and B: vitals, complaint, mechanism and injuries read from the words, with the words they came from."""
+import pytest
+
+from jatayu.extract.findings import read, read_vitals
+
+
+def one(text, vital):
+    got = [f for f in read_vitals(text) if f.type == vital]
+    assert len(got) == 1, (text, [f.display() for f in read_vitals(text)])
+    return got[0]
+
+
+@pytest.mark.parametrize("text,vital,value,value2,unit", [
+    ("Back to patient one, pressure one thirty over eighty.", "bp", 130, 80, "mmHg"),
+    ("BP 130/80", "bp", 130, 80, "mmHg"),
+    ("blood pressure is one hundred and five over seventy", "bp", 105, 70, "mmHg"),
+    ("one forty over ninety", "bp", 140, 90, "mmHg"),
+    ("sats ninety-four", "spo2", 94, None, "%"),
+    ("Sats 94% on air", "spo2", 94, None, "%"),
+    ("sugar two point one", "glucose", 2.1, None, "mmol/L"),
+    ("blood sugar 180", "glucose", 180, None, "mg/dL"),
+    ("GCS thirteen", "gcs", 13, None, "/15"),
+    ("pain six out of ten", "pain", 6, None, "/10"),
+    ("pulse one twenty", "hr", 120, None, "/min"),
+    ("heart rate 88", "hr", 88, None, "/min"),
+    ("breathing four a minute", "rr", 4, None, "/min"),
+    ("resp rate twenty-two", "rr", 22, None, "/min"),
+    ("temp thirty-eight point five", "temp", 38.5, None, "°C"),
+    ("Temperature ninety-nine degrees Fahrenheit.", "temp", 99, None, "°F"),
+])
+def test_spoken_and_written_forms(text, vital, value, value2, unit):
+    f = one(text, vital)
+    assert (f.value, f.value2, f.unit) == (value, value2, unit)
+    assert text[f.span[0]:f.span[1]] == f.words  # the words point into the transcript as heard
+
+
+def test_unit_is_never_guessed_against_the_value():
+    t = one("temperature 101", "temp")
+    assert t.unit is None and [w["code"] for w in t.warnings] == ["unit_not_stated"]
+    g = one("glucose 25", "glucose")  # fits both mmol/L and mg/dL: no unit
+    assert g.unit is None and "unit_not_stated" in [w["code"] for w in g.warnings]
+
+
+def test_a_spoken_unit_is_kept_even_when_the_value_does_not_fit_it():
+    t = one("temp thirty-eight degrees Fahrenheit", "temp")
+    assert (t.value, t.unit, t.unit_source) == (38, "°F", "spoken") and "vital_implausible" in [w["code"] for w in t.warnings]
+
+
+@pytest.mark.parametrize("text,vital", [("sats 140", "spo2"), ("heart rate 300", "hr"), ("pressure 80 over 120", "bp"), ("GCS 2", "gcs")])
+def test_implausible_values_are_warned_never_corrected(text, vital):
+    f = one(text, vital)
+    assert "vital_implausible" in [w["code"] for w in f.warnings]
+    assert str(int(f.value)) in text  # the value as heard
+
+
+@pytest.mark.parametrize("text", ["Patient one, tranexamic acid one gram IV over ten minutes.", "pressure is dropping", "Pressure dressing on the scalp.",
+                                  "Glucose check, then dextrose ten percent, two hundred fifty mil IV.", "Patient one, no pulse, CPR started at fourteen fifty-two.",
+                                  "chest pain for 20 minutes", "oxygen fifteen litres", "breathing fine"])
+def test_no_vital_where_none_was_said(text):
+    assert read_vitals(text) == []
+
+
+def test_injuries_with_body_site_and_complaint():
+    got = {(f.kind, f.text, f.site) for f in read("Patient two is the rider, leg looks broken, he is in a lot of pain.")}
+    assert ("injury", "leg looks broken", "leg") in got
+    got = {(f.kind, f.text, f.site) for f in read("Patient one, burns to both forearms, alert.")}
+    assert ("injury", "burns to both forearms", "both forearms") in got
+    got = {(f.kind, f.text) for f in read("Over here, patient two fell from a ladder. Deep cut to the thigh.")}
+    assert ("mechanism", "fell from a ladder") in got and ("injury", "Deep cut to the thigh") in got
+
+
+def test_a_pain_score_is_a_vital_not_a_complaint():
+    got = [(f.kind, f.type) for f in read("Patient two, wrist fracture, pain six out of ten.")]
+    assert ("vital", "pain") in got and ("complaint", "complaint") not in got and ("injury", "injury") in got
+
+
+def test_age_and_sex():
+    got = {(f.kind, f.text) for f in read("Patient one is a girl, about twelve, wasp sting, wheezing.")}
+    assert {("sex", "female"), ("age", "12 years"), ("mechanism", "wasp sting"), ("complaint", "wheezing")} <= got
+    got = {(f.kind, f.text) for f in read("Male, thirties, unresponsive.")}
+    assert {("sex", "male"), ("age", "thirties")} <= got

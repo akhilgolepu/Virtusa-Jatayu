@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { api, ApiError, type EntryState, type Lexicon } from "../api";
 import { EntryCard } from "../components/EntryCard";
-import { sessions, type Clip, type DrugMention, type SessionEntry, type SessionView } from "../session/api";
+import { sessions, type Clip, type DrugMention, type Finding, type Handover, type SessionEntry, type SessionView } from "../session/api";
 
 const time = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—");
 const BASIS = { explicit: "named", carry_over: "carried over", unassigned: "unassigned", reviewer: "set by reviewer" };
@@ -173,6 +173,63 @@ function AddEntry({ view, lexicon, prefill, onDone, play }: {
   );
 }
 
+// Round 26: vitals, complaint, mechanism, injuries, age and sex. Read from the words, never an entry; the reviewer confirms or rejects.
+const KIND = { vital: "vital", complaint: "complaint", mechanism: "mechanism", injury: "injury", age: "age", sex: "sex" };
+
+function FindingRow({ view, f, play, onChange }: { view: SessionView; f: Finding; play: (c: Clip, padS?: number) => void; onChange: () => void }) {
+  const [error, setError] = useState("");
+  const run = (p: Promise<unknown>) => p.then(() => { setError(""); onChange(); }).catch(() => setError("Could not save that."));
+  const open = f.status === "unconfirmed";
+  return (
+    <div class="row finding" data-kind={f.kind} data-status={f.status} data-testid={`finding-${f.kind}`}>
+      <span class="mono">{time(f.time)}</span>
+      <button class="btn btn-ghost" onClick={() => play(f, PAD_S)} disabled={view.audio_deleted} aria-label={`Play the words of ${f.display}`}>▶</button>
+      <span class="label">{KIND[f.kind]}</span>
+      <b>{f.display}</b>
+      <q class="muted" title="the words it was read from">{f.words}</q>
+      <span class="label">{BASIS[f.basis]}</span>
+      <span class="status" data-status={f.status === "unconfirmed" ? "edited" : f.status}>{f.status}</span>
+      {f.warnings.map((w) => <span key={w.code} class="label warning-label" title={w.message}>▲ {w.message}</span>)}
+      {open && !f.patient && view.patients.map((p) => (
+        <button key={p.patient} class="btn" onClick={() => run(sessions.reviewFinding(view.session_id, f.id, { patient: p.patient }))}>Patient {p.patient.slice(1)}</button>
+      ))}
+      {open && f.patient && <button class="btn" onClick={() => run(sessions.reviewFinding(view.session_id, f.id, { status: "confirmed" }))}>Confirm</button>}
+      {open && <button class="btn btn-ghost" onClick={() => run(sessions.reviewFinding(view.session_id, f.id, { status: "rejected" }))}>Reject</button>}
+      {error && <span role="alert" class="label warning-label">{error}</span>}
+    </div>
+  );
+}
+
+function HandoverCard({ sid, patient, stamp }: { sid: string; patient: string; stamp: string }) {
+  const [h, setH] = useState<Handover | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => { sessions.handover(sid, patient).then(setH).catch(() => setError("Could not build the handover.")); }, [sid, patient, stamp]);
+  if (!h) return <p class="muted">{error || "Building the handover…"}</p>;
+  return (
+    <div class="card stack handover" data-testid={`handover-${patient}`} aria-label={`ATMIST handover, patient ${patient.slice(1)}`}>
+      <p class="label">ATMIST handover · read-only, built from this patient's record{h.unconfirmed ? ` · ${h.unconfirmed} line${h.unconfirmed === 1 ? "" : "s"} unconfirmed` : ""}</p>
+      {h.sections.map((s, i) => (
+        <div class="row handover-section" key={i}>
+          <b class="mono">{s.letter}</b>
+          <span class="label">{s.title}</span>
+          <div class="stack">
+            {s.lines.length === 0 && <span class="muted">Not stated.</span>}
+            {s.lines.map((l, j) => (
+              <span key={j} data-status={l.status}>
+                {l.time && <span class="mono">{time(l.time)} </span>}{l.text}{l.which && l.which !== "only" ? ` (${l.which})` : ""}
+                {l.status === "unconfirmed" && <span class="label"> unconfirmed</span>}
+                {l.warnings.length > 0 && <span class="label warning-label"> ▲ {l.warnings.join("; ")}</span>}
+              </span>
+            ))}
+            {!!s.unconfirmed_left_out && <span class="muted">{s.unconfirmed_left_out} unconfirmed entr{s.unconfirmed_left_out === 1 ? "y" : "ies"} not listed (confirm them above).</span>}
+          </div>
+        </div>
+      ))}
+      <p class="muted">{h.note}</p>
+    </div>
+  );
+}
+
 export function Review({ id }: { id: string }) {
   const [view, setView] = useState<SessionView | null>(null);
   const [lexicon, setLexicon] = useState<Lexicon | null>(null);
@@ -180,6 +237,7 @@ export function Review({ id }: { id: string }) {
   const [note, setNote] = useState("");
   const [prefill, setPrefill] = useState<DrugMention | null>(null);
   const [adding, setAdding] = useState(false);
+  const [handover, setHandover] = useState<Record<string, boolean>>({});
   const audio = useRef<HTMLAudioElement>(null);
   const refresh = useCallback(() => sessions.view(id).then(setView).catch(() => setError("Could not load this session.")), [id]);
 
@@ -244,12 +302,28 @@ export function Review({ id }: { id: string }) {
                   <a class="label" href={`/api/sessions/${id}/patients/${p.patient}/bundle`} target="_blank" rel="noopener">JSON ↗</a>
                 </span>
               )}
+              <button class="btn" aria-pressed={!!handover[p.patient]} data-testid={`handover-button-${p.patient}`}
+                      onClick={() => setHandover({ ...handover, [p.patient]: !handover[p.patient] })}>Handover (ATMIST)</button>
             </div>
+            {handover[p.patient] && <HandoverCard sid={id} patient={p.patient}
+              stamp={JSON.stringify([p.findings.map((f) => f.status + f.patient), p.entries.map((e) => e.status)])} />}
             {view.one_patient?.patient === p.patient && <OnePatient view={view} offer={view.one_patient} onChange={refresh} />}
             {p.entries.length ? p.entries.map(item) : <p class="muted">Named, but nothing recorded for this patient.</p>}
+            {p.findings.length > 0 && (
+              <details class="card" open aria-label={`Vitals and findings, ${p.label}`}>
+                <summary>Vitals and findings ({p.findings.length}): read from the words, never an entry</summary>
+                {p.findings.map((f) => <FindingRow key={f.id} view={view} f={f} play={play} onChange={refresh} />)}
+              </details>
+            )}
           </section>
         );
       })}
+      {view.unassigned_findings.length > 0 && (
+        <details class="card" aria-label="Unassigned findings">
+          <summary>Vitals and findings with no patient ({view.unassigned_findings.length}): assign each one</summary>
+          {view.unassigned_findings.map((f) => <FindingRow key={f.id} view={view} f={f} play={play} onChange={refresh} />)}
+        </details>
+      )}
       {!processing && !all.length && !view.patients.length && <p class="muted">No clinical entries were found. The transcript is below.</p>}
 
       {view.ended && (

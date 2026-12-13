@@ -161,12 +161,19 @@ def attribute(entry: Entry, text: str, seg_mentions: list[Mention], prior: list[
               standing: NewPerson | None = None) -> Attribution:
     """described: the people newly described in this segment. standing: one described in an earlier segment, with no patient
     named since (people.People)."""
-    pos = anchor(entry)
+    return attribute_at(anchor(entry), entry_region(entry), text, seg_mentions, prior, seg_time, window_s, last_pause,
+                        described, standing)
+
+
+def attribute_at(pos: int, region: tuple[int, int] | None, text: str, seg_mentions: list[Mention], prior: list[Mention],
+                 seg_time: datetime, window_s: float = WINDOW_S, last_pause: datetime | None = None,
+                 described: Sequence[NewPerson] = (), standing: NewPerson | None = None) -> Attribution:
+    """The same rules for anything read at a position of the transcript (round 26: vitals and injuries use them too)."""
     if _MANY.search(text):
         return Attribution(None, "unassigned", None, [Flag(
             code="patient_unclear", field=None, severity="medium",
             message="Said for more than one patient: assign it in review.")])
-    region = entry_region(entry) or (pos, pos)
+    region = region or (pos, pos)
     person = next((p for p in described if p.pos >= region[1] and _FOR.search(text[region[1]:p.pos]) and p.pos - region[1] <= 25), None)
     if person:  # "ketamine 25 mg IV for the boy"
         return Attribution(None, "unassigned", None, [_described_flag(person, prior + seg_mentions)], person.n)

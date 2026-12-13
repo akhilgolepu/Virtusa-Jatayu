@@ -87,7 +87,8 @@ def _entry_row(n: int, res: dict) -> list:
             Paragraph(dose, BODY), Paragraph(route, BODY), Paragraph(status_text, BODY), Paragraph(flags, BODY)]
 
 
-def render_note(incident: dict, bundle: dict, rows: list[AuditRow], verify: VerifyResult) -> bytes:
+def render_note(incident: dict, bundle: dict, rows: list[AuditRow], verify: VerifyResult,
+                handover: list[tuple[str, str, list[str]]] | None = None) -> bytes:
     """The PDF note. Entries come from the FHIR-lite bundle (already schema-validated by the caller), so the PDF and
     the JSON cannot disagree; the record history and chain verdict come from the audit log."""
     buf = io.BytesIO()
@@ -106,7 +107,16 @@ def render_note(incident: dict, bundle: dict, rows: list[AuditRow], verify: Veri
                    Paragraph(f"Started {datetime.fromisoformat(incident['started_at']).strftime('%d %b %Y, %H:%M')}"
                              f" · {len(clinical(bundle))} entries · {len(transcripts(bundle))} utterances", BODY),
                    Paragraph(f"Incident {incident['id']} · Device {incident.get('device', 'unknown')}", MONO),
-                   Spacer(1, 6 * mm), _label("Entries")]
+                   Spacer(1, 6 * mm)]
+    if handover is not None:  # round 26: hands-free sessions; built from this bundle only
+        story += [_label("ATMIST handover (read-only, built from the entries and findings of this record)"),
+                  _ledger([[_label(""), _label("Section"), _label("As said (time, review status)")]] + [[Paragraph(f"<b>{escape(letter)}</b>", BODY), Paragraph(escape(title), BODY),
+                            Paragraph("<br/>".join(escape(x) for x in lines), BODY)] for letter, title, lines in handover],
+                          [8 * mm, 30 * mm, 136 * mm]),
+                  *([Paragraph("Lines marked [unconfirmed] were read from the words as heard and not checked by a reviewer.", BODY)]
+                    if any("[unconfirmed]" in x for _, _, lines in handover for x in lines) else []),
+                  Spacer(1, 6 * mm)]
+    story += [_label("Entries")]
     head = [_label(h) for h in ("#", "Time", "Drug / procedure", "Dose", "Route", "Status", "Flags")]
     entries = [_entry_row(i + 1, res) for i, res in enumerate(clinical(bundle))]
     wide = any(provenance(r).get("session") for r in clinical(bundle))  # "UNCONFIRMED" needs a wider status column

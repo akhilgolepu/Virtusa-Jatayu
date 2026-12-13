@@ -17,6 +17,7 @@ from datetime import datetime
 from xml.sax.saxutils import escape
 
 from jatayu.output.fhir import PATIENT_SYSTEM, _canonical, _communication, _meta, _resource, validate_bundle
+from jatayu.session import handover
 from jatayu.session.view import entry_for_output
 
 FHIR_STATUS = {"confirmed": "completed", "rejected": "entered-in-error"}
@@ -56,19 +57,32 @@ def patient_bundle(view: dict, patient: str, lexicon, device: str) -> dict:
     sid = view["session_id"]
     entries = p["entries"]
     utt_ids = {e["segment"]["utterance_id"] for e in entries} | {x["utterance_id"] for e in entries for x in e["evidence"]}
+    found = p.get("findings", [])
+    utt_ids |= {f["utterance_id"] for f in found}
     comms = [_communication(sid, s["utterance_id"], s["transcript"], s["start_time"])
              for s in view["segments"] if s["utterance_id"] in utt_ids]
     bundle = {"resourceType": "Bundle", "type": "collection",
               "identifier": {"system": "urn:jatayu:incident", "value": f"{sid}#{patient}"},
               "timestamp": view["started_at"], "meta": _meta(device),
               "entry": [{"resource": _resource_for(sid, e, lexicon)} for e in sorted(entries, key=lambda e: e["time"] or "")]
+              + [{"resource": handover.finding_resource(f, _subject(sid, patient))} for f in found]  # round 26
               + [{"resource": c} for c in comms]}
     n_added, n_accepted = sum(e["added_by_reviewer"] for e in entries), sum(bool(e["accepted_suggestion"]) for e in entries)
     bundle["meta"]["tag"] += [{"system": "urn:jatayu:origin", "code": "from-recording", "display": str(len(entries) - n_added - n_accepted)},
                               {"system": "urn:jatayu:origin", "code": "accepted-suggestion", "display": str(n_accepted)},
                               {"system": "urn:jatayu:origin", "code": "added-by-reviewer", "display": str(n_added)}]
     validate_bundle(bundle)
+    # round 26: the ATMIST handover, built from the validated bundle only, then added to it
+    h = handover.build(bundle, view["started_at"])
+    bundle["entry"].append({"resource": handover.composition(h, _subject(sid, patient), view["started_at"])})
+    validate_bundle(bundle)
     return bundle
+
+
+def handover_of(bundle: dict) -> dict:
+    """The handover a patient bundle carries (its Composition)."""
+    comp = next(e["resource"] for e in bundle["entry"] if e["resource"]["resourceType"] == "Composition")
+    return json.loads(comp["extension"][0]["valueString"])
 
 
 def counts(view: dict) -> dict:
@@ -102,7 +116,7 @@ def patient_pdf(view: dict, patient: str, bundle: dict, rows, verify, device: st
     if n_unassigned:
         label += f" · {n_unassigned} unassigned entr{'y' if n_unassigned == 1 else 'ies'} not in this record (see timeline)"
     inc = {"id": f"{view['session_id']}#{patient}", "label": label, "started_at": view["started_at"], "device": device}
-    return render_note(inc, bundle, rows, verify)
+    return render_note(inc, bundle, rows, verify, handover=handover.as_text(handover_of(bundle)))
 
 
 def timeline_pdf(view: dict, verify, device: str) -> bytes:

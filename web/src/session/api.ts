@@ -21,12 +21,25 @@ export type SessionEntry = {
 };
 export type DrugMention = { id: string; drug: string | null; raw: string | null; segment: number; start_sample: number; end_sample: number;
   start_time: string; transcript: string; code: string; message: string; handled: boolean };
+// Round 26: a vital, complaint, mechanism, injury, age or sex read from the words; never an entry, unconfirmed until reviewed.
+export type Finding = {
+  id: string; kind: "vital" | "complaint" | "mechanism" | "injury" | "age" | "sex"; type: string; display: string; words: string;
+  span: [number, number]; value: number | null; value2: number | null; unit: string | null; unit_source: string | null;
+  text: string | null; site: string | null; warnings: { code: string; message: string }[]; flags: Flag[];
+  patient: string | null; basis: "explicit" | "carry_over" | "unassigned" | "reviewer"; time: string; segment: number;
+  status: "unconfirmed" | "confirmed" | "rejected"; transcript: string; start_sample: number; end_sample: number;
+  carry_over?: { gap_s: number; confidence: number };
+};
+export type HandoverLine = { text: string; time: string | null; status: string; words: string | null; warnings: string[]; which?: string };
+export type Handover = { patient: string; unconfirmed: number; note: string;
+  sections: { letter: string; title: string; lines: HandoverLine[]; unconfirmed_left_out?: number }[] };
 export type SessionView = {
   session_id: string; started_at: string; ended: boolean;
   settings: { carry_over_s: number; pause_s?: number; merge_s: number; retention: string; silent_dose_alert: boolean };
   counts?: { from_recording: number; accepted_suggestion: number; added_by_reviewer: number };
   drug_mentions: DrugMention[]; lexicon: { drugs: string[]; routes: string[] };
-  patients: { patient: string; label: string; entries: SessionEntry[] }[]; unassigned: SessionEntry[];
+  patients: { patient: string; label: string; entries: SessionEntry[]; findings: Finding[] }[]; unassigned: SessionEntry[];
+  unassigned_findings: Finding[];
   one_patient: { patient: string; entry_ids: string[] } | null; // round 20: one confirm for every carried-over entry
   segments: (Clip & { index: number; start_time: string; entry_ids: string[]; merged_into: string[] })[];
   audio_deleted: boolean; review_complete: boolean; status: Status | null; alerts: NonNullable<Status["alerts"]>;
@@ -61,6 +74,9 @@ export const sessions = {
   acceptSuggestion: (sid: string, eid: string, drug: string) => call(`/api/sessions/${sid}/entries/${eid}/accept_suggestion`, json({ drug })),
   addEntry: (sid: string, body: { patient: string; drug: string; intent: string; audio_s: number; dose_value?: number | null;
     dose_unit?: string | null; route?: string | null; from_mention?: string | null }) => call<{ entry_id: string }>(`/api/sessions/${sid}/entries`, json(body)),
+  reviewFinding: (sid: string, fid: string, body: { status?: "confirmed" | "rejected"; patient?: string }) =>
+    call(`/api/sessions/${sid}/findings/${fid}/review`, json(body)),
+  handover: (sid: string, patient: string) => call<Handover>(`/api/sessions/${sid}/patients/${patient}/handover`),
   retention: (sid: string, retention: string) => call(`/api/sessions/${sid}/retention`, json({ retention })),
   reviewComplete: (sid: string) => call<{ audio_deleted: number }>(`/api/sessions/${sid}/review_complete`, { method: "POST" }),
   audio: (sid: string, c: Clip, padS = 0) => `/api/sessions/${sid}/audio?start=${c.start_sample}&end=${c.end_sample}${padS ? `&pad_s=${padS}` : ""}`,
