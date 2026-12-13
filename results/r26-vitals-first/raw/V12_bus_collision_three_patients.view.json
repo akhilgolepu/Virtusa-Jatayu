@@ -1,0 +1,975 @@
+{
+ "session_id": "f1f73220a33d48a08637732720968b60",
+ "started_at": "2026-12-13T10:24:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "bd687f170650c59c1b39da4afb4220c1ea1c1e70e7bfcf33f6b32e68fef285a2",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T10:24:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "9c9737e051cc6083a88ab71509bc828bc1c10c7e3f1a0aae99d3e7a5c0eb5578",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T10:25:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "8befe48a061471379310367d56f47540f95cd7d111979eb574fce24ab750edc5",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T10:25:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "a3c1a2e439abda574709cad5da799ba405c4b4381b56ffb0cda92aa035fcabbb",
+   "samples": 167567,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T10:26:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.3307,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 49280,
+   "end_time": "2026-12-13T10:25:02.080000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 16256,
+   "start_time": "2026-12-13T10:25:00.016000+05:30",
+   "utterance_id": "749f4411bf114d80be948829c89803fb",
+   "transcript": "Bus collision, three patients.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4984,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 258816,
+   "end_time": "2026-12-13T10:25:15.176000+05:30",
+   "gap_before_s": 7.8,
+   "index": 1,
+   "start_sample": 174080,
+   "start_time": "2026-12-13T10:25:09.880000+05:30",
+   "utterance_id": "faab4c64a6fc4a8cbe63535411ffecc9",
+   "transcript": "Patient 1, the driver, chest pain, pulse 104, SATS 97.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.6196,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 509792,
+   "end_time": "2026-12-13T10:25:30.862000+05:30",
+   "gap_before_s": 9.78,
+   "index": 2,
+   "start_sample": 415328,
+   "start_time": "2026-12-13T10:25:24.958000+05:30",
+   "utterance_id": "7b57d836ffa94af8b9556d8bad4e50a8",
+   "transcript": "Patient 2, female 70, laceration to the forehead, GCS14.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5663,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 735712,
+   "end_time": "2026-12-13T10:25:44.982000+05:30",
+   "gap_before_s": 9.02,
+   "index": 3,
+   "start_sample": 654048,
+   "start_time": "2026-12-13T10:25:39.878000+05:30",
+   "utterance_id": "740945e22731425c97a8285c6a3460d5",
+   "transcript": "Patient 3, male, about 30, leg looks broken, pay 9 out of 10.",
+   "seq": 7,
+   "entry_ids": [
+    "dddbf89b344342a5bd5665d33518addf"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4208,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 949824,
+   "end_time": "2026-12-13T10:25:58.364000+05:30",
+   "gap_before_s": 9.88,
+   "index": 4,
+   "start_sample": 893760,
+   "start_time": "2026-12-13T10:25:54.860000+05:30",
+   "utterance_id": "951272fbd0294c708055937ec256877d",
+   "transcript": "Patient 3. Morphine 10mg IV.",
+   "seq": 9,
+   "entry_ids": [
+    "97c58ddbde4849098eb4803a2b38ea8b"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4056,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1014464,
+   "end_time": "2026-12-13T10:26:02.404000+05:30",
+   "gap_before_s": 2.52,
+   "index": 5,
+   "start_sample": 990144,
+   "start_time": "2026-12-13T10:26:00.884000+05:30",
+   "utterance_id": "3785aa32f43d4072a69d032351aad157",
+   "transcript": "Morphington IV given.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4827,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1351488,
+   "end_time": "2026-12-13T10:26:23.468000+05:30",
+   "gap_before_s": 17.5,
+   "index": 6,
+   "start_sample": 1294400,
+   "start_time": "2026-12-13T10:26:19.900000+05:30",
+   "utterance_id": "6535d012224c49e3a5a5bc7102db5205",
+   "transcript": "Patient 2, BP-17 take over 100.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5203,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1576192,
+   "end_time": "2026-12-13T10:26:37.512000+05:30",
+   "gap_before_s": 11.5,
+   "index": 7,
+   "start_sample": 1535488,
+   "start_time": "2026-12-13T10:26:34.968000+05:30",
+   "utterance_id": "92e7d4d8e45d422ca4e85e5d13d19f35",
+   "transcript": "Patient 1, Respirate 18.",
+   "seq": 13,
+   "entry_ids": [
+    "48230ca3153b4a94816ef2721785c986"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 34.39,
+   "segments": 8,
+   "type": "session_processed",
+   "upto_sample": 1607567
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "48230ca3153b4a94816ef2721785c986",
+      "drug": {
+       "value": "respirate",
+       "span": [
+        11,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Respirate"
+      },
+      "dose_value": {
+       "value": 18.0,
+       "span": [
+        21,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "18"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-13T10:26:34.968000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for respirate has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for respirate."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Respirate' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      13
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-13T10:26:34.968000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for respirate has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for respirate."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Respirate' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "drug_not_in_lexicon",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 7,
+      "start_sample": 1535488,
+      "end_sample": 1576192,
+      "start_time": "2026-12-13T10:26:34.968000+05:30",
+      "transcript": "Patient 1, Respirate 18.",
+      "utterance_id": "92e7d4d8e45d422ca4e85e5d13d19f35"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "chest pain",
+     "flags": [],
+     "id": "faab4c64a6fc4a8cbe63535411ffecc9:f0",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      23,
+      33
+     ],
+     "text": "chest pain",
+     "time": "2026-12-13T10:25:11.560000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "chest pain",
+     "transcript": "Patient 1, the driver, chest pain, pulse 104, SATS 97.",
+     "utterance_id": "faab4c64a6fc4a8cbe63535411ffecc9",
+     "start_sample": 174080,
+     "end_sample": 258816,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Heart rate 104/min",
+     "flags": [],
+     "id": "faab4c64a6fc4a8cbe63535411ffecc9:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      35,
+      44
+     ],
+     "text": null,
+     "time": "2026-12-13T10:25:12.580000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 104.0,
+     "value2": null,
+     "warnings": [],
+     "words": "pulse 104",
+     "transcript": "Patient 1, the driver, chest pain, pulse 104, SATS 97.",
+     "utterance_id": "faab4c64a6fc4a8cbe63535411ffecc9",
+     "start_sample": 174080,
+     "end_sample": 258816,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "SpO2 97 %",
+     "flags": [],
+     "id": "faab4c64a6fc4a8cbe63535411ffecc9:f2",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      46,
+      53
+     ],
+     "text": null,
+     "time": "2026-12-13T10:25:14.080000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 97.0,
+     "value2": null,
+     "warnings": [],
+     "words": "SATS 97",
+     "transcript": "Patient 1, the driver, chest pain, pulse 104, SATS 97.",
+     "utterance_id": "faab4c64a6fc4a8cbe63535411ffecc9",
+     "start_sample": 174080,
+     "end_sample": 258816,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "7b57d836ffa94af8b9556d8bad4e50a8:f0",
+     "kind": "sex",
+     "patient": "P2",
+     "segment": 2,
+     "site": null,
+     "span": [
+      11,
+      17
+     ],
+     "text": "female",
+     "time": "2026-12-13T10:25:26.518000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "female",
+     "transcript": "Patient 2, female 70, laceration to the forehead, GCS14.",
+     "utterance_id": "7b57d836ffa94af8b9556d8bad4e50a8",
+     "start_sample": 415328,
+     "end_sample": 509792,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "70 years",
+     "flags": [],
+     "id": "7b57d836ffa94af8b9556d8bad4e50a8:f1",
+     "kind": "age",
+     "patient": "P2",
+     "segment": 2,
+     "site": null,
+     "span": [
+      18,
+      20
+     ],
+     "text": "70 years",
+     "time": "2026-12-13T10:25:26.518000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 70.0,
+     "value2": null,
+     "warnings": [],
+     "words": "70",
+     "transcript": "Patient 2, female 70, laceration to the forehead, GCS14.",
+     "utterance_id": "7b57d836ffa94af8b9556d8bad4e50a8",
+     "start_sample": 415328,
+     "end_sample": 509792,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "laceration to the forehead",
+     "flags": [],
+     "id": "7b57d836ffa94af8b9556d8bad4e50a8:f2",
+     "kind": "injury",
+     "patient": "P2",
+     "segment": 2,
+     "site": "forehead",
+     "span": [
+      22,
+      48
+     ],
+     "text": "laceration to the forehead",
+     "time": "2026-12-13T10:25:27.898000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "laceration to the forehead",
+     "transcript": "Patient 2, female 70, laceration to the forehead, GCS14.",
+     "utterance_id": "7b57d836ffa94af8b9556d8bad4e50a8",
+     "start_sample": 415328,
+     "end_sample": 509792,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P3",
+   "label": "Unidentified patient 3",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "dddbf89b344342a5bd5665d33518addf",
+      "drug": {
+       "value": "leg looks",
+       "span": [
+        27,
+        36
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "leg looks"
+      },
+      "dose_value": {
+       "value": 30.0,
+       "span": [
+        23,
+        25
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "30"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-13T10:25:39.878000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for leg looks has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for leg looks."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near leg looks and none has a unit; check the dose."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'leg looks' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P3",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-13T10:25:39.878000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for leg looks has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for leg looks."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near leg looks and none has a unit; check the dose."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'leg looks' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "ambiguous_dose",
+      "drug_not_in_lexicon",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 654048,
+      "end_sample": 735712,
+      "start_time": "2026-12-13T10:25:39.878000+05:30",
+      "transcript": "Patient 3, male, about 30, leg looks broken, pay 9 out of 10.",
+      "utterance_id": "740945e22731425c97a8285c6a3460d5"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "97c58ddbde4849098eb4803a2b38ea8b",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        11,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Morphine"
+      },
+      "dose_value": {
+       "value": 10.0,
+       "span": [
+        20,
+        22
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "10"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        22,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        25,
+        27
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-13T10:25:54.860000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      9
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P3",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-13T10:25:54.860000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 893760,
+      "end_sample": 949824,
+      "start_time": "2026-12-13T10:25:54.860000+05:30",
+      "transcript": "Patient 3. Morphine 10mg IV.",
+      "utterance_id": "951272fbd0294c708055937ec256877d"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "740945e22731425c97a8285c6a3460d5:f0",
+     "kind": "sex",
+     "patient": "P3",
+     "segment": 3,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-13T10:25:40.798000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 3, male, about 30, leg looks broken, pay 9 out of 10.",
+     "utterance_id": "740945e22731425c97a8285c6a3460d5",
+     "start_sample": 654048,
+     "end_sample": 735712,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "30 years",
+     "flags": [],
+     "id": "740945e22731425c97a8285c6a3460d5:f1",
+     "kind": "age",
+     "patient": "P3",
+     "segment": 3,
+     "site": null,
+     "span": [
+      23,
+      25
+     ],
+     "text": "30 years",
+     "time": "2026-12-13T10:25:41.718000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 30.0,
+     "value2": null,
+     "warnings": [],
+     "words": "30",
+     "transcript": "Patient 3, male, about 30, leg looks broken, pay 9 out of 10.",
+     "utterance_id": "740945e22731425c97a8285c6a3460d5",
+     "start_sample": 654048,
+     "end_sample": 735712,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "leg looks broken",
+     "flags": [],
+     "id": "740945e22731425c97a8285c6a3460d5:f2",
+     "kind": "injury",
+     "patient": "P3",
+     "segment": 3,
+     "site": "leg",
+     "span": [
+      27,
+      43
+     ],
+     "text": "leg looks broken",
+     "time": "2026-12-13T10:25:42.598000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "leg looks broken",
+     "transcript": "Patient 3, male, about 30, leg looks broken, pay 9 out of 10.",
+     "utterance_id": "740945e22731425c97a8285c6a3460d5",
+     "start_sample": 654048,
+     "end_sample": 735712,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "collision",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "749f4411bf114d80be948829c89803fb:f0",
+   "kind": "mechanism",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    4,
+    13
+   ],
+   "text": "collision",
+   "time": "2026-12-13T10:25:00.396000+05:30",
+   "type": "mechanism",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "collision",
+   "transcript": "Bus collision, three patients.",
+   "utterance_id": "749f4411bf114d80be948829c89803fb",
+   "start_sample": 16256,
+   "end_sample": 49280,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

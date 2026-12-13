@@ -1,0 +1,8 @@
+{
+ "commit": "c96fc3c-dirty",
+ "device": "cuda",
+ "asr_cache": {
+  "hits": 0,
+  "misses": 85
+ }
+}

@@ -301,7 +301,7 @@ def test_per_patient_json_pdf_and_timeline_are_labelled_unconfirmed(tmp_path):
     _, c, _ = make(tmp_path)
     sid = run_session(c)
     b = c.get(f"/api/sessions/{sid}/patients/P2/bundle").json()
-    meds = [x["resource"] for x in b["entry"] if x["resource"]["resourceType"] != "Communication"]
+    meds = [x["resource"] for x in b["entry"] if x["resource"]["resourceType"] in ("MedicationAdministration", "Procedure")]  # round 26: the bundle also holds the handover
     assert len(meds) == 1
     assert meds[0]["subject"]["display"] == "Unidentified patient 2"
     prov = json.loads(meds[0]["extension"][0]["valueString"])
@@ -324,7 +324,7 @@ def test_ordered_only_is_never_exported_as_administered(tmp_path):
     (e,) = c.get(f"/api/sessions/{sid}").json()["patients"][0]["entries"]
     assert _confirm(c, sid, e, [f["code"] for f in e["flags"]]).status_code == 200
     b = c.get(f"/api/sessions/{sid}/patients/P1/bundle").json()
-    (med,) = [x["resource"] for x in b["entry"] if x["resource"]["resourceType"] != "Communication"]
+    (med,) = [x["resource"] for x in b["entry"] if x["resource"]["resourceType"] in ("MedicationAdministration", "Procedure")]
     assert med["status"] == "in-progress"
     assert json.loads(med["extension"][0]["valueString"])["session"]["intent"] == "ordered"
 

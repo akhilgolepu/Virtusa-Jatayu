@@ -1,0 +1,5 @@
+build: 19dc128 + the two test filters of the next commit (tests/test_session_engine.py)
+typed blind v1 (offtemplate) core F1 0.906
+Piper dev entity F1 0.6404
+full suite: 944 passed, 12 xfailed, 1 warning in 123.36s (0:02:03)  [ffmpeg 9.1 from conda-forge on PATH: the rebuilt machine has none]
+full suite on 19dc128 alone: 2 failed (the two filters below), plus 9 failed and 16 errors with no ffmpeg on the machine

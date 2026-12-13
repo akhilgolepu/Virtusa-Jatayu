@@ -1,0 +1,3 @@
+typed blind v1 (offtemplate) core F1 0.906
+Piper dev entity F1 0.6404
+full suite: not run on ee808fa in the rebuilt environment (llama-cpp-python was still building); r22 step identical to r24-form on every set
