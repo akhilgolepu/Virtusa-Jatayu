@@ -1,0 +1,807 @@
+{
+ "session_id": "ad39ef3f9fe44125a86399f552a43d74",
+ "started_at": "2026-12-13T15:34:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "33864ee4851d57e3f085d39b8a9756fb204175aca4552b67decf903977ad89a9",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T15:34:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "18168e55cea20691411d3369b118c250716f9a60f1245a1e589e533660d2dcba",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T15:35:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "1c6bc22947cb3a894b1d171253a59a1c05afcf30b10739995a8a19785ef2716c",
+   "samples": 243852,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T15:35:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.5253,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 56960,
+   "end_time": "2026-12-13T15:35:02.560000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-13T15:34:59.856000+05:30",
+   "utterance_id": "73a032d54f714fb796bd7269325b0166",
+   "transcript": "Patient 1 is a boy about 10 as metac wheezing.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4562,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 261376,
+   "end_time": "2026-12-13T15:35:15.336000+05:30",
+   "gap_before_s": 9.37,
+   "index": 1,
+   "start_sample": 206848,
+   "start_time": "2026-12-13T15:35:11.928000+05:30",
+   "utterance_id": "660ceb8a504742ab8a8a3460d60a02eb",
+   "transcript": "Sat89, rest 36, heart rate 140.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4808,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 509280,
+   "end_time": "2026-12-13T15:35:30.830000+05:30",
+   "gap_before_s": 12.6,
+   "index": 2,
+   "start_sample": 462944,
+   "start_time": "2026-12-13T15:35:27.934000+05:30",
+   "utterance_id": "d67e81b8a80241d0897d6f003d5cda0f",
+   "transcript": "Salbutamol 5mg nebulized.",
+   "seq": 6,
+   "entry_ids": [
+    "b0f1e763a00d4ccebcc3920649dc374c"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4266,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 604640,
+   "end_time": "2026-12-13T15:35:36.790000+05:30",
+   "gap_before_s": 3.06,
+   "index": 3,
+   "start_sample": 558304,
+   "start_time": "2026-12-13T15:35:33.894000+05:30",
+   "utterance_id": "7fbf636fa3b24764861a2914ea61f899",
+   "transcript": "Salbutamol 5 nebulized, started.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": [
+    "b0f1e763a00d4ccebcc3920649dc374c"
+   ]
+  },
+  {
+   "asr_latency_s": 0.3493,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1175040,
+   "end_time": "2026-12-13T15:36:12.440000+05:30",
+   "gap_before_s": 33.14,
+   "index": 4,
+   "start_sample": 1134848,
+   "start_time": "2026-12-13T15:36:09.928000+05:30",
+   "utterance_id": "ef08698980ff423cacd21fab8bb8bb42",
+   "transcript": "Satsnow 94 Respirate 28.",
+   "seq": 9,
+   "entry_ids": [
+    "7d23703de63b496e9e89d30d61262778",
+    "9e6ad638e2124c46a895daa4b2a29f12"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 11,
+   "max_backlog_s": 31.25,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 1203852
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "b0f1e763a00d4ccebcc3920649dc374c",
+      "drug": {
+       "value": "salbutamol",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Salbutamol"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        11,
+        12
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        12,
+        14
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "NEB",
+       "span": [
+        15,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "nebulized"
+      },
+      "time": {
+       "value": "2026-12-13T15:35:27.934000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 28 s earlier and nobody was named for this entry (confidence 53%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-13T15:35:33.894000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 28 s earlier and nobody was named for this entry (confidence 53%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.53,
+      "gap_s": 28.1
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 28.1,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 462944,
+      "end_sample": 509280,
+      "start_time": "2026-12-13T15:35:27.934000+05:30",
+      "transcript": "Salbutamol 5mg nebulized.",
+      "utterance_id": "d67e81b8a80241d0897d6f003d5cda0f"
+     },
+     "evidence": [
+      {
+       "utterance_id": "7fbf636fa3b24764861a2914ea61f899",
+       "segment": 3,
+       "segment_time": "2026-12-13T15:35:33.894000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Salbutamol 5 nebulized, started.",
+       "start_sample": 558304,
+       "end_sample": 604640
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "73a032d54f714fb796bd7269325b0166:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      15,
+      18
+     ],
+     "text": "male",
+     "time": "2026-12-13T15:35:00.696000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "boy",
+     "transcript": "Patient 1 is a boy about 10 as metac wheezing.",
+     "utterance_id": "73a032d54f714fb796bd7269325b0166",
+     "start_sample": 13696,
+     "end_sample": 56960,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "10 years",
+     "flags": [],
+     "id": "73a032d54f714fb796bd7269325b0166:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      25,
+      45
+     ],
+     "text": "10 years",
+     "time": "2026-12-13T15:35:01.076000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 10.0,
+     "value2": null,
+     "warnings": [],
+     "words": "10 as metac wheezing",
+     "transcript": "Patient 1 is a boy about 10 as metac wheezing.",
+     "utterance_id": "73a032d54f714fb796bd7269325b0166",
+     "start_sample": 13696,
+     "end_sample": 56960,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "wheezing",
+     "flags": [],
+     "id": "73a032d54f714fb796bd7269325b0166:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      37,
+      45
+     ],
+     "text": "wheezing",
+     "time": "2026-12-13T15:35:01.896000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "wheezing",
+     "transcript": "Patient 1 is a boy about 10 as metac wheezing.",
+     "utterance_id": "73a032d54f714fb796bd7269325b0166",
+     "start_sample": 13696,
+     "end_sample": 56960,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.1
+     },
+     "display": "SpO2 89 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "660ceb8a504742ab8a8a3460d60a02eb:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      5
+     ],
+     "text": null,
+     "time": "2026-12-13T15:35:11.928000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 89.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Sat89",
+     "transcript": "Sat89, rest 36, heart rate 140.",
+     "utterance_id": "660ceb8a504742ab8a8a3460d60a02eb",
+     "start_sample": 206848,
+     "end_sample": 261376,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.1
+     },
+     "display": "Heart rate 140/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "660ceb8a504742ab8a8a3460d60a02eb:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      16,
+      30
+     ],
+     "text": null,
+     "time": "2026-12-13T15:35:14.048000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 140.0,
+     "value2": null,
+     "warnings": [],
+     "words": "heart rate 140",
+     "transcript": "Sat89, rest 36, heart rate 140.",
+     "utterance_id": "660ceb8a504742ab8a8a3460d60a02eb",
+     "start_sample": 206848,
+     "end_sample": 261376,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "7d23703de63b496e9e89d30d61262778",
+    "drug": {
+     "value": "satsnow",
+     "span": [
+      0,
+      7
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Satsnow"
+    },
+    "dose_value": {
+     "value": 94.0,
+     "span": [
+      8,
+      10
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "94"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-13T15:36:09.928000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for satsnow has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for satsnow."
+     },
+     {
+      "code": "drug_not_in_lexicon",
+      "field": "drug",
+      "severity": "high",
+      "message": "'Satsnow' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    9
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-13T15:36:09.928000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for satsnow has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for satsnow."
+    },
+    {
+     "code": "drug_not_in_lexicon",
+     "field": "drug",
+     "severity": "high",
+     "message": "'Satsnow' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [
+    "drug_not_in_lexicon",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 1134848,
+    "end_sample": 1175040,
+    "start_time": "2026-12-13T15:36:09.928000+05:30",
+    "transcript": "Satsnow 94 Respirate 28.",
+    "utterance_id": "ef08698980ff423cacd21fab8bb8bb42"
+   },
+   "evidence": []
+  },
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "9e6ad638e2124c46a895daa4b2a29f12",
+    "drug": {
+     "value": "respirate",
+     "span": [
+      11,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Respirate"
+    },
+    "dose_value": {
+     "value": 28.0,
+     "span": [
+      21,
+      23
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "28"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-13T15:36:09.928000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for respirate has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for respirate."
+     },
+     {
+      "code": "drug_not_in_lexicon",
+      "field": "drug",
+      "severity": "high",
+      "message": "'Respirate' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    9
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-13T15:36:09.928000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for respirate has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for respirate."
+    },
+    {
+     "code": "drug_not_in_lexicon",
+     "field": "drug",
+     "severity": "high",
+     "message": "'Respirate' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [
+    "drug_not_in_lexicon",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 1134848,
+    "end_sample": 1175040,
+    "start_time": "2026-12-13T15:36:09.928000+05:30",
+    "transcript": "Satsnow 94 Respirate 28.",
+    "utterance_id": "ef08698980ff423cacd21fab8bb8bb42"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

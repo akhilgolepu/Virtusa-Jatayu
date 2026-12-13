@@ -1,0 +1,732 @@
+{
+ "session_id": "cc8b42f0349744b2985d4ea48d41e206",
+ "started_at": "2026-12-13T07:29:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "0fecabafb33e9b5dcf8614b8c3493960d4e824d1a2c5f499c9bd5c0296164e0b",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T07:29:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "8d388e173c4684649666bc6e016c880d5847a2034b5d4c5a9098254248107f27",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T07:30:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "bffad6449d7a3f43dbb62fd040ad743a31a8db6fe778d73b82a1d5a529ffe22d",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T07:30:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "8cf331036c11e8b5dc96894661f63fdbe1f07783f2ff8afb4dbe18086ca8e18b",
+   "samples": 234007,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T07:31:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.6479,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 76416,
+   "end_time": "2026-12-13T07:30:03.776000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-13T07:29:59.888000+05:30",
+   "utterance_id": "e2150c7031784dbd945553f14ab3eb66",
+   "transcript": "Patient one, male, 70 central chest paying for 40 minutes of sweating.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3253,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 293120,
+   "end_time": "2026-12-13T07:30:17.320000+05:30",
+   "gap_before_s": 10.26,
+   "index": 1,
+   "start_sample": 240640,
+   "start_time": "2026-12-13T07:30:14.040000+05:30",
+   "utterance_id": "84963d79d2af4209af67523b472d9710",
+   "transcript": "Heart rate 52, BP 100 over 60.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4007,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 541952,
+   "end_time": "2026-12-13T07:30:32.872000+05:30",
+   "gap_before_s": 12.56,
+   "index": 2,
+   "start_sample": 494080,
+   "start_time": "2026-12-13T07:30:29.880000+05:30",
+   "utterance_id": "3cd5981c38d6410db4e7e3c03110ae9d",
+   "transcript": "Aspirin 300 milligrams orally.",
+   "seq": 6,
+   "entry_ids": [
+    "d4aaa3efce5b436a9583796ac8461f19"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3085,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 621952,
+   "end_time": "2026-12-13T07:30:37.872000+05:30",
+   "gap_before_s": 3.06,
+   "index": 3,
+   "start_sample": 590976,
+   "start_time": "2026-12-13T07:30:35.936000+05:30",
+   "utterance_id": "449f1c458832434188d2fde333290b48",
+   "transcript": "Aspirin 300 given.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": [
+    "d4aaa3efce5b436a9583796ac8461f19"
+   ]
+  },
+  {
+   "asr_latency_s": 0.3634,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 950752,
+   "end_time": "2026-12-13T07:30:58.422000+05:30",
+   "gap_before_s": 17.12,
+   "index": 4,
+   "start_sample": 895840,
+   "start_time": "2026-12-13T07:30:54.990000+05:30",
+   "utterance_id": "90bd2c124aa6420980c12cfd5a9a03b8",
+   "transcript": "Temp 37.1 sets 94 percent.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1857,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1153120,
+   "end_time": "2026-12-13T07:31:11.070000+05:30",
+   "gap_before_s": 11.48,
+   "index": 5,
+   "start_sample": 1134432,
+   "start_time": "2026-12-13T07:31:09.902000+05:30",
+   "utterance_id": "563672a73db04e9a90240380976daa7d",
+   "transcript": "PainScore 7.",
+   "seq": 10,
+   "entry_ids": [
+    "058af8b546154c4b830869af474c362b"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3382,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1642752,
+   "end_time": "2026-12-13T07:31:41.672000+05:30",
+   "gap_before_s": 28.89,
+   "index": 6,
+   "start_sample": 1615360,
+   "start_time": "2026-12-13T07:31:39.960000+05:30",
+   "utterance_id": "4d86c39bc900487d9e3e0b4e066956cc",
+   "transcript": "Pulse now 48.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 14,
+   "max_backlog_s": 34.01,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 1674007
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "d4aaa3efce5b436a9583796ac8461f19",
+      "drug": {
+       "value": "aspirin",
+       "span": [
+        0,
+        7
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Aspirin"
+      },
+      "dose_value": {
+       "value": 300.0,
+       "span": [
+        8,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "300"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        12,
+        22
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "PO",
+       "span": [
+        23,
+        29
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "orally"
+      },
+      "time": {
+       "value": "2026-12-13T07:30:29.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 30 s earlier and nobody was named for this entry (confidence 50%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-13T07:30:35.936000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 30 s earlier and nobody was named for this entry (confidence 50%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.5,
+      "gap_s": 30.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 30.0,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 494080,
+      "end_sample": 541952,
+      "start_time": "2026-12-13T07:30:29.880000+05:30",
+      "transcript": "Aspirin 300 milligrams orally.",
+      "utterance_id": "3cd5981c38d6410db4e7e3c03110ae9d"
+     },
+     "evidence": [
+      {
+       "utterance_id": "449f1c458832434188d2fde333290b48",
+       "segment": 3,
+       "segment_time": "2026-12-13T07:30:35.936000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Aspirin 300 given.",
+       "start_sample": 590976,
+       "end_sample": 621952
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "e2150c7031784dbd945553f14ab3eb66:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      13,
+      17
+     ],
+     "text": "male",
+     "time": "2026-12-13T07:30:00.848000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient one, male, 70 central chest paying for 40 minutes of sweating.",
+     "utterance_id": "e2150c7031784dbd945553f14ab3eb66",
+     "start_sample": 14208,
+     "end_sample": 76416,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "sweating",
+     "flags": [],
+     "id": "e2150c7031784dbd945553f14ab3eb66:f1",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      61,
+      69
+     ],
+     "text": "sweating",
+     "time": "2026-12-13T07:30:03.188000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "sweating",
+     "transcript": "Patient one, male, 70 central chest paying for 40 minutes of sweating.",
+     "utterance_id": "e2150c7031784dbd945553f14ab3eb66",
+     "start_sample": 14208,
+     "end_sample": 76416,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.76,
+      "gap_s": 14.2
+     },
+     "display": "Heart rate 52/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 14 s earlier and nobody was named for this entry (confidence 76%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "84963d79d2af4209af67523b472d9710:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      13
+     ],
+     "text": null,
+     "time": "2026-12-13T07:30:14.040000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 52.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Heart rate 52",
+     "transcript": "Heart rate 52, BP 100 over 60.",
+     "utterance_id": "84963d79d2af4209af67523b472d9710",
+     "start_sample": 240640,
+     "end_sample": 293120,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.76,
+      "gap_s": 14.2
+     },
+     "display": "Blood pressure 100/60 mmHg",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 14 s earlier and nobody was named for this entry (confidence 76%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "84963d79d2af4209af67523b472d9710:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      15,
+      29
+     ],
+     "text": null,
+     "time": "2026-12-13T07:30:15.440000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 100.0,
+     "value2": 60.0,
+     "warnings": [],
+     "words": "BP 100 over 60",
+     "transcript": "Heart rate 52, BP 100 over 60.",
+     "utterance_id": "84963d79d2af4209af67523b472d9710",
+     "start_sample": 240640,
+     "end_sample": 293120,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.08,
+      "gap_s": 55.1
+     },
+     "display": "Temperature 37.1 \u00b0C",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 55 s earlier and nobody was named for this entry (confidence 8%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "90bd2c124aa6420980c12cfd5a9a03b8:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 4,
+     "site": null,
+     "span": [
+      0,
+      9
+     ],
+     "text": null,
+     "time": "2026-12-13T07:30:54.990000+05:30",
+     "type": "temp",
+     "unit": "\u00b0C",
+     "unit_source": "standard",
+     "value": 37.1,
+     "value2": null,
+     "warnings": [],
+     "words": "Temp 37.1",
+     "transcript": "Temp 37.1 sets 94 percent.",
+     "utterance_id": "90bd2c124aa6420980c12cfd5a9a03b8",
+     "start_sample": 895840,
+     "end_sample": 950752,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "058af8b546154c4b830869af474c362b",
+    "drug": {
+     "value": "painscore",
+     "span": [
+      0,
+      9
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "PainScore"
+    },
+    "dose_value": {
+     "value": 7.0,
+     "span": [
+      10,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "7"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-13T07:31:09.902000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for painscore has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for painscore."
+     },
+     {
+      "code": "drug_not_in_lexicon",
+      "field": "drug",
+      "severity": "high",
+      "message": "'PainScore' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    10
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-13T07:31:09.902000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for painscore has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for painscore."
+    },
+    {
+     "code": "drug_not_in_lexicon",
+     "field": "drug",
+     "severity": "high",
+     "message": "'PainScore' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [
+    "drug_not_in_lexicon",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1134432,
+    "end_sample": 1153120,
+    "start_time": "2026-12-13T07:31:09.902000+05:30",
+    "transcript": "PainScore 7.",
+    "utterance_id": "563672a73db04e9a90240380976daa7d"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 48/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "4d86c39bc900487d9e3e0b4e066956cc:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 6,
+   "site": null,
+   "span": [
+    0,
+    12
+   ],
+   "text": null,
+   "time": "2026-12-13T07:31:39.960000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 48.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Pulse now 48",
+   "transcript": "Pulse now 48.",
+   "utterance_id": "4d86c39bc900487d9e3e0b4e066956cc",
+   "start_sample": 1615360,
+   "end_sample": 1642752,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

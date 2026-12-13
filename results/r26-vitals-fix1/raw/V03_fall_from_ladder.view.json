@@ -1,0 +1,973 @@
+{
+ "session_id": "3d9388f9ac7240bab808b4807a73385f",
+ "started_at": "2026-12-13T16:39:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "4c60523d9b20fbf11c77aab7769f8238a03a8f719e5a4b0a3d4fc5993dcc3076",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T16:39:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "e0461ced8d10477735bf44a84a3ddfa78243e5c898c90d8a6fff4b91e19cbdaa",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T16:40:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "4df2e5de6af3e2bfbce4389140b92d94c88ddf9c548e8ece232c29489a2d40e0",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T16:40:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "07beffe224a57bdadfd36bb4f0d2dfbece57e10734f0adeef7c0303ddb614d71",
+   "samples": 386391,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T16:41:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.4282,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 70784,
+   "end_time": "2026-12-13T16:40:03.424000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-13T16:39:59.888000+05:30",
+   "utterance_id": "2fa6507ef99949a3a62e7623b5ccae3f",
+   "transcript": "Patient 1 fell from a ladder above 3 metres.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4615,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 259328,
+   "end_time": "2026-12-13T16:40:15.208000+05:30",
+   "gap_before_s": 8.5,
+   "index": 1,
+   "start_sample": 206848,
+   "start_time": "2026-12-13T16:40:11.928000+05:30",
+   "utterance_id": "057eaa9566904c50ad994d4ac124cee4",
+   "transcript": "Female, 50, leg looks broken, right ankle swollen.",
+   "seq": 4,
+   "entry_ids": [
+    "8eff75281b184832969acfd07961662e"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5049,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 435072,
+   "end_time": "2026-12-13T16:40:26.192000+05:30",
+   "gap_before_s": 9.69,
+   "index": 2,
+   "start_sample": 414336,
+   "start_time": "2026-12-13T16:40:24.896000+05:30",
+   "utterance_id": "90d54c2da90e4bde836e9caea0a6b592",
+   "transcript": "paying 8 out of 10.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.593,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 679168,
+   "end_time": "2026-12-13T16:40:41.448000+05:30",
+   "gap_before_s": 11.69,
+   "index": 3,
+   "start_sample": 622080,
+   "start_time": "2026-12-13T16:40:37.880000+05:30",
+   "utterance_id": "b2f0e978f0394e4284b46df170920e6d",
+   "transcript": "Pressure 125 over 80, heart rate 95, SATS 90.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7204,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 954720,
+   "end_time": "2026-12-13T16:40:58.670000+05:30",
+   "gap_before_s": 13.4,
+   "index": 4,
+   "start_sample": 893536,
+   "start_time": "2026-12-13T16:40:54.846000+05:30",
+   "utterance_id": "ba0010cead4b4389867d7cf08822035e",
+   "transcript": "Ventanil 15 micrograms intranasal for patient one.",
+   "seq": 9,
+   "entry_ids": [
+    "05863b1bb7ec4b92ae1973d68c7c02fa"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4468,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1019872,
+   "end_time": "2026-12-13T16:41:02.742000+05:30",
+   "gap_before_s": 2.2,
+   "index": 5,
+   "start_sample": 989920,
+   "start_time": "2026-12-13T16:41:00.870000+05:30",
+   "utterance_id": "8175c2cdc1d64a2288bb34412a08ff25",
+   "transcript": "Pentanil 50 micrograms in.",
+   "seq": 10,
+   "entry_ids": [
+    "6061cfa0d5294f8cb3684b53c28aec64"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5093,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1324128,
+   "end_time": "2026-12-13T16:41:21.758000+05:30",
+   "gap_before_s": 17.27,
+   "index": 6,
+   "start_sample": 1296224,
+   "start_time": "2026-12-13T16:41:20.014000+05:30",
+   "utterance_id": "a3b1c0537a9742949d8260416a174013",
+   "transcript": "Sprint applied to the right leg.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5094,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1796864,
+   "end_time": "2026-12-13T16:41:51.304000+05:30",
+   "gap_before_s": 28.22,
+   "index": 7,
+   "start_sample": 1775616,
+   "start_time": "2026-12-13T16:41:49.976000+05:30",
+   "utterance_id": "25c6fa9a39bc44bca88bb143039ef559",
+   "transcript": "Hey now, 4 out of 10.",
+   "seq": 13,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 34.4,
+   "segments": 8,
+   "type": "session_processed",
+   "upto_sample": 1826391
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "8eff75281b184832969acfd07961662e",
+      "drug": {
+       "value": "leg looks",
+       "span": [
+        12,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "leg looks"
+      },
+      "dose_value": {
+       "value": 50.0,
+       "span": [
+        8,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "50"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-13T16:40:11.928000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for leg looks has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for leg looks."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'leg looks' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-13T16:40:11.928000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for leg looks has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for leg looks."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'leg looks' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "drug_not_in_lexicon",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 12.0,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 206848,
+      "end_sample": 259328,
+      "start_time": "2026-12-13T16:40:11.928000+05:30",
+      "transcript": "Female, 50, leg looks broken, right ankle swollen.",
+      "utterance_id": "057eaa9566904c50ad994d4ac124cee4"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "05863b1bb7ec4b92ae1973d68c7c02fa",
+      "drug": {
+       "value": "fentanyl",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 0.94,
+       "source": "rules",
+       "raw": "Ventanil"
+      },
+      "dose_value": {
+       "value": 15.0,
+       "span": [
+        9,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "15"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        12,
+        22
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": "IN",
+       "span": [
+        23,
+        33
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "intranasal"
+      },
+      "time": {
+       "value": "2026-12-13T16:40:54.846000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "sound_alike_drug",
+        "field": "drug",
+        "severity": "high",
+        "message": "Heard 'Ventanil' \u2014 did you mean fentanyl? Matched by sound only (similarity 0.88). Confirm only if it is this drug; otherwise reject and re-dictate."
+       },
+       {
+        "code": "dose_below_range",
+        "field": "dose_value",
+        "severity": "medium",
+        "message": "15 mcg is below the published adult dose. Source: Pain Management p.94."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      9
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-13T16:40:54.846000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "sound_alike_drug",
+       "field": "drug",
+       "severity": "high",
+       "message": "Heard 'Ventanil' \u2014 did you mean fentanyl? Matched by sound only (similarity 0.88). Confirm only if it is this drug; otherwise reject and re-dictate."
+      },
+      {
+       "code": "dose_below_range",
+       "field": "dose_value",
+       "severity": "medium",
+       "message": "15 mcg is below the published adult dose. Source: Pain Management p.94."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "sound_alike_drug",
+      "dose_below_range"
+     ],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 893536,
+      "end_sample": 954720,
+      "start_time": "2026-12-13T16:40:54.846000+05:30",
+      "transcript": "Ventanil 15 micrograms intranasal for patient one.",
+      "utterance_id": "ba0010cead4b4389867d7cf08822035e"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "6061cfa0d5294f8cb3684b53c28aec64",
+      "drug": {
+       "value": "pentanil",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Pentanil"
+      },
+      "dose_value": {
+       "value": 50.0,
+       "span": [
+        9,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "50"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        12,
+        22
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-13T16:41:00.870000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for pentanil."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Pentanil' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 3 s earlier and nobody was named for this entry (confidence 95%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      10
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-13T16:41:00.870000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for pentanil."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Pentanil' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 3 s earlier and nobody was named for this entry (confidence 95%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.95,
+      "gap_s": 3.3
+     },
+     "added_by_reviewer": false,
+     "suggestion": {
+      "drug": "fentanyl",
+      "heard": "Pentanil",
+      "name": "fentanil",
+      "similarity": 87.5
+     },
+     "accepted_suggestion": null,
+     "attention": [
+      "drug_not_in_lexicon"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 3.3,
+      "intent": "unclear",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 5,
+      "start_sample": 989920,
+      "end_sample": 1019872,
+      "start_time": "2026-12-13T16:41:00.870000+05:30",
+      "transcript": "Pentanil 50 micrograms in.",
+      "utterance_id": "8175c2cdc1d64a2288bb34412a08ff25"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "fell from a ladder",
+     "flags": [],
+     "id": "2fa6507ef99949a3a62e7623b5ccae3f:f0",
+     "kind": "mechanism",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      10,
+      28
+     ],
+     "text": "fell from a ladder",
+     "time": "2026-12-13T16:40:00.568000+05:30",
+     "type": "mechanism",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "fell from a ladder",
+     "transcript": "Patient 1 fell from a ladder above 3 metres.",
+     "utterance_id": "2fa6507ef99949a3a62e7623b5ccae3f",
+     "start_sample": 14208,
+     "end_sample": 70784,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.0
+     },
+     "display": "female",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "057eaa9566904c50ad994d4ac124cee4:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      6
+     ],
+     "text": "female",
+     "time": "2026-12-13T16:40:11.928000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "Female",
+     "transcript": "Female, 50, leg looks broken, right ankle swollen.",
+     "utterance_id": "057eaa9566904c50ad994d4ac124cee4",
+     "start_sample": 206848,
+     "end_sample": 259328,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.0
+     },
+     "display": "50 years",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "057eaa9566904c50ad994d4ac124cee4:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      8,
+      10
+     ],
+     "text": "50 years",
+     "time": "2026-12-13T16:40:12.848000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 50.0,
+     "value2": null,
+     "warnings": [],
+     "words": "50",
+     "transcript": "Female, 50, leg looks broken, right ankle swollen.",
+     "utterance_id": "057eaa9566904c50ad994d4ac124cee4",
+     "start_sample": 206848,
+     "end_sample": 259328,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.0
+     },
+     "display": "leg looks broken",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "057eaa9566904c50ad994d4ac124cee4:f2",
+     "kind": "injury",
+     "patient": "P1",
+     "segment": 1,
+     "site": "leg",
+     "span": [
+      12,
+      28
+     ],
+     "text": "leg looks broken",
+     "time": "2026-12-13T16:40:13.108000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "leg looks broken",
+     "transcript": "Female, 50, leg looks broken, right ankle swollen.",
+     "utterance_id": "057eaa9566904c50ad994d4ac124cee4",
+     "start_sample": 206848,
+     "end_sample": 259328,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.37,
+      "gap_s": 38.0
+     },
+     "display": "Blood pressure 125/80 mmHg",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 38 s earlier and nobody was named for this entry (confidence 37%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "b2f0e978f0394e4284b46df170920e6d:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      0,
+      20
+     ],
+     "text": null,
+     "time": "2026-12-13T16:40:37.880000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 125.0,
+     "value2": 80.0,
+     "warnings": [],
+     "words": "Pressure 125 over 80",
+     "transcript": "Pressure 125 over 80, heart rate 95, SATS 90.",
+     "utterance_id": "b2f0e978f0394e4284b46df170920e6d",
+     "start_sample": 622080,
+     "end_sample": 679168,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.37,
+      "gap_s": 38.0
+     },
+     "display": "Heart rate 95/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 38 s earlier and nobody was named for this entry (confidence 37%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "b2f0e978f0394e4284b46df170920e6d:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      22,
+      35
+     ],
+     "text": null,
+     "time": "2026-12-13T16:40:39.680000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 95.0,
+     "value2": null,
+     "warnings": [],
+     "words": "heart rate 95",
+     "transcript": "Pressure 125 over 80, heart rate 95, SATS 90.",
+     "utterance_id": "b2f0e978f0394e4284b46df170920e6d",
+     "start_sample": 622080,
+     "end_sample": 679168,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.37,
+      "gap_s": 38.0
+     },
+     "display": "SpO2 90 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 38 s earlier and nobody was named for this entry (confidence 37%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "b2f0e978f0394e4284b46df170920e6d:f2",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      37,
+      44
+     ],
+     "text": null,
+     "time": "2026-12-13T16:40:40.620000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 90.0,
+     "value2": null,
+     "warnings": [],
+     "words": "SATS 90",
+     "transcript": "Pressure 125 over 80, heart rate 95, SATS 90.",
+     "utterance_id": "b2f0e978f0394e4284b46df170920e6d",
+     "start_sample": 622080,
+     "end_sample": 679168,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": {
+  "patient": "P1",
+  "entry_ids": [
+   "8eff75281b184832969acfd07961662e",
+   "6061cfa0d5294f8cb3684b53c28aec64"
+  ]
+ },
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

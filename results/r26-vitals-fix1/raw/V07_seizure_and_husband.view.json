@@ -1,0 +1,611 @@
+{
+ "session_id": "bf928a79a60844e08b61cd2eb7d3fcd2",
+ "started_at": "2026-12-13T19:09:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "f8b2002caae6de9cd2594cd819eb2185e7a88ee0b4db5a3b8f00a7116b384b70",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T19:09:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "e06a52c5d3c365d57eba0fa0c968c0b7eafe86ef6d890512598116c85847201f",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T19:10:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "b8acc029aa2cc3b197e2a2a31db0d17d9afc526783801a5dfafd698e034e2ecf",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T19:10:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "f53d6d6a8bf152cacd9efba053524b53b58c38e33fddd645772f91e3e305c2e7",
+   "samples": 249982,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T19:11:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.6987,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 98432,
+   "end_time": "2026-12-13T19:10:05.152000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 15744,
+   "start_time": "2026-12-13T19:09:59.984000+05:30",
+   "utterance_id": "19218cea83b2402295e300be0167b337",
+   "transcript": "Patient 1, a woman of about 4 to 5, seizure at home, now post title.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.473,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 276224,
+   "end_time": "2026-12-13T19:10:16.264000+05:30",
+   "gap_before_s": 8.73,
+   "index": 1,
+   "start_sample": 238080,
+   "start_time": "2026-12-13T19:10:13.880000+05:30",
+   "utterance_id": "b328c9a272ea4f0584b1c599000a7518",
+   "transcript": "Patient 1, blood sugar 62.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4285,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 449408,
+   "end_time": "2026-12-13T19:10:27.088000+05:30",
+   "gap_before_s": 9.59,
+   "index": 2,
+   "start_sample": 429696,
+   "start_time": "2026-12-13T19:10:25.856000+05:30",
+   "utterance_id": "651c6b2513c14c648d69787e21eb2af9",
+   "transcript": "GCS 11.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5648,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 806656,
+   "end_time": "2026-12-13T19:10:49.416000+05:30",
+   "gap_before_s": 17.9,
+   "index": 3,
+   "start_sample": 735744,
+   "start_time": "2026-12-13T19:10:44.984000+05:30",
+   "utterance_id": "bc6a13d2ecfc4008bc2674446896f190",
+   "transcript": "Patient 2, her husband, chest tightness falls 100.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4756,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1018880,
+   "end_time": "2026-12-13T19:11:02.680000+05:30",
+   "gap_before_s": 10.46,
+   "index": 4,
+   "start_sample": 974080,
+   "start_time": "2026-12-13T19:10:59.880000+05:30",
+   "utterance_id": "d28110a02036491382fde814f0b4b02e",
+   "transcript": "Patient 2, BQ160 over 95.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.6334,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1425536,
+   "end_time": "2026-12-13T19:11:28.096000+05:30",
+   "gap_before_s": 22.33,
+   "index": 5,
+   "start_sample": 1376128,
+   "start_time": "2026-12-13T19:11:25.008000+05:30",
+   "utterance_id": "268d11f734064772938405727ff402d7",
+   "transcript": "Back to patient one, sugar no 110 after the dextrose.",
+   "seq": 10,
+   "entry_ids": [
+    "4dab112e094649a09b15465cd3c92c34"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4073,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1660672,
+   "end_time": "2026-12-13T19:11:42.792000+05:30",
+   "gap_before_s": 11.8,
+   "index": 6,
+   "start_sample": 1614336,
+   "start_time": "2026-12-13T19:11:39.896000+05:30",
+   "utterance_id": "c989b3e4723c487ea63ac9074dd1d37c",
+   "transcript": "Patient 1, temperature 30, 8.2.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 14,
+   "max_backlog_s": 31.0,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 1689982
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "4dab112e094649a09b15465cd3c92c34",
+      "drug": {
+       "value": "dextrose",
+       "span": [
+        44,
+        52
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "dextrose"
+      },
+      "dose_value": {
+       "value": 110.0,
+       "span": [
+        30,
+        33
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "110"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-13T19:11:25.008000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for dextrose has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for dextrose."
+       },
+       {
+        "code": "possible_not_given",
+        "field": "drug",
+        "severity": "high",
+        "message": "Context suggests dextrose may not have been given now (negation, allergy or regular medication)."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      10
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-13T19:11:25.008000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for dextrose has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for dextrose."
+      },
+      {
+       "code": "possible_not_given",
+       "field": "drug",
+       "severity": "high",
+       "message": "Context suggests dextrose may not have been given now (negation, allergy or regular medication)."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "possible_not_given",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 5,
+      "start_sample": 1376128,
+      "end_sample": 1425536,
+      "start_time": "2026-12-13T19:11:25.008000+05:30",
+      "transcript": "Back to patient one, sugar no 110 after the dextrose.",
+      "utterance_id": "268d11f734064772938405727ff402d7"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "19218cea83b2402295e300be0167b337:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      13,
+      18
+     ],
+     "text": "female",
+     "time": "2026-12-13T19:10:01.344000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "woman",
+     "transcript": "Patient 1, a woman of about 4 to 5, seizure at home, now post title.",
+     "utterance_id": "19218cea83b2402295e300be0167b337",
+     "start_sample": 15744,
+     "end_sample": 98432,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "5 years",
+     "flags": [],
+     "id": "19218cea83b2402295e300be0167b337:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      33,
+      34
+     ],
+     "text": "5 years",
+     "time": "2026-12-13T19:10:02.364000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 5.0,
+     "value2": null,
+     "warnings": [],
+     "words": "5",
+     "transcript": "Patient 1, a woman of about 4 to 5, seizure at home, now post title.",
+     "utterance_id": "19218cea83b2402295e300be0167b337",
+     "start_sample": 15744,
+     "end_sample": 98432,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "seizure",
+     "flags": [],
+     "id": "19218cea83b2402295e300be0167b337:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      36,
+      43
+     ],
+     "text": "seizure",
+     "time": "2026-12-13T19:10:03.224000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "seizure",
+     "transcript": "Patient 1, a woman of about 4 to 5, seizure at home, now post title.",
+     "utterance_id": "19218cea83b2402295e300be0167b337",
+     "start_sample": 15744,
+     "end_sample": 98432,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Blood glucose 62 mg/dL",
+     "flags": [],
+     "id": "b328c9a272ea4f0584b1c599000a7518:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      11,
+      25
+     ],
+     "text": null,
+     "time": "2026-12-13T19:10:14.740000+05:30",
+     "type": "glucose",
+     "unit": "mg/dL",
+     "unit_source": "standard",
+     "value": 62.0,
+     "value2": null,
+     "warnings": [],
+     "words": "blood sugar 62",
+     "transcript": "Patient 1, blood sugar 62.",
+     "utterance_id": "b328c9a272ea4f0584b1c599000a7518",
+     "start_sample": 238080,
+     "end_sample": 276224,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 12.0
+     },
+     "display": "GCS 11/15",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "651c6b2513c14c648d69787e21eb2af9:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      0,
+      6
+     ],
+     "text": null,
+     "time": "2026-12-13T19:10:25.856000+05:30",
+     "type": "gcs",
+     "unit": "/15",
+     "unit_source": "standard",
+     "value": 11.0,
+     "value2": null,
+     "warnings": [],
+     "words": "GCS 11",
+     "transcript": "GCS 11.",
+     "utterance_id": "651c6b2513c14c648d69787e21eb2af9",
+     "start_sample": 429696,
+     "end_sample": 449408,
+     "status": "unconfirmed",
+     "attention": [
+      "patient_assumed"
+     ]
+    },
+    {
+     "basis": "explicit",
+     "display": "Temperature 30 \u00b0C",
+     "flags": [],
+     "id": "c989b3e4723c487ea63ac9074dd1d37c:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 6,
+     "site": null,
+     "span": [
+      11,
+      25
+     ],
+     "text": null,
+     "time": "2026-12-13T19:11:40.836000+05:30",
+     "type": "temp",
+     "unit": "\u00b0C",
+     "unit_source": "standard",
+     "value": 30.0,
+     "value2": null,
+     "warnings": [],
+     "words": "temperature 30",
+     "transcript": "Patient 1, temperature 30, 8.2.",
+     "utterance_id": "c989b3e4723c487ea63ac9074dd1d37c",
+     "start_sample": 1614336,
+     "end_sample": 1660672,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "chest tightness",
+     "flags": [],
+     "id": "bc6a13d2ecfc4008bc2674446896f190:f0",
+     "kind": "complaint",
+     "patient": "P2",
+     "segment": 3,
+     "site": null,
+     "span": [
+      24,
+      39
+     ],
+     "text": "chest tightness",
+     "time": "2026-12-13T19:10:47.264000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "chest tightness",
+     "transcript": "Patient 2, her husband, chest tightness falls 100.",
+     "utterance_id": "bc6a13d2ecfc4008bc2674446896f190",
+     "start_sample": 735744,
+     "end_sample": 806656,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Blood pressure 160/95 mmHg",
+     "flags": [],
+     "id": "d28110a02036491382fde814f0b4b02e:f0",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 4,
+     "site": null,
+     "span": [
+      13,
+      24
+     ],
+     "text": null,
+     "time": "2026-12-13T19:11:00.780000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 160.0,
+     "value2": 95.0,
+     "warnings": [],
+     "words": "160 over 95",
+     "transcript": "Patient 2, BQ160 over 95.",
+     "utterance_id": "d28110a02036491382fde814f0b4b02e",
+     "start_sample": 974080,
+     "end_sample": 1018880,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

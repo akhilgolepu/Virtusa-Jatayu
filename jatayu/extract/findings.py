@@ -44,7 +44,9 @@ _KEYWORD = {
     "gcs": r"g\.?\s?c\.?\s?s\.?|glasgow(?:\s+coma)?(?:\s+scale|\s+score)?",
     "pain": r"pain\s+score|pain",
 }
-_KEY_RE = {k: re.compile(rf"\b(?:{v})(?![\w])", re.I) for k, v in _KEYWORD.items()}
+# the recogniser may glue the number to the word ("GCS14", "SATS90", "BP85 over 50"): a digit may follow the keyword
+_KEY_RE = {k: re.compile(rf"\b(?:{v})(?![A-Za-z_])", re.I) for k, v in _KEYWORD.items()}
+_GLUED = re.compile(r"^([a-z]+)(\d+(?:\.\d+)?)$")
 _FILLER = {"is", "was", "of", "at", "about", "around", "roughly", "approximately", "now", "reading", "level", "score",
            "rate", "'s", "s", "currently", "only", "just", "down", "up", "to", "are", "were", "on", "be", "maybe", "still"}
 _TIME_WORDS = {"minute", "minutes", "min", "mins", "hour", "hours", "hrs", "day", "days", "second", "seconds", "week",
@@ -278,10 +280,22 @@ def _bare_bp(nt: NormalisedText, taken: list[Span]) -> list[Finding]:
     return out
 
 
+def _unglue(nt: NormalisedText) -> NormalisedText:
+    """ "gcs14" -> "gcs" + 14, with the positions of each part in the transcript."""
+    out = []
+    for t in nt.tokens:
+        m = _GLUED.match(t.text) if t.kind == "word" else None
+        if m:
+            cut = t.raw_start + len(m.group(1))
+            out += [Token(m.group(1), t.raw_start, cut, "word"), Token(m.group(2), cut, t.raw_end, "number", float(m.group(2)))]
+        else:
+            out.append(t)
+    return NormalisedText(nt.raw, out)
+
+
 def read_vitals(text: str) -> list[Finding]:
     plain = _plain(text)
-    nt = normalise(plain)
-    nt = NormalisedText(text, nt.tokens)
+    nt = _unglue(NormalisedText(text, normalise(plain).tokens))
     found: list[Finding] = []
     for vital, rx in _KEY_RE.items():
         for m in rx.finditer(plain):

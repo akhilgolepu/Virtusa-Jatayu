@@ -79,3 +79,15 @@ def test_age_and_sex():
     assert {("sex", "female"), ("age", "12 years"), ("mechanism", "wasp sting"), ("complaint", "wheezing")} <= got
     got = {(f.kind, f.text) for f in read("Male, thirties, unresponsive.")}
     assert {("sex", "male"), ("age", "thirties")} <= got
+
+
+@pytest.mark.parametrize("text,vital,value,value2", [("GCS14.", "gcs", 14, None), ("SATS90, pulse 120, BP85 over 50.", "spo2", 90, None),
+                                                    ("SATS90, pulse 120, BP85 over 50.", "bp", 85, 50), ("Sat89, heart rate 140.", "spo2", 89, None)])
+def test_a_number_glued_to_its_word(text, vital, value, value2):
+    """Round 26 fix 1 (V02, V05, V10 as heard): the recogniser writes the number onto the word."""
+    f = one(text, vital)
+    assert (f.value, f.value2) == (value, value2) and text[f.span[0]:f.span[1]] == f.words
+
+
+def test_a_glued_word_that_is_no_vital():
+    assert read_vitals("Covid19 test was negative.") == [] and read_vitals("He took 2 mp3 players.") == []
