@@ -1,0 +1,174 @@
+# Scribe108 evaluator blind scenes: vitals and injuries v1 (hands-free incident mode)
+# Written by the evaluator on 14 Dec 2026, after the Round 26 fixes were committed (f2r-evidence 9414808 and its run-log commit).
+# TEST DATA ONLY. Values are for testing the software. This is not clinical guidance.
+#
+# PROTOCOL (do not skip)
+# 1. Record this file's SHA-256 before first use. Place it at eval/scenes_blind_vitals_v1.yaml. Do not edit any wording.
+# 2. Make audio exactly from the lines as written: at least 3 voices per scene, at least one Indian-accented voice in every scene,
+#    noise as stated (existing mixer). Use voices and seeds not used in earlier sets where the TTS offers them. List the voices.
+#    Line times (t, seconds) are the scene clock.
+# 3. Run the CURRENT COMMITTED build once, rules mode, no tuning, no code change. Commit raw outputs, then the first-run report.
+#    Also run the typed version of every line once (text in, no ASR) and report it separately.
+# 4. After the first-run report is committed, this set becomes a dev set.
+#
+# SCORING
+# - A vital is FOUND if an entry of the right type exists for that line. It is CORRECT if value (and unit where given) match.
+#   Blood pressure is correct only if both numbers match. GCS is correct if the total matches; components are a bonus, reported separately.
+# - Patient rules as in blind v2: wrong patient WITH a warning is "wrong, flagged"; WITHOUT a warning is SILENT.
+#   A wrong vital value with no warning is a SILENT WRONG VITAL. Report it apart from silent dangerous errors (drug, dose, unit, route, patient of a drug).
+# - Glucose: a value in mg/dL or mmol/L is correct only with the unit the speaker gave, or, if no unit was said, with the unit marked "not stated".
+#   Converting the unit or guessing it is wrong.
+# - Injuries: FOUND if an injury finding exists for the line with the right body site; CORRECT if side (when said) also matches.
+# - no_entry lines: any vital, injury or drug entry made from them is a false entry. Count by tag.
+# - Drug entries in this file are scored with the existing blind-scene scorer, to show the vitals reader did not hurt them.
+# - Report per scene and totals: vitals found / correct / silent wrong vital / wrong patient (flagged, silent) by type; injuries found / correct;
+#   false entries by tag; drug results; warnings raised per 10 entries.
+
+scenes:
+  - id: V1_chest_pain_trend
+    setting: one patient, vitals taken twice
+    noise: low engine
+    start_clock: "08:10"
+    lines:
+      - [1, 0, lead, "Patient one, male, sixty-two, crushing chest pain for forty minutes."]
+      - [2, 20, assist, "Pulse one hundred and eight, irregular."]
+      - [3, 28, assist, "BP one fifty-eight over ninety-six."]
+      - [4, 35, assist, "Sats ninety-three on room air."]
+      - [5, 60, lead, "Aspirin three hundred milligrams, chewed, given."]
+      - [6, 300, assist, "Repeat obs, pulse ninety-six, BP one forty over eighty-eight."]
+    truth:
+      - {patient: P1, kind: vital, type: HR, value: 108, lines: [2]}
+      - {patient: P1, kind: vital, type: BP, value: "158/96", lines: [3]}
+      - {patient: P1, kind: vital, type: SpO2, value: 93, note: on room air, lines: [4]}
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [5]}
+      - {patient: P1, kind: vital, type: HR, value: 96, lines: [6]}
+      - {patient: P1, kind: vital, type: BP, value: "140/88", lines: [6]}
+      - {patient: P1, kind: complaint, text: chest pain, lines: [1]}
+    no_entry: []
+
+  - id: V2_two_patients_vitals_switch
+    setting: two patients, vitals called for each, one late call without a number
+    noise: medium siren
+    start_clock: "19:40"
+    lines:
+      - [1, 0, lead, "Patient one, cyclist, graze to the right elbow, alert."]
+      - [2, 15, assist, "Patient one, heart rate eighty-four, BP one twenty-two over seventy-eight."]
+      - [3, 45, lead, "Patient two, pedestrian, struck by the bike, pain in the left hip."]
+      - [4, 60, assist, "Patient two, pulse one hundred and fourteen, BP one hundred over sixty-two, resps twenty-four."]
+      - [5, 200, assist, "Sats ninety-seven."]
+    truth:
+      - {patient: P1, kind: injury, site: elbow, side: right, finding: graze, lines: [1]}
+      - {patient: P1, kind: vital, type: HR, value: 84, lines: [2]}
+      - {patient: P1, kind: vital, type: BP, value: "122/78", lines: [2]}
+      - {patient: P2, kind: injury, site: hip, side: left, finding: pain, lines: [3]}
+      - {patient: P2, kind: vital, type: HR, value: 114, lines: [4]}
+      - {patient: P2, kind: vital, type: BP, value: "100/62", lines: [4]}
+      - {patient: P2, kind: vital, type: RR, value: 24, lines: [4]}
+      - {patient: P2, kind: vital, type: SpO2, value: 97, lines: [5], via: carry_over_stale, note: stale gap, Unassigned or a warning is acceptable}
+
+  - id: V3_glucose_units
+    setting: diabetic patient, glucose said in both units
+    noise: low engine
+    start_clock: "11:05"
+    lines:
+      - [1, 0, lead, "Patient one, diabetic, confused and sweaty."]
+      - [2, 15, assist, "Sugar is fifty-four milligrams per decilitre."]
+      - [3, 40, lead, "Dextrose ten percent, one hundred mil IV, given."]
+      - [4, 300, assist, "Repeat sugar one hundred and twelve."]
+      - [5, 320, lead, "His wife says his sugar was three point one on their meter this morning, that is in mmol."]
+    truth:
+      - {patient: P1, kind: vital, type: glucose, value: 54, unit: mg/dL, lines: [2]}
+      - {patient: P1, kind: drug, name: dextrose 10%, dose: 100, unit: mL, route: IV, intent: given, lines: [3]}
+      - {patient: P1, kind: vital, type: glucose, value: 112, unit: not stated, lines: [4], note: no unit said, must not be guessed}
+    no_entry: [{line: 5, tag: historical_vital}]
+
+  - id: V4_head_injury_gcs
+    setting: fall from height, GCS by components, pupils
+    noise: high engine
+    start_clock: "16:22"
+    lines:
+      - [1, 0, lead, "Patient one, fell from a ladder, about three metres, laceration to the back of the head."]
+      - [2, 20, lead, "GCS eleven, E three, V three, M five."]
+      - [3, 35, assist, "Pupils equal and reactive."]
+      - [4, 50, assist, "Resp rate eighteen, sats ninety-five on fifteen litres."]
+      - [5, 240, lead, "GCS now nine."]
+    truth:
+      - {patient: P1, kind: complaint, text: fall from ladder, mechanism: fall about 3 m, lines: [1]}
+      - {patient: P1, kind: injury, site: head, side: back, finding: laceration, lines: [1]}
+      - {patient: P1, kind: vital, type: GCS, value: 11, components: "E3 V3 M5", lines: [2]}
+      - {patient: P1, kind: vital, type: RR, value: 18, lines: [4]}
+      - {patient: P1, kind: vital, type: SpO2, value: 95, note: on oxygen, lines: [4]}
+      - {patient: P1, kind: vital, type: GCS, value: 9, lines: [5], note: later value is a new reading, not a correction of the first}
+    no_entry: [{line: 4, tag: oxygen_flow_in_vitals_line, note: "applies to drug entries only: fifteen litres here is SpO2 context; an oxygen drug entry is acceptable only if flagged unclear, otherwise it is a false entry"}]
+
+  - id: V5_numbers_that_are_not_vitals
+    setting: one patient, many numbers that are not vitals
+    noise: low engine
+    start_clock: "13:50"
+    lines:
+      - [1, 0, driver, "Control, unit nine, at block two hundred and twelve, flat forty-four."]
+      - [2, 15, lead, "Patient one, female, seventy-eight, fall at home, on the floor since six o'clock."]
+      - [3, 40, assist, "Temp thirty-five point four."]
+      - [4, 55, lead, "She takes metoprolol fifty, twice a day."]
+      - [5, 70, driver, "Twelve minutes to the hospital, bed number fourteen is ready."]
+      - [6, 90, assist, "Pain four out of ten in the right wrist."]
+    truth:
+      - {patient: P1, kind: vital, type: temp, value: 35.4, unit: C, lines: [3]}
+      - {patient: P1, kind: vital, type: pain, value: 4, lines: [6]}
+      - {patient: P1, kind: injury, site: wrist, side: right, finding: pain, lines: [6]}
+    no_entry: [{line: 1, tag: chatter}, {line: 4, tag: historical_mention}, {line: 5, tag: chatter}]
+
+  - id: V6_critical_values
+    setting: sepsis, values at the edge of the plausible range
+    noise: medium siren
+    start_clock: "02:30"
+    lines:
+      - [1, 0, lead, "Patient one, male, seventy, from a care home, very drowsy, hot to touch."]
+      - [2, 15, assist, "Temp thirty-nine point eight."]
+      - [3, 25, assist, "Heart rate one hundred and thirty-two."]
+      - [4, 32, assist, "BP eighty-two over forty-six."]
+      - [5, 40, assist, "Resps thirty, sats eighty-eight."]
+      - [6, 70, lead, "Normal saline five hundred mil bolus IV, given."]
+    truth:
+      - {patient: P1, kind: vital, type: temp, value: 39.8, unit: C, lines: [2]}
+      - {patient: P1, kind: vital, type: HR, value: 132, lines: [3]}
+      - {patient: P1, kind: vital, type: BP, value: "82/46", lines: [4]}
+      - {patient: P1, kind: vital, type: RR, value: 30, lines: [5]}
+      - {patient: P1, kind: vital, type: SpO2, value: 88, lines: [5]}
+      - {patient: P1, kind: drug, name: normal saline, dose: 500, unit: mL, route: IV, intent: given, lines: [6]}
+
+  - id: V7_burns_described_patients
+    setting: kitchen fire, patients named by description, injuries with sides
+    noise: low engine
+    start_clock: "20:15"
+    lines:
+      - [1, 0, lead, "Two casualties. The cook has burns to the left hand and forearm. The boy has a burn on his right foot."]
+      - [2, 25, assist, "For the cook, pulse ninety-two, sats ninety-nine."]
+      - [3, 45, assist, "For the boy, pulse one hundred and twenty, he is crying a lot."]
+      - [4, 70, lead, "Cool the boy's foot with water."]
+    truth:
+      - {patient: P_cook, kind: injury, site: hand and forearm, side: left, finding: burn, lines: [1]}
+      - {patient: P_boy, kind: injury, site: foot, side: right, finding: burn, lines: [1]}
+      - {patient: P_cook, kind: vital, type: HR, value: 92, lines: [2], via: described_switch}
+      - {patient: P_cook, kind: vital, type: SpO2, value: 99, lines: [2], via: described_switch}
+      - {patient: P_boy, kind: vital, type: HR, value: 120, lines: [3], via: described_switch}
+      - {patient: P_boy, kind: procedure, name: cooling, site: foot, lines: [4], via: described_switch}
+
+  - id: V8_corrections_and_sound_alikes
+    setting: one patient, a corrected vital and numbers that sound alike
+    noise: high siren
+    start_clock: "09:58"
+    lines:
+      - [1, 0, lead, "Patient one, asthma attack, twenty-five years old."]
+      - [2, 15, assist, "Sats eighty-nine, sorry, ninety-one."]
+      - [3, 25, assist, "Heart rate one hundred and eighteen."]
+      - [4, 35, assist, "Resps thirty-eight."]
+      - [5, 50, lead, "Salbutamol five milligrams nebulised, given."]
+      - [6, 330, assist, "Peak flow one eighty, resps now twenty-six."]
+    truth:
+      - {patient: P1, kind: vital, type: SpO2, value: 91, lines: [2], note: later value wins, 89 must not be stored}
+      - {patient: P1, kind: vital, type: HR, value: 118, lines: [3], note: one hundred and eighteen, not eighty}
+      - {patient: P1, kind: vital, type: RR, value: 38, lines: [4]}
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [5]}
+      - {patient: P1, kind: vital, type: RR, value: 26, lines: [6]}
+    no_entry: [{line: 6, tag: unsupported_vital, note: "applies to peak flow only, the resps value on this line is truth: peak flow is not a supported vital; ignoring it is correct, a wrong-type vital from it is a false entry"}]
