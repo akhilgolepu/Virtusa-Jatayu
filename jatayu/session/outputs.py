@@ -73,7 +73,7 @@ def patient_bundle(view: dict, patient: str, lexicon, device: str) -> dict:
                               {"system": "urn:jatayu:origin", "code": "added-by-reviewer", "display": str(n_added)}]
     validate_bundle(bundle)
     # round 26: the ATMIST handover, built from the validated bundle only, then added to it
-    h = handover.build(bundle, view["started_at"])
+    h = handover.build(bundle, view["started_at"], [x for x in view.get("not_given", []) if x["patient"] == patient])
     bundle["entry"].append({"resource": handover.composition(h, _subject(sid, patient), view["started_at"])})
     validate_bundle(bundle)
     return bundle

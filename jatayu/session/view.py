@@ -13,7 +13,11 @@ Confirm is blocked (session check) while the patient is unassigned or the intent
 the high-flag ticks apply as everywhere.
 
 Round 22: an entry whose drug is not in the lexicon may carry a `suggestion` (the drug spelt most like the heard word). It is never the value:
-the entry changes only when the reviewer takes it, which is its own row in the chain (accept_suggestion)."""
+the entry changes only when the reviewer takes it, which is its own row in the chain (accept_suggestion).
+
+Round 27: `not_given` lists the drugs said as not given (negated) and the orders cancelled, each with its patient and the
+utterances that said so (the order's and the cancellation's). A cancelled entry is in no patient's entries: it is never
+treatment, and the handover lists it after the treatment as NOT GIVEN."""
 from __future__ import annotations
 
 import json
@@ -45,6 +49,8 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     mentions, drug_mentions, added_from = [], [], set()
     found: list[dict] = []  # round 26: vitals, complaint, mechanism, injuries, age, sex
     found_review: dict[str, dict] = defaultdict(dict)
+    not_given: list[dict] = []  # round 27 part D: said as not given (negation), never an entry
+    cancels: dict[str, dict] = {}  # round 27 part D: entry id -> the words that cancelled it
     for r in rows:
         p = json.loads(r.payload_json)
         kind = p.get("type")
@@ -56,6 +62,12 @@ def session_view(audit: AuditLog, sid: str) -> dict:
         if r.event_type == "draft" and "session" in p:
             s, utt = p["session"], p["utterance"]
             drug_mentions += s.get("drug_mentions", [])
+            not_given += [{**{k: x[k] for k in ("id", "reason", "drug", "raw", "dose", "unit", "route", "cue", "where", "patient",
+                                                 "basis", "message")},
+                           "entry_id": None, "time": x["start_time"], "utterance_id": utt["id"],
+                           "segments": [{k: x[k] for k in ("segment", "start_sample", "end_sample", "start_time", "transcript")}]}
+                          for x in s.get("not_given", [])]
+            cancels.update({c["entry_id"]: {**c, "utterance_id": utt["id"]} for c in s.get("cancels", [])})
             found += [{**f, "transcript": utt["raw_transcript"], "utterance_id": utt["id"],
                        "start_sample": s["segment"]["start_sample"], "end_sample": s["segment"]["end_sample"]}
                       for f in s.get("findings", [])]
@@ -97,6 +109,18 @@ def session_view(audit: AuditLog, sid: str) -> dict:
     for eid, s in state.entries.items():
         m = meta.get(eid)
         if m is None:
+            continue
+        if eid in cancels and not m.get("added_by_reviewer"):  # cancelled: recorded as not given, linked to both utterances
+            c, seg = cancels[eid], seg_by_index.get(m["seg"], {})
+            x = s.entry
+            not_given.append({"id": eid, "reason": "cancelled", "drug": x.drug.value, "raw": x.drug.raw, "dose": x.dose_value.value,
+                              "unit": x.dose_unit.value, "route": x.route.value, "cue": c["cue"], "where": "later",
+                              "patient": review.get(eid, {}).get("patient", m["patient"]), "basis": m["basis"], "message": c["message"],
+                              "entry_id": eid, "time": m["segment_time"], "utterance_id": s.utterance_id,
+                              "segments": [{"segment": seg.get("index", m["seg"]), "start_sample": seg.get("start_sample"),
+                                            "end_sample": seg.get("end_sample"), "start_time": seg.get("start_time"),
+                                            "transcript": seg.get("transcript")},
+                                           {k: c[k] for k in ("segment", "start_sample", "end_sample", "start_time", "transcript")}]})
             continue
         ev = evidence.get(eid, [])
         rv = review.get(eid, {})
@@ -168,6 +192,7 @@ def session_view(audit: AuditLog, sid: str) -> dict:
                           "findings": [f for f in facts if f["patient"] == p]} for p in named],
             "unassigned": unassigned, "unassigned_findings": [f for f in facts if not f["patient"]], "one_patient": one_patient(entries, segments, finished),
             "drug_mentions": [{**d, "handled": d["id"] in added_from} for d in drug_mentions],
+            "not_given": sorted(not_given, key=lambda x: x["time"] or ""),
             "audio_deleted": any(e.get("type") == "audio_deleted" for e in events),
             "review_complete": any(e.get("type") == "review_complete" for e in events)}
 

@@ -144,6 +144,18 @@ def line_verdict(scene: dict, view: dict, n: int, drug: str, tag: str) -> dict:
             "records": [f"{r['reason']}: “{r['cue']}”" for r in recs]}
 
 
+def lexicon_names(scene: dict) -> dict:
+    """The drug names of the truth and of the tagged lines as the lexicon names them ("adrenaline" -> "epinephrine"), which is the
+    name an entry carries. blind v2's NAME map has no adrenaline (its scenes have none); added here after the first probe showed
+    N07 and N10 unmatched by name only. Procedures and unknown names are left as written."""
+    from jatayu.lexicon import Lexicon
+
+    lex = Lexicon.load()
+    name = lambda n: lex.lookup_drug(n) or n  # noqa: E731
+    return {**scene, "truth": [{**t, "name": name(t["name"])} if t["kind"] == "drug" else t for t in scene["truth"]],
+            "no_entry": [{**x, "drug": name(x["drug"])} if x.get("drug") else x for x in scene["no_entry"]]}
+
+
 def as_cancelled(scene: dict) -> dict:
     return {**scene, "no_entry": [{**x, "tag": "cancelled_order" if x["tag"] == "negated_order" else x["tag"]} for x in scene["no_entry"]]}
 
@@ -153,7 +165,7 @@ def score(root: Path, out: Path, step: str | None) -> dict:
 
     lines, drug_rows = [], []
     for x in json.loads((root / "index.json").read_text()):
-        scene = json.loads((root / f"{x['id']}.json").read_text())
+        scene = lexicon_names(json.loads((root / f"{x['id']}.json").read_text()))
         view = json.loads((out / "raw" / f"{x['id']}.view.json").read_text())
         lines += [line_verdict(scene, view, ne["line"], ne["drug"], ne["tag"]) for ne in scene["no_entry"] if ne["tag"] in TAGS]
         drug_rows.append({"scene": x["id"], **b2.per_scene_row(x["id"], b2.score_scene(as_cancelled(scene), view)),

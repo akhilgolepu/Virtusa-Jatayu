@@ -21,6 +21,11 @@ export type SessionEntry = {
 };
 export type DrugMention = { id: string; drug: string | null; raw: string | null; segment: number; start_sample: number; end_sample: number;
   start_time: string; transcript: string; code: string; message: string; handled: boolean };
+// Round 27: a drug said as not given ("no morphine", "morphine not given") or an order cancelled ("cancel that"); never an entry
+export type NotGiven = { id: string; reason: "negated" | "cancelled"; drug: string | null; raw: string | null; dose: number | null;
+  unit: string | null; route: string | null; cue: string; where: string; patient: string | null; basis: string; message: string;
+  entry_id: string | null; time: string; utterance_id: string;
+  segments: (Clip & { segment: number; start_time: string | null })[] };
 // Round 26: a vital, complaint, mechanism, injury, age or sex read from the words; never an entry, unconfirmed until reviewed.
 export type Finding = {
   id: string; kind: "vital" | "complaint" | "mechanism" | "injury" | "age" | "sex"; type: string; display: string; words: string;
@@ -37,7 +42,7 @@ export type SessionView = {
   session_id: string; started_at: string; ended: boolean;
   settings: { carry_over_s: number; pause_s?: number; merge_s: number; retention: string; silent_dose_alert: boolean };
   counts?: { from_recording: number; accepted_suggestion: number; added_by_reviewer: number };
-  drug_mentions: DrugMention[]; lexicon: { drugs: string[]; routes: string[] };
+  drug_mentions: DrugMention[]; not_given?: NotGiven[]; lexicon: { drugs: string[]; routes: string[] };
   patients: { patient: string; label: string; entries: SessionEntry[]; findings: Finding[] }[]; unassigned: SessionEntry[];
   unassigned_findings: Finding[];
   one_patient: { patient: string; entry_ids: string[] } | null; // round 20: one confirm for every carried-over entry

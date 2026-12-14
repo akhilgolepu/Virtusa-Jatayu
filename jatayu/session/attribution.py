@@ -27,6 +27,13 @@ Intent
   The cue word nearest to the entry in its sentence: ordered (give, draw up, prepare, push, administer, start) or
   given (given, gave, pushed, administered, started, went in, is in). No cue, or two cues equally near: unclear.
 
+Not given (round 27)
+  A drug said with a negation ("no morphine", "don't give the morphine", "morphine not given", "aspirin withheld"), or
+  cancelled later in the same utterance ("... Actually, cancel that"), makes no entry: it is recorded as not given with
+  the words that said so. A cancellation said on its own ("Cancel that.", "No, hold it.", "Don't give it."), by either
+  medic, cancels the latest medication entry not stated as given from at most two utterances and CANCEL_S seconds back
+  ("Hold the ondansetron" cancels an earlier ondansetron order). See negation and cancel_cue.
+
 Repeats (closed-loop orders)
   Same patient, drug, dose, unit and route (a procedure: same name, detail, side and body site) said within `merge_s` (default 20 s) are merged into the earlier entry,
   keeping both utterances as evidence; the merged intent is given if either was given. Precedence:
@@ -424,3 +431,60 @@ def merged_intent(intents: list[Intent]) -> Intent:
     if "ordered" in intents:
         return "ordered"
     return "unclear"
+
+
+# ---- round 27 part D: negation and cancellation -------------------------------------------------------------------
+# A drug said with a negation makes no entry: "no morphine", "don't give the morphine", "do not give him morphine", "hold the
+# morphine", "withhold morphine", "morphine not given", "morphine 5 mg IV, hold it", "morphine is held". Nor does one cancelled
+# later in the same utterance ("Morphine five milligrams IV. Actually, cancel that.") or by the next thing said, by anyone
+# ("Cancel that.", "No, hold it.", "Scratch that.", "Don't give it."): see cancel_cue. Either is recorded as not given, with
+# the words that said so; it is never an entry, so it is never in the treatment list. A comma ends the reach of a negation
+# before the drug ("No, give morphine 5 mg" is an order), and only the listed words may stand between them ("no response
+# to morphine" is not a negation).
+# "skip" is not a cue: dev-B sc16's "Let's give adrenaline" is heard "Let's skip adrenaline" (found by the r22 step).
+_NEG_FILL = (r"give|giving|push|pushing|draw|drawing|up|start|starting|administer|administering|the|any|more|him|her|them|"
+             r"further|a|an|another|that|this|to|be|given|on|off|it|for|now|yet|IV|IM")
+_NEG_BEFORE = re.compile(rf"\b(no|not|don'?t|do\s+not|never|hold|withhold(?:ing)?|cancel)\b(?:\s+(?:{_NEG_FILL}))*\s*$", re.I)
+_NEG_AFTER = re.compile(r"^[\s,]*(?:[\w'-]+\s*,\s*){0,2}(?:(?:is|was|being|been|now|currently|for\s+now|to\s+be)\s+)*"
+                        r"(not\s+(?:given|giving|to\s+be\s+given|needed|indicated)|held|withheld|on\s+hold|cancel+ed|"
+                        r"hold\s+(?:it|that|off)\b(?!\s+(?:there|here|still|steady|tight|down|in\s+place|on)\b)|scratch\s+that|"
+                        r"don'?t\s+give\s+(?:it|that)|do\s+not\s+give(?:\s+(?:it|that))?)\b", re.I)
+_CANCEL = re.compile(r"\b(cancel(?:\s+(?:that|it|the\s+[a-z]+))?|scratch\s+that|"
+                     r"hold\s+(?:it|that|off)\b(?!\s+(?:there|here|still|steady|tight|down|in\s+place|on)\b)|"
+                     r"don'?t\s+give\s+(?:it|that|him\s+that|her\s+that)|do\s+not\s+give\s+(?:it|that)|belay\s+that|forget\s+that)\b", re.I)
+_CANCEL_LEAD = re.compile(r"^\W*(?:(?:no|wait|actually|sorry|okay|ok|stop|hang\s+on|hold\s+on|sir|no\s+no)\W+){0,3}$", re.I)
+_NO_THEN_ORDER = re.compile(r"no\s+(?:give|giving|push|pushing|draw|drawing|start|starting|administer)\b", re.I)
+CANCEL_S = 30.0  # a cancellation said on its own reaches back this far, and at most two utterances
+
+
+def negation(entry: Entry, text: str, other_drugs: Sequence[tuple[int, int]] = ()) -> dict | None:
+    """The words that say this medication is not given, or None. `other_drugs`: the spans of the other drugs in the same
+    utterance (a cancellation later in the utterance belongs to the nearest drug before it)."""
+    if entry.kind != "medication" or not entry.drug.span:
+        return None
+    a, b = entry.drug.span
+    region = entry_region(entry) or (a, b)
+    s0 = max([0] + [m.end() for m in _SENT.finditer(text) if m.end() <= a])
+    ends = [m.start() for m in _SENT.finditer(text) if m.start() >= region[1]]
+    s1 = ends[0] if ends else len(text)
+    m = _NEG_BEFORE.search(text, s0, a)
+    if m and not _NO_THEN_ORDER.match(m.group(0)):  # "no give morphine" is "No, give morphine" with the comma lost
+        return {"reason": "negated", "cue": m.group(1), "span": [m.start(1), m.end(1)], "where": "before"}
+    m = _NEG_AFTER.match(text[region[1]:s1])
+    if m:
+        return {"reason": "negated", "cue": m.group(1), "span": [region[1] + m.start(1), region[1] + m.end(1)], "where": "after"}
+    for m in _CANCEL.finditer(text, region[1]):
+        if any(region[1] <= o[0] < m.start() for o in other_drugs):
+            return None
+        return {"reason": "cancelled", "cue": m.group(1), "span": [m.start(1), m.end(1)], "where": "after"}
+    return None
+
+
+def cancel_cue(text: str) -> dict | None:
+    """An utterance that cancels what was just said: the cancel words come first (after at most a few words such as "no",
+    "wait", "actually"). "the morphine" in "cancel the morphine" names the drug it is for."""
+    m = _CANCEL.search(text)
+    if not m or not _CANCEL_LEAD.match(text[:m.start()]):
+        return None
+    named = re.match(r"cancel\s+the\s+([a-z]+)", m.group(1), re.I)
+    return {"cue": m.group(1), "span": [m.start(1), m.end(1)], "drug": named.group(1).lower() if named else None}

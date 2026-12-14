@@ -90,8 +90,9 @@ def _line(text: str, time: str | None, status: str, words: str | None = None, wa
     return {"text": text, "time": time, "status": status, "words": words, "warnings": warnings or []}
 
 
-def build(bundle: dict, started_at: str) -> dict:
-    """The ATMIST handover of one patient, from the resources of the patient's bundle only."""
+def build(bundle: dict, started_at: str, not_given: list[dict] | tuple = ()) -> dict:
+    """The ATMIST handover of one patient, from the resources of the patient's bundle only; and (round 27) the drugs said as not
+    given or cancelled, each after the treatment list with the words that said so (they are never entries, never treatment)."""
     res = [e["resource"] for e in bundle["entry"]]
     found = [r for r in res if r["resourceType"] in ("Observation", "Condition") and _p(r).get("finding_id")]
     live = [r for r in found if _p(r)["review_status"] != "rejected"]
@@ -139,6 +140,10 @@ def build(bundle: dict, started_at: str) -> dict:
         treat.append(_line(_treatment_text(r) + (" (ordered, not stated as given)" if intent == "ordered" else "")
                            + (" (NOT GIVEN)" if r["status"] == "not-done" else ""),
                            r.get("effectiveDateTime") or r.get("performedDateTime"), "confirmed"))
+    for x in not_given:
+        what = " ".join(str(v) for v in (x["drug"], f"{x['dose']:g}" if x.get("dose") is not None else None, x.get("unit"), x.get("route")) if v)
+        treat.append(_line(f"NOT GIVEN ({x['reason']}): {what}", x["time"], "not_given",
+                           " / ".join(sg["transcript"] for sg in x["segments"] if sg.get("transcript"))))
     sections = [{"letter": letter, "title": title, "lines": lines}
                 for (letter, title), lines in zip(SECTIONS, (a, t, m, i, s, treat))]
     sections[5]["unconfirmed_left_out"] = left_out
@@ -171,11 +176,13 @@ def as_text(h: dict) -> list[tuple[str, str, list[str]]]:
     for sec in h["sections"]:
         lines = []
         for ln in sec["lines"]:
-            mark = "" if ln["status"] in ("confirmed", "not_stated") else " [unconfirmed]"
+            mark = "" if ln["status"] in ("confirmed", "not_stated") else " [said as not given]" if ln["status"] == "not_given" \
+                else " [unconfirmed]"
+            said = f" (\u201c{ln['words']}\u201d)" if ln["status"] == "not_given" and ln.get("words") else ""
             which = f" ({ln['which']})" if ln.get("which") in ("first", "latest") else ""
             at = f"{_hm(ln['time'])} " if ln["time"] else ""
             warn = f" CHECK: {'; '.join(ln['warnings'])}" if ln["warnings"] else ""
-            lines.append(f"{at}{ln['text']}{which}{mark}{warn}")
+            lines.append(f"{at}{ln['text']}{which}{mark}{said}{warn}")
         if sec.get("unconfirmed_left_out"):
             n = sec["unconfirmed_left_out"]
             lines.append(f"{n} entr{'y' if n == 1 else 'ies'} not listed: [unconfirmed] (confirm in review)")

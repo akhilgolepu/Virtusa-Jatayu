@@ -117,6 +117,10 @@ class Runtime:
     somebody_named: bool = False  # a patient tag, a garbled one, or "the other patient" was heard in the session so far
     people: People = field(default_factory=People)  # round 21: who was described, and whether somebody new was since the last tag
     last_pause: datetime | None = None  # start of the segment that followed the latest pause longer than pause_s
+    # round 27 part D: the standing medication entries a cancellation may reach (entry id, drug, patient, intent, seg, time),
+    # and the ones cancelled
+    recent: list[dict] = field(default_factory=list)
+    cancelled: set[str] = field(default_factory=set)
 
     @property
     def received(self) -> int:
@@ -290,6 +294,13 @@ class SessionEngine:
                     rt.priors.append(at.Prior(e.id, m["patient"], m["basis"], tuple(m["key"]) if m["key"] else None,
                                               datetime.fromisoformat(m["segment_time"]), m["seg"], m["pos"], m.get("person")))
                     rt.history.append((m["patient"], e))
+                    if e.kind == "medication":
+                        rt.recent.append({"entry_id": e.id, "drug": e.drug.value, "patient": m["patient"], "intent": m["intent"],
+                                          "seg": m["seg"], "time": datetime.fromisoformat(m["segment_time"])})
+                for mg in p.get("merged", []):
+                    _merged_intent(rt, mg["into"], mg["intent"])
+                for c in s.get("cancels", []):
+                    _cancel(rt, c["entry_id"])
             elif r.event_type == "edit" and kind == "session_processed":
                 rt.processed_upto = max(rt.processed_upto, p["upto_sample"])
         rt.finished = False
@@ -452,6 +463,15 @@ class SessionEngine:
                     entries.remove(e)
                     not_drugs.append({"drug": e.drug.value, "raw": e.drug.raw, "span": list(e.drug.span), "segment": idx,
                                       "message": "Words of an injury or complaint, not a drug: no entry."})
+        # round 27 part D: a drug said with a negation, or cancelled later in the same utterance, makes no entry. It is
+        # recorded as not given with the words that said so (session.not_given), after its patient is read below.
+        negated = []
+        drug_spans = [e.drug.span for e in entries if e.kind == "medication" and e.drug.span]
+        for e in [x for x in entries if x.kind == "medication"]:
+            neg = at.negation(e, text, [sp for sp in drug_spans if sp != e.drug.span])
+            if neg:
+                entries.remove(e)
+                negated.append((e, neg))
         # round 17: a drug named with no dose, no route and no action word makes no entry; it is listed as a mention
         kept, drug_mentions = [], []
         for e in entries:
@@ -505,11 +525,39 @@ class SessionEngine:
                 m["carry_over"] = {"gap_s": round(gap, 1), "confidence": at.carry_confidence(gap, rt.settings.carry_over_s)}
             if dec and dec[0] == "merge":
                 merged.append({"into": dec[1], "entry": e.model_dump(mode="json"), **m})
+                _merged_intent(rt, dec[1], intent)
                 continue
             standing.append(e)
             meta[e.id] = m
             rt.priors.append(at.Prior(e.id, a.patient, a.basis, key, t_start, idx, pos, a.person))
             rt.history.append((a.patient, e))
+            if e.kind == "medication":
+                rt.recent.append({"entry_id": e.id, "drug": e.drug.value, "patient": a.patient, "intent": intent, "seg": idx,
+                                  "time": t_start})
+        not_given, cancels = [], []
+        seg_info = {"segment": idx, "start_sample": seg.start, "end_sample": seg.end, "start_time": t_start.isoformat(),
+                    "transcript": text}
+        for k, (e, neg) in enumerate(negated):
+            a = at.attribute(e, text, mentions, prior_mentions, t_start, rt.settings.carry_over_s, rt.last_pause, described, new_before)
+            # "Hold the ondansetron" after "Ondansetron 4 mg IV, drawing it up": the earlier order of that drug is cancelled
+            target = _cancel_target(rt, idx, t_start, e.drug.value, before_seg=True) if neg["where"] == "before" and e.dose_value.value is None else None
+            if target:
+                cancels.append({"entry_id": target, **seg_info, "cue": neg["cue"], "cue_span": neg["span"],
+                                "message": f"Cancelled by \u201c{text.strip()}\u201d: recorded as not given, no entry."})
+                _cancel(rt, target)
+                continue
+            not_given.append({"id": f"{utt.id}:ng{k}", "reason": neg["reason"], "drug": e.drug.value, "raw": e.drug.raw,
+                              "dose": e.dose_value.value, "unit": e.dose_unit.value, "route": e.route.value,
+                              "span": list(e.drug.span), "cue": neg["cue"], "cue_span": neg["span"], "where": neg["where"],
+                              "patient": a.patient, "basis": a.basis, **seg_info,
+                              "message": f"Said as not given (\u201c{neg['cue']}\u201d): recorded as not given, no entry."})
+        cue = at.cancel_cue(text) if text.strip() else None
+        if cue:  # "Cancel that." / "No, hold it." / "Don't give it.": the latest order not stated as given, by either medic
+            target = _cancel_target(rt, idx, t_start, cue["drug"], before_seg=True)
+            if target:
+                cancels.append({"entry_id": target, **seg_info, "cue": cue["cue"], "cue_span": cue["span"],
+                                "message": f"Cancelled by \u201c{text.strip()}\u201d: recorded as not given, no entry."})
+                _cancel(rt, target)
         found = read_findings(text, idx, t_start, words, mentions, prior_mentions, rt, described, new_before, utt.id)
         bundle = to_bundle(utt, standing, self.lexicon)
         validate_bundle(bundle)
@@ -521,7 +569,8 @@ class SessionEngine:
                    "mentions": [{"patient": m.patient, "seg": m.seg, "pos": m.pos, "end": m.end, "time": m.time.isoformat()}
                                 for m in mentions],
                    "described": [{"words": p.words, "pos": p.pos} for p in described],
-                   "entries": meta, "drug_mentions": drug_mentions, "findings": found, "not_drugs": not_drugs}
+                   "entries": meta, "drug_mentions": drug_mentions, "findings": found, "not_drugs": not_drugs,
+                   "not_given": not_given, "cancels": cancels}
         payload = {"type": "draft", "utterance": utt.model_dump(mode="json"),
                    "entries": [e.model_dump(mode="json") for e in standing], "bundle": bundle, "session": session,
                    "merged": merged}
@@ -608,6 +657,31 @@ class SessionEngine:
             parts.append(_read_wav(path)[lo - c.offset:hi - c.offset])
         pcm = np.clip(np.concatenate(parts) * 32768.0, -32768, 32767).astype("<i2") if parts else np.zeros(0, "<i2")
         return _wav16(pcm)
+
+
+def _merged_intent(rt: Runtime, into: str, intent: str) -> None:
+    for r in rt.recent:
+        if r["entry_id"] == into:
+            r["intent"] = at.merged_intent([r["intent"], intent])
+
+
+def _cancel(rt: Runtime, entry_id: str) -> None:
+    """A cancelled entry is out of reach of a later merge (a new order is never folded into it) and of another cancellation."""
+    rt.cancelled.add(entry_id)
+    rt.priors = [p for p in rt.priors if p.entry_id != entry_id]
+
+
+def _cancel_target(rt: Runtime, idx: int, t: datetime, drug: str | None, before_seg: bool = False) -> str | None:
+    """The latest medication entry, not cancelled, not stated as given, from at most two utterances back and CANCEL_S seconds
+    (a cancellation said on its own reaches only earlier utterances); of `drug` if one was named."""
+    for r in reversed(rt.recent):
+        if r["entry_id"] in rt.cancelled or (before_seg and r["seg"] >= idx):
+            continue
+        if idx - r["seg"] > 2 or (t - r["time"]).total_seconds() > at.CANCEL_S:
+            break
+        if r["intent"] != "given" and (drug is None or r["drug"] == drug):
+            return r["entry_id"]
+    return None
 
 
 def read_findings(text: str, idx: int, t_start: datetime, words: list[dict], mentions: list[at.Mention],

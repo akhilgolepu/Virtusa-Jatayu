@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { api, ApiError, type EntryState, type Lexicon } from "../api";
 import { EntryCard } from "../components/EntryCard";
-import { sessions, type Clip, type DrugMention, type Finding, type Handover, type SessionEntry, type SessionView } from "../session/api";
+import { sessions, type Clip, type DrugMention, type Finding, type NotGiven, type Handover, type SessionEntry, type SessionView } from "../session/api";
 
 const time = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—");
 const BASIS = { explicit: "named", carry_over: "carried over", unassigned: "unassigned", reviewer: "set by reviewer" };
@@ -330,6 +330,24 @@ export function Review({ id }: { id: string }) {
         <details class="card" open={adding} onToggle={(e) => setAdding((e.target as HTMLDetailsElement).open)}>
           <summary>Add an entry the system missed</summary>
           <AddEntry view={view} lexicon={lexicon} prefill={prefill} play={play} onDone={refresh} />
+        </details>
+      )}
+      {(view.not_given ?? []).length > 0 && (
+        <details class="card" open aria-label="Not given">
+          <summary>Said as not given ({view.not_given!.length}): no entry, not in the treatment list</summary>
+          {view.not_given!.map((x: NotGiven) => (
+            <div class="row" key={x.id} data-reason={x.reason}>
+              <span class="mono">{time(x.time)}</span>
+              {x.segments.map((sg, k) => (
+                <button key={k} class="btn btn-ghost" onClick={() => play(sg)} disabled={view.audio_deleted}
+                  aria-label={k === 0 ? "Play the words" : "Play the cancelling words"}>▶</button>
+              ))}
+              <span class="label">✕ {x.reason === "cancelled" ? "cancelled" : "not given"}</span>
+              <b>{[x.drug ?? "?", x.dose != null ? String(x.dose) : null, x.unit, x.route].filter(Boolean).join(" ")}</b>
+              <span class="muted">{x.patient ? `patient ${x.patient.slice(1)}` : "no patient"} · “{x.cue}”</span>
+              {x.segments.map((sg, k) => <q key={k} class="muted">{sg.transcript}</q>)}
+            </div>
+          ))}
         </details>
       )}
       {view.drug_mentions.length > 0 && (
