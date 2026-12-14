@@ -441,6 +441,17 @@ class SessionEngine:
                 entries.remove(e)
                 not_drugs.append({"drug": e.drug.value, "raw": e.drug.raw, "span": list(e.drug.span), "segment": idx,
                                   "message": "Read as a vital sign, not a drug: no entry."})
+        # round 26 fix 3: a word that is not a known drug, inside the words of an injury or complaint, makes no entry
+        # ("Female, 50, leg looks broken" made the drug "leg looks", 50 of it: the age as the dose). A known drug is never
+        # dropped here.
+        if text.strip() and any(e.kind == "medication" and any(f.code == "drug_not_in_lexicon" for f in e.flags) for e in entries):
+            body_spans = [f.span for f in fx.read(text) if f.kind in ("injury", "complaint")]
+            for e in list(entries):
+                if (e.kind == "medication" and e.drug.span and any(f.code == "drug_not_in_lexicon" for f in e.flags)
+                        and any(a <= e.drug.span[0] < b for a, b in body_spans)):
+                    entries.remove(e)
+                    not_drugs.append({"drug": e.drug.value, "raw": e.drug.raw, "span": list(e.drug.span), "segment": idx,
+                                      "message": "Words of an injury or complaint, not a drug: no entry."})
         # round 17: a drug named with no dose, no route and no action word makes no entry; it is listed as a mention
         kept, drug_mentions = [], []
         for e in entries:

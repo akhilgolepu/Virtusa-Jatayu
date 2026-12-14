@@ -1,0 +1,380 @@
+{
+ "session_id": "5e415b1bd5f74694b5f338ae548bce29",
+ "started_at": "2026-12-13T23:19:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "39c76b0799233538776682f35feb1a97e6a07c54b58f08ba0883a256ef2e5e2d",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T23:19:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "fb487b6c9143649586dd17ae289d2f387a13af975cb04da8ad93668857171100",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T23:20:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "bb1857f68330770b0c18c0d360ae67c3f8e12dd1fc21a24c0faaa0f91546c556",
+   "samples": 236793,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T23:20:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.4176,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 67200,
+   "end_time": "2026-12-13T23:20:03.200000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-13T23:19:59.888000+05:30",
+   "utterance_id": "bab23a45b8cf47bdaf9c597680b7ebe3",
+   "transcript": "Haitian one, male 20s stabbed in the abdomen, conscious.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3189,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 253696,
+   "end_time": "2026-12-13T23:20:14.856000+05:30",
+   "gap_before_s": 8.73,
+   "index": 1,
+   "start_sample": 206848,
+   "start_time": "2026-12-13T23:20:11.928000+05:30",
+   "utterance_id": "69bba70ce8334082ab859cd4675f106f",
+   "transcript": "Pulse 140, pressure 80 over 40.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4452,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 476000,
+   "end_time": "2026-12-13T23:20:28.750000+05:30",
+   "gap_before_s": 11.03,
+   "index": 2,
+   "start_sample": 430176,
+   "start_time": "2026-12-13T23:20:25.886000+05:30",
+   "utterance_id": "e695fe64f2ab45f6b9e26c5a2b040d09",
+   "transcript": "Patient 1, dexamethasone, gramabine.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2515,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 554464,
+   "end_time": "2026-12-13T23:20:33.654000+05:30",
+   "gap_before_s": 3.16,
+   "index": 3,
+   "start_sample": 526560,
+   "start_time": "2026-12-13T23:20:31.910000+05:30",
+   "utterance_id": "a467037f06274d9abd50b07b6eccaae1",
+   "transcript": "DXA1 gram, in.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3386,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 937568,
+   "end_time": "2026-12-13T23:20:57.598000+05:30",
+   "gap_before_s": 21.37,
+   "index": 4,
+   "start_sample": 896352,
+   "start_time": "2026-12-13T23:20:55.022000+05:30",
+   "utterance_id": "72df06291e0c4031bf10a0207275e1b0",
+   "transcript": "Temperature 99 degrees Fahrenheit.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4613,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1167872,
+   "end_time": "2026-12-13T23:21:11.992000+05:30",
+   "gap_before_s": 12.36,
+   "index": 5,
+   "start_sample": 1135360,
+   "start_time": "2026-12-13T23:21:09.960000+05:30",
+   "utterance_id": "b268e3cf918e4b828270f9f97d9848e8",
+   "transcript": "That's 97 to CS15.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 12,
+   "max_backlog_s": 33.33,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1196793
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.51,
+      "gap_s": 29.1
+     },
+     "display": "Temperature 99 \u00b0F",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 29 s earlier and nobody was named for this entry (confidence 51%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "72df06291e0c4031bf10a0207275e1b0:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 4,
+     "site": null,
+     "span": [
+      0,
+      33
+     ],
+     "text": null,
+     "time": "2026-12-13T23:20:55.022000+05:30",
+     "type": "temp",
+     "unit": "\u00b0F",
+     "unit_source": "spoken",
+     "value": 99.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Temperature 99 degrees Fahrenheit",
+     "transcript": "Temperature 99 degrees Fahrenheit.",
+     "utterance_id": "72df06291e0c4031bf10a0207275e1b0",
+     "start_sample": 896352,
+     "end_sample": 937568,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "male",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "bab23a45b8cf47bdaf9c597680b7ebe3:f0",
+   "kind": "sex",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    13,
+    17
+   ],
+   "text": "male",
+   "time": "2026-12-13T23:20:00.848000+05:30",
+   "type": "sex",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "male",
+   "transcript": "Haitian one, male 20s stabbed in the abdomen, conscious.",
+   "utterance_id": "bab23a45b8cf47bdaf9c597680b7ebe3",
+   "start_sample": 14208,
+   "end_sample": 67200,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "stabbed",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "bab23a45b8cf47bdaf9c597680b7ebe3:f1",
+   "kind": "mechanism",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    22,
+    29
+   ],
+   "text": "stabbed",
+   "time": "2026-12-13T23:20:01.268000+05:30",
+   "type": "mechanism",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "stabbed",
+   "transcript": "Haitian one, male 20s stabbed in the abdomen, conscious.",
+   "utterance_id": "bab23a45b8cf47bdaf9c597680b7ebe3",
+   "start_sample": 14208,
+   "end_sample": 67200,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 140/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "69bba70ce8334082ab859cd4675f106f:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 1,
+   "site": null,
+   "span": [
+    0,
+    9
+   ],
+   "text": null,
+   "time": "2026-12-13T23:20:11.928000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 140.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Pulse 140",
+   "transcript": "Pulse 140, pressure 80 over 40.",
+   "utterance_id": "69bba70ce8334082ab859cd4675f106f",
+   "start_sample": 206848,
+   "end_sample": 253696,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Blood pressure 80/40 mmHg",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "69bba70ce8334082ab859cd4675f106f:f1",
+   "kind": "vital",
+   "patient": null,
+   "segment": 1,
+   "site": null,
+   "span": [
+    11,
+    30
+   ],
+   "text": null,
+   "time": "2026-12-13T23:20:13.268000+05:30",
+   "type": "bp",
+   "unit": "mmHg",
+   "unit_source": "standard",
+   "value": 80.0,
+   "value2": 40.0,
+   "warnings": [],
+   "words": "pressure 80 over 40",
+   "transcript": "Pulse 140, pressure 80 over 40.",
+   "utterance_id": "69bba70ce8334082ab859cd4675f106f",
+   "start_sample": 206848,
+   "end_sample": 253696,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [
+  {
+   "code": "mention_only",
+   "drug": "dexamethasone",
+   "end_sample": 476000,
+   "id": "e695fe64f2ab45f6b9e26c5a2b040d09:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "dexamethasone",
+   "segment": 2,
+   "span": [
+    11,
+    24
+   ],
+   "start_sample": 430176,
+   "start_time": "2026-12-13T23:20:25.886000+05:30",
+   "transcript": "Patient 1, dexamethasone, gramabine.",
+   "handled": false
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

@@ -1,0 +1,639 @@
+{
+ "session_id": "cf28dcff77874467aa6e6f7835a278c3",
+ "started_at": "2026-12-13T21:44:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "dd0ee53261a95f486cd9aa3b1239c36f52363f3f04935acf2957c96ba61e6d92",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T21:44:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "49d7ef43d7f6d6e63cf3e91cfdf3319fd65762113e8053033b1dc0131d0f2ff2",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T21:45:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "1ab5ed3f597e01e165339fb36a6b86dc0f10371f5ec7c14381463645f4a41825",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T21:45:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "5a0ef79fca4ef57eefa8750f6e15131f6d3d873339edf6f472635c321668911c",
+   "samples": 5549,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T21:46:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.3847,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 66176,
+   "end_time": "2026-12-13T21:45:03.136000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-13T21:44:59.888000+05:30",
+   "utterance_id": "b178104d09464c6892343a58fcf54cdb",
+   "transcript": "Motorbike crash, the rider's patient won, male 19.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.328,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 266496,
+   "end_time": "2026-12-13T21:45:15.656000+05:30",
+   "gap_before_s": 8.86,
+   "index": 1,
+   "start_sample": 207872,
+   "start_time": "2026-12-13T21:45:11.992000+05:30",
+   "utterance_id": "b51836d90665403eb1e47566d274bb3c",
+   "transcript": "Patient 1, open fracture to the right chin, GCS 15.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4289,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 482656,
+   "end_time": "2026-12-13T21:45:29.166000+05:30",
+   "gap_before_s": 10.2,
+   "index": 2,
+   "start_sample": 429664,
+   "start_time": "2026-12-13T21:45:25.854000+05:30",
+   "utterance_id": "6f002f44c70f4e5788e23cb0f3f28ca3",
+   "transcript": "Patient 1, heart rate 120, pressure 110 over 70.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5726,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 799712,
+   "end_time": "2026-12-13T21:45:48.982000+05:30",
+   "gap_before_s": 15.74,
+   "index": 3,
+   "start_sample": 734432,
+   "start_time": "2026-12-13T21:45:44.902000+05:30",
+   "utterance_id": "96903df4eab04e34982ef792474a9c70",
+   "transcript": "Patient tupillium passenger. Apprations to both knees. Paint 3 out of 10.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.295,
+   "beam": 5,
+   "chunks": [
+    1,
+    2
+   ],
+   "end_sample": 980544,
+   "end_time": "2026-12-13T21:46:00.284000+05:30",
+   "gap_before_s": 8.89,
+   "index": 4,
+   "start_sample": 941888,
+   "start_time": "2026-12-13T21:45:57.868000+05:30",
+   "utterance_id": "b8622beeb0d043e79093c632825a7d25",
+   "transcript": "Patient 2 sets 99, pulse 90.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.6396,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1347264,
+   "end_time": "2026-12-13T21:46:23.204000+05:30",
+   "gap_before_s": 19.77,
+   "index": 5,
+   "start_sample": 1296832,
+   "start_time": "2026-12-13T21:46:20.052000+05:30",
+   "utterance_id": "8a5f57d7312f488ba9e4f57377fe00dc",
+   "transcript": "Patient one, ketamine 25 milligrams IV.",
+   "seq": 10,
+   "entry_ids": [
+    "b729c4b2ced64e83b9d9c724415328cd"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4556,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1416512,
+   "end_time": "2026-12-13T21:46:27.532000+05:30",
+   "gap_before_s": 2.65,
+   "index": 6,
+   "start_sample": 1389632,
+   "start_time": "2026-12-13T21:46:25.852000+05:30",
+   "utterance_id": "f46df92ec9ac43488b6186c8722f57d1",
+   "transcript": "Ketamine 25, IV given.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": [
+    "b729c4b2ced64e83b9d9c724415328cd"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "seq": 14,
+   "max_backlog_s": 33.39,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 1445549
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "b729c4b2ced64e83b9d9c724415328cd",
+      "drug": {
+       "value": "ketamine",
+       "span": [
+        13,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "ketamine"
+      },
+      "dose_value": {
+       "value": 25.0,
+       "span": [
+        22,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "25"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        25,
+        35
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        36,
+        38
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-13T21:46:20.052000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      10
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "given",
+     "time": "2026-12-13T21:46:25.852000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 5,
+      "start_sample": 1296832,
+      "end_sample": 1347264,
+      "start_time": "2026-12-13T21:46:20.052000+05:30",
+      "transcript": "Patient one, ketamine 25 milligrams IV.",
+      "utterance_id": "8a5f57d7312f488ba9e4f57377fe00dc"
+     },
+     "evidence": [
+      {
+       "utterance_id": "f46df92ec9ac43488b6186c8722f57d1",
+       "segment": 6,
+       "segment_time": "2026-12-13T21:46:25.852000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Ketamine 25, IV given.",
+       "start_sample": 1389632,
+       "end_sample": 1416512
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "GCS 15/15",
+     "flags": [],
+     "id": "b51836d90665403eb1e47566d274bb3c:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      44,
+      50
+     ],
+     "text": null,
+     "time": "2026-12-13T21:45:14.452000+05:30",
+     "type": "gcs",
+     "unit": "/15",
+     "unit_source": "standard",
+     "value": 15.0,
+     "value2": null,
+     "warnings": [],
+     "words": "GCS 15",
+     "transcript": "Patient 1, open fracture to the right chin, GCS 15.",
+     "utterance_id": "b51836d90665403eb1e47566d274bb3c",
+     "start_sample": 207872,
+     "end_sample": 266496,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Heart rate 120/min",
+     "flags": [],
+     "id": "6f002f44c70f4e5788e23cb0f3f28ca3:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      11,
+      25
+     ],
+     "text": null,
+     "time": "2026-12-13T21:45:26.654000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 120.0,
+     "value2": null,
+     "warnings": [],
+     "words": "heart rate 120",
+     "transcript": "Patient 1, heart rate 120, pressure 110 over 70.",
+     "utterance_id": "6f002f44c70f4e5788e23cb0f3f28ca3",
+     "start_sample": 429664,
+     "end_sample": 482656,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Blood pressure 110/70 mmHg",
+     "flags": [],
+     "id": "6f002f44c70f4e5788e23cb0f3f28ca3:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      27,
+      47
+     ],
+     "text": null,
+     "time": "2026-12-13T21:45:27.754000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 110.0,
+     "value2": 70.0,
+     "warnings": [],
+     "words": "pressure 110 over 70",
+     "transcript": "Patient 1, heart rate 120, pressure 110 over 70.",
+     "utterance_id": "6f002f44c70f4e5788e23cb0f3f28ca3",
+     "start_sample": 429664,
+     "end_sample": 482656,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.68,
+      "gap_s": 19.0
+     },
+     "display": "Pain score 3/10",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 19 s earlier and nobody was named for this entry (confidence 68%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "96903df4eab04e34982ef792474a9c70:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      55,
+      72
+     ],
+     "text": null,
+     "time": "2026-12-13T21:45:47.882000+05:30",
+     "type": "pain",
+     "unit": "/10",
+     "unit_source": "spoken",
+     "value": 3.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Paint 3 out of 10",
+     "transcript": "Patient tupillium passenger. Apprations to both knees. Paint 3 out of 10.",
+     "utterance_id": "96903df4eab04e34982ef792474a9c70",
+     "start_sample": 734432,
+     "end_sample": 799712,
+     "status": "unconfirmed",
+     "attention": [
+      "patient_assumed"
+     ]
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "SpO2 99 %",
+     "flags": [],
+     "id": "b8622beeb0d043e79093c632825a7d25:f0",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 4,
+     "site": null,
+     "span": [
+      10,
+      17
+     ],
+     "text": null,
+     "time": "2026-12-13T21:45:58.508000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 99.0,
+     "value2": null,
+     "warnings": [],
+     "words": "sets 99",
+     "transcript": "Patient 2 sets 99, pulse 90.",
+     "utterance_id": "b8622beeb0d043e79093c632825a7d25",
+     "start_sample": 941888,
+     "end_sample": 980544,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Heart rate 90/min",
+     "flags": [],
+     "id": "b8622beeb0d043e79093c632825a7d25:f1",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 4,
+     "site": null,
+     "span": [
+      19,
+      27
+     ],
+     "text": null,
+     "time": "2026-12-13T21:45:59.528000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 90.0,
+     "value2": null,
+     "warnings": [],
+     "words": "pulse 90",
+     "transcript": "Patient 2 sets 99, pulse 90.",
+     "utterance_id": "b8622beeb0d043e79093c632825a7d25",
+     "start_sample": 941888,
+     "end_sample": 980544,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Motorbike crash",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "b178104d09464c6892343a58fcf54cdb:f0",
+   "kind": "mechanism",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    0,
+    15
+   ],
+   "text": "Motorbike crash",
+   "time": "2026-12-13T21:44:59.888000+05:30",
+   "type": "mechanism",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "Motorbike crash",
+   "transcript": "Motorbike crash, the rider's patient won, male 19.",
+   "utterance_id": "b178104d09464c6892343a58fcf54cdb",
+   "start_sample": 14208,
+   "end_sample": 66176,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "male",
+   "flags": [
+    {
+     "code": "patient_unclear",
+     "field": null,
+     "message": "A patient was named but the number could not be read: assign it in review.",
+     "severity": "medium"
+    }
+   ],
+   "id": "b178104d09464c6892343a58fcf54cdb:f1",
+   "kind": "sex",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    42,
+    46
+   ],
+   "text": "male",
+   "time": "2026-12-13T21:45:02.008000+05:30",
+   "type": "sex",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "male",
+   "transcript": "Motorbike crash, the rider's patient won, male 19.",
+   "utterance_id": "b178104d09464c6892343a58fcf54cdb",
+   "start_sample": 14208,
+   "end_sample": 66176,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "19 years",
+   "flags": [
+    {
+     "code": "patient_unclear",
+     "field": null,
+     "message": "A patient was named but the number could not be read: assign it in review.",
+     "severity": "medium"
+    }
+   ],
+   "id": "b178104d09464c6892343a58fcf54cdb:f2",
+   "kind": "age",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    47,
+    49
+   ],
+   "text": "19 years",
+   "time": "2026-12-13T21:45:02.188000+05:30",
+   "type": "age",
+   "unit": null,
+   "unit_source": null,
+   "value": 19.0,
+   "value2": null,
+   "warnings": [],
+   "words": "19",
+   "transcript": "Motorbike crash, the rider's patient won, male 19.",
+   "utterance_id": "b178104d09464c6892343a58fcf54cdb",
+   "start_sample": 14208,
+   "end_sample": 66176,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

@@ -1,0 +1,4 @@
+env: conda ml (python 3.12.16)
+typed blind v1 (offtemplate) core F1 0.906
+Piper dev entity F1 0.6404
+full suite: 958 passed, 12 xfailed, 2 warnings in 122.85s (0:02:02)

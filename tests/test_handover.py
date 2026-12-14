@@ -98,3 +98,13 @@ def test_a_vitals_line_makes_no_entry(tmp_path):
     v = c.get(f"/api/sessions/{sid}").json()
     assert entries(v) == [] and v["drug_mentions"] == []
     assert sorted(f["type"] for f in facts(v)) == ["gcs", "glucose", "glucose", "spo2", "temp"]
+
+
+def test_injury_words_make_no_drug_entry_but_a_drug_beside_them_does(tmp_path):
+    # round 26 fix 3: V03 and V12, "leg looks" was an unknown drug with the age as its dose
+    c, sid = session(tmp_path, ["Female, 50, leg looks broken, right ankle swollen.",
+                                "Patient 3, male, about 30, leg looks broken, pay 9 out of 10.",
+                                "Patient one, leg looks broken, buscopan 20 mg IM given."])
+    v = c.get(f"/api/sessions/{sid}").json()
+    assert [e["entry"]["drug"]["value"] for e in entries(v)] == ["buscopan"]
+    assert sum(f["kind"] == "injury" for f in facts(v)) == 3

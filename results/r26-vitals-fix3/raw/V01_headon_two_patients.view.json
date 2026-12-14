@@ -1,0 +1,882 @@
+{
+ "session_id": "dd9a7cb2c95b45e1a82f1a48cfc42538",
+ "started_at": "2026-12-13T09:04:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "5c7577cd883425258a0046202141ffb3ad340ddcaf1cdd048869c7b8fdac3c1c",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T09:04:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "343c5cad203b2912e2167af41e94cf15031a75047c68dd1359111c9f3ace348e",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T09:05:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "53277ab5d66b0142265db879b9a867de6bdf822d9b461ef5d76ecdd85f0702c6",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T09:05:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "bb63eb1c9b9c9d75ea407e77b6d777027ac319dad066cc85f44d5287b83af906",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T09:06:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "d7845c6a2fc6759efb722c07873c73baf9fa893207fc8317ba482fd992d0ff3e",
+   "samples": 396422,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-13T09:06:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.1811,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 109184,
+   "end_time": "2026-12-13T09:05:05.824000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-13T09:04:59.856000+05:30",
+   "utterance_id": "9a9b5b5f95c149ce88c86b1f0d629205",
+   "transcript": "Patient 1, driver, male, about 40, chest pain after head-on collision.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4208,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 247552,
+   "end_time": "2026-12-13T09:05:14.472000+05:30",
+   "gap_before_s": 6.04,
+   "index": 1,
+   "start_sample": 205824,
+   "start_time": "2026-12-13T09:05:11.864000+05:30",
+   "utterance_id": "bdd6eecb51dc40f892d3dd2b04aaab60",
+   "transcript": "Patient 1, pressure 140 over 90, pulse 110.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4212,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 443776,
+   "end_time": "2026-12-13T09:05:26.736000+05:30",
+   "gap_before_s": 10.52,
+   "index": 2,
+   "start_sample": 415872,
+   "start_time": "2026-12-13T09:05:24.992000+05:30",
+   "utterance_id": "d471035222ca4bceb1039650548bdd6f",
+   "transcript": "So that's 96 on air.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7391,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 756992,
+   "end_time": "2026-12-13T09:05:46.312000+05:30",
+   "gap_before_s": 13.13,
+   "index": 3,
+   "start_sample": 653824,
+   "start_time": "2026-12-13T09:05:39.864000+05:30",
+   "utterance_id": "2e74debc6ac34bbeb35f959cc2739659",
+   "transcript": "Patient 2, the passenger, female, 20s, deep cut to the left thigh, bleeding a lot.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4208,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 931200,
+   "end_time": "2026-12-13T09:05:57.200000+05:30",
+   "gap_before_s": 8.57,
+   "index": 4,
+   "start_sample": 894080,
+   "start_time": "2026-12-13T09:05:54.880000+05:30",
+   "utterance_id": "69ca474a0bc04e2283dc303d392ccd3f",
+   "transcript": "Tourniquet applied to the left thigh on patient 2.",
+   "seq": 8,
+   "entry_ids": [
+    "d78ecb073c1c4deb8e292ba400b9b69f"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5476,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1176064,
+   "end_time": "2026-12-13T09:06:12.504000+05:30",
+   "gap_before_s": 12.66,
+   "index": 5,
+   "start_sample": 1133824,
+   "start_time": "2026-12-13T09:06:09.864000+05:30",
+   "utterance_id": "4adf2db1621e4a88ace6cf6e5cbd5b51",
+   "transcript": "Patient 2, pulse 130, pressure 90 over 60.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4849,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1502976,
+   "end_time": "2026-12-13T09:06:32.936000+05:30",
+   "gap_before_s": 17.34,
+   "index": 6,
+   "start_sample": 1453568,
+   "start_time": "2026-12-13T09:06:29.848000+05:30",
+   "utterance_id": "4a9d151aec7745bd99bed9968db3db2f",
+   "transcript": "Patient 2, morphine 5 milligrams, IV.",
+   "seq": 12,
+   "entry_ids": [
+    "1750e10ba0d44a09ac80cc8b324700fd"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4337,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1565056,
+   "end_time": "2026-12-13T09:06:36.816000+05:30",
+   "gap_before_s": 1.94,
+   "index": 7,
+   "start_sample": 1534080,
+   "start_time": "2026-12-13T09:06:34.880000+05:30",
+   "utterance_id": "756c74f86cba4a46866a0c8586b6f222",
+   "transcript": "Morphing five milligrams IV, given.",
+   "seq": 13,
+   "entry_ids": [],
+   "merged_into": [
+    "1750e10ba0d44a09ac80cc8b324700fd"
+   ]
+  },
+  {
+   "asr_latency_s": 0.3376,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 1984000,
+   "end_time": "2026-12-13T09:07:03+05:30",
+   "gap_before_s": 23.03,
+   "index": 8,
+   "start_sample": 1933568,
+   "start_time": "2026-12-13T09:06:59.848000+05:30",
+   "utterance_id": "1591652f523e440fb912d01d89f72135",
+   "transcript": "Patient to pressure now 100 over 6 to 5.",
+   "seq": 15,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4317,
+   "beam": 5,
+   "chunks": [
+    4
+   ],
+   "end_sample": 2285696,
+   "end_time": "2026-12-13T09:07:21.856000+05:30",
+   "gap_before_s": 16.98,
+   "index": 9,
+   "start_sample": 2255744,
+   "start_time": "2026-12-13T09:07:19.984000+05:30",
+   "utterance_id": "131d379d809f43f2ae02416a52075c72",
+   "transcript": "6 minutes to the hospital.",
+   "seq": 16,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 18,
+   "max_backlog_s": 31.0,
+   "segments": 10,
+   "type": "session_processed",
+   "upto_sample": 2316422
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "9a9b5b5f95c149ce88c86b1f0d629205:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      19,
+      23
+     ],
+     "text": "male",
+     "time": "2026-12-13T09:05:01.856000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, driver, male, about 40, chest pain after head-on collision.",
+     "utterance_id": "9a9b5b5f95c149ce88c86b1f0d629205",
+     "start_sample": 13696,
+     "end_sample": 109184,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "40 years",
+     "flags": [],
+     "id": "9a9b5b5f95c149ce88c86b1f0d629205:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      31,
+      33
+     ],
+     "text": "40 years",
+     "time": "2026-12-13T09:05:02.836000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 40.0,
+     "value2": null,
+     "warnings": [],
+     "words": "40",
+     "transcript": "Patient 1, driver, male, about 40, chest pain after head-on collision.",
+     "utterance_id": "9a9b5b5f95c149ce88c86b1f0d629205",
+     "start_sample": 13696,
+     "end_sample": 109184,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "chest pain",
+     "flags": [],
+     "id": "9a9b5b5f95c149ce88c86b1f0d629205:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      35,
+      45
+     ],
+     "text": "chest pain",
+     "time": "2026-12-13T09:05:04.116000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "chest pain",
+     "transcript": "Patient 1, driver, male, about 40, chest pain after head-on collision.",
+     "utterance_id": "9a9b5b5f95c149ce88c86b1f0d629205",
+     "start_sample": 13696,
+     "end_sample": 109184,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "head-on",
+     "flags": [],
+     "id": "9a9b5b5f95c149ce88c86b1f0d629205:f3",
+     "kind": "mechanism",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      52,
+      59
+     ],
+     "text": "head-on",
+     "time": "2026-12-13T09:05:04.756000+05:30",
+     "type": "mechanism",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "head-on",
+     "transcript": "Patient 1, driver, male, about 40, chest pain after head-on collision.",
+     "utterance_id": "9a9b5b5f95c149ce88c86b1f0d629205",
+     "start_sample": 13696,
+     "end_sample": 109184,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "collision",
+     "flags": [],
+     "id": "9a9b5b5f95c149ce88c86b1f0d629205:f4",
+     "kind": "mechanism",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      60,
+      69
+     ],
+     "text": "collision",
+     "time": "2026-12-13T09:05:05.096000+05:30",
+     "type": "mechanism",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "collision",
+     "transcript": "Patient 1, driver, male, about 40, chest pain after head-on collision.",
+     "utterance_id": "9a9b5b5f95c149ce88c86b1f0d629205",
+     "start_sample": 13696,
+     "end_sample": 109184,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Blood pressure 140/90 mmHg",
+     "flags": [],
+     "id": "bdd6eecb51dc40f892d3dd2b04aaab60:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      11,
+      31
+     ],
+     "text": null,
+     "time": "2026-12-13T09:05:12.604000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 140.0,
+     "value2": 90.0,
+     "warnings": [],
+     "words": "pressure 140 over 90",
+     "transcript": "Patient 1, pressure 140 over 90, pulse 110.",
+     "utterance_id": "bdd6eecb51dc40f892d3dd2b04aaab60",
+     "start_sample": 205824,
+     "end_sample": 247552,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Heart rate 110/min",
+     "flags": [],
+     "id": "bdd6eecb51dc40f892d3dd2b04aaab60:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      33,
+      42
+     ],
+     "text": null,
+     "time": "2026-12-13T09:05:13.664000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 110.0,
+     "value2": null,
+     "warnings": [],
+     "words": "pulse 110",
+     "transcript": "Patient 1, pressure 140 over 90, pulse 110.",
+     "utterance_id": "bdd6eecb51dc40f892d3dd2b04aaab60",
+     "start_sample": 205824,
+     "end_sample": 247552,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "d78ecb073c1c4deb8e292ba400b9b69f",
+      "procedure": {
+       "value": "tourniquet",
+       "span": [
+        0,
+        18
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Tourniquet applied"
+      },
+      "time": {
+       "value": "2026-12-13T09:05:54.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      8
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-13T09:05:54.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 894080,
+      "end_sample": 931200,
+      "start_time": "2026-12-13T09:05:54.880000+05:30",
+      "transcript": "Tourniquet applied to the left thigh on patient 2.",
+      "utterance_id": "69ca474a0bc04e2283dc303d392ccd3f"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "1750e10ba0d44a09ac80cc8b324700fd",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        11,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "morphine"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        20,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        22,
+        32
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        34,
+        36
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-13T09:06:29.848000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      12
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "given",
+     "time": "2026-12-13T09:06:34.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 6,
+      "start_sample": 1453568,
+      "end_sample": 1502976,
+      "start_time": "2026-12-13T09:06:29.848000+05:30",
+      "transcript": "Patient 2, morphine 5 milligrams, IV.",
+      "utterance_id": "4a9d151aec7745bd99bed9968db3db2f"
+     },
+     "evidence": [
+      {
+       "utterance_id": "756c74f86cba4a46866a0c8586b6f222",
+       "segment": 7,
+       "segment_time": "2026-12-13T09:06:34.880000+05:30",
+       "intent": "given",
+       "patient": "P2",
+       "basis": "carry_over",
+       "transcript": "Morphing five milligrams IV, given.",
+       "start_sample": 1534080,
+       "end_sample": 1565056
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "2e74debc6ac34bbeb35f959cc2739659:f0",
+     "kind": "sex",
+     "patient": "P2",
+     "segment": 3,
+     "site": null,
+     "span": [
+      26,
+      32
+     ],
+     "text": "female",
+     "time": "2026-12-13T09:05:42.204000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "female",
+     "transcript": "Patient 2, the passenger, female, 20s, deep cut to the left thigh, bleeding a lot.",
+     "utterance_id": "2e74debc6ac34bbeb35f959cc2739659",
+     "start_sample": 653824,
+     "end_sample": 756992,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "20 years",
+     "flags": [],
+     "id": "2e74debc6ac34bbeb35f959cc2739659:f1",
+     "kind": "age",
+     "patient": "P2",
+     "segment": 3,
+     "site": null,
+     "span": [
+      34,
+      37
+     ],
+     "text": "20 years",
+     "time": "2026-12-13T09:05:42.764000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 20.0,
+     "value2": null,
+     "warnings": [],
+     "words": "20s",
+     "transcript": "Patient 2, the passenger, female, 20s, deep cut to the left thigh, bleeding a lot.",
+     "utterance_id": "2e74debc6ac34bbeb35f959cc2739659",
+     "start_sample": 653824,
+     "end_sample": 756992,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "deep cut to the left thigh",
+     "flags": [],
+     "id": "2e74debc6ac34bbeb35f959cc2739659:f2",
+     "kind": "injury",
+     "patient": "P2",
+     "segment": 3,
+     "site": "left thigh",
+     "span": [
+      39,
+      65
+     ],
+     "text": "deep cut to the left thigh",
+     "time": "2026-12-13T09:05:43.864000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "deep cut to the left thigh",
+     "transcript": "Patient 2, the passenger, female, 20s, deep cut to the left thigh, bleeding a lot.",
+     "utterance_id": "2e74debc6ac34bbeb35f959cc2739659",
+     "start_sample": 653824,
+     "end_sample": 756992,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Heart rate 130/min",
+     "flags": [],
+     "id": "4adf2db1621e4a88ace6cf6e5cbd5b51:f0",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 5,
+     "site": null,
+     "span": [
+      11,
+      20
+     ],
+     "text": null,
+     "time": "2026-12-13T09:06:10.684000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 130.0,
+     "value2": null,
+     "warnings": [],
+     "words": "pulse 130",
+     "transcript": "Patient 2, pulse 130, pressure 90 over 60.",
+     "utterance_id": "4adf2db1621e4a88ace6cf6e5cbd5b51",
+     "start_sample": 1133824,
+     "end_sample": 1176064,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Blood pressure 90/60 mmHg",
+     "flags": [],
+     "id": "4adf2db1621e4a88ace6cf6e5cbd5b51:f1",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 5,
+     "site": null,
+     "span": [
+      22,
+      41
+     ],
+     "text": null,
+     "time": "2026-12-13T09:06:11.324000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 90.0,
+     "value2": 60.0,
+     "warnings": [],
+     "words": "pressure 90 over 60",
+     "transcript": "Patient 2, pulse 130, pressure 90 over 60.",
+     "utterance_id": "4adf2db1621e4a88ace6cf6e5cbd5b51",
+     "start_sample": 1133824,
+     "end_sample": 1176064,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Blood pressure 100/6 mmHg",
+   "flags": [
+    {
+     "code": "patient_unclear",
+     "field": null,
+     "message": "A patient was named but the number could not be read: assign it in review.",
+     "severity": "medium"
+    }
+   ],
+   "id": "1591652f523e440fb912d01d89f72135:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 8,
+   "site": null,
+   "span": [
+    11,
+    34
+   ],
+   "text": null,
+   "time": "2026-12-13T09:07:00.528000+05:30",
+   "type": "bp",
+   "unit": "mmHg",
+   "unit_source": "standard",
+   "value": 100.0,
+   "value2": 6.0,
+   "warnings": [
+    {
+     "code": "vital_implausible",
+     "message": "Diastolic pressure 6 mmHg is outside the plausible range (20-160): check it (not changed)."
+    }
+   ],
+   "words": "pressure now 100 over 6",
+   "transcript": "Patient to pressure now 100 over 6 to 5.",
+   "utterance_id": "1591652f523e440fb912d01d89f72135",
+   "start_sample": 1933568,
+   "end_sample": 1984000,
+   "status": "unconfirmed",
+   "attention": [
+    "vital_implausible"
+   ]
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}
