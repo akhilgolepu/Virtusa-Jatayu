@@ -40,6 +40,14 @@ def test_values_units_and_patients():
     assert [(f["tag"], f["what"]) for f in false] == [("historical_vital", "vital")]
 
 
+def test_only_an_oxygen_entry_flagged_unclear_is_excused_on_the_oxygen_flow_line():
+    sc = {**scene(), "no_entry": [{"line": 4, "tag": "oxygen_flow_in_vitals_line"}]}
+    e = lambda read, intent: {"status": "false", "category": "oxygen_flow_in_vitals_line", "read": read, "intent": intent,  # noqa: E731
+                              "transcript": "t", "flagged": True}
+    drug = {"entries": [e("oxygen 15.0L/min", "unclear"), e("rescrate 18.0", "unclear"), e("oxygen 15.0L/min", "given")]}
+    assert [f["read"] for f in bv.false_entries(sc, view([]), set(), set(), drug)] == ["rescrate 18.0", "oxygen 15.0L/min"]
+
+
 def test_a_wrong_value_with_its_own_warning_is_not_silent():
     rows, _ = bv.score_vitals(scene(), view([vital(1, "bp", 100, 6, "mmHg", 1, warnings=["vital_implausible"])]))
     assert rows[0]["found"] and not rows[0]["correct"] and not rows[0]["silent_wrong_vital"]

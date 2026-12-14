@@ -370,8 +370,8 @@ def false_entries(scene: dict, view: dict, used_v: set[str], used_i: set[str], d
     for e in drug["entries"]:
         if e["status"] != "false" or e["category"] not in {ne["tag"] for ne in scene["no_entry"]}:
             continue
-        if e["category"] == "oxygen_flow_in_vitals_line" and e["intent"] == "unclear":
-            continue  # the header: an oxygen entry there is acceptable when flagged unclear
+        if e["category"] == "oxygen_flow_in_vitals_line" and e["intent"] == "unclear" and e["read"].split()[0] == "oxygen":
+            continue  # the header: an OXYGEN entry there is acceptable when flagged unclear (any other entry is false)
         out.append({"scene": scene["id"], "line": None, "tag": e["category"], "what": "drug", "read": e["read"], "words": e["transcript"],
                     "warned": e["flagged"], "intent": e["intent"]})
     return out
