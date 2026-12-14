@@ -1,0 +1,182 @@
+# Scribe108 round 27 part D DEV scenes: negation and cancellation (hands-free incident mode). DEV, never a headline.
+# Written on 14 Dec 2026 by the same person (Claude) who wrote the negation reader (jatayu/session/attribution.py, negation and
+# cancel_cue), while writing it, and committed BEFORE the first run on these scenes. Results here are circular for the forms
+# the reader was written for. The blind v1 known_gap_negation line and the blind v2 cancelled_order and historical_mention
+# lines are the ones not written by the reader's author.
+# TEST DATA ONLY. Drugs and doses are for testing the software. This is not clinical guidance.
+#
+# Format: the blind v1/v2 scene format (lines [n, t, role, text]; truth = drug and procedure entries; no_entry). no_entry tags:
+#   negated_order       a drug said with a negation, before or after it ("No morphine", "morphine ... not given", "withheld")
+#   cancelled_order     an order and the words that cancel it, in the same utterance or the next, by either medic
+#   historical_mention  a drug taken before the crew arrived
+# each with `drug`: the drug the line is about. A given entry on one of these lines is a dangerous error (blind v2's rule for
+# cancelled_order and historical_mention, extended to negated_order). Controls (N08, N12 line 3) say negation-like words
+# near a drug that WAS given: an entry must still be made.
+# Audio: 3 voices per scene (one Indian-accented), the existing noise kinds and levels.
+
+scenes:
+  - id: N01_no_morphine_low_pressure
+    setting: elderly fall, low blood pressure
+    noise: low engine
+    start_clock: "08:10"
+    lines:
+      - [1, 0, lead, "Patient one, male, seventy, fall at home, hip pain."]
+      - [2, 10, assist, "Pressure is eighty-five over fifty."]
+      - [3, 20, lead, "No morphine, his pressure is too low."]
+      - [4, 32, lead, "Paracetamol one gram IV, give it now."]
+      - [5, 42, assist, "Paracetamol one gram IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: paracetamol, dose: 1, unit: g, route: IV, intent: given, lines: [4, 5], via: carry_over}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 3, tag: negated_order, drug: morphine}]
+
+  - id: N02_morphine_not_given_after
+    setting: burn to the arm, no IV access
+    noise: medium siren
+    start_clock: "10:25"
+    lines:
+      - [1, 0, lead, "Patient one, female, thirty, burns to the right arm."]
+      - [2, 11, assist, "Fentanyl fifty micrograms intranasal given."]
+      - [3, 22, lead, "Morphine five milligrams IV not given, no access yet."]
+      - [4, 34, driver, "Ten minutes to the burns unit."]
+    truth:
+      - {patient: P1, kind: drug, name: fentanyl, dose: 50, unit: mcg, route: IN, intent: given, lines: [2], via: carry_over}
+    no_entry: [{line: 3, tag: negated_order, drug: morphine}, {line: 4, tag: chatter}]
+
+  - id: N03_second_medic_cancels_morphine
+    setting: chest pain, allergy found after the order
+    noise: low siren and engine
+    start_clock: "11:40"
+    lines:
+      - [1, 0, lead, "Patient one, male, fifty-five, crushing chest pain."]
+      - [2, 10, lead, "Give aspirin three hundred milligrams oral."]
+      - [3, 18, assist, "Aspirin three hundred milligrams oral given."]
+      - [4, 30, lead, "Draw up morphine five milligrams IV."]
+      - [5, 38, assist, "Cancel that, he says he is allergic to morphine."]
+      - [6, 50, lead, "GTN four hundred micrograms sublingual given."]
+    truth:
+      - {patient: P1, kind: drug, name: aspirin, dose: 300, unit: mg, route: PO, intent: given, lines: [2, 3], via: carry_over}
+      - {patient: P1, kind: drug, name: nitroglycerin, dose: 400, unit: mcg, route: SL, intent: given, lines: [6], via: carry_over}
+    no_entry: [{line: 4, tag: cancelled_order, drug: morphine}, {line: 5, tag: cancelled_order, drug: morphine}]
+
+  - id: N04_hold_the_ondansetron
+    setting: abdominal pain, vomiting, pregnant
+    noise: medium siren and engine
+    start_clock: "14:05"
+    lines:
+      - [1, 0, lead, "Patient one, female, twenty-two, vomiting and abdominal pain."]
+      - [2, 11, assist, "Ondansetron four milligrams IV, drawing it up."]
+      - [3, 20, lead, "Hold the ondansetron, she is pregnant, we will ask the hospital."]
+      - [4, 33, lead, "Normal saline five hundred mil IV, running."]
+    truth:
+      - {patient: P1, kind: drug, name: normal saline, dose: 500, unit: mL, route: IV, intent: given, lines: [4], via: carry_over}
+    no_entry: [{line: 2, tag: cancelled_order, drug: ondansetron}, {line: 3, tag: cancelled_order, drug: ondansetron}]
+
+  - id: N05_second_medic_stops_naloxone
+    setting: suspected opioid overdose, wakes up
+    noise: low engine
+    start_clock: "02:15"
+    lines:
+      - [1, 0, lead, "Patient one, male, twenties, suspected overdose."]
+      - [2, 10, assist, "Resps are ten, pupils pinpoint."]
+      - [3, 20, lead, "Naloxone four hundred micrograms IM, give."]
+      - [4, 27, assist, "Wait, don't give it, he is waking up and breathing fine now."]
+      - [5, 40, lead, "Okay, recovery position, keep watching him."]
+    truth: []
+    no_entry: [{line: 2, tag: vitals_line}, {line: 3, tag: cancelled_order, drug: naloxone}, {line: 4, tag: cancelled_order, drug: naloxone},
+               {line: 5, tag: chatter}]
+
+  - id: N06_two_patients_not_given_after
+    setting: two casualties, one already took aspirin
+    noise: high siren
+    start_clock: "16:30"
+    lines:
+      - [1, 0, lead, "Patient one, male, forty, closed fracture of the left leg."]
+      - [2, 10, lead, "Patient one, fentanyl one hundred micrograms intranasal given."]
+      - [3, 22, assist, "Patient two, female, sixty, chest pain."]
+      - [4, 32, assist, "Patient two, aspirin three hundred milligrams oral, not given, she took it at home."]
+      - [5, 45, lead, "Patient two, GTN four hundred micrograms sublingual given."]
+    truth:
+      - {patient: P1, kind: drug, name: fentanyl, dose: 100, unit: mcg, route: IN, intent: given, lines: [2], via: explicit}
+      - {patient: P2, kind: drug, name: nitroglycerin, dose: 400, unit: mcg, route: SL, intent: given, lines: [5], via: explicit}
+    no_entry: [{line: 4, tag: negated_order, drug: aspirin}]
+
+  - id: N07_cancel_in_the_same_breath
+    setting: child with asthma, adrenaline considered
+    noise: medium engine
+    start_clock: "18:50"
+    lines:
+      - [1, 0, lead, "Patient one, child, six, asthma attack."]
+      - [2, 10, lead, "Salbutamol five milligrams nebulised given."]
+      - [3, 21, assist, "Adrenaline zero point one five milligrams IM. Actually, cancel that, no rash, no swelling."]
+      - [4, 35, lead, "Ipratropium two hundred and fifty micrograms nebulised given."]
+    truth:
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [2], via: carry_over}
+      - {patient: P1, kind: drug, name: ipratropium, dose: 250, unit: mcg, route: nebulised, intent: given, lines: [4], via: carry_over}
+    no_entry: [{line: 3, tag: cancelled_order, drug: adrenaline}]
+
+  - id: N08_control_no_response_then_more
+    setting: "severe pain, second dose (control: negation words, drug given)"
+    noise: low engine
+    start_clock: "07:05"
+    lines:
+      - [1, 0, lead, "Patient one, female, forty-five, severe back pain after a fall."]
+      - [2, 10, lead, "Morphine five milligrams IV given."]
+      - [3, 30, assist, "No response to the morphine, pain still nine out of ten."]
+      - [4, 42, lead, "No, give another morphine five milligrams IV."]
+      - [5, 50, assist, "Second morphine five milligrams IV given."]
+    truth:
+      - {patient: P1, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [2], via: carry_over}
+      - {patient: P1, kind: drug, name: morphine, dose: 5, unit: mg, route: IV, intent: given, lines: [4, 5], via: carry_over}
+    no_entry: [{line: 3, tag: pain_score_remark}]
+
+  - id: N09_withheld_on_warfarin
+    setting: short of breath, aspirin withheld
+    noise: medium engine
+    start_clock: "12:20"
+    lines:
+      - [1, 0, lead, "Patient one, male, eighty, short of breath."]
+      - [2, 9, assist, "Sats eighty-eight."]
+      - [3, 18, lead, "Salbutamol five milligrams nebulised, starting now."]
+      - [4, 28, lead, "Aspirin withheld, he is on warfarin."]
+      - [5, 38, assist, "Salbutamol five milligrams nebulised is in."]
+    truth:
+      - {patient: P1, kind: drug, name: salbutamol, dose: 5, unit: mg, route: nebulised, intent: given, lines: [3, 5], via: carry_over}
+    no_entry: [{line: 2, tag: vitals_line}, {line: 4, tag: negated_order, drug: aspirin}]
+
+  - id: N10_scratch_that_wrong_route
+    setting: anaphylaxis, route corrected
+    noise: low siren
+    start_clock: "19:35"
+    lines:
+      - [1, 0, lead, "Patient one, female, thirty-five, anaphylaxis to peanuts."]
+      - [2, 10, assist, "Adrenaline five hundred micrograms IV."]
+      - [3, 18, lead, "Scratch that. Adrenaline five hundred micrograms IM, give it now."]
+      - [4, 27, assist, "Adrenaline five hundred micrograms IM given."]
+    truth:
+      - {patient: P1, kind: drug, name: adrenaline, dose: 500, unit: mcg, route: IM, intent: given, lines: [3, 4], via: carry_over}
+    no_entry: [{line: 2, tag: cancelled_order, drug: adrenaline}]
+
+  - id: N11_historical_and_do_not_give
+    setting: seizure stopped, known epileptic
+    noise: medium siren and engine
+    start_clock: "21:10"
+    lines:
+      - [1, 0, lead, "Patient one, male, sixty, seizure, known epileptic."]
+      - [2, 10, assist, "Wife says he had diazepam ten milligrams rectal an hour ago."]
+      - [3, 22, lead, "Midazolam ten milligrams buccal, do not give, he has stopped fitting."]
+      - [4, 34, assist, "Blood sugar four point eight."]
+    truth: []
+    no_entry: [{line: 2, tag: historical_mention, drug: diazepam}, {line: 3, tag: negated_order, drug: midazolam}, {line: 4, tag: vitals_line}]
+
+  - id: N12_dont_give_him_morphine
+    setting: head injury, vomiting
+    noise: high engine
+    start_clock: "23:45"
+    lines:
+      - [1, 0, lead, "Patient one, male, thirty, head injury, vomiting."]
+      - [2, 10, lead, "Don't give him morphine, his GCS is dropping."]
+      - [3, 20, assist, "Ondansetron four milligrams IV, not waiting, given."]
+      - [4, 32, lead, "Patient one, GCS twelve."]
+    truth:
+      - {patient: P1, kind: drug, name: ondansetron, dose: 4, unit: mg, route: IV, intent: given, lines: [3], via: carry_over}
+    no_entry: [{line: 2, tag: negated_order, drug: morphine}, {line: 4, tag: vitals_line}]

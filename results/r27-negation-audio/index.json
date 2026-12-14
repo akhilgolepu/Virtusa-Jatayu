@@ -1,0 +1,206 @@
+[
+ {
+  "id": "N01_no_morphine_low_pressure",
+  "duration_s": 46.8,
+  "voices": [
+   "arctic-aup",
+   "libritts_r-102",
+   "vctk-p227"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low engine",
+  "snr_db": 20
+ },
+ {
+  "id": "N02_morphine_not_given_after",
+  "duration_s": 38.3,
+  "voices": [
+   "arctic-slp",
+   "libritts_r-177",
+   "vctk-p228"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "medium siren",
+  "snr_db": 10
+ },
+ {
+  "id": "N03_second_medic_cancels_morphine",
+  "duration_s": 55.5,
+  "voices": [
+   "arctic-gka",
+   "libritts_r-233",
+   "vctk-p229"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low siren and engine",
+  "snr_db": 20
+ },
+ {
+  "id": "N04_hold_the_ondansetron",
+  "duration_s": 38.0,
+  "voices": [
+   "arctic-ksp",
+   "libritts_r-318",
+   "vctk-p230"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "medium siren and engine",
+  "snr_db": 10
+ },
+ {
+  "id": "N05_second_medic_stops_naloxone",
+  "duration_s": 45.0,
+  "voices": [
+   "arctic-axb",
+   "libritts_r-404",
+   "vctk-p231"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low engine",
+  "snr_db": 20
+ },
+ {
+  "id": "N06_two_patients_not_given_after",
+  "duration_s": 51.0,
+  "voices": [
+   "arctic-aup",
+   "libritts_r-555",
+   "vctk-p232"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "high siren",
+  "snr_db": 5
+ },
+ {
+  "id": "N07_cancel_in_the_same_breath",
+  "duration_s": 42.0,
+  "voices": [
+   "arctic-slp",
+   "libritts_r-678",
+   "vctk-p233"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "medium engine",
+  "snr_db": 10
+ },
+ {
+  "id": "N08_control_no_response_then_more",
+  "duration_s": 55.1,
+  "voices": [
+   "arctic-gka",
+   "libritts_r-812",
+   "vctk-p236"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low engine",
+  "snr_db": 20
+ },
+ {
+  "id": "N09_withheld_on_warfarin",
+  "duration_s": 43.7,
+  "voices": [
+   "arctic-ksp",
+   "libritts_r-11",
+   "vctk-p225"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "medium engine",
+  "snr_db": 10
+ },
+ {
+  "id": "N10_scratch_that_wrong_route",
+  "duration_s": 33.5,
+  "voices": [
+   "arctic-axb",
+   "libritts_r-45",
+   "vctk-p226"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low siren",
+  "snr_db": 20
+ },
+ {
+  "id": "N11_historical_and_do_not_give",
+  "duration_s": 38.2,
+  "voices": [
+   "arctic-aup",
+   "libritts_r-102",
+   "vctk-p227"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "medium siren and engine",
+  "snr_db": 10
+ },
+ {
+  "id": "N12_dont_give_him_morphine",
+  "duration_s": 36.9,
+  "voices": [
+   "arctic-slp",
+   "libritts_r-177",
+   "vctk-p228"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "high engine",
+  "snr_db": 5
+ }
+]
