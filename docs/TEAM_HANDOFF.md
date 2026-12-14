@@ -1,4 +1,4 @@
-# Scribe108: team handoff (updated 8 December 2026, after round 25: demo ready to rehearse)
+# Scribe108: team handoff (updated 14 December 2026, after round 26: vitals, injuries and handover)
 
 For the two teammates joining the build. Read this first, then `README.md` and `DECISIONS.md` in the repository.
 
@@ -75,6 +75,13 @@ For the two teammates joining the build. Read this first, then `README.md` and `
 > **Round 25 (8 December): the demo says Nitrostat again.** Line 3 is "We gave patient one Nitrostat, four hundred micrograms, under the tongue.", **not
 > the GTN line of round 24.** The step that plays every number before confirming stays. No app code changed. 4 of 5 dry runs passed every step; in one
 > the route of morphine was misheard and had to be entered by hand. Practise that too. Packet: `results/packets/round25/README.md`.
+>
+> **Round 26 (14 December): vitals, injuries and the ATMIST handover.** The app now reads heart rate, blood pressure, resp rate, SpO2, temperature,
+> glucose, GCS and pain score, and age, sex, complaint, mechanism and injuries, each with patient, time and words. They are never entries and stay
+> unconfirmed until the reviewer confirms them. Each patient has a read-only handover (screen, JSON, PDF); Treatment lists confirmed entries only.
+> **A misheard number in a vital can be wrong with no warning** (4 of 51 on the dev scenes), so play it. The demo has one more line (patient two's
+> pressure and sats) and a handover step: 5 of 5 dry runs passed. Drug numbers did not change on any set. The work now runs on the conda env `ml`.
+> Packet: `results/packets/round26/README.md`.
 
 ## 1. What the project is
 

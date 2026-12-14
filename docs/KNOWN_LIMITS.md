@@ -1,6 +1,6 @@
-# Known limits (feature freeze `freeze-r22`, updated in round 25)
+# Known limits (feature freeze `freeze-r22`, lifted for vitals, injuries and handover in round 26)
 
-One line per limit, with the scene that shows it. All scenes are dev scenes with synthetic voices: `dev-sc` (dev-A), `devb-sc` (dev-B), `B` (blind v1), `C` (blind v2), `N` and `K` (new person), `D` (out of range), `R` (return). "Silent" means no warning on the entry. Counts are from the round 24 build; round 25 changed no app code. Later rounds fix bugs only.
+One line per limit, with the scene that shows it. All scenes are dev scenes with synthetic voices: `dev-sc` (dev-A), `devb-sc` (dev-B), `B` (blind v1), `C` (blind v2), `N` and `K` (new person), `D` (out of range), `R` (return). "Silent" means no warning on the entry. Counts for drugs are from the round 24 build; rounds 25 and 26 did not change them on any set. `V` is the round 26 vitals set (12 dev scenes written by the same person who wrote the reader).
 
 ## Wrong with no warning
 
@@ -59,6 +59,23 @@ A number that is misheard as another usual number looks normal. No check can see
 | A number of puffs is read as the dose ("One puff GTN": dose 1, with a warning). | C4 |
 | A unit said only in the sentence without the drug name is not joined to the drug. | C2 |
 | Adrenaline 10 mg IV is warned about as a mg/mcg mix-up and not as out of range. | D6 |
+
+## Vitals, injuries and handover (round 26)
+
+Numbers from the 12 `V` scenes, final round 26 build: 51 of 68 vitals read, 45 with the right value, 0 on the wrong patient without a warning. Findings: 47 of 61 read.
+
+| Limit | Scene |
+|---|---|
+| **A vital with a misheard number has the wrong value and no warning** when the wrong number is still plausible: 88 read as 80 ("Heart rate, 80. 8"), 98 as 90 ("SATS 90"), 128 as 120, 38.2 °C as 30 °C ("temperature 30, 8.2"; 30 is the low end of the range). 4 of 51 vitals read. A number outside the range is warned, never corrected ("pulse 7", "100 over 6"). **Play every number before confirming.** | V02, V03, V05, V07 |
+| **A vitals line can still make a drug entry when the word of the vital is misheard**: "Satsnow 94" and "Saxman 2-2" (a sats line) became unknown drugs with a "not in the drug list" warning, and "sugar no 110 after the dextrose" (now) made dextrose with a dose of 110, with warnings. A vital that is read never makes a drug entry. | V10, V04, V07 |
+| A vital is not read when its word or number is misheard: "SAS 921", "sit around the mouse at 88" (sats), "falls 100" (pulse), "pay 9 out of 10" (pain), "rest 16" (resp rate; not taken, "rest" is too common), "DCS13" (GCS), "breathing for a minute" (four a minute). 17 of 68 vitals on the V scenes not read. | V02, V04, V07, V09, V12; C5, C2 and B3 of the blind sets |
+| "One fifty by eighty-five" is not read as a blood pressure: only "over" and "/" are (here also heard as "150 by 8 to 5"). | V09 |
+| A vital with no patient name past 60 seconds after the last one stays Unassigned and must be given a patient: 10 of 51. | V02, V05, V06, V11 |
+| Injuries are read in five forms only ("cut to the thigh", "leg looks broken", "burns to both forearms", ...): 5 of 10. "Ankle swollen", "stabbed in the abdomen", "open fracture to the right shin", "abrasions to both knees" are not read. | V03, V08, V11 |
+| Complaint and mechanism words come from a short list: "sweating", "wheezing", "coughing", "post-ictal", "bee sting", "found on the floor" are not read. One mechanism can be two lines ("head-on", "collision"). | V04, V05, V06, V07, V09, V10, V01 |
+| Some ages are not read: "male 20s" with no comma, "a boy, about eight bones ...", "male, 70 central chest ...", "about 4 to 5" (45). | V11, V04, V06, V07 |
+| The time of the incident is never read. The handover says "Not stated" and gives the time the recording started. | all |
+| Every vital and finding stays "unconfirmed" until the reviewer confirms it; the handover marks each such line. Nothing is coded (no SNOMED for injuries). | all |
 
 ## Workload and evidence
 
