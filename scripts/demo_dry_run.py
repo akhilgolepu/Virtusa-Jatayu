@@ -8,7 +8,8 @@ A cold start here is: a fresh copy of the COMMITTED code in an empty folder (git
 session; new processes, so no model is in memory; a new browser profile. The operating system's file cache is not cleared.
 Each run is inside a network namespace with only a loopback interface (unshare -rn), as in scripts/wifi_off_proof.py. The app is started with
 ./start_demo.sh, with its pre-flight, as the presenter does. The browser is headless Chromium with the WAV file as its microphone.
-<folder> is one with node_modules/playwright and, in browsers/, its Chromium (npm i playwright; PLAYWRIGHT_BROWSERS_PATH=browsers npx playwright install chromium)."""
+<folder> is one with node_modules/playwright and, in browsers/, its Chromium; by default the one bash scripts/setup_tools.sh
+installs (~/.local/share/jatayu-tools/pw, with Chromium's libasound in lib/)."""
 from __future__ import annotations
 
 import argparse
@@ -227,7 +228,9 @@ def one(n: int, out: Path, playwright: Path) -> int:
         arg = {"base": f"http://127.0.0.1:{PORT}", "tree": str(tree), "wav": str(SCENE / f"{ID}.wav"), "seconds": scene["duration_s"] + 1, "killAt": KILL_AT, "out": str(out),
                "log": str(out / "restart.log"), "python": sys.executable, "described": scene["entries"][2]["name"], "second": scene["entries"][3]["name"],
                "vitals": scene.get("vitals", [])}
-        subprocess.run(["node", "hands_free_demo.mjs", json.dumps(arg)], cwd=playwright, env={**os.environ, "PLAYWRIGHT_BROWSERS_PATH": str(playwright / "browsers")}, timeout=400)
+        subprocess.run(["node", "hands_free_demo.mjs", json.dumps(arg)], cwd=playwright, timeout=400,
+                       env={**os.environ, "PLAYWRIGHT_BROWSERS_PATH": str(playwright / "browsers"),  # round 27: Chromium's libasound
+                            "LD_LIBRARY_PATH": ":".join(x for x in (str(playwright / "lib"), os.environ.get("LD_LIBRARY_PATH", "")) if x)})
         if (out / "browser.json").exists():
             b = json.loads((out / "browser.json").read_text())
             steps += b["steps"]
@@ -262,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("part", choices=["build", "extend", "run"])
     ap.add_argument("--runs", type=int, default=5)
-    ap.add_argument("--playwright", type=Path)
+    ap.add_argument("--playwright", type=Path, default=Path.home() / ".local/share/jatayu-tools/pw")  # scripts/setup_tools.sh
     ap.add_argument("--tag", default="r26-demo")
     ap.add_argument("--inside", type=int, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)

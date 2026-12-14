@@ -151,16 +151,35 @@ cd Virtusa-Jatayu
 git checkout f2r-evidence          # all current work is here; main is older (merged only in phase 7)
 ```
 
-1. **Python environment.** Akhil uses a conda environment named `anpr` with `requirements.txt`; exact versions are in
-   `requirements.lock`.
-   - `llama-cpp-python` is only for the optional LLM; skip it.
-2. **Models** (about 11 GB, needs internet once): `bash scripts/download_assets.sh`.
-3. **Data:** unzip `scribe108-dev-data.zip` from this bundle at the repository root.
-4. **Check:** run `python -m scripts.setup_check`. Every line must say PASS.
+1. **Python environment** (round 27). The conda env is named **`ml`** (Python 3.12). It was `anpr` until round 26.
+   `requirements.lock` holds the exact versions of everything, recorded from the demo laptop:
+   ```bash
+   conda create -n ml python=3.12 && conda activate ml
+   pip install --extra-index-url https://download.pytorch.org/whl/cu128 -r requirements.lock
+   ```
+   - torch is 2.11.0+cu128 (CUDA 12.8 runtime). Windows NVIDIA driver 621.47 or later; WSL has no Linux driver of its own.
+   - `llama-cpp-python` is only for the optional LLM. It is built from source for the RTX 5060 (sm_120) with the CUDA 13.3
+     toolkit in `/usr/local/cuda`:
+     `CUDACXX=/usr/local/cuda/bin/nvcc CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=120" pip install --no-binary llama-cpp-python llama-cpp-python==0.3.36`.
+     Skip it without that GPU.
+   - Every shell: `conda activate ml && source scripts/env.sh` (CUDA library path, and the tools below on PATH).
+2. **Tools outside Python, one command:** `bash scripts/setup_tools.sh`.
+   - It installs ffmpeg 9.1.0, node 24.22.3, Playwright 1.66.0 and its Chromium 1259 into `~/.local/share/jatayu-tools`, without sudo.
+   - The versions are the `# tool:` lines of `requirements.lock`.
+   - ffmpeg is needed by the recording-import tests. Chromium is only for the scripted dry runs.
+3. **Models** (about 11 GB, needs internet once): `bash scripts/download_assets.sh`.
+4. **Data:** unzip `scribe108-dev-data.zip` from this bundle at the repository root.
+5. **Check:** run `python -m scripts.setup_check`. Every line must say PASS.
    - Without an NVIDIA GPU, run with `JATAYU_ASR_DEVICE=cpu JATAYU_ASR_COMPUTE=int8`. Speech is slower but still
      faster than real time (`results/r15-rtf/`).
-5. **Run:** `export TZ=Asia/Kolkata && ./start_demo.sh`, then open `http://localhost:8000`.
-6. **Tests:** `python -m pytest -q`. All should pass; the xfails are expected.
+6. **Run:** `export TZ=Asia/Kolkata && ./start_demo.sh`, then open `http://localhost:8000`.
+   - The pre-flight now also checks that the tools and the key packages (torch and its CUDA, llama-cpp-python,
+     faster-whisper, CTranslate2) match `requirements.lock`. It starts nothing if they do not.
+7. **Tests:** `python -m pytest -q`. All should pass; the xfails are expected.
+8. **Pushing:** the GitHub CLI is not installed in WSL, so the HTTPS remote cannot log in from there. Push over SSH with
+   your key, without changing the remote: `git push git@github.com:akhilgolepu/Virtusa-Jatayu.git f2r-evidence`.
+   Then `git fetch git@github.com:akhilgolepu/Virtusa-Jatayu.git f2r-evidence:refs/remotes/origin/f2r-evidence` keeps
+   `origin/f2r-evidence` up to date.
 
 ## 5. Rules everyone follows
 

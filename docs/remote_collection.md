@@ -33,7 +33,7 @@ ngrok config add-authtoken <your-ngrok-token>
 ## 2. Open the collection
 
 ```bash
-conda activate anpr && cd ~/VirtusaJatayu
+conda activate ml && cd ~/VirtusaJatayu
 python -m scripts.remote_record_server                                # terminal 1: 127.0.0.1:8020, no request logs
 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8020        # terminal 2: prints https://<random>.trycloudflare.com
 # fallback instead of cloudflared:   ngrok http 127.0.0.1:8020

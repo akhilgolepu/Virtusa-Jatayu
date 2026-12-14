@@ -31,7 +31,7 @@ thing stored with the audio.
 
 1. Each speaker agrees that their recordings are kept on this laptop to measure speech recognition, under the code
    only.
-2. Start the app: `conda activate anpr && export TZ=Asia/Kolkata && ./start_demo.sh`. The browser opens on the Windows
+2. Start the app: `conda activate ml && export TZ=Asia/Kolkata && ./start_demo.sh`. The browser opens on the Windows
    side. The microphone needs `localhost`, not an IP address.
 3. Use the same microphone for all three speakers if you can, and note which one it was.
 

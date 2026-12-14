@@ -5,9 +5,9 @@
 # Decision-support demo, not a clinical device.
 set -euo pipefail
 cd "$(dirname "$0")"
-if [[ "${CONDA_DEFAULT_ENV:-}" != "anpr" ]]; then
+if [[ "${CONDA_DEFAULT_ENV:-}" != "ml" ]]; then
   eval "$(conda shell.bash hook)"
-  conda activate anpr
+  conda activate ml
 fi
 source scripts/env.sh
 exec python -m scripts.start_demo "$@"

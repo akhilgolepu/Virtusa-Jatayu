@@ -6,7 +6,7 @@ template YAML are committed.
 ## Rebuild from scratch (offline once models/ESC-50 are downloaded)
 
 ```bash
-conda activate anpr
+conda activate ml
 python -m datagen.build --seed 1234                 # text + gold, splits, frozen test, STATS.md, review sheet
 python -m datagen.render --noise                    # Piper speech for every split + noisy dev/test (20/10/5 dB)
 python -m datagen.prompts                           # 240 recording prompts for /record (refuses to overwrite)

@@ -13,7 +13,8 @@ a PDF. Every step is appended to a hash-chained audit log.
 Target: WSL2 (Ubuntu) on the Windows laptop with an NVIDIA GPU; the browser runs on the Windows side.
 
 ```bash
-conda activate anpr
+conda activate ml
+bash scripts/setup_tools.sh              # once, online: ffmpeg, node, Playwright + Chromium (versions in requirements.lock)
 bash scripts/download_assets.sh          # once, online: models, voices, noise
 python -m scripts.setup_check            # every line must say PASS (GPU, ASR, LLM, TTS, offline)
 export TZ=Asia/Kolkata                   # WSL's clock is UTC; times are read relative to the device clock
@@ -105,7 +106,7 @@ checked immediately (the page shows what was heard); test takes are saved sealed
 "re-record" for a bad take. Then import, using your own anonymous id:
 
 ```bash
-conda activate anpr
+conda activate ml
 python -m scripts.import_real --from-recordings --speaker S01
 ```
 

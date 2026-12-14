@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fetch every model and dataset the app needs, so the demo runs fully offline afterwards.
-# Usage: conda activate anpr && bash scripts/download_assets.sh
+# Usage: conda activate ml && bash scripts/download_assets.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 M=models; D=data/raw

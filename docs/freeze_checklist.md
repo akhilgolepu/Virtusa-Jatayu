@@ -7,7 +7,7 @@ week 7 (S7).
 The mechanical items are checked by one command. Each line prints PASS or FAIL, and the command exits 1 on any FAIL:
 
 ```bash
-conda activate anpr && source scripts/env.sh
+conda activate ml && source scripts/env.sh
 python -m scripts.freeze_check --pytest --out results/<freeze-tag>/freeze_check.json
 ```
 

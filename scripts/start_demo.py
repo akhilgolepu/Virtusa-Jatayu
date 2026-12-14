@@ -1,5 +1,5 @@
 """python -m scripts.start_demo [--check-only] [--no-browser] [--port 8000] [--out results/<tag>/preflight.json]
-(or ./start_demo.sh, which activates the anpr env and the CUDA library path first)
+(or ./start_demo.sh, which activates the ml env, the CUDA library path and the tools of scripts/setup_tools.sh first)
 
 One command for the demo: a PRE-FLIGHT that fails loudly, then the server, then the browser.
 Pre-flight (every item must pass; any FAIL prints in capitals and exits 1 without starting anything):
@@ -13,6 +13,9 @@ Pre-flight (every item must pass; any FAIL prints in capitals and exits 1 withou
   port     the port is free on 127.0.0.1
   remote   (round 14) the remote recording server and any tunnel (cloudflared, ngrok) are NOT running: a demo never runs
            with a tunnel open
+  tools    (round 27) ffmpeg, node, Playwright and its Chromium exist at the versions of the "# tool:" lines of
+           requirements.lock (install: bash scripts/setup_tools.sh)
+  versions (round 27) torch and its CUDA runtime, llama-cpp-python, faster-whisper and CTranslate2 match requirements.lock
 The server binds to 127.0.0.1 only. The LLM itself is not loaded here (it loads on the first hybrid utterance); its file
 is checked, and scripts/setup_check.py remains the full G0 check that also runs it."""
 from __future__ import annotations
@@ -97,6 +100,80 @@ def check_offline_env() -> dict:
     bad = [k for k in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE") if os.environ.get(k) != "1"]
     return {"pass": not bad, "detail": f"not set to 1: {', '.join(bad)}" if bad else
             "HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1; ASR and voice checks run with outbound sockets blocked"}
+
+
+TOOLS_DIR = Path.home() / ".local/share/jatayu-tools"
+LOCK = config.ROOT / "requirements.lock"
+
+
+def lock_pins(lock: Path = LOCK) -> tuple[dict, dict]:
+    """(python pins, tool pins) of requirements.lock; tool pins are its '# tool: name==version' lines."""
+    pins, tools = {}, {}
+    for line in lock.read_text().splitlines():
+        if line.startswith("# tool: ") and "==" in line:
+            n, v = line[len("# tool: "):].split("#")[0].strip().split("==", 1)
+            tools[n] = v
+        elif line.strip() and not line.startswith("#") and "==" in line:
+            n, v = line.split("#")[0].strip().split("==", 1)
+            pins[n.lower()] = v
+    return pins, tools
+
+
+def same_version(a: str, b: str) -> bool:
+    """'9.1' and '9.1.0' are the same version (ffmpeg prints the first, conda calls it the second)."""
+    def strip(v: str) -> list[str]:
+        parts = v.split(".")
+        while len(parts) > 1 and parts[-1] == "0":
+            parts.pop()
+        return parts
+
+    return strip(a) == strip(b)
+
+
+def _ffmpeg_version() -> str | None:
+    exe = shutil.which("ffmpeg")
+    if exe is None:
+        return None
+    first = subprocess.run([exe, "-version"], capture_output=True, text=True, timeout=20).stdout.split("\n", 1)[0]
+    return first.split()[2] if first.startswith("ffmpeg version") else first
+
+
+def _node_version() -> str | None:
+    exe = shutil.which("node")
+    return subprocess.run([exe, "-v"], capture_output=True, text=True, timeout=20).stdout.strip().lstrip("v") if exe else None
+
+
+def check_tools(tools_dir: Path | None = None, lock: Path = LOCK) -> dict:
+    """(round 27) ffmpeg and node on PATH, Playwright and its Chromium in the tools folder, each at the version of the
+    '# tool:' lines of requirements.lock. Install or repair them with: bash scripts/setup_tools.sh"""
+    tools_dir = tools_dir or TOOLS_DIR
+    want = lock_pins(lock)[1]
+    pw = tools_dir / "pw"
+    pkg = pw / "node_modules/playwright/package.json"
+    have = {"ffmpeg": _ffmpeg_version(), "node": _node_version(),
+            "playwright": json.loads(pkg.read_text())["version"] if pkg.exists() else None,
+            "chromium": want.get("chromium") if (pw / "browsers" / f"chromium-{want.get('chromium')}").is_dir() else None}
+    bad = [f"{n} {'missing' if have[n] is None else have[n]} (lock {want.get(n)})" for n in have
+           if have[n] is None or not same_version(have[n], want.get(n, ""))]
+    if not (pw / "lib/libasound.so.2").exists():
+        bad.append("libasound.so.2 for Chromium missing")
+    return {"pass": not bad, "detail": ("; ".join(bad) + ": run bash scripts/setup_tools.sh") if bad else
+            ", ".join(f"{n} {v}" for n, v in have.items()) + " as in requirements.lock"}
+
+
+def check_versions(lock: Path = LOCK) -> dict:
+    """(round 27) the packages that decide the numbers are at the versions of requirements.lock: torch and its CUDA
+    runtime, llama-cpp-python, faster-whisper, CTranslate2."""
+    from importlib import metadata
+
+    import torch
+
+    pins, tools = lock_pins(lock)
+    have = {n: metadata.version(n) for n in ("torch", "llama-cpp-python", "faster-whisper", "ctranslate2")}
+    have["torch-cuda"] = torch.version.cuda
+    want = {n: pins.get(n) for n in ("torch", "llama-cpp-python", "faster-whisper", "ctranslate2")} | {"torch-cuda": tools.get("torch-cuda")}
+    bad = [f"{n} {have[n]} (lock {want[n]})" for n in have if have[n] != want[n]]
+    return {"pass": not bad, "detail": "; ".join(bad) if bad else ", ".join(f"{n} {v}" for n, v in have.items()) + " as in requirements.lock"}
 
 
 def check_asr() -> dict:
@@ -190,7 +267,7 @@ def preflight(port: int) -> dict:
     results = {}
     plan = [("gpu", check_gpu), ("models", check_models), ("config", check_config), ("offline", check_offline_env),
             ("asr", check_asr), ("voice", check_voice), ("audit", check_audit), ("port", lambda: check_port(port)),
-            ("remote", check_remote)]
+            ("remote", check_remote), ("tools", check_tools), ("versions", check_versions)]
     for name, fn in plan:
         try:
             if name in ("asr", "voice"):

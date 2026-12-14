@@ -2,16 +2,16 @@ av==18.1.0  # 19.x dropped av.open(metadata_errors=) which faster-whisper 1.2.1 
 ctranslate2==4.8.4
 fastapi==0.115.12
 faster-whisper==1.2.1
-httpx==0.28.1
+httpx==0.29.0
 jsonschema==4.26.0
 piper-tts==1.8.0
-pydantic==2.11.4
+pydantic==2.14.4
 pytest==9.1.1
 python-multipart==0.0.20
-PyYAML==6.0.2
+PyYAML==6.0.4
 RapidFuzz==3.14.5
 uvicorn==0.34.3
 jiwer==4.0.0
-llama-cpp-python==0.3.36  # built from source with CUDA 13.0 (conda env cudabuild), sm_120; see README
+llama-cpp-python==0.3.36  # built from source with CUDA 13.3 (system toolkit /usr/local/cuda), sm_120; see README
 pypdf==6.21.4
 reportlab==5.1.0
