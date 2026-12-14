@@ -11,7 +11,8 @@ recogniser ("130/80"). The unit is the one spoken, else the standard unit of tha
 fit the value, no unit is guessed and the vital carries `unit_not_stated` (temperature: the standard is degrees Celsius;
 blood glucose has two standards, mmol/L and mg/dL: the one the value fits is used, and neither when it fits both or
 none). A value outside the plausible range of its vital carries `vital_implausible`: it is a warning, the value is never
-changed.
+changed. A plausible value in a critical band (CRITICAL, round 27, each band with its source) carries `vital_critical`:
+also a warning, never a correction.
 
 Complaint, mechanism and injuries (part B) are free text (the words as said), not mapped to any code. An injury is an
 injury word with a body site in the same clause ("deep cut to the thigh", "leg looks broken", "burns to both forearms",
@@ -32,6 +33,23 @@ STANDARD_UNIT = {"hr": "/min", "bp": "mmHg", "rr": "/min", "spo2": "%", "temp": 
 # plausible ranges (inclusive); outside -> vital_implausible (a warning; the value is kept as heard)
 RANGE = {"hr": (20, 250), "bp_sys": (50, 260), "bp_dia": (20, 160), "rr": (4, 60), "spo2": (50, 100),
          "°C": (30, 43), "°F": (86, 109.4), "mmol/L": (1.0, 35.0), "mg/dL": (18, 630), "gcs": (3, 15), "pain": (0, 10)}
+# round 27: critical bands. A plausible value inside one carries `vital_critical`: a warning to check the number (a misheard
+# number can land there) and to act on it; the value is never changed. (low, high): critical if value < low or > high;
+# GCS is critical at 8 or less. Sources, per band (the band is the round's; where the source draws the line elsewhere,
+# that is said):
+#   temp    < 35 °C            NEWS2 (Royal College of Physicians, 2017): temperature <= 35.0 °C scores 3, the highest
+#           > 40 °C            hyperthermia of heat stroke: core temperature above 40 °C (Bouchama et al., N Engl J Med 2002)
+#   spo2    < 90 %             WHO pulse oximetry training manual (2011): SpO2 below 90 % is hypoxaemia that needs
+#                              oxygen; NEWS2 scores <= 91 % as 3
+#   bp      systolic < 90      NEWS2: systolic <= 90 mmHg scores 3
+#           systolic > 200     the round's band; ACC/AHA 2017 hypertension guideline calls > 180 a severe elevation and
+#                              NEWS2 scores >= 220 as 3
+#   hr      < 40 or > 140      NEWS2: <= 40 and >= 131 score 3 (the round's upper band is higher)
+#   rr      < 8 or > 30        NEWS2: <= 8 and >= 25 score 3 (the round's upper band is higher)
+#   gcs     <= 8               ATLS (American College of Surgeons, 10th ed.): GCS 8 or less, secure the airway
+#   glucose < 70 mg/dL, < 3.9 mmol/L   ADA Standards of Care: level 1 hypoglycaemia is below 70 mg/dL (3.9 mmol/L)
+CRITICAL = {"°C": (35, 40), "°F": (95, 104), "spo2": (90, None), "bp_sys": (90, 200), "hr": (40, 140), "rr": (8, 30),
+            "mg/dL": (70, None), "mmol/L": (3.9, None)}
 
 # the word that names a vital; the number follows it (after at most a few filler words)
 _KEYWORD = {
@@ -216,6 +234,26 @@ def _plausible(vital: str, value: float, value2: float | None, unit: str | None)
     return out(vital, value, LABEL[vital])
 
 
+def _critical(vital: str, value: float, unit: str | None) -> list[dict]:
+    """vital_critical for a value in a critical band (see CRITICAL). Called only for a plausible value."""
+    if vital == "gcs":
+        bad = value <= 8
+        band = "8 or less"
+    else:
+        key = {"temp": unit, "glucose": unit, "bp": "bp_sys"}.get(vital, vital)
+        if key not in CRITICAL:
+            return []  # pain; a temperature or glucose with no unit (it already says the unit is not stated)
+        lo, hi = CRITICAL[key]
+        bad = value < lo or (hi is not None and value > hi)
+        band = f"below {lo:g}" + (f" or above {hi:g}" if hi is not None else "")
+    if not bad:
+        return []
+    name = "Systolic pressure" if vital == "bp" else LABEL[vital]
+    u = f" {unit}" if unit and not unit.startswith("/") else ""
+    return [_warn("vital_critical", f"{name} {value:g}{u} is in the critical band ({band}): check the number, then act on "
+                                    "it (not changed).")]
+
+
 def _vital_after(vital: str, nt: NormalisedText, key: re.Match) -> Finding | None:
     k = _skip_filler(nt, _first_token_from(nt, key.end()))
     got = _number_at(nt, k)
@@ -253,7 +291,8 @@ def _vital_after(vital: str, nt: NormalisedText, key: re.Match) -> Finding | Non
     if word == "sets" and not (50 <= value <= 100 and spoken in (None, "%")):
         return None
     unit, usrc, warns = _unit(vital, value, spoken)
-    warns += _plausible(vital, value, value2, unit)
+    plaus = _plausible(vital, value, value2, unit)
+    warns += plaus or _critical(vital, value, unit)
     last = nt.tokens[end - 1] if end > 0 else nt.tokens[j - 1]
     span = (key.start(), last.raw_end)
     return Finding("vital", vital, span, nt.raw[span[0]:span[1]], value, value2, unit, usrc, warnings=warns)
@@ -277,7 +316,8 @@ def _bare_bp(nt: NormalisedText, taken: list[Span]) -> list[Finding]:
                         and not any(s[0] < span[1] and span[0] < s[1] for s in taken)):
                     spoken, end = _spoken_unit("bp", nt, got2[1])
                     unit, usrc, warns = _unit("bp", a, spoken)
-                    warns += _plausible("bp", a, b, unit)
+                    plaus = _plausible("bp", a, b, unit)
+                    warns += plaus or _critical("bp", a, unit)
                     span = (span[0], toks[end - 1].raw_end)
                     out.append(Finding("vital", "bp", span, nt.raw[span[0]:span[1]], a, b, unit, usrc, warnings=warns))
                     k = end

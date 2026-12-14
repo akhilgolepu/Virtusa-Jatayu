@@ -103,3 +103,29 @@ def test_the_recognisers_spelling_of_the_word(text, vital, value):
 @pytest.mark.parametrize("text", ["Two sets of 12 leads done.", "Paint 3 coats.", "sets 3 more"])
 def test_those_spellings_alone_are_no_vital(text):
     assert read_vitals(text) == []
+
+
+# round 27: critical bands, a warning, never a correction
+@pytest.mark.parametrize("text,vital,value", [
+    ("temp thirty four point two", "temp", 34.2), ("temperature 40.5", "temp", 40.5), ("sats eighty-eight", "spo2", 88),
+    ("BP eighty-two over forty-six", "bp", 82), ("pressure 210 over 120", "bp", 210), ("pulse thirty-eight", "hr", 38),
+    ("heart rate one hundred and fifty", "hr", 150), ("resps six", "rr", 6), ("resps thirty-two", "rr", 32),
+    ("GCS eight", "gcs", 8), ("sugar 2.1 mmol", "glucose", 2.1), ("glucose 54", "glucose", 54),
+    ("temperature 94 fahrenheit", "temp", 94)])
+def test_a_value_in_a_critical_band_is_warned_and_kept(text, vital, value):
+    f = one(text, vital)
+    assert f.value == value and [w["code"] for w in f.warnings] == ["vital_critical"]
+
+
+@pytest.mark.parametrize("text,vital", [
+    ("temp thirty-five", "temp"), ("temperature 40", "temp"), ("sats ninety", "spo2"), ("BP ninety over sixty", "bp"),
+    ("pressure 200 over 110", "bp"), ("pulse forty", "hr"), ("heart rate one forty", "hr"), ("resps eight", "rr"),
+    ("resps thirty", "rr"), ("GCS nine", "gcs"), ("sugar 3.9 mmol", "glucose"), ("glucose 70", "glucose"),
+    ("pain ten out of ten", "pain")])
+def test_the_edge_of_each_band_is_not_critical(text, vital):
+    assert not one(text, vital).warnings
+
+
+def test_an_implausible_value_has_one_warning_and_no_unit_no_critical_guess():
+    assert [w["code"] for w in one("pulse seven", "hr").warnings] == ["vital_implausible"]
+    assert [w["code"] for w in one("temperature 60", "temp").warnings] == ["unit_not_stated"]
