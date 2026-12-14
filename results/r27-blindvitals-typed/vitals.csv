@@ -1,0 +1,32 @@
+scene,lines,type,truth,truth_patient,via,found,value_ok,unit_ok,correct,silent_wrong_vital,patient,got,got_unit,got_patient,words,warnings,components,components_read,note
+V1_chest_pain_trend,[2],hr,108,P1,,True,True,True,True,False,right,Heart rate 108/min,/min,P1,Pulse one hundred and eight,[],,False,
+V1_chest_pain_trend,[3],bp,158/96,P1,,True,True,True,True,False,right,Blood pressure 158/96 mmHg,mmHg,P1,BP one fifty-eight over ninety-six,[],,False,
+V1_chest_pain_trend,[4],spo2,93,P1,,True,True,True,True,False,right,SpO2 93 %,%,P1,Sats ninety-three,[],,False,on room air
+V1_chest_pain_trend,[6],hr,96,P1,,True,True,True,True,False,unassigned,Heart rate 96/min,/min,,pulse ninety-six,[],,False,
+V1_chest_pain_trend,[6],bp,140/88,P1,,True,True,True,True,False,unassigned,Blood pressure 140/88 mmHg,mmHg,,BP one forty over eighty-eight,[],,False,
+V2_two_patients_vitals_switch,[2],hr,84,P1,,True,True,True,True,False,right,Heart rate 84/min,/min,P1,heart rate eighty-four,[],,False,
+V2_two_patients_vitals_switch,[2],bp,122/78,P1,,True,True,True,True,False,right,Blood pressure 122/78 mmHg,mmHg,P1,BP one twenty-two over seventy-eight,[],,False,
+V2_two_patients_vitals_switch,[4],hr,114,P2,,True,True,True,True,False,right,Heart rate 114/min,/min,P2,pulse one hundred and fourteen,[],,False,
+V2_two_patients_vitals_switch,[4],bp,100/62,P2,,True,True,True,True,False,right,Blood pressure 100/62 mmHg,mmHg,P2,BP one hundred over sixty-two,[],,False,
+V2_two_patients_vitals_switch,[4],rr,24,P2,,True,True,True,True,False,right,Respiratory rate 24/min,/min,P2,resps twenty-four,[],,False,
+V2_two_patients_vitals_switch,[5],spo2,97,P2,carry_over_stale,True,True,True,True,False,right,SpO2 97 %,%,,Sats ninety-seven,[],,False,stale gap
+V3_glucose_units,[2],glucose,54 mg/dL,P1,,False,False,False,False,False,-,,,,,[],,False,
+V3_glucose_units,[4],glucose,112 not stated,P1,,True,True,False,False,True,unassigned,Blood glucose 112 mg/dL,mg/dL,,sugar one hundred and twelve,[],,False,no unit said
+V4_head_injury_gcs,[2],gcs,11,P1,,True,True,True,True,False,right,GCS 11/15,/15,P1,GCS eleven,[],E3 V3 M5,False,
+V4_head_injury_gcs,[4],rr,18,P1,,True,True,True,True,False,right,Respiratory rate 18/min,/min,P1,Resp rate eighteen,[],,False,
+V4_head_injury_gcs,[4],spo2,95,P1,,True,True,True,True,False,right,SpO2 95 %,%,P1,sats ninety-five,[],,False,on oxygen
+V4_head_injury_gcs,[5],gcs,9,P1,,True,True,True,True,False,unassigned,GCS 9/15,/15,,GCS now nine,[],,False,later value is a new reading
+V5_numbers_that_are_not_vitals,[3],temp,35.4 C,P1,,True,True,True,True,False,right,Temperature 35.4 °C,°C,P1,Temp thirty-five point four,[],,False,
+V5_numbers_that_are_not_vitals,[6],pain,4,P1,,True,True,True,True,False,unassigned,Pain score 4/10,/10,,Pain four out of ten,[],,False,
+V6_critical_values,[2],temp,39.8 C,P1,,True,True,True,True,False,right,Temperature 39.8 °C,°C,P1,Temp thirty-nine point eight,[],,False,
+V6_critical_values,[3],hr,132,P1,,True,True,True,True,False,right,Heart rate 132/min,/min,P1,Heart rate one hundred and thirty-two,[],,False,
+V6_critical_values,[4],bp,82/46,P1,,True,True,True,True,False,right,Blood pressure 82/46 mmHg,mmHg,P1,BP eighty-two over forty-six,[],,False,
+V6_critical_values,[5],rr,30,P1,,True,True,True,True,False,right,Respiratory rate 30/min,/min,P1,Resps thirty,[],,False,
+V6_critical_values,[5],spo2,88,P1,,True,True,True,True,False,right,SpO2 88 %,%,P1,sats eighty-eight,[],,False,
+V7_burns_described_patients,[2],hr,92,P_cook,described_switch,True,True,True,True,False,right,Heart rate 92/min,/min,,pulse ninety-two,[],,False,
+V7_burns_described_patients,[2],spo2,99,P_cook,described_switch,True,True,True,True,False,right,SpO2 99 %,%,,sats ninety-nine,[],,False,
+V7_burns_described_patients,[3],hr,120,P_boy,described_switch,True,True,True,True,False,right,Heart rate 120/min,/min,,pulse one hundred and twenty,[],,False,
+V8_corrections_and_sound_alikes,[2],spo2,91,P1,,True,False,True,False,True,right,SpO2 89 %,%,P1,Sats eighty-nine,[],,False,later value wins
+V8_corrections_and_sound_alikes,[3],hr,118,P1,,True,True,True,True,False,right,Heart rate 118/min,/min,P1,Heart rate one hundred and eighteen,[],,False,one hundred and eighteen
+V8_corrections_and_sound_alikes,[4],rr,38,P1,,True,True,True,True,False,right,Respiratory rate 38/min,/min,P1,Resps thirty-eight,[],,False,
+V8_corrections_and_sound_alikes,[6],rr,26,P1,,True,True,True,True,False,unassigned,Respiratory rate 26/min,/min,,resps now twenty-six,[],,False,
