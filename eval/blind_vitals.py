@@ -1,5 +1,6 @@
 """Evaluator blind scenes: vitals and injuries v1 (round 27). Audio from the lines as written, ONE run of the committed build
 (speech), ONE typed run (the written text of each line, no recogniser), scored by the rules in the YAML header. TEST DATA ONLY.
+DEV SET since the first-run report (83aeed3): results/r27-blindvitals-report/STATUS.md.
 
     python -m eval.blind_vitals build                          # data/scenes/blindvitals (git-ignored; never rebuilt)
     python -m eval.blind_vitals run   --mode speech --out results/r27-blindvitals-speech
