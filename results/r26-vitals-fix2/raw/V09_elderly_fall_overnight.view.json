@@ -1,0 +1,583 @@
+{
+ "session_id": "93164a12337d4901a92a62b0e2fbe6a5",
+ "started_at": "2026-12-13T06:04:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "37a1106415816b87382344d506259f043abb84b69bd8826e2b84a8db23bfd7ca",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T06:04:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "f5689de56e5f83d4a958baf8994a4b2a6c33b07aa20d4b6f0098dd7aa1c47cc5",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T06:05:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "2b3f83d4ed2e457235addb9e4e19c7fc7d7ac1a916421bf5c2d8f5e328cfc4d5",
+   "samples": 321995,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T06:05:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.4645,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 92288,
+   "end_time": "2026-12-13T06:05:04.768000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-13T06:04:59.888000+05:30",
+   "utterance_id": "310ec78f265847569c5630e62141bc70",
+   "transcript": "Elderly lady, 80. Two, found on the floor overnight, hip pain.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.6293,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 275712,
+   "end_time": "2026-12-13T06:05:16.232000+05:30",
+   "gap_before_s": 9.18,
+   "index": 1,
+   "start_sample": 239104,
+   "start_time": "2026-12-13T06:05:13.944000+05:30",
+   "utterance_id": "013a6e18519248d4b27286e6b035474e",
+   "transcript": "Temperature 34.8 Thank you very much.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.556,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 506720,
+   "end_time": "2026-12-13T06:05:30.670000+05:30",
+   "gap_before_s": 11.67,
+   "index": 2,
+   "start_sample": 462432,
+   "start_time": "2026-12-13T06:05:27.902000+05:30",
+   "utterance_id": "bec6b06602e6457ea35f9fc925b1a72a",
+   "transcript": "SAS 921, Respirate 22.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4456,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 753120,
+   "end_time": "2026-12-13T06:05:46.070000+05:30",
+   "gap_before_s": 11.35,
+   "index": 3,
+   "start_sample": 688352,
+   "start_time": "2026-12-13T06:05:42.022000+05:30",
+   "utterance_id": "94e01465b934451e8af4fd332c0619e8",
+   "transcript": "Blood pressure 150 by 8 to 5, pulse 7d6.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5447,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 951872,
+   "end_time": "2026-12-13T06:05:58.492000+05:30",
+   "gap_before_s": 9.81,
+   "index": 4,
+   "start_sample": 910144,
+   "start_time": "2026-12-13T06:05:55.884000+05:30",
+   "utterance_id": "1a07f099701c4b038699dcfde833d445",
+   "transcript": "GCS 14, a bit confused.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3256,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1251008,
+   "end_time": "2026-12-13T06:06:17.188000+05:30",
+   "gap_before_s": 16.41,
+   "index": 5,
+   "start_sample": 1214400,
+   "start_time": "2026-12-13T06:06:14.900000+05:30",
+   "utterance_id": "c02f766d85384a248ae2ff050629965c",
+   "transcript": "Paracetamol one gram IV given.",
+   "seq": 10,
+   "entry_ids": [
+    "15a08763fb294446827df97128b26fe2"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 12,
+   "max_backlog_s": 31.31,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1281995
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "15a08763fb294446827df97128b26fe2",
+    "drug": {
+     "value": "paracetamol",
+     "span": [
+      0,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Paracetamol"
+    },
+    "dose_value": {
+     "value": 1.0,
+     "span": [
+      12,
+      15
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "one"
+    },
+    "dose_unit": {
+     "value": "g",
+     "span": [
+      16,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "gram"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      21,
+      23
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-13T06:06:14.900000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    10
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-13T06:06:14.900000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "given",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1214400,
+    "end_sample": 1251008,
+    "start_time": "2026-12-13T06:06:14.900000+05:30",
+    "transcript": "Paracetamol one gram IV given.",
+    "utterance_id": "c02f766d85384a248ae2ff050629965c"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "female",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "310ec78f265847569c5630e62141bc70:f0",
+   "kind": "sex",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    8,
+    12
+   ],
+   "text": "female",
+   "time": "2026-12-13T06:05:00.508000+05:30",
+   "type": "sex",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "lady",
+   "transcript": "Elderly lady, 80. Two, found on the floor overnight, hip pain.",
+   "utterance_id": "310ec78f265847569c5630e62141bc70",
+   "start_sample": 14208,
+   "end_sample": 92288,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "80 years",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "310ec78f265847569c5630e62141bc70:f1",
+   "kind": "age",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    14,
+    16
+   ],
+   "text": "80 years",
+   "time": "2026-12-13T06:05:01.088000+05:30",
+   "type": "age",
+   "unit": null,
+   "unit_source": null,
+   "value": 80.0,
+   "value2": null,
+   "warnings": [],
+   "words": "80",
+   "transcript": "Elderly lady, 80. Two, found on the floor overnight, hip pain.",
+   "utterance_id": "310ec78f265847569c5630e62141bc70",
+   "start_sample": 14208,
+   "end_sample": 92288,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "hip pain",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "310ec78f265847569c5630e62141bc70:f2",
+   "kind": "complaint",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    53,
+    61
+   ],
+   "text": "hip pain",
+   "time": "2026-12-13T06:05:04.008000+05:30",
+   "type": "complaint",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "hip pain",
+   "transcript": "Elderly lady, 80. Two, found on the floor overnight, hip pain.",
+   "utterance_id": "310ec78f265847569c5630e62141bc70",
+   "start_sample": 14208,
+   "end_sample": 92288,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Temperature 34.8 \u00b0C",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "013a6e18519248d4b27286e6b035474e:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 1,
+   "site": null,
+   "span": [
+    0,
+    16
+   ],
+   "text": null,
+   "time": "2026-12-13T06:05:13.944000+05:30",
+   "type": "temp",
+   "unit": "\u00b0C",
+   "unit_source": "standard",
+   "value": 34.8,
+   "value2": null,
+   "warnings": [],
+   "words": "Temperature 34.8",
+   "transcript": "Temperature 34.8 Thank you very much.",
+   "utterance_id": "013a6e18519248d4b27286e6b035474e",
+   "start_sample": 239104,
+   "end_sample": 275712,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Respiratory rate 22/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "bec6b06602e6457ea35f9fc925b1a72a:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 2,
+   "site": null,
+   "span": [
+    9,
+    21
+   ],
+   "text": null,
+   "time": "2026-12-13T06:05:29.282000+05:30",
+   "type": "rr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 22.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Respirate 22",
+   "transcript": "SAS 921, Respirate 22.",
+   "utterance_id": "bec6b06602e6457ea35f9fc925b1a72a",
+   "start_sample": 462432,
+   "end_sample": 506720,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 7/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "94e01465b934451e8af4fd332c0619e8:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 3,
+   "site": null,
+   "span": [
+    30,
+    37
+   ],
+   "text": null,
+   "time": "2026-12-13T06:05:44.662000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 7.0,
+   "value2": null,
+   "warnings": [
+    {
+     "code": "vital_implausible",
+     "message": "Heart rate 7 is outside the plausible range (20-250): check it (not changed)."
+    }
+   ],
+   "words": "pulse 7",
+   "transcript": "Blood pressure 150 by 8 to 5, pulse 7d6.",
+   "utterance_id": "94e01465b934451e8af4fd332c0619e8",
+   "start_sample": 688352,
+   "end_sample": 753120,
+   "status": "unconfirmed",
+   "attention": [
+    "vital_implausible"
+   ]
+  },
+  {
+   "basis": "unassigned",
+   "display": "GCS 14/15",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "1a07f099701c4b038699dcfde833d445:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 4,
+   "site": null,
+   "span": [
+    0,
+    6
+   ],
+   "text": null,
+   "time": "2026-12-13T06:05:55.884000+05:30",
+   "type": "gcs",
+   "unit": "/15",
+   "unit_source": "standard",
+   "value": 14.0,
+   "value2": null,
+   "warnings": [],
+   "words": "GCS 14",
+   "transcript": "GCS 14, a bit confused.",
+   "utterance_id": "1a07f099701c4b038699dcfde833d445",
+   "start_sample": 910144,
+   "end_sample": 951872,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "confused",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "1a07f099701c4b038699dcfde833d445:f1",
+   "kind": "complaint",
+   "patient": null,
+   "segment": 4,
+   "site": null,
+   "span": [
+    14,
+    22
+   ],
+   "text": "confused",
+   "time": "2026-12-13T06:05:57.524000+05:30",
+   "type": "complaint",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "confused",
+   "transcript": "GCS 14, a bit confused.",
+   "utterance_id": "1a07f099701c4b038699dcfde833d445",
+   "start_sample": 910144,
+   "end_sample": 951872,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

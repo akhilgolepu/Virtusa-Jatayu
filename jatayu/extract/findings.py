@@ -37,12 +37,12 @@ RANGE = {"hr": (20, 250), "bp_sys": (50, 260), "bp_dia": (20, 160), "rr": (4, 60
 _KEYWORD = {
     "bp": r"blood\s+pressure|b\.?\s?p\.?|pressure",
     "hr": r"heart\s+rate|pulse\s+rate|pulse|h\.?\s?r\.?",
-    "rr": r"resp(?:iratory)?\s+rate|resps|respirations?|respiration\s+rate|r\.?\s?r\.?|breathing\s+rate|breathing(?:\s+at)?",
-    "spo2": r"o2\s+sats?|oxygen\s+sat(?:uration)?s?|sp\s?o2|sats?|saturations?|saturating|pulse\s+ox",
+    "rr": r"resp(?:iratory)?\s*rate|respirate|resps|respirations?|respiration\s+rate|r\.?\s?r\.?|breathing\s+rate|breathing(?:\s+at)?",
+    "spo2": r"o2\s+sats?|oxygen\s+sat(?:uration)?s?|sp\s?o2|sats?|saturations?|saturating|pulse\s+ox|sets",
     "temp": r"temperature|temp",
     "glucose": r"blood\s+sugar|blood\s+glucose|sugar|glucose|b\.?\s?m\.?|cbg|grbs|rbs|bsl",
     "gcs": r"g\.?\s?c\.?\s?s\.?|glasgow(?:\s+coma)?(?:\s+scale|\s+score)?",
-    "pain": r"pain\s+score|pain",
+    "pain": r"pain\s*score|pain|paint",
 }
 # the recogniser may glue the number to the word ("GCS14", "SATS90", "BP85 over 50"): a digit may follow the keyword
 _KEY_RE = {k: re.compile(rf"\b(?:{v})(?![A-Za-z_])", re.I) for k, v in _KEYWORD.items()}
@@ -244,8 +244,14 @@ def _vital_after(vital: str, nt: NormalisedText, key: re.Match) -> Finding | Non
     if vital == "rr" and spoken is None and key.group(0).lower().startswith("breathing") and _words(nt, j, 2) not in (
             ["a", "minute"], ["per", "minute"]):
         return None  # "breathing 2 litres" or "breathing fine": only "breathing N a minute" is a rate
-    if vital == "pain" and spoken is None and not key.group(0).lower().startswith("pain score") and value > 10:
+    word = key.group(0).lower()
+    if vital == "pain" and spoken is None and not re.match(r"pain\s*score", word) and value > 10:
         return None  # "pain 20" is not a score out of ten unless it is said to be
+    # the recogniser's spellings (round 26 fix 2): "paint 3 out of 10" only with "out of 10"; "sets 94" only for 50-100
+    if word == "paint" and spoken != "/10":
+        return None
+    if word == "sets" and not (50 <= value <= 100 and spoken in (None, "%")):
+        return None
     unit, usrc, warns = _unit(vital, value, spoken)
     warns += _plausible(vital, value, value2, unit)
     last = nt.tokens[end - 1] if end > 0 else nt.tokens[j - 1]

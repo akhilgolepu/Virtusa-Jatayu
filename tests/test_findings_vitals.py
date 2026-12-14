@@ -91,3 +91,15 @@ def test_a_number_glued_to_its_word(text, vital, value, value2):
 
 def test_a_glued_word_that_is_no_vital():
     assert read_vitals("Covid19 test was negative.") == [] and read_vitals("He took 2 mp3 players.") == []
+
+
+@pytest.mark.parametrize("text,vital,value", [("Patient 2, Respirate 28.", "rr", 28), ("PainScore 7.", "pain", 7), ("Temp 37.1 sets 94 percent.", "spo2", 94),
+                                              ("Patient 2 sets 99, pulse 90.", "spo2", 99), ("Paint 3 out of 10.", "pain", 3)])
+def test_the_recognisers_spelling_of_the_word(text, vital, value):
+    """Round 26 fix 2 (V04, V06, V08 as heard)."""
+    assert one(text, vital).value == value
+
+
+@pytest.mark.parametrize("text", ["Two sets of 12 leads done.", "Paint 3 coats.", "sets 3 more"])
+def test_those_spellings_alone_are_no_vital(text):
+    assert read_vitals(text) == []
