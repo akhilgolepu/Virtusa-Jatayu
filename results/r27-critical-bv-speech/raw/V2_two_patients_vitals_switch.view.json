@@ -1,0 +1,461 @@
+{
+ "session_id": "a46a9655b357419a84e0dc8634f4c41b",
+ "started_at": "2026-12-14T19:39:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "2d0d9731f707969d99a118c87f1577fe1091c9f0ce1146944e132083eb884120",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T19:39:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "5f5444b27c3221142a7b5bf1442843e319be8cb613d83d2bcf948cd0af50a675",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T19:40:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "e24ea71d0b60d32e8658bc12cde80401dcd6964e3eb520a45335c3f766432076",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T19:40:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "058818b41a0680149905fdd04019ff5bc495e9f619fb55b607a0783f7955c673",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T19:41:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "d512ba610a3f1eafa8d3ed2f353f3e43b43b223b7212062a10d555942e40deb7",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T19:41:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "794436b5385b24bee34b11c3f7c51f29312c5f1bf4dae6365b66dba8a063d18e",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T19:42:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "152dc8dca5bcad7338e95da15d89bfc506a64fde235d5f27b645a46f15d3c519",
+   "samples": 386391,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T19:42:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2804,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 67712,
+   "end_time": "2026-12-14T19:40:03.232000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T19:39:59.856000+05:30",
+   "utterance_id": "0d378c08009d4e298f6c18830c7e9836",
+   "transcript": "Patient one, cyclist, grazed to the right elbow of alert.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2758,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 337664,
+   "end_time": "2026-12-14T19:40:20.104000+05:30",
+   "gap_before_s": 11.64,
+   "index": 1,
+   "start_sample": 253952,
+   "start_time": "2026-12-14T19:40:14.872000+05:30",
+   "utterance_id": "0ad5946459fe40398c4236aa90413a57",
+   "transcript": "Titian 1, heart rate 84, pp. 122, over 70.",
+   "seq": 4,
+   "entry_ids": [
+    "d052ec718fd34a3c84eb1d993a5e0b3c"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2489,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 793344,
+   "end_time": "2026-12-14T19:40:48.584000+05:30",
+   "gap_before_s": 24.78,
+   "index": 2,
+   "start_sample": 734208,
+   "start_time": "2026-12-14T19:40:44.888000+05:30",
+   "utterance_id": "9d48d1ef1d6446c895f36b9703707e18",
+   "transcript": "Patient 2, pedestrian, struck by the bike, pain in the left hip.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2736,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1085952,
+   "end_time": "2026-12-14T19:41:06.872000+05:30",
+   "gap_before_s": 11.3,
+   "index": 3,
+   "start_sample": 974080,
+   "start_time": "2026-12-14T19:40:59.880000+05:30",
+   "utterance_id": "6d7be7ade4e34620a40fbc64be8545aa",
+   "transcript": "Patient 2, PoS 114, BT100, although 62, plus 24.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1308,
+   "beam": 5,
+   "chunks": [
+    6
+   ],
+   "end_sample": 3237888,
+   "end_time": "2026-12-14T19:43:21.368000+05:30",
+   "gap_before_s": 133.1,
+   "index": 4,
+   "start_sample": 3215616,
+   "start_time": "2026-12-14T19:43:19.976000+05:30",
+   "utterance_id": "8ccbe21a2f45496a90d3a2fd47d08bf4",
+   "transcript": "Sets 97.",
+   "seq": 13,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 31.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 3266391
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "d052ec718fd34a3c84eb1d993a5e0b3c",
+      "drug": {
+       "value": "titian",
+       "span": [
+        0,
+        6
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Titian"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        7,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T19:40:14.872000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for titian has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for titian."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near titian and none has a unit; check the dose."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Titian' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 15 s earlier and nobody was named for this entry (confidence 75%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T19:40:14.872000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for titian has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for titian."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near titian and none has a unit; check the dose."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Titian' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 15 s earlier and nobody was named for this entry (confidence 75%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.75,
+      "gap_s": 15.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "ambiguous_dose",
+      "drug_not_in_lexicon",
+      "patient_assumed",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 15.0,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 253952,
+      "end_sample": 337664,
+      "start_time": "2026-12-14T19:40:14.872000+05:30",
+      "transcript": "Titian 1, heart rate 84, pp. 122, over 70.",
+      "utterance_id": "0ad5946459fe40398c4236aa90413a57"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.75,
+      "gap_s": 15.0
+     },
+     "display": "Heart rate 84/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 15 s earlier and nobody was named for this entry (confidence 75%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "0ad5946459fe40398c4236aa90413a57:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      10,
+      23
+     ],
+     "text": null,
+     "time": "2026-12-14T19:40:16.272000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 84.0,
+     "value2": null,
+     "warnings": [],
+     "words": "heart rate 84",
+     "transcript": "Titian 1, heart rate 84, pp. 122, over 70.",
+     "utterance_id": "0ad5946459fe40398c4236aa90413a57",
+     "start_sample": 253952,
+     "end_sample": 337664,
+     "status": "unconfirmed",
+     "attention": [
+      "patient_assumed"
+     ]
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [],
+   "findings": []
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "SpO2 97 %",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "8ccbe21a2f45496a90d3a2fd47d08bf4:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 4,
+   "site": null,
+   "span": [
+    0,
+    7
+   ],
+   "text": null,
+   "time": "2026-12-14T19:43:19.976000+05:30",
+   "type": "spo2",
+   "unit": "%",
+   "unit_source": "standard",
+   "value": 97.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Sets 97",
+   "transcript": "Sets 97.",
+   "utterance_id": "8ccbe21a2f45496a90d3a2fd47d08bf4",
+   "start_sample": 3215616,
+   "end_sample": 3237888,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

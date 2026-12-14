@@ -1,0 +1,432 @@
+{
+ "sets": {
+  "dev-A": {
+   "before": {
+    "entries": 201,
+    "entries_warned": 131,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 201,
+    "entries_warned": 131,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "per_10": {
+    "before": {
+     "entries": 6.52,
+     "vitals": null,
+     "together": 6.52
+    },
+    "after": {
+     "entries": 6.52,
+     "vitals": null,
+     "together": 6.52
+    }
+   }
+  },
+  "dev-B": {
+   "before": {
+    "entries": 173,
+    "entries_warned": 100,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 173,
+    "entries_warned": 100,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "per_10": {
+    "before": {
+     "entries": 5.78,
+     "vitals": null,
+     "together": 5.78
+    },
+    "after": {
+     "entries": 5.78,
+     "vitals": null,
+     "together": 5.78
+    }
+   }
+  },
+  "blind v1": {
+   "before": {
+    "entries": 38,
+    "entries_warned": 21,
+    "vitals": 3,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 38,
+    "entries_warned": 21,
+    "vitals": 3,
+    "own_warning": 1,
+    "any_warning": 1,
+    "critical": 1,
+    "critical_list": [
+     "Blood glucose 2.1 mmol/L (\u201csugar is 2.1\u201d)"
+    ]
+   },
+   "per_10": {
+    "before": {
+     "entries": 5.53,
+     "vitals": 0.0,
+     "together": 5.12
+    },
+    "after": {
+     "entries": 5.53,
+     "vitals": 3.33,
+     "together": 5.37
+    }
+   }
+  },
+  "blind v2": {
+   "before": {
+    "entries": 36,
+    "entries_warned": 16,
+    "vitals": 1,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 36,
+    "entries_warned": 16,
+    "vitals": 1,
+    "own_warning": 1,
+    "any_warning": 1,
+    "critical": 1,
+    "critical_list": [
+     "SpO2 84 % (\u201csets 84\u201d)"
+    ]
+   },
+   "per_10": {
+    "before": {
+     "entries": 4.44,
+     "vitals": 0.0,
+     "together": 4.32
+    },
+    "after": {
+     "entries": 4.44,
+     "vitals": 10.0,
+     "together": 4.59
+    }
+   }
+  },
+  "new person": {
+   "before": {
+    "entries": 28,
+    "entries_warned": 4,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 28,
+    "entries_warned": 4,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "per_10": {
+    "before": {
+     "entries": 1.43,
+     "vitals": null,
+     "together": 1.43
+    },
+    "after": {
+     "entries": 1.43,
+     "vitals": null,
+     "together": 1.43
+    }
+   }
+  },
+  "out of range": {
+   "before": {
+    "entries": 12,
+    "entries_warned": 7,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 12,
+    "entries_warned": 7,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "per_10": {
+    "before": {
+     "entries": 5.83,
+     "vitals": null,
+     "together": 5.83
+    },
+    "after": {
+     "entries": 5.83,
+     "vitals": null,
+     "together": 5.83
+    }
+   }
+  },
+  "return (R)": {
+   "before": {
+    "entries": 3,
+    "entries_warned": 0,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 3,
+    "entries_warned": 0,
+    "vitals": 0,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "per_10": {
+    "before": {
+     "entries": 0.0,
+     "vitals": null,
+     "together": 0.0
+    },
+    "after": {
+     "entries": 0.0,
+     "vitals": null,
+     "together": 0.0
+    }
+   }
+  },
+  "round 26 vitals V01-V10": {
+   "before": {
+    "entries": 15,
+    "entries_warned": 7,
+    "vitals": 51,
+    "own_warning": 2,
+    "any_warning": 4,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 15,
+    "entries_warned": 7,
+    "vitals": 51,
+    "own_warning": 9,
+    "any_warning": 11,
+    "critical": 7,
+    "critical_list": [
+     "Blood glucose 2.4 mmol/L (\u201cSugar is 2.4\u201d)",
+     "Blood pressure 85/50 mmHg (\u201cBP85 over 50\u201d)",
+     "Blood glucose 62 mg/dL (\u201cblood sugar 62\u201d)",
+     "Temperature 30 \u00b0C (\u201ctemperature 30\u201d)",
+     "Temperature 34.8 \u00b0C (\u201cTemperature 34.8\u201d)",
+     "SpO2 89 % (\u201cSat89\u201d)",
+     "Blood pressure 80/40 mmHg (\u201cpressure 80 over 40\u201d)"
+    ]
+   },
+   "per_10": {
+    "before": {
+     "entries": 4.67,
+     "vitals": 0.78,
+     "together": 1.67
+    },
+    "after": {
+     "entries": 4.67,
+     "vitals": 2.16,
+     "together": 2.73
+    }
+   }
+  },
+  "blind vitals v1 speech (dev)": {
+   "before": {
+    "entries": 9,
+    "entries_warned": 7,
+    "vitals": 15,
+    "own_warning": 0,
+    "any_warning": 1,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 9,
+    "entries_warned": 7,
+    "vitals": 15,
+    "own_warning": 2,
+    "any_warning": 3,
+    "critical": 2,
+    "critical_list": [
+     "Blood glucose 3.1 mmol/L (\u201csugar was 3.1\u201d)",
+     "SpO2 88 % (\u201csats 88\u201d)"
+    ]
+   },
+   "per_10": {
+    "before": {
+     "entries": 7.78,
+     "vitals": 0.67,
+     "together": 3.33
+    },
+    "after": {
+     "entries": 7.78,
+     "vitals": 2.0,
+     "together": 4.17
+    }
+   }
+  },
+  "blind vitals v1 typed (dev)": {
+   "before": {
+    "entries": 6,
+    "entries_warned": 4,
+    "vitals": 31,
+    "own_warning": 0,
+    "any_warning": 0,
+    "critical": 0,
+    "critical_list": []
+   },
+   "after": {
+    "entries": 6,
+    "entries_warned": 4,
+    "vitals": 31,
+    "own_warning": 5,
+    "any_warning": 5,
+    "critical": 5,
+    "critical_list": [
+     "Blood glucose 3.1 mmol/L (\u201csugar was three point one\u201d)",
+     "Blood pressure 82/46 mmHg (\u201cBP eighty-two over forty-six\u201d)",
+     "SpO2 88 % (\u201csats eighty-eight\u201d)",
+     "SpO2 89 % (\u201cSats eighty-nine\u201d)",
+     "Respiratory rate 38/min (\u201cResps thirty-eight\u201d)"
+    ]
+   },
+   "per_10": {
+    "before": {
+     "entries": 6.67,
+     "vitals": 0.0,
+     "together": 1.08
+    },
+    "after": {
+     "entries": 6.67,
+     "vitals": 1.61,
+     "together": 2.43
+    }
+   }
+  }
+ },
+ "silent_wrong": [
+  {
+   "set": "r26-vitals-fix3",
+   "scene": "V02_hypoglycaemia",
+   "type": "hr",
+   "truth": "88 /min",
+   "read": "Heart rate 80/min",
+   "warnings_after": [],
+   "caught": false
+  },
+  {
+   "set": "r26-vitals-fix3",
+   "scene": "V03_fall_from_ladder",
+   "type": "spo2",
+   "truth": "98 %",
+   "read": "SpO2 90 %",
+   "warnings_after": [],
+   "caught": false
+  },
+  {
+   "set": "r26-vitals-fix3",
+   "scene": "V05_bee_sting_anaphylaxis",
+   "type": "hr",
+   "truth": "128 /min",
+   "read": "Heart rate 120/min",
+   "warnings_after": [],
+   "caught": false
+  },
+  {
+   "set": "r26-vitals-fix3",
+   "scene": "V07_seizure_and_husband",
+   "type": "temp",
+   "truth": "38.2 \u00b0C",
+   "read": "Temperature 30 \u00b0C",
+   "warnings_after": [
+    "vital_critical"
+   ],
+   "caught": true
+  },
+  {
+   "set": "r27-blindvitals-speech",
+   "scene": "V1_chest_pain_trend",
+   "type": "spo2",
+   "truth": "93",
+   "read": "SpO2 90 %",
+   "warnings_after": [],
+   "caught": false
+  },
+  {
+   "set": "r27-blindvitals-speech",
+   "scene": "V1_chest_pain_trend",
+   "type": "hr",
+   "truth": "96",
+   "read": "Heart rate 90/min",
+   "warnings_after": [],
+   "caught": false
+  },
+  {
+   "set": "r27-blindvitals-speech",
+   "scene": "V3_glucose_units",
+   "type": "glucose",
+   "truth": "112 not stated",
+   "read": "Blood glucose 112 mg/dL",
+   "warnings_after": [],
+   "caught": false
+  },
+  {
+   "set": "r27-blindvitals-typed",
+   "scene": "V3_glucose_units",
+   "type": "glucose",
+   "truth": "112 not stated",
+   "read": "Blood glucose 112 mg/dL",
+   "warnings_after": [],
+   "caught": false
+  },
+  {
+   "set": "r27-blindvitals-typed",
+   "scene": "V8_corrections_and_sound_alikes",
+   "type": "spo2",
+   "truth": "91",
+   "read": "SpO2 89 %",
+   "warnings_after": [
+    "vital_critical"
+   ],
+   "caught": true
+  }
+ ]
+}

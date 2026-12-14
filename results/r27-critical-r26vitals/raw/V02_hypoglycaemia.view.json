@@ -1,0 +1,662 @@
+{
+ "session_id": "c06bb1e8e69d4ddea4da595d9a0b1e2f",
+ "started_at": "2026-12-13T13:19:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "bd9f8d50a36b439b41f5eb7883d6a4b1c855c07fc4e6ea2bc9b75e0ade1fdcdc",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T13:19:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "399e00cc64c49e144d01352c1ddc8ff2fbf39fa6eeb56c80c4955cd52e38a84c",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T13:20:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "e860b603ecdaae724bcb95d6a88e8a692449dffcee7b78b1c47a870de80bce4e",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T13:20:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "f9ce07d5614e2ec7327776c43b78df14bae7b12931710e2433bdcd912d69a5de",
+   "samples": 342428,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T13:21:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.4899,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 86144,
+   "end_time": "2026-12-13T13:20:04.384000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-13T13:19:59.856000+05:30",
+   "utterance_id": "f8e747414a374468b9252e4ab409e6c2",
+   "transcript": "Patient 1, male, 65, found confused at home, known diabetic.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4211,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 268032,
+   "end_time": "2026-12-13T13:20:15.752000+05:30",
+   "gap_before_s": 9.56,
+   "index": 1,
+   "start_sample": 239104,
+   "start_time": "2026-12-13T13:20:13.944000+05:30",
+   "utterance_id": "9c5855afbd3048589bfd21d99dfa5a90",
+   "transcript": "Sugar is 2.4.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3211,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 456064,
+   "end_time": "2026-12-13T13:20:27.504000+05:30",
+   "gap_before_s": 10.1,
+   "index": 2,
+   "start_sample": 429696,
+   "start_time": "2026-12-13T13:20:25.856000+05:30",
+   "utterance_id": "501de9a6052449fb85b7a9b5355e65c4",
+   "transcript": "GCS14.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3509,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 690432,
+   "end_time": "2026-12-13T13:20:42.152000+05:30",
+   "gap_before_s": 12.62,
+   "index": 3,
+   "start_sample": 657920,
+   "start_time": "2026-12-13T13:20:40.120000+05:30",
+   "utterance_id": "4841ca0427c24e2b8dfffdc40689d7be",
+   "transcript": "Glucagon 1mg, IM.",
+   "seq": 7,
+   "entry_ids": [
+    "9ddc065d9f4e4223861bc2075c3fac93"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3901,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 797568,
+   "end_time": "2026-12-13T13:20:48.848000+05:30",
+   "gap_before_s": 3.83,
+   "index": 4,
+   "start_sample": 751744,
+   "start_time": "2026-12-13T13:20:45.984000+05:30",
+   "utterance_id": "5120ac8060a74b3ea9dd4d7c9549c196",
+   "transcript": "Glucagon 1mg IM, given.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": [
+    "9ddc065d9f4e4223861bc2075c3fac93"
+   ]
+  },
+  {
+   "asr_latency_s": 0.4342,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1254912,
+   "end_time": "2026-12-13T13:21:17.432000+05:30",
+   "gap_before_s": 26.1,
+   "index": 5,
+   "start_sample": 1215232,
+   "start_time": "2026-12-13T13:21:14.952000+05:30",
+   "utterance_id": "62cc971453ba4e2596af35fce66c6bad",
+   "transcript": "Repeat sugar, 5.8.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3728,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1504000,
+   "end_time": "2026-12-13T13:21:33+05:30",
+   "gap_before_s": 12.61,
+   "index": 6,
+   "start_sample": 1456640,
+   "start_time": "2026-12-13T13:21:30.040000+05:30",
+   "utterance_id": "689cdd04831a47e19652071a3944bf83",
+   "transcript": "GCS 15 now, docking normally.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3622,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1752960,
+   "end_time": "2026-12-13T13:21:48.560000+05:30",
+   "gap_before_s": 11.9,
+   "index": 7,
+   "start_sample": 1694336,
+   "start_time": "2026-12-13T13:21:44.896000+05:30",
+   "utterance_id": "ecbd292a1e1e424ca317d88cce801784",
+   "transcript": "Heart rate, 80. 8, rest 16.",
+   "seq": 13,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 31.0,
+   "segments": 8,
+   "type": "session_processed",
+   "upto_sample": 1782428
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "9ddc065d9f4e4223861bc2075c3fac93",
+      "drug": {
+       "value": "glucagon",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Glucagon"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        9,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        10,
+        12
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "IM",
+       "span": [
+        14,
+        16
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IM"
+      },
+      "time": {
+       "value": "2026-12-13T13:20:40.120000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "low_asr_confidence",
+        "field": "drug",
+        "severity": "low",
+        "message": "The speech recogniser was unsure of 'Glucagon' (p = 0.11); check it against the audio."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-13T13:20:45.984000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "low_asr_confidence",
+       "field": "drug",
+       "severity": "low",
+       "message": "The speech recogniser was unsure of 'Glucagon' (p = 0.11); check it against the audio."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.3
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 40.3,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 657920,
+      "end_sample": 690432,
+      "start_time": "2026-12-13T13:20:40.120000+05:30",
+      "transcript": "Glucagon 1mg, IM.",
+      "utterance_id": "4841ca0427c24e2b8dfffdc40689d7be"
+     },
+     "evidence": [
+      {
+       "utterance_id": "5120ac8060a74b3ea9dd4d7c9549c196",
+       "segment": 4,
+       "segment_time": "2026-12-13T13:20:45.984000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Glucagon 1mg IM, given.",
+       "start_sample": 751744,
+       "end_sample": 797568
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "f8e747414a374468b9252e4ab409e6c2:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-13T13:20:00.856000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, male, 65, found confused at home, known diabetic.",
+     "utterance_id": "f8e747414a374468b9252e4ab409e6c2",
+     "start_sample": 13696,
+     "end_sample": 86144,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "65 years",
+     "flags": [],
+     "id": "f8e747414a374468b9252e4ab409e6c2:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      17,
+      19
+     ],
+     "text": "65 years",
+     "time": "2026-12-13T13:20:01.376000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 65.0,
+     "value2": null,
+     "warnings": [],
+     "words": "65",
+     "transcript": "Patient 1, male, 65, found confused at home, known diabetic.",
+     "utterance_id": "f8e747414a374468b9252e4ab409e6c2",
+     "start_sample": 13696,
+     "end_sample": 86144,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "confused",
+     "flags": [],
+     "id": "f8e747414a374468b9252e4ab409e6c2:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      27,
+      35
+     ],
+     "text": "confused",
+     "time": "2026-12-13T13:20:02.436000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "confused",
+     "transcript": "Patient 1, male, 65, found confused at home, known diabetic.",
+     "utterance_id": "f8e747414a374468b9252e4ab409e6c2",
+     "start_sample": 13696,
+     "end_sample": 86144,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.77,
+      "gap_s": 14.1
+     },
+     "display": "Blood glucose 2.4 mmol/L",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 14 s earlier and nobody was named for this entry (confidence 77%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "9c5855afbd3048589bfd21d99dfa5a90:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      12
+     ],
+     "text": null,
+     "time": "2026-12-13T13:20:13.944000+05:30",
+     "type": "glucose",
+     "unit": "mmol/L",
+     "unit_source": "standard",
+     "value": 2.4,
+     "value2": null,
+     "warnings": [
+      {
+       "code": "vital_critical",
+       "message": "Blood glucose 2.4 mmol/L is in the critical band (below 3.9): check the number, then act on it (not changed)."
+      }
+     ],
+     "words": "Sugar is 2.4",
+     "transcript": "Sugar is 2.4.",
+     "utterance_id": "9c5855afbd3048589bfd21d99dfa5a90",
+     "start_sample": 239104,
+     "end_sample": 268032,
+     "status": "unconfirmed",
+     "attention": [
+      "vital_critical"
+     ]
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.57,
+      "gap_s": 26.0
+     },
+     "display": "GCS 14/15",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 26 s earlier and nobody was named for this entry (confidence 57%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "501de9a6052449fb85b7a9b5355e65c4:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      0,
+      5
+     ],
+     "text": null,
+     "time": "2026-12-13T13:20:25.856000+05:30",
+     "type": "gcs",
+     "unit": "/15",
+     "unit_source": "standard",
+     "value": 14.0,
+     "value2": null,
+     "warnings": [],
+     "words": "GCS14",
+     "transcript": "GCS14.",
+     "utterance_id": "501de9a6052449fb85b7a9b5355e65c4",
+     "start_sample": 429696,
+     "end_sample": 456064,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Blood glucose 5.8 mmol/L",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "62cc971453ba4e2596af35fce66c6bad:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 5,
+   "site": null,
+   "span": [
+    7,
+    17
+   ],
+   "text": null,
+   "time": "2026-12-13T13:21:15.352000+05:30",
+   "type": "glucose",
+   "unit": "mmol/L",
+   "unit_source": "standard",
+   "value": 5.8,
+   "value2": null,
+   "warnings": [],
+   "words": "sugar, 5.8",
+   "transcript": "Repeat sugar, 5.8.",
+   "utterance_id": "62cc971453ba4e2596af35fce66c6bad",
+   "start_sample": 1215232,
+   "end_sample": 1254912,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "GCS 15/15",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "689cdd04831a47e19652071a3944bf83:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 6,
+   "site": null,
+   "span": [
+    0,
+    6
+   ],
+   "text": null,
+   "time": "2026-12-13T13:21:30.040000+05:30",
+   "type": "gcs",
+   "unit": "/15",
+   "unit_source": "standard",
+   "value": 15.0,
+   "value2": null,
+   "warnings": [],
+   "words": "GCS 15",
+   "transcript": "GCS 15 now, docking normally.",
+   "utterance_id": "689cdd04831a47e19652071a3944bf83",
+   "start_sample": 1456640,
+   "end_sample": 1504000,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 80/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "ecbd292a1e1e424ca317d88cce801784:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 7,
+   "site": null,
+   "span": [
+    0,
+    14
+   ],
+   "text": null,
+   "time": "2026-12-13T13:21:44.896000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 80.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Heart rate, 80",
+   "transcript": "Heart rate, 80. 8, rest 16.",
+   "utterance_id": "ecbd292a1e1e424ca317d88cce801784",
+   "start_sample": 1694336,
+   "end_sample": 1752960,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

@@ -1,0 +1,668 @@
+{
+ "session_id": "b96dd66dadb4445db9f62d313f2a4303",
+ "started_at": "2026-12-13T11:49:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "866daf6612b6dbb20774922e63eb288cb1b9829e85933bba7015bae5b302363a",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T11:49:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "b8f65aec60c81db2e938db7bb26d70da19bb888c3cf7afa9e00b40abd104fddd",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T11:50:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "b0605f8704c47abeda7f2d6352539301140ea2f6735adebd9d1b42204a57f8ef",
+   "samples": 431345,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T11:50:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.6264,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 100480,
+   "end_time": "2026-12-13T11:50:05.280000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 15744,
+   "start_time": "2026-12-13T11:49:59.984000+05:30",
+   "utterance_id": "42913653495e40719340843d670bee6c",
+   "transcript": "Patient 1, female, 32, beasting, lid swelling, wheezing.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4606,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 269056,
+   "end_time": "2026-12-13T11:50:15.816000+05:30",
+   "gap_before_s": 6.62,
+   "index": 1,
+   "start_sample": 206336,
+   "start_time": "2026-12-13T11:50:11.896000+05:30",
+   "utterance_id": "58acd08363e045d09136295159c2b90b",
+   "transcript": "SATS90, pulse 120, BP85 over 50.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3599,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 462208,
+   "end_time": "2026-12-13T11:50:27.888000+05:30",
+   "gap_before_s": 9.05,
+   "index": 2,
+   "start_sample": 413824,
+   "start_time": "2026-12-13T11:50:24.864000+05:30",
+   "utterance_id": "81ae2ea7160f48f297bfcffba6a00fd9",
+   "transcript": "Adrenaline 0.5 milligrams, IM.",
+   "seq": 5,
+   "entry_ids": [
+    "deb75eadd5624b1699e56a1d8f72fdd5"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.357,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 531200,
+   "end_time": "2026-12-13T11:50:32.200000+05:30",
+   "gap_before_s": 2.06,
+   "index": 3,
+   "start_sample": 495104,
+   "start_time": "2026-12-13T11:50:29.944000+05:30",
+   "utterance_id": "2b6a82633db448b082d879daf18fb00c",
+   "transcript": "Adrenaline, 0.5, I am given.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": [
+    "deb75eadd5624b1699e56a1d8f72fdd5"
+   ]
+  },
+  {
+   "asr_latency_s": 0.4654,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 863104,
+   "end_time": "2026-12-13T11:50:52.944000+05:30",
+   "gap_before_s": 17.82,
+   "index": 4,
+   "start_sample": 816256,
+   "start_time": "2026-12-13T11:50:50.016000+05:30",
+   "utterance_id": "3520a8217be14640a50cc358925abca2",
+   "transcript": "Respirate 30. She is struggling to breathe.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.5291,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1359872,
+   "end_time": "2026-12-13T11:51:23.992000+05:30",
+   "gap_before_s": 26.97,
+   "index": 5,
+   "start_sample": 1294592,
+   "start_time": "2026-12-13T11:51:19.912000+05:30",
+   "utterance_id": "a5bd03f35cee468aaf56164b9aadc8ca",
+   "transcript": "Fresh in our 105 over 70, so that's 9 to 5.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 12,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1391345
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "deb75eadd5624b1699e56a1d8f72fdd5",
+      "drug": {
+       "value": "epinephrine",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Adrenaline"
+      },
+      "dose_value": {
+       "value": 0.5,
+       "span": [
+        11,
+        14
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "0.5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        15,
+        25
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IM",
+       "span": [
+        27,
+        29
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IM"
+      },
+      "time": {
+       "value": "2026-12-13T11:50:24.864000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "dose_out_of_range",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "0.5 mg is outside the published adult dose range. Source: Anaphylaxis and Allergic Reaction p.67; Respiratory Distress p.192."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 25 s earlier and nobody was named for this entry (confidence 59%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      5
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-13T11:50:29.944000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "dose_out_of_range",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "0.5 mg is outside the published adult dose range. Source: Anaphylaxis and Allergic Reaction p.67; Respiratory Distress p.192."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 25 s earlier and nobody was named for this entry (confidence 59%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.59,
+      "gap_s": 24.9
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "dose_out_of_range"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 24.9,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 413824,
+      "end_sample": 462208,
+      "start_time": "2026-12-13T11:50:24.864000+05:30",
+      "transcript": "Adrenaline 0.5 milligrams, IM.",
+      "utterance_id": "81ae2ea7160f48f297bfcffba6a00fd9"
+     },
+     "evidence": [
+      {
+       "utterance_id": "2b6a82633db448b082d879daf18fb00c",
+       "segment": 3,
+       "segment_time": "2026-12-13T11:50:29.944000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Adrenaline, 0.5, I am given.",
+       "start_sample": 495104,
+       "end_sample": 531200
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "42913653495e40719340843d670bee6c:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      17
+     ],
+     "text": "female",
+     "time": "2026-12-13T11:50:01.164000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "female",
+     "transcript": "Patient 1, female, 32, beasting, lid swelling, wheezing.",
+     "utterance_id": "42913653495e40719340843d670bee6c",
+     "start_sample": 15744,
+     "end_sample": 100480,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "32 years",
+     "flags": [],
+     "id": "42913653495e40719340843d670bee6c:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      19,
+      21
+     ],
+     "text": "32 years",
+     "time": "2026-12-13T11:50:01.904000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 32.0,
+     "value2": null,
+     "warnings": [],
+     "words": "32",
+     "transcript": "Patient 1, female, 32, beasting, lid swelling, wheezing.",
+     "utterance_id": "42913653495e40719340843d670bee6c",
+     "start_sample": 15744,
+     "end_sample": 100480,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "wheezing",
+     "flags": [],
+     "id": "42913653495e40719340843d670bee6c:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      47,
+      55
+     ],
+     "text": "wheezing",
+     "time": "2026-12-13T11:50:04.724000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "wheezing",
+     "transcript": "Patient 1, female, 32, beasting, lid swelling, wheezing.",
+     "utterance_id": "42913653495e40719340843d670bee6c",
+     "start_sample": 15744,
+     "end_sample": 100480,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 11.9
+     },
+     "display": "SpO2 90 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "58acd08363e045d09136295159c2b90b:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      6
+     ],
+     "text": null,
+     "time": "2026-12-13T11:50:11.896000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 90.0,
+     "value2": null,
+     "warnings": [],
+     "words": "SATS90",
+     "transcript": "SATS90, pulse 120, BP85 over 50.",
+     "utterance_id": "58acd08363e045d09136295159c2b90b",
+     "start_sample": 206336,
+     "end_sample": 269056,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 11.9
+     },
+     "display": "Heart rate 120/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "58acd08363e045d09136295159c2b90b:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      8,
+      17
+     ],
+     "text": null,
+     "time": "2026-12-13T11:50:12.996000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 120.0,
+     "value2": null,
+     "warnings": [],
+     "words": "pulse 120",
+     "transcript": "SATS90, pulse 120, BP85 over 50.",
+     "utterance_id": "58acd08363e045d09136295159c2b90b",
+     "start_sample": 206336,
+     "end_sample": 269056,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.8,
+      "gap_s": 11.9
+     },
+     "display": "Blood pressure 85/50 mmHg",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 12 s earlier and nobody was named for this entry (confidence 80%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "58acd08363e045d09136295159c2b90b:f2",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      19,
+      31
+     ],
+     "text": null,
+     "time": "2026-12-13T11:50:14.036000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 85.0,
+     "value2": 50.0,
+     "warnings": [
+      {
+       "code": "vital_critical",
+       "message": "Systolic pressure 85 mmHg is in the critical band (below 90 or above 200): check the number, then act on it (not changed)."
+      }
+     ],
+     "words": "BP85 over 50",
+     "transcript": "SATS90, pulse 120, BP85 over 50.",
+     "utterance_id": "58acd08363e045d09136295159c2b90b",
+     "start_sample": 206336,
+     "end_sample": 269056,
+     "status": "unconfirmed",
+     "attention": [
+      "vital_critical"
+     ]
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 50.0
+     },
+     "display": "Respiratory rate 30/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "3520a8217be14640a50cc358925abca2:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 4,
+     "site": null,
+     "span": [
+      0,
+      12
+     ],
+     "text": null,
+     "time": "2026-12-13T11:50:50.016000+05:30",
+     "type": "rr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 30.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Respirate 30",
+     "transcript": "Respirate 30. She is struggling to breathe.",
+     "utterance_id": "3520a8217be14640a50cc358925abca2",
+     "start_sample": 816256,
+     "end_sample": 863104,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 50.0
+     },
+     "display": "struggling to breathe",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "3520a8217be14640a50cc358925abca2:f1",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 4,
+     "site": null,
+     "span": [
+      21,
+      42
+     ],
+     "text": "struggling to breathe",
+     "time": "2026-12-13T11:50:51.776000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "struggling to breathe",
+     "transcript": "Respirate 30. She is struggling to breathe.",
+     "utterance_id": "3520a8217be14640a50cc358925abca2",
+     "start_sample": 816256,
+     "end_sample": 863104,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Blood pressure 105/70 mmHg",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "a5bd03f35cee468aaf56164b9aadc8ca:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 5,
+   "site": null,
+   "span": [
+    13,
+    24
+   ],
+   "text": null,
+   "time": "2026-12-13T11:51:20.432000+05:30",
+   "type": "bp",
+   "unit": "mmHg",
+   "unit_source": "standard",
+   "value": 105.0,
+   "value2": 70.0,
+   "warnings": [],
+   "words": "105 over 70",
+   "transcript": "Fresh in our 105 over 70, so that's 9 to 5.",
+   "utterance_id": "a5bd03f35cee468aaf56164b9aadc8ca",
+   "start_sample": 1294592,
+   "end_sample": 1359872,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

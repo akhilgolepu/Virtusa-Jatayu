@@ -1,0 +1,480 @@
+{
+ "session_id": "df15aa18b4574716b3e74cc3bbe2e524",
+ "started_at": "2026-12-14T11:04:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "3bdb718cbf7f914af7617f37c5b652a737ac2c783582df8772cfa4d7b4004637",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T11:04:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "446d9d1d6386ca13dc0ddee3ad28340d8f398ffbb66c6a9c38844467979084ce",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T11:05:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "67f16a4a842ff74ac1ce648a3ddcb0bc4253969cdf3f17e429a936898fd0deb2",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T11:05:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "9cf5557b059ca1f4b03bfd7b2b1f1b4c982501fbcee09d30f118d7eb803dfc76",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T11:06:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "f347af202ef4384867110a576dfca976b20e2d05eae0e663d4ba58464c8c7679",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T11:06:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "f4ef0c394bd0e3ed884b1334404d89b5e3bd82ea48ef9a1e0547cafabf24983a",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T11:07:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "11745cea8f5f8ada2ed34b49735d6da729963f25b4a3dbff3cf4dca8d450d9b3",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T11:07:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "67483a2c511bc4e7acf6bf7d035f617adc2e6451d7fee2cf190ed3f31874ceb5",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-14T11:08:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "d44a3eac23c9949a09cdec81c56bd515fc3211c98ebe66522902bfa8ecc266a3",
+   "samples": 480000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-14T11:08:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 9,
+   "sha256": "d00b5da9ea18f47bd32c04cbffa261bd0302244d096c647efde2582bdf89c888",
+   "samples": 480000,
+   "sample_offset": 4320000,
+   "started_at": "2026-12-14T11:09:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 10,
+   "sha256": "7ffbd933a2952a40db839baebdec902e7522f200e408d96e831ef69a1d7317df",
+   "samples": 449362,
+   "sample_offset": 4800000,
+   "started_at": "2026-12-14T11:09:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 1.2926,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 68736,
+   "end_time": "2026-12-14T11:05:03.296000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14720,
+   "start_time": "2026-12-14T11:04:59.920000+05:30",
+   "utterance_id": "c543df8c73ef4852abea7e1063830b39",
+   "transcript": "Patient 1, diabetic, confused and sweaty.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2272,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 316160,
+   "end_time": "2026-12-14T11:05:18.760000+05:30",
+   "gap_before_s": 11.67,
+   "index": 1,
+   "start_sample": 255488,
+   "start_time": "2026-12-14T11:05:14.968000+05:30",
+   "utterance_id": "609bf022cac94e4f80ac2dfcc23078f4",
+   "transcript": "Sugar is 54 milligrams per deciliter.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2273,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 702720,
+   "end_time": "2026-12-14T11:05:42.920000+05:30",
+   "gap_before_s": 21.1,
+   "index": 2,
+   "start_sample": 653824,
+   "start_time": "2026-12-14T11:05:39.864000+05:30",
+   "utterance_id": "acdbfdce70784c0d8e98057eb6455101",
+   "transcript": "Dextrose 10% 100 mil IV given.",
+   "seq": 6,
+   "entry_ids": [
+    "832bffc8574445c5bb5241a2f0199da8"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2141,
+   "beam": 5,
+   "chunks": [
+    10
+   ],
+   "end_sample": 4859392,
+   "end_time": "2026-12-14T11:10:02.712000+05:30",
+   "gap_before_s": 256.96,
+   "index": 3,
+   "start_sample": 4814080,
+   "start_time": "2026-12-14T11:09:59.880000+05:30",
+   "utterance_id": "b8bec3dde4ff465a8ea6ee150dd88934",
+   "transcript": "Repeat sugar 112.",
+   "seq": 16,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2861,
+   "beam": 5,
+   "chunks": [
+    10
+   ],
+   "end_sample": 5219968,
+   "end_time": "2026-12-14T11:10:25.248000+05:30",
+   "gap_before_s": 17.34,
+   "index": 4,
+   "start_sample": 5136768,
+   "start_time": "2026-12-14T11:10:20.048000+05:30",
+   "utterance_id": "cd7bf75d51384f388152ad656e433e21",
+   "transcript": "His wife says his sugar was 3.1 on the ammeter this morning, that is in a mole.",
+   "seq": 17,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 19,
+   "max_backlog_s": 31.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 5249362
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "832bffc8574445c5bb5241a2f0199da8",
+      "drug": {
+       "value": "dextrose",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Dextrose"
+      },
+      "dose_value": {
+       "value": 10.0,
+       "span": [
+        9,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "10"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        21,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-14T11:05:39.864000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for dextrose has no unit."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near dextrose and none has a unit; check the dose."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T11:05:39.864000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for dextrose has no unit."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near dextrose and none has a unit; check the dose."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 39.9
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "ambiguous_dose",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 39.9,
+      "intent": "given",
+      "not_stated": [
+       "dose_unit"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 653824,
+      "end_sample": 702720,
+      "start_time": "2026-12-14T11:05:39.864000+05:30",
+      "transcript": "Dextrose 10% 100 mil IV given.",
+      "utterance_id": "acdbfdce70784c0d8e98057eb6455101"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "confused",
+     "flags": [],
+     "id": "c543df8c73ef4852abea7e1063830b39:f0",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      21,
+      29
+     ],
+     "text": "confused",
+     "time": "2026-12-14T11:05:02+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "confused",
+     "transcript": "Patient 1, diabetic, confused and sweaty.",
+     "utterance_id": "c543df8c73ef4852abea7e1063830b39",
+     "start_sample": 14720,
+     "end_sample": 68736,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Blood glucose 112 mg/dL",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "b8bec3dde4ff465a8ea6ee150dd88934:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 3,
+   "site": null,
+   "span": [
+    7,
+    16
+   ],
+   "text": null,
+   "time": "2026-12-14T11:10:00.360000+05:30",
+   "type": "glucose",
+   "unit": "mg/dL",
+   "unit_source": "standard",
+   "value": 112.0,
+   "value2": null,
+   "warnings": [],
+   "words": "sugar 112",
+   "transcript": "Repeat sugar 112.",
+   "utterance_id": "b8bec3dde4ff465a8ea6ee150dd88934",
+   "start_sample": 4814080,
+   "end_sample": 4859392,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Blood glucose 3.1 mmol/L",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "cd7bf75d51384f388152ad656e433e21:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 4,
+   "site": null,
+   "span": [
+    18,
+    31
+   ],
+   "text": null,
+   "time": "2026-12-14T11:10:21.228000+05:30",
+   "type": "glucose",
+   "unit": "mmol/L",
+   "unit_source": "standard",
+   "value": 3.1,
+   "value2": null,
+   "warnings": [
+    {
+     "code": "vital_critical",
+     "message": "Blood glucose 3.1 mmol/L is in the critical band (below 3.9): check the number, then act on it (not changed)."
+    }
+   ],
+   "words": "sugar was 3.1",
+   "transcript": "His wife says his sugar was 3.1 on the ammeter this morning, that is in a mole.",
+   "utterance_id": "cd7bf75d51384f388152ad656e433e21",
+   "start_sample": 5136768,
+   "end_sample": 5219968,
+   "status": "unconfirmed",
+   "attention": [
+    "vital_critical"
+   ]
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

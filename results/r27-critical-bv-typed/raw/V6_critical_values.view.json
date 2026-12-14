@@ -1,0 +1,581 @@
+{
+ "session_id": "7fed7d3b67474209b7f79d3ff05c0984",
+ "started_at": "2026-12-14T02:29:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "66230d558469c1de7ee71fbf39bcdee211669cbf44b68b92bfbd53ae2f3381a8",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T02:29:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "c1af25342410d6e17e7f6ebade272270f1551c0414e059fa84889af814605b4d",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T02:30:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "c6b63c7b5116a9f427b3b7c1fbd854a99220f031a7a9b93b33117619bf9133f9",
+   "samples": 254400,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T02:30:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 107136,
+   "end_time": "2026-12-14T02:30:05.696000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T02:29:59.856000+05:30",
+   "utterance_id": "5071c979d39d4594ab46b7f7ceebe701",
+   "transcript": "Patient one, male, seventy, from a care home, very drowsy, hot to touch.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 280832,
+   "end_time": "2026-12-14T02:30:16.552000+05:30",
+   "gap_before_s": 9.18,
+   "index": 1,
+   "start_sample": 253952,
+   "start_time": "2026-12-14T02:30:14.872000+05:30",
+   "utterance_id": "5aa328d436bc4cc59e9e6b4292cf253e",
+   "transcript": "Temp thirty-nine point eight.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 443264,
+   "end_time": "2026-12-14T02:30:26.704000+05:30",
+   "gap_before_s": 8.34,
+   "index": 2,
+   "start_sample": 414336,
+   "start_time": "2026-12-14T02:30:24.896000+05:30",
+   "utterance_id": "304e73632481496f87f8a49a1ed04044",
+   "transcript": "Heart rate one hundred and thirty-two.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 564480,
+   "end_time": "2026-12-14T02:30:34.280000+05:30",
+   "gap_before_s": 5.16,
+   "index": 3,
+   "start_sample": 525824,
+   "start_time": "2026-12-14T02:30:31.864000+05:30",
+   "utterance_id": "813e477d11a64c29956fcee153844b89",
+   "transcript": "BP eighty-two over forty-six.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 679808,
+   "end_time": "2026-12-14T02:30:41.488000+05:30",
+   "gap_before_s": 5.59,
+   "index": 4,
+   "start_sample": 653952,
+   "start_time": "2026-12-14T02:30:39.872000+05:30",
+   "utterance_id": "44c38fa9c352413d8eda6437dbb5c423",
+   "transcript": "Resps thirty, sats eighty-eight.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1186304,
+   "end_time": "2026-12-14T02:31:13.144000+05:30",
+   "gap_before_s": 28.41,
+   "index": 5,
+   "start_sample": 1134336,
+   "start_time": "2026-12-14T02:31:09.896000+05:30",
+   "utterance_id": "438b5c7fd9b044ddaa1dfa47272821b9",
+   "transcript": "Normal saline five hundred mil bolus IV, given.",
+   "seq": 10,
+   "entry_ids": [
+    "5ba9cb8e05d74f15a3a48d45b19606d6"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 12,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1214400
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "5071c979d39d4594ab46b7f7ceebe701:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      13,
+      17
+     ],
+     "text": "male",
+     "time": "2026-12-14T02:29:59.856000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient one, male, seventy, from a care home, very drowsy, hot to touch.",
+     "utterance_id": "5071c979d39d4594ab46b7f7ceebe701",
+     "start_sample": 13696,
+     "end_sample": 107136,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "70 years",
+     "flags": [],
+     "id": "5071c979d39d4594ab46b7f7ceebe701:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      19,
+      26
+     ],
+     "text": "70 years",
+     "time": "2026-12-14T02:29:59.856000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 70.0,
+     "value2": null,
+     "warnings": [],
+     "words": "seventy",
+     "transcript": "Patient one, male, seventy, from a care home, very drowsy, hot to touch.",
+     "utterance_id": "5071c979d39d4594ab46b7f7ceebe701",
+     "start_sample": 13696,
+     "end_sample": 107136,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.75,
+      "gap_s": 15.0
+     },
+     "display": "Temperature 39.8 \u00b0C",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 15 s earlier and nobody was named for this entry (confidence 75%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "5aa328d436bc4cc59e9e6b4292cf253e:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      28
+     ],
+     "text": null,
+     "time": "2026-12-14T02:30:14.872000+05:30",
+     "type": "temp",
+     "unit": "\u00b0C",
+     "unit_source": "standard",
+     "value": 39.8,
+     "value2": null,
+     "warnings": [],
+     "words": "Temp thirty-nine point eight",
+     "transcript": "Temp thirty-nine point eight.",
+     "utterance_id": "5aa328d436bc4cc59e9e6b4292cf253e",
+     "start_sample": 253952,
+     "end_sample": 280832,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.58,
+      "gap_s": 25.0
+     },
+     "display": "Heart rate 132/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 25 s earlier and nobody was named for this entry (confidence 58%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "304e73632481496f87f8a49a1ed04044:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      0,
+      37
+     ],
+     "text": null,
+     "time": "2026-12-14T02:30:24.896000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 132.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Heart rate one hundred and thirty-two",
+     "transcript": "Heart rate one hundred and thirty-two.",
+     "utterance_id": "304e73632481496f87f8a49a1ed04044",
+     "start_sample": 414336,
+     "end_sample": 443264,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.47,
+      "gap_s": 32.0
+     },
+     "display": "Blood pressure 82/46 mmHg",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 32 s earlier and nobody was named for this entry (confidence 47%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "813e477d11a64c29956fcee153844b89:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      0,
+      28
+     ],
+     "text": null,
+     "time": "2026-12-14T02:30:31.864000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 82.0,
+     "value2": 46.0,
+     "warnings": [
+      {
+       "code": "vital_critical",
+       "message": "Systolic pressure 82 mmHg is in the critical band (below 90 or above 200): check the number, then act on it (not changed)."
+      }
+     ],
+     "words": "BP eighty-two over forty-six",
+     "transcript": "BP eighty-two over forty-six.",
+     "utterance_id": "813e477d11a64c29956fcee153844b89",
+     "start_sample": 525824,
+     "end_sample": 564480,
+     "status": "unconfirmed",
+     "attention": [
+      "vital_critical"
+     ]
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.0
+     },
+     "display": "Respiratory rate 30/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "44c38fa9c352413d8eda6437dbb5c423:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 4,
+     "site": null,
+     "span": [
+      0,
+      12
+     ],
+     "text": null,
+     "time": "2026-12-14T02:30:39.872000+05:30",
+     "type": "rr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 30.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Resps thirty",
+     "transcript": "Resps thirty, sats eighty-eight.",
+     "utterance_id": "44c38fa9c352413d8eda6437dbb5c423",
+     "start_sample": 653952,
+     "end_sample": 679808,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.0
+     },
+     "display": "SpO2 88 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "44c38fa9c352413d8eda6437dbb5c423:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 4,
+     "site": null,
+     "span": [
+      14,
+      31
+     ],
+     "text": null,
+     "time": "2026-12-14T02:30:39.872000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 88.0,
+     "value2": null,
+     "warnings": [
+      {
+       "code": "vital_critical",
+       "message": "SpO2 88 % is in the critical band (below 90): check the number, then act on it (not changed)."
+      }
+     ],
+     "words": "sats eighty-eight",
+     "transcript": "Resps thirty, sats eighty-eight.",
+     "utterance_id": "44c38fa9c352413d8eda6437dbb5c423",
+     "start_sample": 653952,
+     "end_sample": 679808,
+     "status": "unconfirmed",
+     "attention": [
+      "vital_critical"
+     ]
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "5ba9cb8e05d74f15a3a48d45b19606d6",
+    "drug": {
+     "value": "normal saline",
+     "span": [
+      0,
+      13
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Normal saline"
+    },
+    "dose_value": {
+     "value": 500.0,
+     "span": [
+      14,
+      26
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "five hundred"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      37,
+      39
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "IV"
+    },
+    "time": {
+     "value": "2026-12-14T02:31:09.896000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for normal saline has no unit."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    10
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-14T02:31:09.896000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for normal saline has no unit."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "given",
+    "not_stated": [
+     "dose_unit"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1134336,
+    "end_sample": 1186304,
+    "start_time": "2026-12-14T02:31:09.896000+05:30",
+    "transcript": "Normal saline five hundred mil bolus IV, given.",
+    "utterance_id": "438b5c7fd9b044ddaa1dfa47272821b9"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

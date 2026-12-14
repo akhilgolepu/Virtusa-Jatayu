@@ -1,0 +1,645 @@
+{
+ "session_id": "99c204b91a10463492d5bc5f284d9076",
+ "started_at": "2026-12-14T13:49:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "7e468ad3f73b7bf19e4826d56fd2156d5fa5de62b6623a9cfb9eb350082721ce",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T13:49:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "73944bc3d823b441cc053d2bd893f32cc059363987f9b1ac3cdf00eadf31b943",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T13:50:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "f4579ed3f1f3099fcbb61d12f95755ecef10fb0540fbfcddaae583d33baad5a1",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T13:50:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "d8bc0fb87256cecd8f6ea2e9ccea459fd63fd6d0fdaeb5de6e58b4805e8607ba",
+   "samples": 88496,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T13:51:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2249,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 68224,
+   "end_time": "2026-12-14T13:50:03.264000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T13:49:59.856000+05:30",
+   "utterance_id": "2880ef03076e4bca8adc1ee266440f43",
+   "transcript": "Control Unit 9 at Block 212 Flat 44.",
+   "seq": 3,
+   "entry_ids": [
+    "8dfaf056ac354912afbb076ba013764d"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2831,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 327936,
+   "end_time": "2026-12-14T13:50:19.496000+05:30",
+   "gap_before_s": 11.61,
+   "index": 1,
+   "start_sample": 253952,
+   "start_time": "2026-12-14T13:50:14.872000+05:30",
+   "utterance_id": "d8f74954ab9e47cda8c02a0443f31ec9",
+   "transcript": "Patient 1 female, 78, fall at home on the force at 6 o'clock.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2037,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 686848,
+   "end_time": "2026-12-14T13:50:41.928000+05:30",
+   "gap_before_s": 20.34,
+   "index": 2,
+   "start_sample": 653312,
+   "start_time": "2026-12-14T13:50:39.832000+05:30",
+   "utterance_id": "d5d340c448564e08a09bf1a32f633c41",
+   "transcript": "Temps are the 5.4.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2231,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 939392,
+   "end_time": "2026-12-14T13:50:57.712000+05:30",
+   "gap_before_s": 13.02,
+   "index": 3,
+   "start_sample": 895104,
+   "start_time": "2026-12-14T13:50:54.944000+05:30",
+   "utterance_id": "12fe93ab2fbc48f5886b34c1c1083cf0",
+   "transcript": "She takes Metaprolo 50 twice a day.",
+   "seq": 7,
+   "entry_ids": [
+    "170662b423264327ba144741cec5582f"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2446,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1179136,
+   "end_time": "2026-12-14T13:51:12.696000+05:30",
+   "gap_before_s": 12.18,
+   "index": 4,
+   "start_sample": 1134336,
+   "start_time": "2026-12-14T13:51:09.896000+05:30",
+   "utterance_id": "c857276088064f7394b353e04adcdc5c",
+   "transcript": "Twelve minutes to the hospital, bed number fourteen is ready.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2346,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1497344,
+   "end_time": "2026-12-14T13:51:32.584000+05:30",
+   "gap_before_s": 17.15,
+   "index": 5,
+   "start_sample": 1453568,
+   "start_time": "2026-12-14T13:51:29.848000+05:30",
+   "utterance_id": "5ac2e09dcff54df9a44b8b08dfec8e78",
+   "transcript": "Pain 4 out of 10 in the right wrist.",
+   "seq": 11,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 13,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1528496
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "170662b423264327ba144741cec5582f",
+      "drug": {
+       "value": "metaprolo",
+       "span": [
+        10,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Metaprolo"
+      },
+      "dose_value": {
+       "value": 50.0,
+       "span": [
+        20,
+        22
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "50"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T13:50:54.944000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for metaprolo has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for metaprolo."
+       },
+       {
+        "code": "possible_not_given",
+        "field": "drug",
+        "severity": "high",
+        "message": "Context suggests metaprolo may not have been given now (negation, allergy or regular medication)."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Metaprolo' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T13:50:54.944000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for metaprolo has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for metaprolo."
+      },
+      {
+       "code": "possible_not_given",
+       "field": "drug",
+       "severity": "high",
+       "message": "Context suggests metaprolo may not have been given now (negation, allergy or regular medication)."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Metaprolo' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.1
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "possible_not_given",
+      "drug_not_in_lexicon",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 40.1,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 895104,
+      "end_sample": 939392,
+      "start_time": "2026-12-14T13:50:54.944000+05:30",
+      "transcript": "She takes Metaprolo 50 twice a day.",
+      "utterance_id": "12fe93ab2fbc48f5886b34c1c1083cf0"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "d8f74954ab9e47cda8c02a0443f31ec9:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      10,
+      16
+     ],
+     "text": "female",
+     "time": "2026-12-14T13:50:15.592000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "female",
+     "transcript": "Patient 1 female, 78, fall at home on the force at 6 o'clock.",
+     "utterance_id": "d8f74954ab9e47cda8c02a0443f31ec9",
+     "start_sample": 253952,
+     "end_sample": 327936,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "78 years",
+     "flags": [],
+     "id": "d8f74954ab9e47cda8c02a0443f31ec9:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      18,
+      20
+     ],
+     "text": "78 years",
+     "time": "2026-12-14T13:50:16.212000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 78.0,
+     "value2": null,
+     "warnings": [],
+     "words": "78",
+     "transcript": "Patient 1 female, 78, fall at home on the force at 6 o'clock.",
+     "utterance_id": "d8f74954ab9e47cda8c02a0443f31ec9",
+     "start_sample": 253952,
+     "end_sample": 327936,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "8dfaf056ac354912afbb076ba013764d",
+    "drug": {
+     "value": "control",
+     "span": [
+      0,
+      7
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Control"
+    },
+    "dose_value": {
+     "value": 9.0,
+     "span": [
+      13,
+      14
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "9"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-14T13:49:59.856000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for control has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for control."
+     },
+     {
+      "code": "ambiguous_dose",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "Several numbers near control and none has a unit; check the dose."
+     },
+     {
+      "code": "drug_not_in_lexicon",
+      "field": "drug",
+      "severity": "high",
+      "message": "'Control' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    3
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-14T13:49:59.856000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for control has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for control."
+    },
+    {
+     "code": "ambiguous_dose",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "Several numbers near control and none has a unit; check the dose."
+    },
+    {
+     "code": "drug_not_in_lexicon",
+     "field": "drug",
+     "severity": "high",
+     "message": "'Control' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [
+    "ambiguous_dose",
+    "drug_not_in_lexicon",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 0,
+    "start_sample": 13696,
+    "end_sample": 68224,
+    "start_time": "2026-12-14T13:49:59.856000+05:30",
+    "transcript": "Control Unit 9 at Block 212 Flat 44.",
+    "utterance_id": "2880ef03076e4bca8adc1ee266440f43"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Pain score 4/10",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "5ac2e09dcff54df9a44b8b08dfec8e78:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 5,
+   "site": null,
+   "span": [
+    0,
+    16
+   ],
+   "text": null,
+   "time": "2026-12-14T13:51:29.848000+05:30",
+   "type": "pain",
+   "unit": "/10",
+   "unit_source": "spoken",
+   "value": 4.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Pain 4 out of 10",
+   "transcript": "Pain 4 out of 10 in the right wrist.",
+   "utterance_id": "5ac2e09dcff54df9a44b8b08dfec8e78",
+   "start_sample": 1453568,
+   "end_sample": 1497344,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}
