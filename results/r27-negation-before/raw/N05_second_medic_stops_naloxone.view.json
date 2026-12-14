@@ -1,0 +1,467 @@
+{
+ "session_id": "156ca349739c46c7b6e8a229fc36e374",
+ "started_at": "2026-12-14T02:14:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "c11c2dbd6704a15f8ca44b40ce87446b49fc5dd5ace70dca0dcd7fa0db0538ea",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T02:14:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "a49a37abd487859866eda495794a59c3c5c2430593a8b4a6f338e1f163b49395",
+   "samples": 239394,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T02:15:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.1973,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 61056,
+   "end_time": "2026-12-14T02:15:02.816000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13184,
+   "start_time": "2026-12-14T02:14:59.824000+05:30",
+   "utterance_id": "b9a05a99ed1141de9e2beba79f8091b2",
+   "transcript": "Patient 1, male 20s, suspected overdose.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2051,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 206080,
+   "end_time": "2026-12-14T02:15:11.880000+05:30",
+   "gap_before_s": 7.06,
+   "index": 1,
+   "start_sample": 174080,
+   "start_time": "2026-12-14T02:15:09.880000+05:30",
+   "utterance_id": "96c4f4265b6c4db0b7420b5b1a8cf775",
+   "transcript": "Risks are 10, pupils pinpoint.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2482,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 392576,
+   "end_time": "2026-12-14T02:15:23.536000+05:30",
+   "gap_before_s": 8.09,
+   "index": 2,
+   "start_sample": 335488,
+   "start_time": "2026-12-14T02:15:19.968000+05:30",
+   "utterance_id": "ffc0780a39fa4d8fbb4d3c838705d085",
+   "transcript": "Naloxone 400 micrograms IM, give.",
+   "seq": 5,
+   "entry_ids": [
+    "9b4e3de312fd4051b1913f47f3946609"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2433,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 495072,
+   "end_time": "2026-12-14T02:15:29.942000+05:30",
+   "gap_before_s": 3.35,
+   "index": 3,
+   "start_sample": 446176,
+   "start_time": "2026-12-14T02:15:26.886000+05:30",
+   "utterance_id": "b5111f9b2fe1413aa0535fd2cac5a621",
+   "transcript": "Wait, don't give it. He is waking up and breathing fine now.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1819,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 690272,
+   "end_time": "2026-12-14T02:15:42.142000+05:30",
+   "gap_before_s": 9.94,
+   "index": 4,
+   "start_sample": 654176,
+   "start_time": "2026-12-14T02:15:39.886000+05:30",
+   "utterance_id": "7e0b770fd0c848ecaecc85c8ad39167b",
+   "transcript": "Okay, recovery position, keep watching him.",
+   "seq": 8,
+   "entry_ids": [
+    "db12377096494feb8a019004f31e71ce"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 30.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 719394
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "9b4e3de312fd4051b1913f47f3946609",
+      "drug": {
+       "value": "naloxone",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Naloxone"
+      },
+      "dose_value": {
+       "value": 400.0,
+       "span": [
+        9,
+        12
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "400"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        13,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": "IM",
+       "span": [
+        24,
+        26
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IM"
+      },
+      "time": {
+       "value": "2026-12-14T02:15:19.968000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 66%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      5
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "ordered",
+     "time": "2026-12-14T02:15:19.968000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 66%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.66,
+      "gap_s": 20.1
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 20.1,
+      "intent": "ordered",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 335488,
+      "end_sample": 392576,
+      "start_time": "2026-12-14T02:15:19.968000+05:30",
+      "transcript": "Naloxone 400 micrograms IM, give.",
+      "utterance_id": "ffc0780a39fa4d8fbb4d3c838705d085"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "procedure",
+      "id": "db12377096494feb8a019004f31e71ce",
+      "procedure": {
+       "value": "recovery position",
+       "span": [
+        6,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "recovery position"
+      },
+      "time": {
+       "value": "2026-12-14T02:15:39.886000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "detail": null,
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      8
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T02:15:39.886000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.1
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 40.1,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 654176,
+      "end_sample": 690272,
+      "start_time": "2026-12-14T02:15:39.886000+05:30",
+      "transcript": "Okay, recovery position, keep watching him.",
+      "utterance_id": "7e0b770fd0c848ecaecc85c8ad39167b"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "b9a05a99ed1141de9e2beba79f8091b2:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-14T02:15:00.824000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, male 20s, suspected overdose.",
+     "utterance_id": "b9a05a99ed1141de9e2beba79f8091b2",
+     "start_sample": 13184,
+     "end_sample": 61056,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "20 years",
+     "flags": [],
+     "id": "b9a05a99ed1141de9e2beba79f8091b2:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      16,
+      19
+     ],
+     "text": "20 years",
+     "time": "2026-12-14T02:15:00.844000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 20.0,
+     "value2": null,
+     "warnings": [],
+     "words": "20s",
+     "transcript": "Patient 1, male 20s, suspected overdose.",
+     "utterance_id": "b9a05a99ed1141de9e2beba79f8091b2",
+     "start_sample": 13184,
+     "end_sample": 61056,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "overdose",
+     "flags": [],
+     "id": "b9a05a99ed1141de9e2beba79f8091b2:f2",
+     "kind": "mechanism",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      31,
+      39
+     ],
+     "text": "overdose",
+     "time": "2026-12-14T02:15:01.804000+05:30",
+     "type": "mechanism",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "overdose",
+     "transcript": "Patient 1, male 20s, suspected overdose.",
+     "utterance_id": "b9a05a99ed1141de9e2beba79f8091b2",
+     "start_sample": 13184,
+     "end_sample": 61056,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": {
+  "patient": "P1",
+  "entry_ids": [
+   "9b4e3de312fd4051b1913f47f3946609",
+   "db12377096494feb8a019004f31e71ce"
+  ]
+ },
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}
