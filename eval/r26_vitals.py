@@ -4,6 +4,7 @@ existing scorer or eval file is changed.
     python -m eval.r26_vitals build                       # audio, once (data/scenes/r26vitals, git-ignored; never rebuilt)
     python -m eval.r26_vitals run   --out <dir>           # run the current build on the 12 scenes, save the views
     python -m eval.r26_vitals score --out <dir>           # vitals per type, findings per kind, drugs (blind v2 rules)
+    python -m eval.r26_vitals sample --scene <id> --out <dir>   # per-patient JSON, PDF and handover of one scene, unconfirmed
     python -m eval.r26_vitals gaps  --step <r22 step> --out <dir>
                                                           # the known_gap_vitals lines of dev-A, dev-B, blind v1, blind v2
 
@@ -317,6 +318,46 @@ def gaps(step: str, out: Path) -> list[dict]:
     return rows
 
 
+# ---- handover sample ------------------------------------------------------------------------------------------------
+def sample(sid: str, out: Path) -> None:
+    """The per-patient JSON and PDF of one scene as the system read it, nothing confirmed (every finding and entry stays
+    unconfirmed, as a reviewer would first see it)."""
+    import shutil
+    import tempfile
+    from datetime import timedelta
+
+    from fastapi.testclient import TestClient
+
+    from eval.blind_scenes import CHUNK, app_at, finish, read_scene, scene_start, wav_bytes
+    from eval.scenes import transcriber
+    from jatayu.session.engine import Settings
+
+    asr, _ = transcriber(ROOT / "asr_cache.jsonl")
+    scene, audio = read_scene(sid, ROOT)
+    t0 = scene_start(scene)
+    work = Path(tempfile.mkdtemp(prefix="r26-"))
+    try:
+        app = app_at(work, asr)
+        engine = app.state.session_engine
+        s = engine.start(consent=True, settings=Settings(), started_at=t0)["session_id"]
+        times = []
+        for i in range(0, (len(audio) + CHUNK - 1) // CHUNK):
+            part = audio[i * CHUNK:(i + 1) * CHUNK]
+            engine.add_chunk(s, i, wav_bytes(part), t0 + timedelta(seconds=i * 30), partial=len(part) < CHUNK)
+        finish(engine, s, times)
+        c = TestClient(app)
+        out.mkdir(parents=True, exist_ok=True)
+        for p in c.get(f"/api/sessions/{s}").json()["patients"]:
+            pat = p["patient"]
+            (out / f"{sid}-{pat}.json").write_text(json.dumps(c.get(f"/api/sessions/{s}/patients/{pat}/bundle").json(), indent=1), encoding="utf-8")
+            (out / f"{sid}-{pat}.pdf").write_bytes(c.get(f"/api/sessions/{s}/patients/{pat}/note.pdf").content)
+            (out / f"{sid}-{pat}.handover.json").write_text(json.dumps(c.get(f"/api/sessions/{s}/patients/{pat}/handover").json(), indent=1),
+                                                           encoding="utf-8")
+            print(out / f"{sid}-{pat}.pdf")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="part", required=True)
@@ -326,7 +367,13 @@ def main(argv: list[str] | None = None) -> int:
     g = sub.add_parser("gaps")
     g.add_argument("--step", required=True)
     g.add_argument("--out", type=Path, required=True)
+    sm = sub.add_parser("sample")
+    sm.add_argument("--scene", required=True)
+    sm.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.part == "sample":
+        sample(a.scene, a.out)
+        return 0
     if a.part == "build":
         build()
     elif a.part == "run":
