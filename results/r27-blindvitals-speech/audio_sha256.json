@@ -1,0 +1,10 @@
+{
+ "V1_chest_pain_trend": "f75138deb20696c1d6dd4dbcd3a34012f2ab0531645d779254dc9906189cfb00",
+ "V2_two_patients_vitals_switch": "ec652656d035b594aeaf0a9cf4031a9b25ffc5943da89e37d925b2ffae78793a",
+ "V3_glucose_units": "1383c61d2598b00b8c1723130bdf7bd5a92fd57b4aa40633e58082ed310fe467",
+ "V4_head_injury_gcs": "745ede0847a6e695c8eeb7816e23dd0a2163a3fde4c194215d231068a4e44388",
+ "V5_numbers_that_are_not_vitals": "27c6813330ebb9ce52efb0c7af292ca7b298797c2de17b385b849b8481dff450",
+ "V6_critical_values": "c0339d8361a0c8cb6931da5752bd158701eaf0de035cc577c5fcc04a669e9175",
+ "V7_burns_described_patients": "119c8d1ac8b75aba131f75e939a1e0b4795a73addf24c882bd6e09e02a5354ec",
+ "V8_corrections_and_sound_alikes": "a1dd2c4a8157c3a760d892b060fa3cc690aeb1e311a15adac2da970c70c0f75a"
+}

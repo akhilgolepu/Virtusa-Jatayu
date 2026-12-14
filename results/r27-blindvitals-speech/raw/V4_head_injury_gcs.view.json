@@ -1,0 +1,453 @@
+{
+ "session_id": "8b9b0535a8f8442c814cb5606cdbb3a2",
+ "started_at": "2026-12-14T16:21:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "2f06435f50644e708adf6eb0c78ba782c651385091d6744e5f09cd7ac370db03",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T16:21:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "0d4f0243bace1afa77de992719d9a03ad6be1fbf42af525a59f1d039e66facc1",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T16:22:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "796215d770b6dd981ffb337023103586eed9f60cd0ecb39efe5629a0eb516ffe",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T16:22:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "dae3b699a78d3ff5a9ffab2b8c8be422afb6cfb72c10e507f14f19a08d96b9f4",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T16:23:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "bb6ee51067f28ae9f2629e8d5894fd2224f4d63167a595aab4d1c169802840bc",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T16:23:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "6de94c3860d39368193e4910ffdf2c9f51fa8fa352228505ddbae4353826522f",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T16:24:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "fd4c7b83bed5712a18274ffda439fa72b9607dcbd2a34bd15996b7098f2f16d5",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T16:24:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "98e53f4a4cdfd34200dd26ab3ccc30bfc6ba39447d04036c0326c66242c3f942",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-14T16:25:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "a3ba9e6308de9bf6db9725a8ff8262725687396215442e4583d587b94244d1a3",
+   "samples": 64533,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-14T16:25:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.3162,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 107136,
+   "end_time": "2026-12-14T16:22:05.696000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-14T16:21:59.888000+05:30",
+   "utterance_id": "d135e460ad8b4f1aaa0d2f24832faf45",
+   "transcript": "Efficient one fell from a ladder about 3 meters, lascivation to the back of the head.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2343,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 380672,
+   "end_time": "2026-12-14T16:22:22.792000+05:30",
+   "gap_before_s": 14.2,
+   "index": 1,
+   "start_sample": 334336,
+   "start_time": "2026-12-14T16:22:19.896000+05:30",
+   "utterance_id": "f71ff947feea4b4d99b5033a227179cd",
+   "transcript": "VCS11 E3B3M5.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1694,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 600832,
+   "end_time": "2026-12-14T16:22:36.552000+05:30",
+   "gap_before_s": 12.08,
+   "index": 2,
+   "start_sample": 573952,
+   "start_time": "2026-12-14T16:22:34.872000+05:30",
+   "utterance_id": "dfdf97a777b044b0bf05919bfdb6ea28",
+   "transcript": "Gubel's equal and reactive.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2324,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 869760,
+   "end_time": "2026-12-14T16:22:53.360000+05:30",
+   "gap_before_s": 13.34,
+   "index": 3,
+   "start_sample": 814208,
+   "start_time": "2026-12-14T16:22:49.888000+05:30",
+   "utterance_id": "a8825d9a23a5418890d445a42a73c3b6",
+   "transcript": "Rescrate 18 sets 95 and 15 liters.",
+   "seq": 7,
+   "entry_ids": [
+    "2454bf1690004cbf8bdcd65eaf241271"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1774,
+   "beam": 5,
+   "chunks": [
+    8
+   ],
+   "end_sample": 3875328,
+   "end_time": "2026-12-14T16:26:01.208000+05:30",
+   "gap_before_s": 186.49,
+   "index": 4,
+   "start_sample": 3853568,
+   "start_time": "2026-12-14T16:25:59.848000+05:30",
+   "utterance_id": "fc12667f5afe45ff91037b5041b9c525",
+   "transcript": "Just see as normal.",
+   "seq": 15,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 17,
+   "max_backlog_s": 31.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 3904533
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "2454bf1690004cbf8bdcd65eaf241271",
+    "drug": {
+     "value": "rescrate",
+     "span": [
+      0,
+      8
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Rescrate"
+    },
+    "dose_value": {
+     "value": 18.0,
+     "span": [
+      9,
+      11
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "18"
+    },
+    "dose_unit": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-14T16:22:49.888000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "dose_unit",
+      "severity": "high",
+      "message": "Dose for rescrate has no unit."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for rescrate."
+     },
+     {
+      "code": "ambiguous_dose",
+      "field": "dose_value",
+      "severity": "high",
+      "message": "Several numbers near rescrate and none has a unit; check the dose."
+     },
+     {
+      "code": "drug_not_in_lexicon",
+      "field": "drug",
+      "severity": "high",
+      "message": "'Rescrate' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    7
+   ],
+   "unknown": [],
+   "missing_required": [
+    "dose_unit",
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-14T16:22:49.888000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "dose_unit",
+     "severity": "high",
+     "message": "Dose for rescrate has no unit."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for rescrate."
+    },
+    {
+     "code": "ambiguous_dose",
+     "field": "dose_value",
+     "severity": "high",
+     "message": "Several numbers near rescrate and none has a unit; check the dose."
+    },
+    {
+     "code": "drug_not_in_lexicon",
+     "field": "drug",
+     "severity": "high",
+     "message": "'Rescrate' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [
+    "ambiguous_dose",
+    "drug_not_in_lexicon",
+    "dose_without_unit"
+   ],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": [
+     "dose_unit",
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 3,
+    "start_sample": 814208,
+    "end_sample": 869760,
+    "start_time": "2026-12-14T16:22:49.888000+05:30",
+    "transcript": "Rescrate 18 sets 95 and 15 liters.",
+    "utterance_id": "a8825d9a23a5418890d445a42a73c3b6"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "fell from a ladder",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "d135e460ad8b4f1aaa0d2f24832faf45:f0",
+   "kind": "mechanism",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    14,
+    32
+   ],
+   "text": "fell from a ladder",
+   "time": "2026-12-14T16:22:00.768000+05:30",
+   "type": "mechanism",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "fell from a ladder",
+   "transcript": "Efficient one fell from a ladder about 3 meters, lascivation to the back of the head.",
+   "utterance_id": "d135e460ad8b4f1aaa0d2f24832faf45",
+   "start_sample": 14208,
+   "end_sample": 107136,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "SpO2 95 %",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "a8825d9a23a5418890d445a42a73c3b6:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 3,
+   "site": null,
+   "span": [
+    12,
+    19
+   ],
+   "text": null,
+   "time": "2026-12-14T16:22:51.188000+05:30",
+   "type": "spo2",
+   "unit": "%",
+   "unit_source": "standard",
+   "value": 95.0,
+   "value2": null,
+   "warnings": [],
+   "words": "sets 95",
+   "transcript": "Rescrate 18 sets 95 and 15 liters.",
+   "utterance_id": "a8825d9a23a5418890d445a42a73c3b6",
+   "start_sample": 814208,
+   "end_sample": 869760,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

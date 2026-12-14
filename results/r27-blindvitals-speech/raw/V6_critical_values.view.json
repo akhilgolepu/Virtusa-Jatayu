@@ -1,0 +1,628 @@
+{
+ "session_id": "f2d8a215c309403d9e7bf14a63d61549",
+ "started_at": "2026-12-14T02:29:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "c5c274309b09b543369f48c4a06fb9c3cc0ba2da595f2622a96e4f6f8903e59a",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T02:29:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "b1c5af7c65ccc8f9030171a2353ec49bdcfe0d02822fb5b3525728fec2c9777b",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T02:30:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "282ce967e7321dfb6af98eb9a547ac5147ba659dc223e30f136bb4e09aaddc1d",
+   "samples": 254440,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T02:30:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.3099,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 105600,
+   "end_time": "2026-12-14T02:30:05.600000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13184,
+   "start_time": "2026-12-14T02:29:59.824000+05:30",
+   "utterance_id": "e4f8b5cfa5f340609d9bbc5f30fb8402",
+   "transcript": "Patient 1, male, 70, from a care home, very drassy. Hot to touch.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.145,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 280320,
+   "end_time": "2026-12-14T02:30:16.520000+05:30",
+   "gap_before_s": 9.3,
+   "index": 1,
+   "start_sample": 254464,
+   "start_time": "2026-12-14T02:30:14.904000+05:30",
+   "utterance_id": "c52aa24ca112478c90f60861d7f64b73",
+   "transcript": "1039.8.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1381,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 443264,
+   "end_time": "2026-12-14T02:30:26.704000+05:30",
+   "gap_before_s": 8.38,
+   "index": 2,
+   "start_sample": 414336,
+   "start_time": "2026-12-14T02:30:24.896000+05:30",
+   "utterance_id": "f50ff61aa9ee4c2d9c9115a9f13ab4ff",
+   "transcript": "Heart rate 132.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1983,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 563456,
+   "end_time": "2026-12-14T02:30:34.216000+05:30",
+   "gap_before_s": 5.16,
+   "index": 3,
+   "start_sample": 525824,
+   "start_time": "2026-12-14T02:30:31.864000+05:30",
+   "utterance_id": "efdbfd3281bb4d39b467e69783f64a68",
+   "transcript": "Bp80, 2 over 46.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1709,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 679808,
+   "end_time": "2026-12-14T02:30:41.488000+05:30",
+   "gap_before_s": 5.62,
+   "index": 4,
+   "start_sample": 653440,
+   "start_time": "2026-12-14T02:30:39.840000+05:30",
+   "utterance_id": "d0b95c4419344d689f89d6f40f4fb8c2",
+   "transcript": "Rescs 30, sats 88.",
+   "seq": 8,
+   "entry_ids": [
+    "07a2290c9c344fe88ef32670e8eb22d4"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2322,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1183744,
+   "end_time": "2026-12-14T02:31:12.984000+05:30",
+   "gap_before_s": 28.44,
+   "index": 5,
+   "start_sample": 1134848,
+   "start_time": "2026-12-14T02:31:09.928000+05:30",
+   "utterance_id": "e23b1a7df72647feb5220c73f5860703",
+   "transcript": "Normal saline, 500ml bolus iv, given.",
+   "seq": 10,
+   "entry_ids": [
+    "668152139fad4e389aaeeb1a5581acca"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 12,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 1214440
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "07a2290c9c344fe88ef32670e8eb22d4",
+      "drug": {
+       "value": "rescs",
+       "span": [
+        0,
+        5
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Rescs"
+      },
+      "dose_value": {
+       "value": 30.0,
+       "span": [
+        6,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "30"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T02:30:39.840000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for rescs has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for rescs."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near rescs and none has a unit; check the dose."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Rescs' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      8
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T02:30:39.840000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for rescs has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for rescs."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near rescs and none has a unit; check the dose."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Rescs' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "ambiguous_dose",
+      "drug_not_in_lexicon",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 40.0,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 653440,
+      "end_sample": 679808,
+      "start_time": "2026-12-14T02:30:39.840000+05:30",
+      "transcript": "Rescs 30, sats 88.",
+      "utterance_id": "d0b95c4419344d689f89d6f40f4fb8c2"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "e4f8b5cfa5f340609d9bbc5f30fb8402:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-14T02:30:00.864000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, male, 70, from a care home, very drassy. Hot to touch.",
+     "utterance_id": "e4f8b5cfa5f340609d9bbc5f30fb8402",
+     "start_sample": 13184,
+     "end_sample": 105600,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "70 years",
+     "flags": [],
+     "id": "e4f8b5cfa5f340609d9bbc5f30fb8402:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      17,
+      19
+     ],
+     "text": "70 years",
+     "time": "2026-12-14T02:30:01.364000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 70.0,
+     "value2": null,
+     "warnings": [],
+     "words": "70",
+     "transcript": "Patient 1, male, 70, from a care home, very drassy. Hot to touch.",
+     "utterance_id": "e4f8b5cfa5f340609d9bbc5f30fb8402",
+     "start_sample": 13184,
+     "end_sample": 105600,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.58,
+      "gap_s": 25.1
+     },
+     "display": "Heart rate 132/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 25 s earlier and nobody was named for this entry (confidence 58%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "f50ff61aa9ee4c2d9c9115a9f13ab4ff:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      0,
+      14
+     ],
+     "text": null,
+     "time": "2026-12-14T02:30:24.896000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 132.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Heart rate 132",
+     "transcript": "Heart rate 132.",
+     "utterance_id": "f50ff61aa9ee4c2d9c9115a9f13ab4ff",
+     "start_sample": 414336,
+     "end_sample": 443264,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.33,
+      "gap_s": 40.0
+     },
+     "display": "SpO2 88 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 40 s earlier and nobody was named for this entry (confidence 33%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "d0b95c4419344d689f89d6f40f4fb8c2:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 4,
+     "site": null,
+     "span": [
+      10,
+      17
+     ],
+     "text": null,
+     "time": "2026-12-14T02:30:40.700000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 88.0,
+     "value2": null,
+     "warnings": [],
+     "words": "sats 88",
+     "transcript": "Rescs 30, sats 88.",
+     "utterance_id": "d0b95c4419344d689f89d6f40f4fb8c2",
+     "start_sample": 653440,
+     "end_sample": 679808,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "668152139fad4e389aaeeb1a5581acca",
+    "drug": {
+     "value": "normal saline",
+     "span": [
+      0,
+      13
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Normal saline"
+    },
+    "dose_value": {
+     "value": 500.0,
+     "span": [
+      15,
+      18
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "500"
+    },
+    "dose_unit": {
+     "value": "ml",
+     "span": [
+      18,
+      20
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "ml"
+    },
+    "route": {
+     "value": "IV",
+     "span": [
+      27,
+      29
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "iv"
+    },
+    "time": {
+     "value": "2026-12-14T02:31:09.928000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "low_asr_confidence",
+      "field": "drug",
+      "severity": "low",
+      "message": "The speech recogniser was unsure of 'saline,' (p = 0.14); check it against the audio."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    10
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-14T02:31:09.928000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "low_asr_confidence",
+     "field": "drug",
+     "severity": "low",
+     "message": "The speech recogniser was unsure of 'saline,' (p = 0.14); check it against the audio."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "given",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 5,
+    "start_sample": 1134848,
+    "end_sample": 1183744,
+    "start_time": "2026-12-14T02:31:09.928000+05:30",
+    "transcript": "Normal saline, 500ml bolus iv, given.",
+    "utterance_id": "e23b1a7df72647feb5220c73f5860703"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

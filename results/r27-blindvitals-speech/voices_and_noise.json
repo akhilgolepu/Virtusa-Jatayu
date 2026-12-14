@@ -1,0 +1,138 @@
+[
+ {
+  "id": "V1_chest_pain_trend",
+  "duration_s": 306.9,
+  "voices": [
+   "l2arctic-ASI",
+   "libritts_r-251",
+   "vctk-p240"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low engine",
+  "snr_db": 20
+ },
+ {
+  "id": "V2_two_patients_vitals_switch",
+  "duration_s": 204.1,
+  "voices": [
+   "l2arctic-RRBI",
+   "libritts_r-710",
+   "vctk-p264"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "medium siren",
+  "snr_db": 10
+ },
+ {
+  "id": "V3_glucose_units",
+  "duration_s": 328.1,
+  "voices": [
+   "l2arctic-SVBI",
+   "libritts_r-462",
+   "vctk-p245"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low engine",
+  "snr_db": 20
+ },
+ {
+  "id": "V4_head_injury_gcs",
+  "duration_s": 244.0,
+  "voices": [
+   "l2arctic-TNI",
+   "libritts_r-180",
+   "vctk-p298"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "high engine",
+  "snr_db": 5
+ },
+ {
+  "id": "V5_numbers_that_are_not_vitals",
+  "duration_s": 95.5,
+  "voices": [
+   "libritts_r-17",
+   "vctk-p248",
+   "vctk-p269"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low engine",
+  "snr_db": 20
+ },
+ {
+  "id": "V6_critical_values",
+  "duration_s": 75.9,
+  "voices": [
+   "libritts_r-361",
+   "vctk-p251",
+   "vctk-p287"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "medium siren",
+  "snr_db": 10
+ },
+ {
+  "id": "V7_burns_described_patients",
+  "duration_s": 74.9,
+  "voices": [
+   "libritts_r-793",
+   "vctk-p286",
+   "vctk-p376"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "low engine",
+  "snr_db": 20
+ },
+ {
+  "id": "V8_corrections_and_sound_alikes",
+  "duration_s": 335.6,
+  "voices": [
+   "l2arctic-ASI",
+   "libritts_r-771",
+   "vctk-p313"
+  ],
+  "accents": [
+   "gb",
+   "in",
+   "us"
+  ],
+  "overlapping_lines": [],
+  "noise": "high siren",
+  "snr_db": 5
+ }
+]

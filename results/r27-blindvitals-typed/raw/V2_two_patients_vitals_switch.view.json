@@ -1,0 +1,409 @@
+{
+ "session_id": "cfa97a4ebce34872b524a44fe5880857",
+ "started_at": "2026-12-14T19:39:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "6b841ff983a8ef05beea6ce264ee12fd621a8c1096dc41a75a8f2ebff7036225",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T19:39:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "2d562fbb3ce217a102e7a8bb67d4eb782b89a41642d77c10086dba4ef79683d3",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T19:40:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "caae982e858dae037c97cd759fbbd877c661b13c941a488e7a5cfb7bfb81b842",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T19:40:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T19:41:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T19:41:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T19:42:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "32c19990d56fecbdfd373977f5af466a001d928f6d05ebc94445b5e7624346ae",
+   "samples": 385600,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T19:42:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 70272,
+   "end_time": "2026-12-14T19:40:03.392000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T19:39:59.856000+05:30",
+   "utterance_id": "765cc9299cc24686a30a2f700f8195a6",
+   "transcript": "Patient one, cyclist, graze to the right elbow, alert.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 339712,
+   "end_time": "2026-12-14T19:40:20.232000+05:30",
+   "gap_before_s": 11.48,
+   "index": 1,
+   "start_sample": 253952,
+   "start_time": "2026-12-14T19:40:14.872000+05:30",
+   "utterance_id": "f35764df657e4897ae66225e5117fad4",
+   "transcript": "Patient one, heart rate eighty-four, BP one twenty-two over seventy-eight.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 794368,
+   "end_time": "2026-12-14T19:40:48.648000+05:30",
+   "gap_before_s": 24.66,
+   "index": 2,
+   "start_sample": 734208,
+   "start_time": "2026-12-14T19:40:44.888000+05:30",
+   "utterance_id": "b6bafaa28236463a8e7a3e1b55546906",
+   "transcript": "Patient two, pedestrian, struck by the bike, pain in the left hip.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1086464,
+   "end_time": "2026-12-14T19:41:06.904000+05:30",
+   "gap_before_s": 11.23,
+   "index": 3,
+   "start_sample": 974080,
+   "start_time": "2026-12-14T19:40:59.880000+05:30",
+   "utterance_id": "b9609a917f36476f90a22d583177c080",
+   "transcript": "Patient two, pulse one hundred and fourteen, BP one hundred over sixty-two, resps twenty-four.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    6
+   ],
+   "end_sample": 3238400,
+   "end_time": "2026-12-14T19:43:21.400000+05:30",
+   "gap_before_s": 133.01,
+   "index": 4,
+   "start_sample": 3214592,
+   "start_time": "2026-12-14T19:43:19.912000+05:30",
+   "utterance_id": "734a4861745446ba95429a5ef5f9ed87",
+   "transcript": "Sats ninety-seven.",
+   "seq": 13,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 15,
+   "max_backlog_s": 31.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 3265600
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "graze to the right elbow",
+     "flags": [],
+     "id": "765cc9299cc24686a30a2f700f8195a6:f0",
+     "kind": "injury",
+     "patient": "P1",
+     "segment": 0,
+     "site": "right elbow",
+     "span": [
+      22,
+      46
+     ],
+     "text": "graze to the right elbow",
+     "time": "2026-12-14T19:39:59.856000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "graze to the right elbow",
+     "transcript": "Patient one, cyclist, graze to the right elbow, alert.",
+     "utterance_id": "765cc9299cc24686a30a2f700f8195a6",
+     "start_sample": 13696,
+     "end_sample": 70272,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Heart rate 84/min",
+     "flags": [],
+     "id": "f35764df657e4897ae66225e5117fad4:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      13,
+      35
+     ],
+     "text": null,
+     "time": "2026-12-14T19:40:14.872000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 84.0,
+     "value2": null,
+     "warnings": [],
+     "words": "heart rate eighty-four",
+     "transcript": "Patient one, heart rate eighty-four, BP one twenty-two over seventy-eight.",
+     "utterance_id": "f35764df657e4897ae66225e5117fad4",
+     "start_sample": 253952,
+     "end_sample": 339712,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Blood pressure 122/78 mmHg",
+     "flags": [],
+     "id": "f35764df657e4897ae66225e5117fad4:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      37,
+      73
+     ],
+     "text": null,
+     "time": "2026-12-14T19:40:14.872000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 122.0,
+     "value2": 78.0,
+     "warnings": [],
+     "words": "BP one twenty-two over seventy-eight",
+     "transcript": "Patient one, heart rate eighty-four, BP one twenty-two over seventy-eight.",
+     "utterance_id": "f35764df657e4897ae66225e5117fad4",
+     "start_sample": 253952,
+     "end_sample": 339712,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "Heart rate 114/min",
+     "flags": [],
+     "id": "b9609a917f36476f90a22d583177c080:f0",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 3,
+     "site": null,
+     "span": [
+      13,
+      43
+     ],
+     "text": null,
+     "time": "2026-12-14T19:40:59.880000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 114.0,
+     "value2": null,
+     "warnings": [],
+     "words": "pulse one hundred and fourteen",
+     "transcript": "Patient two, pulse one hundred and fourteen, BP one hundred over sixty-two, resps twenty-four.",
+     "utterance_id": "b9609a917f36476f90a22d583177c080",
+     "start_sample": 974080,
+     "end_sample": 1086464,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Blood pressure 100/62 mmHg",
+     "flags": [],
+     "id": "b9609a917f36476f90a22d583177c080:f1",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 3,
+     "site": null,
+     "span": [
+      45,
+      74
+     ],
+     "text": null,
+     "time": "2026-12-14T19:40:59.880000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 100.0,
+     "value2": 62.0,
+     "warnings": [],
+     "words": "BP one hundred over sixty-two",
+     "transcript": "Patient two, pulse one hundred and fourteen, BP one hundred over sixty-two, resps twenty-four.",
+     "utterance_id": "b9609a917f36476f90a22d583177c080",
+     "start_sample": 974080,
+     "end_sample": 1086464,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Respiratory rate 24/min",
+     "flags": [],
+     "id": "b9609a917f36476f90a22d583177c080:f2",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 3,
+     "site": null,
+     "span": [
+      76,
+      93
+     ],
+     "text": null,
+     "time": "2026-12-14T19:40:59.880000+05:30",
+     "type": "rr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 24.0,
+     "value2": null,
+     "warnings": [],
+     "words": "resps twenty-four",
+     "transcript": "Patient two, pulse one hundred and fourteen, BP one hundred over sixty-two, resps twenty-four.",
+     "utterance_id": "b9609a917f36476f90a22d583177c080",
+     "start_sample": 974080,
+     "end_sample": 1086464,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "SpO2 97 %",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "734a4861745446ba95429a5ef5f9ed87:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 4,
+   "site": null,
+   "span": [
+    0,
+    17
+   ],
+   "text": null,
+   "time": "2026-12-14T19:43:19.912000+05:30",
+   "type": "spo2",
+   "unit": "%",
+   "unit_source": "standard",
+   "value": 97.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Sats ninety-seven",
+   "transcript": "Sats ninety-seven.",
+   "utterance_id": "734a4861745446ba95429a5ef5f9ed87",
+   "start_sample": 3214592,
+   "end_sample": 3238400,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

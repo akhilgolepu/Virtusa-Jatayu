@@ -1,0 +1,443 @@
+{
+ "session_id": "85e6319058fd456b88bd9f6634e1a8bb",
+ "started_at": "2026-12-14T09:57:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "98d956c4b0fb58901b8a9f48a5c9a47b997ca4bf945161fedd76820d38084735",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T09:57:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "41cf1cda8c062ed834987c722bf4752ecf1fa2d123315f73eb8aae214319a976",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T09:58:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "e9b8c9e76d7d996ca7c5c0b515742ef199582fdac5b4131950cbb90130deef30",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T09:58:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "46064ce20575f2d9771aca8d48dec2bcf1d857f591881a43ef65b5e3fee64823",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T09:59:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "05cc9ac7980536a063ba01391ca75a6c0708c4ede7337d717be9ccdb49803d34",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T09:59:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "1418f256519b0f0a32377e662547b4d84c982a4246efc3accde1e992ef6129d2",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T10:00:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "7bfbfb149e3f8d53b0f23f1b7e10c100f34d0307d5e793d0a1788bbfaa8c9459",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T10:00:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "f317ac93f104486276357a7a049d808d6a40ddb5348ad44c92179fd5ddfa0289",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-14T10:01:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "aa087a9af3b54de14a5b0dae618fc17129443328e1d846a5f27d4d1ccde6da9b",
+   "samples": 480000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-14T10:01:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 9,
+   "sha256": "11f0f3f61062ea0f364a5d4899ef5f827f587f201ad8097554fde6c644f2df5f",
+   "samples": 480000,
+   "sample_offset": 4320000,
+   "started_at": "2026-12-14T10:02:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 10,
+   "sha256": "089264884489d334068d5376b2b0161fa60d5c71bce154223e318032fa52db37",
+   "samples": 480000,
+   "sample_offset": 4800000,
+   "started_at": "2026-12-14T10:02:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 11,
+   "sha256": "3af20c39238c666d01d1799e80e473013f4e2bb194a4bf530b8ab4e25a9d5f85",
+   "samples": 90168,
+   "sample_offset": 5280000,
+   "started_at": "2026-12-14T10:03:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2465,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 61056,
+   "end_time": "2026-12-14T09:58:02.816000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T09:57:59.856000+05:30",
+   "utterance_id": "a0b6941b72564c0980e73949e1b01ef3",
+   "transcript": "Haitian one, asthma attack, 25 years old.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.182,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 293632,
+   "end_time": "2026-12-14T09:58:17.352000+05:30",
+   "gap_before_s": 12.12,
+   "index": 1,
+   "start_sample": 254976,
+   "start_time": "2026-12-14T09:58:14.936000+05:30",
+   "utterance_id": "de9717f1d6a3454685eed5b6250b7f94",
+   "transcript": "Zach's 89, sorry, 91.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1635,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 452992,
+   "end_time": "2026-12-14T09:58:27.312000+05:30",
+   "gap_before_s": 7.58,
+   "index": 2,
+   "start_sample": 414848,
+   "start_time": "2026-12-14T09:58:24.928000+05:30",
+   "utterance_id": "78941ff234014c3591609537bf1cff1d",
+   "transcript": "Heart rate 118.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1366,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 596224,
+   "end_time": "2026-12-14T09:58:36.264000+05:30",
+   "gap_before_s": 7.56,
+   "index": 3,
+   "start_sample": 573952,
+   "start_time": "2026-12-14T09:58:34.872000+05:30",
+   "utterance_id": "b55e83a7f3e342738d4aa12d47b9f2bd",
+   "transcript": "Press 38.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2756,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 866176,
+   "end_time": "2026-12-14T09:58:53.136000+05:30",
+   "gap_before_s": 13.78,
+   "index": 4,
+   "start_sample": 816768,
+   "start_time": "2026-12-14T09:58:50.048000+05:30",
+   "utterance_id": "02c795d9486b44cf9a39ad05906ea015",
+   "transcript": "Salbutamol, five milligrams, nebulized, hyphenate.",
+   "seq": 8,
+   "entry_ids": [
+    "5b09223e6b594cd2b3f58b59ce201976"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2415,
+   "beam": 5,
+   "chunks": [
+    11
+   ],
+   "end_sample": 5340928,
+   "end_time": "2026-12-14T10:03:32.808000+05:30",
+   "gap_before_s": 276.74,
+   "index": 5,
+   "start_sample": 5294080,
+   "start_time": "2026-12-14T10:03:29.880000+05:30",
+   "utterance_id": "b2c99805593d47efa7ff17d791a3cd36",
+   "transcript": "Pit flow 180, rest now 26.",
+   "seq": 19,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 21,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 5370168
+  }
+ ],
+ "patients": [],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "5b09223e6b594cd2b3f58b59ce201976",
+    "drug": {
+     "value": "salbutamol",
+     "span": [
+      0,
+      10
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Salbutamol"
+    },
+    "dose_value": {
+     "value": 5.0,
+     "span": [
+      12,
+      16
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "five"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      17,
+      27
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": "NEB",
+     "span": [
+      29,
+      38
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "nebulized"
+    },
+    "time": {
+     "value": "2026-12-14T09:58:50.048000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     },
+     {
+      "code": "intent_unclear",
+      "field": null,
+      "severity": "medium",
+      "message": "Not clear whether this was ordered or given: set it in review."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    8
+   ],
+   "unknown": [],
+   "missing_required": [],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "unclear",
+   "time": "2026-12-14T09:58:50.048000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    },
+    {
+     "code": "intent_unclear",
+     "field": null,
+     "severity": "medium",
+     "message": "Not clear whether this was ordered or given: set it in review."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "unclear",
+    "not_stated": []
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 816768,
+    "end_sample": 866176,
+    "start_time": "2026-12-14T09:58:50.048000+05:30",
+    "transcript": "Salbutamol, five milligrams, nebulized, hyphenate.",
+    "utterance_id": "02c795d9486b44cf9a39ad05906ea015"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "25 years",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "a0b6941b72564c0980e73949e1b01ef3:f0",
+   "kind": "age",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    28,
+    40
+   ],
+   "text": "25 years",
+   "time": "2026-12-14T09:58:01.656000+05:30",
+   "type": "age",
+   "unit": null,
+   "unit_source": null,
+   "value": 25.0,
+   "value2": null,
+   "warnings": [],
+   "words": "25 years old",
+   "transcript": "Haitian one, asthma attack, 25 years old.",
+   "utterance_id": "a0b6941b72564c0980e73949e1b01ef3",
+   "start_sample": 13696,
+   "end_sample": 61056,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 118/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "78941ff234014c3591609537bf1cff1d:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 2,
+   "site": null,
+   "span": [
+    0,
+    14
+   ],
+   "text": null,
+   "time": "2026-12-14T09:58:24.928000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 118.0,
+   "value2": null,
+   "warnings": [],
+   "words": "Heart rate 118",
+   "transcript": "Heart rate 118.",
+   "utterance_id": "78941ff234014c3591609537bf1cff1d",
+   "start_sample": 414848,
+   "end_sample": 452992,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}
