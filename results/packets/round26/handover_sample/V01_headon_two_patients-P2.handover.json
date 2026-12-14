@@ -1,0 +1,86 @@
+{
+ "note": "Read from the words as heard; every line marked unconfirmed is not checked by a reviewer. Treatment lists confirmed entries only.",
+ "patient": "P2",
+ "sections": [
+  {
+   "letter": "A",
+   "lines": [
+    {
+     "status": "unconfirmed",
+     "text": "Age: 20 years",
+     "time": "2026-12-13T09:05:42.764000+05:30",
+     "warnings": [],
+     "words": "20s"
+    },
+    {
+     "status": "unconfirmed",
+     "text": "Sex: female",
+     "time": "2026-12-13T09:05:42.204000+05:30",
+     "warnings": [],
+     "words": "female"
+    }
+   ],
+   "title": "Age and sex"
+  },
+  {
+   "letter": "T",
+   "lines": [
+    {
+     "status": "not_stated",
+     "text": "Not stated. The recording started at 09:04:59 (not the time of the incident).",
+     "time": null,
+     "warnings": [],
+     "words": null
+    }
+   ],
+   "title": "Time of incident"
+  },
+  {
+   "letter": "M",
+   "lines": [],
+   "title": "Mechanism"
+  },
+  {
+   "letter": "I",
+   "lines": [
+    {
+     "status": "unconfirmed",
+     "text": "deep cut to the left thigh (site: left thigh)",
+     "time": "2026-12-13T09:05:43.864000+05:30",
+     "warnings": [],
+     "words": "deep cut to the left thigh"
+    }
+   ],
+   "title": "Injuries"
+  },
+  {
+   "letter": "S",
+   "lines": [
+    {
+     "status": "unconfirmed",
+     "text": "Heart rate 130/min",
+     "time": "2026-12-13T09:06:10.684000+05:30",
+     "warnings": [],
+     "which": "only",
+     "words": "pulse 130"
+    },
+    {
+     "status": "unconfirmed",
+     "text": "Blood pressure 90/60 mmHg",
+     "time": "2026-12-13T09:06:11.324000+05:30",
+     "warnings": [],
+     "which": "only",
+     "words": "pressure 90 over 60"
+    }
+   ],
+   "title": "Signs"
+  },
+  {
+   "letter": "T",
+   "lines": [],
+   "title": "Treatment",
+   "unconfirmed_left_out": 2
+  }
+ ],
+ "unconfirmed": 5
+}

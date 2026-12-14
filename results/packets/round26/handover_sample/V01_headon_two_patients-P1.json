@@ -1,0 +1,430 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "identifier": {
+  "system": "urn:jatayu:incident",
+  "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+ },
+ "timestamp": "2026-12-13T09:04:59+05:30",
+ "meta": {
+  "tag": [
+   {
+    "code": "demo",
+    "display": "Decision-support demo, not a clinical device."
+   },
+   {
+    "system": "urn:jatayu:origin",
+    "code": "from-recording",
+    "display": "0"
+   },
+   {
+    "system": "urn:jatayu:origin",
+    "code": "accepted-suggestion",
+    "display": "0"
+   },
+   {
+    "system": "urn:jatayu:origin",
+    "code": "added-by-reviewer",
+    "display": "0"
+   }
+  ],
+  "source": "urn:jatayu:device:jatayu-f5d11279cb41"
+ },
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:01.856000+05:30",
+    "category": [
+     {
+      "text": "handover"
+     }
+    ],
+    "code": {
+     "text": "Sex"
+    },
+    "valueString": "male",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[13696,109184],\"basis\":\"explicit\",\"display\":\"male\",\"finding_id\":\"df2da3cfde324dcf90166c06889eebb2:f0\",\"flags\":[],\"kind\":\"sex\",\"patient\":\"P1\",\"review_status\":\"unconfirmed\",\"segment\":0,\"span\":[19,23],\"time_source\":\"recording_clock\",\"type\":\"sex\",\"unit_source\":null,\"utterance_id\":\"df2da3cfde324dcf90166c06889eebb2\",\"warnings\":[],\"words\":\"male\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:02.836000+05:30",
+    "category": [
+     {
+      "text": "handover"
+     }
+    ],
+    "code": {
+     "text": "Age"
+    },
+    "valueString": "40 years",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[13696,109184],\"basis\":\"explicit\",\"display\":\"40 years\",\"finding_id\":\"df2da3cfde324dcf90166c06889eebb2:f1\",\"flags\":[],\"kind\":\"age\",\"patient\":\"P1\",\"review_status\":\"unconfirmed\",\"segment\":0,\"span\":[31,33],\"time_source\":\"recording_clock\",\"type\":\"age\",\"unit_source\":null,\"utterance_id\":\"df2da3cfde324dcf90166c06889eebb2\",\"warnings\":[],\"words\":\"40\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "category": [
+     {
+      "text": "chief complaint"
+     }
+    ],
+    "verificationStatus": {
+     "text": "unconfirmed"
+    },
+    "code": {
+     "text": "chest pain"
+    },
+    "recordedDate": "2026-12-13T09:05:04.116000+05:30",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[13696,109184],\"basis\":\"explicit\",\"display\":\"chest pain\",\"finding_id\":\"df2da3cfde324dcf90166c06889eebb2:f2\",\"flags\":[],\"kind\":\"complaint\",\"patient\":\"P1\",\"review_status\":\"unconfirmed\",\"segment\":0,\"span\":[35,45],\"time_source\":\"recording_clock\",\"type\":\"complaint\",\"unit_source\":null,\"utterance_id\":\"df2da3cfde324dcf90166c06889eebb2\",\"warnings\":[],\"words\":\"chest pain\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:04.756000+05:30",
+    "category": [
+     {
+      "text": "handover"
+     }
+    ],
+    "code": {
+     "text": "Mechanism of injury"
+    },
+    "valueString": "head-on",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[13696,109184],\"basis\":\"explicit\",\"display\":\"head-on\",\"finding_id\":\"df2da3cfde324dcf90166c06889eebb2:f3\",\"flags\":[],\"kind\":\"mechanism\",\"patient\":\"P1\",\"review_status\":\"unconfirmed\",\"segment\":0,\"span\":[52,59],\"time_source\":\"recording_clock\",\"type\":\"mechanism\",\"unit_source\":null,\"utterance_id\":\"df2da3cfde324dcf90166c06889eebb2\",\"warnings\":[],\"words\":\"head-on\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:05.096000+05:30",
+    "category": [
+     {
+      "text": "handover"
+     }
+    ],
+    "code": {
+     "text": "Mechanism of injury"
+    },
+    "valueString": "collision",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[13696,109184],\"basis\":\"explicit\",\"display\":\"collision\",\"finding_id\":\"df2da3cfde324dcf90166c06889eebb2:f4\",\"flags\":[],\"kind\":\"mechanism\",\"patient\":\"P1\",\"review_status\":\"unconfirmed\",\"segment\":0,\"span\":[60,69],\"time_source\":\"recording_clock\",\"type\":\"mechanism\",\"unit_source\":null,\"utterance_id\":\"df2da3cfde324dcf90166c06889eebb2\",\"warnings\":[],\"words\":\"collision\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:12.604000+05:30",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Blood pressure",
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel"
+      }
+     ]
+    },
+    "component": [
+     {
+      "code": {
+       "text": "Systolic blood pressure",
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 140.0,
+       "unit": "mmHg"
+      }
+     },
+     {
+      "code": {
+       "text": "Diastolic blood pressure",
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 90.0,
+       "unit": "mmHg"
+      }
+     }
+    ],
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[205824,247552],\"basis\":\"explicit\",\"display\":\"Blood pressure 140/90 mmHg\",\"finding_id\":\"c5fc3d59701b4f7986a4fdd1a30116f8:f0\",\"flags\":[],\"kind\":\"vital\",\"patient\":\"P1\",\"review_status\":\"unconfirmed\",\"segment\":1,\"span\":[11,31],\"time_source\":\"recording_clock\",\"type\":\"bp\",\"unit_source\":\"standard\",\"utterance_id\":\"c5fc3d59701b4f7986a4fdd1a30116f8\",\"warnings\":[],\"words\":\"pressure 140 over 90\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:13.664000+05:30",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Heart rate",
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4",
+       "display": "Heart rate"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 110.0,
+     "unit": "/min"
+    },
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[205824,247552],\"basis\":\"explicit\",\"display\":\"Heart rate 110/min\",\"finding_id\":\"c5fc3d59701b4f7986a4fdd1a30116f8:f1\",\"flags\":[],\"kind\":\"vital\",\"patient\":\"P1\",\"review_status\":\"unconfirmed\",\"segment\":1,\"span\":[33,42],\"time_source\":\"recording_clock\",\"type\":\"hr\",\"unit_source\":\"standard\",\"utterance_id\":\"c5fc3d59701b4f7986a4fdd1a30116f8\",\"warnings\":[],\"words\":\"pulse 110\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Communication",
+    "identifier": [
+     {
+      "system": "urn:jatayu:utterance",
+      "value": "df2da3cfde324dcf90166c06889eebb2"
+     }
+    ],
+    "status": "completed",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9"
+     },
+     "display": "Unidentified patient"
+    },
+    "sent": "2026-12-13T09:04:59.856000+05:30",
+    "payload": [
+     {
+      "contentString": "Patient 1, driver, male, about 40, chest pain after head-on collision."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Communication",
+    "identifier": [
+     {
+      "system": "urn:jatayu:utterance",
+      "value": "c5fc3d59701b4f7986a4fdd1a30116f8"
+     }
+    ],
+    "status": "completed",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9"
+     },
+     "display": "Unidentified patient"
+    },
+    "sent": "2026-12-13T09:05:11.864000+05:30",
+    "payload": [
+     {
+      "contentString": "Patient 1, pressure 140 over 90, pulse 110."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Composition",
+    "status": "preliminary",
+    "type": {
+     "text": "ATMIST handover"
+    },
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P1"
+     },
+     "display": "Unidentified patient 1"
+    },
+    "date": "2026-12-13T09:04:59+05:30",
+    "author": [
+     {
+      "display": "Scribe108 (built from this bundle; not a person)"
+     }
+    ],
+    "title": "ATMIST handover",
+    "section": [
+     {
+      "title": "A \u00b7 Age and sex",
+      "code": {
+       "text": "A"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>09:05:02 Age: 40 years [unconfirmed]</p><p>09:05:01 Sex: male [unconfirmed]</p></div>"
+      }
+     },
+     {
+      "title": "T \u00b7 Time of incident",
+      "code": {
+       "text": "T"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Not stated. The recording started at 09:04:59 (not the time of the incident).</p></div>"
+      }
+     },
+     {
+      "title": "M \u00b7 Mechanism",
+      "code": {
+       "text": "M"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>09:05:04 head-on [unconfirmed]</p><p>09:05:05 collision [unconfirmed]</p></div>"
+      }
+     },
+     {
+      "title": "I \u00b7 Injuries",
+      "code": {
+       "text": "I"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>09:05:04 Complaint: chest pain [unconfirmed]</p></div>"
+      }
+     },
+     {
+      "title": "S \u00b7 Signs",
+      "code": {
+       "text": "S"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>09:05:13 Heart rate 110/min [unconfirmed]</p><p>09:05:12 Blood pressure 140/90 mmHg [unconfirmed]</p></div>"
+      }
+     },
+     {
+      "title": "T \u00b7 Treatment",
+      "code": {
+       "text": "T"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Not stated.</p></div>"
+      }
+     }
+    ],
+    "extension": [
+     {
+      "url": "urn:jatayu:handover",
+      "valueString": "{\"note\":\"Read from the words as heard; every line marked unconfirmed is not checked by a reviewer. Treatment lists confirmed entries only.\",\"patient\":\"P1\",\"sections\":[{\"letter\":\"A\",\"lines\":[{\"status\":\"unconfirmed\",\"text\":\"Age: 40 years\",\"time\":\"2026-12-13T09:05:02.836000+05:30\",\"warnings\":[],\"words\":\"40\"},{\"status\":\"unconfirmed\",\"text\":\"Sex: male\",\"time\":\"2026-12-13T09:05:01.856000+05:30\",\"warnings\":[],\"words\":\"male\"}],\"title\":\"Age and sex\"},{\"letter\":\"T\",\"lines\":[{\"status\":\"not_stated\",\"text\":\"Not stated. The recording started at 09:04:59 (not the time of the incident).\",\"time\":null,\"warnings\":[],\"words\":null}],\"title\":\"Time of incident\"},{\"letter\":\"M\",\"lines\":[{\"status\":\"unconfirmed\",\"text\":\"head-on\",\"time\":\"2026-12-13T09:05:04.756000+05:30\",\"warnings\":[],\"words\":\"head-on\"},{\"status\":\"unconfirmed\",\"text\":\"collision\",\"time\":\"2026-12-13T09:05:05.096000+05:30\",\"warnings\":[],\"words\":\"collision\"}],\"title\":\"Mechanism\"},{\"letter\":\"I\",\"lines\":[{\"status\":\"unconfirmed\",\"text\":\"Complaint: chest pain\",\"time\":\"2026-12-13T09:05:04.116000+05:30\",\"warnings\":[],\"words\":\"chest pain\"}],\"title\":\"Injuries\"},{\"letter\":\"S\",\"lines\":[{\"status\":\"unconfirmed\",\"text\":\"Heart rate 110/min\",\"time\":\"2026-12-13T09:05:13.664000+05:30\",\"warnings\":[],\"which\":\"only\",\"words\":\"pulse 110\"},{\"status\":\"unconfirmed\",\"text\":\"Blood pressure 140/90 mmHg\",\"time\":\"2026-12-13T09:05:12.604000+05:30\",\"warnings\":[],\"which\":\"only\",\"words\":\"pressure 140 over 90\"}],\"title\":\"Signs\"},{\"letter\":\"T\",\"lines\":[],\"title\":\"Treatment\",\"unconfirmed_left_out\":0}],\"unconfirmed\":7}"
+     }
+    ]
+   }
+  }
+ ]
+}

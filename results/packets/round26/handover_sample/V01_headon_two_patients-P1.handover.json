@@ -1,0 +1,101 @@
+{
+ "note": "Read from the words as heard; every line marked unconfirmed is not checked by a reviewer. Treatment lists confirmed entries only.",
+ "patient": "P1",
+ "sections": [
+  {
+   "letter": "A",
+   "lines": [
+    {
+     "status": "unconfirmed",
+     "text": "Age: 40 years",
+     "time": "2026-12-13T09:05:02.836000+05:30",
+     "warnings": [],
+     "words": "40"
+    },
+    {
+     "status": "unconfirmed",
+     "text": "Sex: male",
+     "time": "2026-12-13T09:05:01.856000+05:30",
+     "warnings": [],
+     "words": "male"
+    }
+   ],
+   "title": "Age and sex"
+  },
+  {
+   "letter": "T",
+   "lines": [
+    {
+     "status": "not_stated",
+     "text": "Not stated. The recording started at 09:04:59 (not the time of the incident).",
+     "time": null,
+     "warnings": [],
+     "words": null
+    }
+   ],
+   "title": "Time of incident"
+  },
+  {
+   "letter": "M",
+   "lines": [
+    {
+     "status": "unconfirmed",
+     "text": "head-on",
+     "time": "2026-12-13T09:05:04.756000+05:30",
+     "warnings": [],
+     "words": "head-on"
+    },
+    {
+     "status": "unconfirmed",
+     "text": "collision",
+     "time": "2026-12-13T09:05:05.096000+05:30",
+     "warnings": [],
+     "words": "collision"
+    }
+   ],
+   "title": "Mechanism"
+  },
+  {
+   "letter": "I",
+   "lines": [
+    {
+     "status": "unconfirmed",
+     "text": "Complaint: chest pain",
+     "time": "2026-12-13T09:05:04.116000+05:30",
+     "warnings": [],
+     "words": "chest pain"
+    }
+   ],
+   "title": "Injuries"
+  },
+  {
+   "letter": "S",
+   "lines": [
+    {
+     "status": "unconfirmed",
+     "text": "Heart rate 110/min",
+     "time": "2026-12-13T09:05:13.664000+05:30",
+     "warnings": [],
+     "which": "only",
+     "words": "pulse 110"
+    },
+    {
+     "status": "unconfirmed",
+     "text": "Blood pressure 140/90 mmHg",
+     "time": "2026-12-13T09:05:12.604000+05:30",
+     "warnings": [],
+     "which": "only",
+     "words": "pressure 140 over 90"
+    }
+   ],
+   "title": "Signs"
+  },
+  {
+   "letter": "T",
+   "lines": [],
+   "title": "Treatment",
+   "unconfirmed_left_out": 0
+  }
+ ],
+ "unconfirmed": 7
+}

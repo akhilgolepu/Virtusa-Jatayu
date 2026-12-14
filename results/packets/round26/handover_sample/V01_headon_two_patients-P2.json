@@ -1,0 +1,513 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "identifier": {
+  "system": "urn:jatayu:incident",
+  "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+ },
+ "timestamp": "2026-12-13T09:04:59+05:30",
+ "meta": {
+  "tag": [
+   {
+    "code": "demo",
+    "display": "Decision-support demo, not a clinical device."
+   },
+   {
+    "system": "urn:jatayu:origin",
+    "code": "from-recording",
+    "display": "2"
+   },
+   {
+    "system": "urn:jatayu:origin",
+    "code": "accepted-suggestion",
+    "display": "0"
+   },
+   {
+    "system": "urn:jatayu:origin",
+    "code": "added-by-reviewer",
+    "display": "0"
+   }
+  ],
+  "source": "urn:jatayu:device:jatayu-f5d11279cb41"
+ },
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Procedure",
+    "status": "in-progress",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "code": {
+     "text": "tourniquet"
+    },
+    "performedDateTime": "2026-12-13T09:05:54.880000+05:30",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"entry_id\":\"a6116867ba574e59b5ca98d90616ac9b\",\"flags\":[{\"code\":\"time_not_stated\",\"field\":\"time\",\"message\":\"No time stated; using capture time.\",\"severity\":\"low\"},{\"code\":\"intent_unclear\",\"field\":null,\"message\":\"Not clear whether this was ordered or given: set it in review.\",\"severity\":\"medium\"}],\"procedure\":{\"confidence\":1.0,\"raw\":\"Tourniquet applied\",\"source\":\"rules\",\"span\":[0,18]},\"review_status\":\"draft\",\"session\":{\"accepted_suggestion\":null,\"added_by_reviewer\":false,\"audio_samples\":[894080,931200],\"basis\":\"explicit\",\"carry_over\":null,\"evidence_utterances\":[],\"intent\":\"unclear\",\"patient\":\"P2\",\"resolved_by_review\":[],\"segment\":4,\"time_source\":\"recording_clock\"},\"time\":{\"confidence\":1.0,\"raw\":null,\"source\":\"rules\",\"span\":null},\"time_source\":\"device_clock\",\"unconfirmed\":true,\"utterance_id\":\"524e4a94f4464143aeb42bc74412881a\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationAdministration",
+    "status": "in-progress",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "medicationCodeableConcept": {
+     "text": "morphine",
+     "coding": [
+      {
+       "system": "http://www.whocc.no/atc",
+       "code": "N02AA01"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-12-13T09:06:34.880000+05:30",
+    "dosage": {
+     "route": {
+      "text": "IV"
+     },
+     "dose": {
+      "value": 5.0,
+      "unit": "mg"
+     }
+    },
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"dose_unit\":{\"confidence\":1.0,\"raw\":\"milligrams\",\"source\":\"rules\",\"span\":[22,32]},\"dose_value\":{\"confidence\":1.0,\"raw\":\"5\",\"source\":\"rules\",\"span\":[20,21]},\"drug\":{\"confidence\":1.0,\"raw\":\"morphine\",\"source\":\"rules\",\"span\":[11,19]},\"entry_id\":\"dc01176de5c249e7b294be4d39377443\",\"flags\":[{\"code\":\"time_not_stated\",\"field\":\"time\",\"message\":\"No time stated; using capture time.\",\"severity\":\"low\"},{\"code\":\"intent_unclear\",\"field\":null,\"message\":\"Not clear whether this was ordered or given: set it in review.\",\"severity\":\"medium\"}],\"review_status\":\"draft\",\"route\":{\"confidence\":1.0,\"raw\":\"IV\",\"source\":\"rules\",\"span\":[34,36]},\"session\":{\"accepted_suggestion\":null,\"added_by_reviewer\":false,\"audio_samples\":[1453568,1502976],\"basis\":\"explicit\",\"carry_over\":null,\"evidence_utterances\":[\"391f69001d3f40ab95661567a93e2983\"],\"intent\":\"given\",\"patient\":\"P2\",\"resolved_by_review\":[],\"segment\":6,\"time_source\":\"recording_clock\"},\"time\":{\"confidence\":1.0,\"raw\":null,\"source\":\"rules\",\"span\":null},\"time_source\":\"device_clock\",\"unconfirmed\":true,\"utterance_id\":\"19916140c6244a2891dc56fd3272a49f\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:42.204000+05:30",
+    "category": [
+     {
+      "text": "handover"
+     }
+    ],
+    "code": {
+     "text": "Sex"
+    },
+    "valueString": "female",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[653824,756992],\"basis\":\"explicit\",\"display\":\"female\",\"finding_id\":\"aa8d58a15e1f4b8ab04b7c581dd98a54:f0\",\"flags\":[],\"kind\":\"sex\",\"patient\":\"P2\",\"review_status\":\"unconfirmed\",\"segment\":3,\"span\":[26,32],\"time_source\":\"recording_clock\",\"type\":\"sex\",\"unit_source\":null,\"utterance_id\":\"aa8d58a15e1f4b8ab04b7c581dd98a54\",\"warnings\":[],\"words\":\"female\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "effectiveDateTime": "2026-12-13T09:05:42.764000+05:30",
+    "category": [
+     {
+      "text": "handover"
+     }
+    ],
+    "code": {
+     "text": "Age"
+    },
+    "valueString": "20 years",
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[653824,756992],\"basis\":\"explicit\",\"display\":\"20 years\",\"finding_id\":\"aa8d58a15e1f4b8ab04b7c581dd98a54:f1\",\"flags\":[],\"kind\":\"age\",\"patient\":\"P2\",\"review_status\":\"unconfirmed\",\"segment\":3,\"span\":[34,37],\"time_source\":\"recording_clock\",\"type\":\"age\",\"unit_source\":null,\"utterance_id\":\"aa8d58a15e1f4b8ab04b7c581dd98a54\",\"warnings\":[],\"words\":\"20s\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "category": [
+     {
+      "text": "injury"
+     }
+    ],
+    "verificationStatus": {
+     "text": "unconfirmed"
+    },
+    "code": {
+     "text": "deep cut to the left thigh"
+    },
+    "recordedDate": "2026-12-13T09:05:43.864000+05:30",
+    "bodySite": [
+     {
+      "text": "left thigh"
+     }
+    ],
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[653824,756992],\"basis\":\"explicit\",\"display\":\"deep cut to the left thigh\",\"finding_id\":\"aa8d58a15e1f4b8ab04b7c581dd98a54:f2\",\"flags\":[],\"kind\":\"injury\",\"patient\":\"P2\",\"review_status\":\"unconfirmed\",\"segment\":3,\"span\":[39,65],\"time_source\":\"recording_clock\",\"type\":\"injury\",\"unit_source\":null,\"utterance_id\":\"aa8d58a15e1f4b8ab04b7c581dd98a54\",\"warnings\":[],\"words\":\"deep cut to the left thigh\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "effectiveDateTime": "2026-12-13T09:06:10.684000+05:30",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Heart rate",
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4",
+       "display": "Heart rate"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 130.0,
+     "unit": "/min"
+    },
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[1133824,1176064],\"basis\":\"explicit\",\"display\":\"Heart rate 130/min\",\"finding_id\":\"0d2a8053e8814b18a4df7b52888a9f8a:f0\",\"flags\":[],\"kind\":\"vital\",\"patient\":\"P2\",\"review_status\":\"unconfirmed\",\"segment\":5,\"span\":[11,20],\"time_source\":\"recording_clock\",\"type\":\"hr\",\"unit_source\":\"standard\",\"utterance_id\":\"0d2a8053e8814b18a4df7b52888a9f8a\",\"warnings\":[],\"words\":\"pulse 130\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "effectiveDateTime": "2026-12-13T09:06:11.324000+05:30",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Blood pressure",
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel"
+      }
+     ]
+    },
+    "component": [
+     {
+      "code": {
+       "text": "Systolic blood pressure",
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 90.0,
+       "unit": "mmHg"
+      }
+     },
+     {
+      "code": {
+       "text": "Diastolic blood pressure",
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 60.0,
+       "unit": "mmHg"
+      }
+     }
+    ],
+    "extension": [
+     {
+      "url": "urn:jatayu:provenance",
+      "valueString": "{\"audio_samples\":[1133824,1176064],\"basis\":\"explicit\",\"display\":\"Blood pressure 90/60 mmHg\",\"finding_id\":\"0d2a8053e8814b18a4df7b52888a9f8a:f1\",\"flags\":[],\"kind\":\"vital\",\"patient\":\"P2\",\"review_status\":\"unconfirmed\",\"segment\":5,\"span\":[22,41],\"time_source\":\"recording_clock\",\"type\":\"bp\",\"unit_source\":\"standard\",\"utterance_id\":\"0d2a8053e8814b18a4df7b52888a9f8a\",\"warnings\":[],\"words\":\"pressure 90 over 60\"}"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Communication",
+    "identifier": [
+     {
+      "system": "urn:jatayu:utterance",
+      "value": "aa8d58a15e1f4b8ab04b7c581dd98a54"
+     }
+    ],
+    "status": "completed",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9"
+     },
+     "display": "Unidentified patient"
+    },
+    "sent": "2026-12-13T09:05:39.864000+05:30",
+    "payload": [
+     {
+      "contentString": "Patient 2, the passenger, female, 20s, deep cut to the left thigh, bleeding a lot."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Communication",
+    "identifier": [
+     {
+      "system": "urn:jatayu:utterance",
+      "value": "524e4a94f4464143aeb42bc74412881a"
+     }
+    ],
+    "status": "completed",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9"
+     },
+     "display": "Unidentified patient"
+    },
+    "sent": "2026-12-13T09:05:54.880000+05:30",
+    "payload": [
+     {
+      "contentString": "Tourniquet applied to the left thigh on patient 2."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Communication",
+    "identifier": [
+     {
+      "system": "urn:jatayu:utterance",
+      "value": "0d2a8053e8814b18a4df7b52888a9f8a"
+     }
+    ],
+    "status": "completed",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9"
+     },
+     "display": "Unidentified patient"
+    },
+    "sent": "2026-12-13T09:06:09.864000+05:30",
+    "payload": [
+     {
+      "contentString": "Patient 2, pulse 130, pressure 90 over 60."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Communication",
+    "identifier": [
+     {
+      "system": "urn:jatayu:utterance",
+      "value": "19916140c6244a2891dc56fd3272a49f"
+     }
+    ],
+    "status": "completed",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9"
+     },
+     "display": "Unidentified patient"
+    },
+    "sent": "2026-12-13T09:06:29.848000+05:30",
+    "payload": [
+     {
+      "contentString": "Patient 2, morphine 5 milligrams, IV."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Communication",
+    "identifier": [
+     {
+      "system": "urn:jatayu:utterance",
+      "value": "391f69001d3f40ab95661567a93e2983"
+     }
+    ],
+    "status": "completed",
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9"
+     },
+     "display": "Unidentified patient"
+    },
+    "sent": "2026-12-13T09:06:34.880000+05:30",
+    "payload": [
+     {
+      "contentString": "Morphing five milligrams IV, given."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Composition",
+    "status": "preliminary",
+    "type": {
+     "text": "ATMIST handover"
+    },
+    "subject": {
+     "identifier": {
+      "system": "urn:jatayu:incident-patient",
+      "value": "0e253e95269b43f2b9793df0ef9c1dd9#P2"
+     },
+     "display": "Unidentified patient 2"
+    },
+    "date": "2026-12-13T09:04:59+05:30",
+    "author": [
+     {
+      "display": "Scribe108 (built from this bundle; not a person)"
+     }
+    ],
+    "title": "ATMIST handover",
+    "section": [
+     {
+      "title": "A \u00b7 Age and sex",
+      "code": {
+       "text": "A"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>09:05:42 Age: 20 years [unconfirmed]</p><p>09:05:42 Sex: female [unconfirmed]</p></div>"
+      }
+     },
+     {
+      "title": "T \u00b7 Time of incident",
+      "code": {
+       "text": "T"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Not stated. The recording started at 09:04:59 (not the time of the incident).</p></div>"
+      }
+     },
+     {
+      "title": "M \u00b7 Mechanism",
+      "code": {
+       "text": "M"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Not stated.</p></div>"
+      }
+     },
+     {
+      "title": "I \u00b7 Injuries",
+      "code": {
+       "text": "I"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>09:05:43 deep cut to the left thigh (site: left thigh) [unconfirmed]</p></div>"
+      }
+     },
+     {
+      "title": "S \u00b7 Signs",
+      "code": {
+       "text": "S"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>09:06:10 Heart rate 130/min [unconfirmed]</p><p>09:06:11 Blood pressure 90/60 mmHg [unconfirmed]</p></div>"
+      }
+     },
+     {
+      "title": "T \u00b7 Treatment",
+      "code": {
+       "text": "T"
+      },
+      "text": {
+       "status": "generated",
+       "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>2 entries not listed: [unconfirmed] (confirm in review)</p></div>"
+      }
+     }
+    ],
+    "extension": [
+     {
+      "url": "urn:jatayu:handover",
+      "valueString": "{\"note\":\"Read from the words as heard; every line marked unconfirmed is not checked by a reviewer. Treatment lists confirmed entries only.\",\"patient\":\"P2\",\"sections\":[{\"letter\":\"A\",\"lines\":[{\"status\":\"unconfirmed\",\"text\":\"Age: 20 years\",\"time\":\"2026-12-13T09:05:42.764000+05:30\",\"warnings\":[],\"words\":\"20s\"},{\"status\":\"unconfirmed\",\"text\":\"Sex: female\",\"time\":\"2026-12-13T09:05:42.204000+05:30\",\"warnings\":[],\"words\":\"female\"}],\"title\":\"Age and sex\"},{\"letter\":\"T\",\"lines\":[{\"status\":\"not_stated\",\"text\":\"Not stated. The recording started at 09:04:59 (not the time of the incident).\",\"time\":null,\"warnings\":[],\"words\":null}],\"title\":\"Time of incident\"},{\"letter\":\"M\",\"lines\":[],\"title\":\"Mechanism\"},{\"letter\":\"I\",\"lines\":[{\"status\":\"unconfirmed\",\"text\":\"deep cut to the left thigh (site: left thigh)\",\"time\":\"2026-12-13T09:05:43.864000+05:30\",\"warnings\":[],\"words\":\"deep cut to the left thigh\"}],\"title\":\"Injuries\"},{\"letter\":\"S\",\"lines\":[{\"status\":\"unconfirmed\",\"text\":\"Heart rate 130/min\",\"time\":\"2026-12-13T09:06:10.684000+05:30\",\"warnings\":[],\"which\":\"only\",\"words\":\"pulse 130\"},{\"status\":\"unconfirmed\",\"text\":\"Blood pressure 90/60 mmHg\",\"time\":\"2026-12-13T09:06:11.324000+05:30\",\"warnings\":[],\"which\":\"only\",\"words\":\"pressure 90 over 60\"}],\"title\":\"Signs\"},{\"letter\":\"T\",\"lines\":[],\"title\":\"Treatment\",\"unconfirmed_left_out\":2}],\"unconfirmed\":5}"
+     }
+    ]
+   }
+  }
+ ]
+}
