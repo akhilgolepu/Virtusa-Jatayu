@@ -11,10 +11,10 @@ One incident with two patients: a driver with chest pain, and a woman who is fir
 | Who | Does |
 |---|---|
 | **A**, crew lead | Says lines 1, 2, 4 and 6. Reviews at the screen afterwards. |
-| **B**, crew partner | Says lines 3, 5 and 7. |
+| **B**, crew partner | Says lines 3, 5, 7 and 8. |
 | **C**, operator | Sits at the laptop: presses Start and End, kills the server and starts it again. |
 
-**From Start to End nobody says anything except the seven lines.** The app records everything. All explaining is done before Start and after End.
+**From Start to End nobody says anything except the eight lines.** The app records everything. All explaining is done before Start and after End.
 
 ## Before the audience comes in
 
@@ -42,17 +42,20 @@ One incident with two patients: a driver with chest pain, and a woman who is fir
 | **+ 36 s** | **B** | | **"I gave morphine, five milligrams, intravenous."** | |
 | **+ 44 s** | **A** | | **"Patient two is the woman in the car."** | |
 | **+ 50 s** | **B** | | **"We gave patient two paracetamol, one gram, intravenous."** | |
-| + 56 s | C | Press **■ End**. | nothing | The review screen at once, every entry after about 2 seconds |
+| **+ 58 s** | **B** | | **"Patient two, pressure one ten over seventy, sats ninety-six."** | |
+| + 64 s | C | Press **■ End**. | nothing | The review screen at once, every entry after about 2 seconds |
 | 1:25 | A | Point at the four entries. | "We killed the server in the middle. Nothing that was said is lost." | Unassigned (1), patient 1 (2 entries), patient 2 (1 entry) |
 | **1:32** | **A** | **Check each number with the play button.** On each of the four cards press **▶ Hear it** and compare the number you hear with the number on the card: morphine **5 mg**, aspirin **300 mg**, Nitrostat **400 mcg**, paracetamol **1 g**. Confirm nothing before all four are checked. | "A misheard number can look normal and have no warning. So we listen to every number before we confirm." | Each card plays its own words, about 6 seconds |
 | 2:00 | A | **Unassigned**, morphine: read the note aloud. Choose **Patient 2**. Press **Confirm**. | "A new person was described, so the app did not guess whose morphine this was." | "Somebody new was described ("another woman") after patient 1 was named". Then morphine is under patient 2 |
 | 2:12 | A | **Patient 1**, NITROSTAT: tap the chip **sounds like nitroglycerin**. Press **Confirm**. | "It kept the word it heard. The suggestion is not recorded until I tap it." | The card changes to NITROGLYCERIN, heard "Nitrostat", label ACCEPTED SUGGESTION |
 | 2:27 | A | Confirm aspirin. Confirm paracetamol. | "Patient two was named, so this one was filed by itself." | Four entries confirmed |
-| 2:35 | A | Beside patient 1 press **PDF ↗**. Go back. Beside patient 2 press **PDF ↗**. | "One record per patient." | Patient 1: aspirin and nitroglycerin. Patient 2: morphine and paracetamol |
-| 2:48 | A | Open **Audit**, press **Verify chain**. | "Every step is in the log, also the part before the kill. This is a demo of decision support, not a clinical device. So far it is measured on synthetic voices only." | "chain verified" |
-| 3:00 | | End | | |
+| 2:32 | A | Open **Vitals and findings** under patient 2: blood pressure 110/70 and SpO2 96 %. Under **Vitals and findings with no patient**, choose **Patient 2** for "woman" and "broken leg". Press **Confirm** on every finding (patient 1: "chest pain"). | "Vitals are read from the words, with the words they came from, and they never become a drug entry." | Each finding: its words, ▶, and "confirmed" |
+| 2:42 | A | Beside patient 2 press **Handover (ATMIST)**. | "The handover is built from the confirmed record only: age and sex, mechanism, injuries, signs, treatment with times." | A: female · I: broken leg · S: blood pressure 110/70, SpO2 96 % · T: morphine 5 mg IV, paracetamol 1 g IV, each with its time |
+| 2:50 | A | Beside patient 1 press **PDF ↗**. Go back. Beside patient 2 press **PDF ↗**. | "One record per patient, with the handover on top." | Patient 1: aspirin and nitroglycerin. Patient 2: morphine and paracetamol, and the handover |
+| 3:00 | A | Open **Audit**, press **Verify chain**. | "Every step is in the log, also the part before the kill. This is a demo of decision support, not a clinical device. So far it is measured on synthetic voices only." | "chain verified" |
+| 3:10 | | End | | |
 
-## The seven lines, for the speakers
+## The eight lines, for the speakers
 
 Speak at a normal speed, as if to each other. Leave a short pause at each comma, and a clear gap before the next line.
 
@@ -63,6 +66,7 @@ Speak at a normal speed, as if to each other. Leave a short pause at each comma,
 5. **B:** I gave morphine, five milligrams, intravenous.
 6. **A:** Patient two is the woman in the car.
 7. **B:** We gave patient two paracetamol, one gram, intravenous.
+8. **B:** Patient two, pressure one ten over seventy, sats ninety-six.
 
 Nitrostat is a brand name of nitroglycerin that is not in our drug list. That is why the card shows the heard word and a chip. Say **NY-tro-stat** as one word.
 
@@ -87,7 +91,8 @@ Expect this. With 30 random pairs of synthetic voices all four drug lines were c
 ## Dry run without people
 
 ```bash
-python -m scripts.demo_dry_run build      # once: synthetic voices say the seven lines
+python -m scripts.demo_dry_run build      # once (round 23): synthetic voices say lines 1 to 7 (data/scenes/demo23)
+python -m scripts.demo_dry_run extend     # once (round 26): the same audio, then the same voice says line 8 (data/scenes/demo26)
 python -m scripts.demo_dry_run run --runs 5 --tag <new tag> --playwright <folder with playwright>
 ```
 

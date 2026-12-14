@@ -9,8 +9,12 @@ lines:  # seconds after Start, who, words
   - [36, assist, "I gave morphine, five milligrams, intravenous."]
   - [44, lead, "Patient two is the woman in the car."]
   - [50, assist, "We gave patient two paracetamol, one gram, intravenous."]
+  - [58, assist, "Patient two, pressure one ten over seventy, sats ninety-six."]  # round 26: added after the audio of round 23 (data/scenes/demo26)
 entries:  # in the order they are said, as the review screen must show them
   - {patient: P1, name: aspirin, read: [aspirin, 300.0, mg, PO]}
   - {patient: P1, name: nitroglycerin, read: ["suggested: nitroglycerin", 400.0, mcg, SL]}
   - {patient: null, name: morphine, read: [morphine, 5.0, mg, IV]}
   - {patient: P2, name: paracetamol, read: [paracetamol, 1.0, g, IV]}
+vitals:  # round 26: read from the added line, never an entry
+  - {patient: P2, type: bp, value: 110, value2: 70}
+  - {patient: P2, type: spo2, value: 96}

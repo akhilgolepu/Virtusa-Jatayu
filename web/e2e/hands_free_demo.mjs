@@ -1,6 +1,6 @@
 // The scripted hands-free demo (docs/DEMO_SCRIPT.md) in a real browser, with a WAV file as the microphone. One run, every step pass or fail.
 // Started by scripts/demo_dry_run.py, which turns the network off and starts the app. Headless Chromium: not a test with a real microphone.
-//   node hands_free_demo.mjs '<json: {base, tree, wav, seconds, killAt, out, log}>'
+//   node hands_free_demo.mjs '<json: {base, tree, wav, seconds, killAt, out, log, vitals}>'
 import { chromium } from "playwright";
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, openSync, readdirSync, readFileSync, readlinkSync, writeFileSync } from "node:fs";
@@ -120,6 +120,39 @@ const main = async () => {
   const v1 = await get(`/api/sessions/${sid}`);
   step("Review and confirm", all(v1).length === 4 && all(v1).every((e) => e.status === "confirmed") && v1.counts.accepted_suggestion === 1, `4 of 4 confirmed, ${ticks} ticks, ${edited} routes entered by hand, ${v1.counts.accepted_suggestion} accepted suggestion`);
   await p.screenshot({ path: `${a.out}/6_confirmed.png`, fullPage: true });
+  // 7b round 26: the vitals line is read for patient two; the described woman's findings go to patient two; each finding is confirmed
+  const facts = (v) => [...v.unassigned_findings, ...v.patients.flatMap((x) => x.findings)];
+  const same = (x, y) => y == null || Math.abs(x - y) < 0.05;
+  const seen = (a.vitals ?? []).map((w) => facts(v1).find((f) => f.kind === "vital" && f.type === w.type && f.patient === w.patient && same(f.value, w.value) && same(f.value2, w.value2)));
+  step("Vitals line", seen.length > 0 && seen.every(Boolean), seen.map((f, i) => f ? `${f.patient}: ${f.display} ("${f.words}", ${f.basis})` : `${a.vitals[i].type} not read`).join("; "));
+  const loose = p.locator('details[aria-label="Unassigned findings"]');
+  if (await loose.count()) await loose.evaluate((d) => { d.open = true; });
+  let confirmed = 0, assigned = 0;
+  const viewAfter = (click) => Promise.all([p.waitForResponse((r) => r.url().endsWith(`/api/sessions/${sid}`) && r.request().method() === "GET", { timeout: 10000 }), click]);
+  for (let k = 0; k < 40; k++) {
+    const row = p.locator('.finding[data-status="unconfirmed"]').first();
+    if (!(await row.count())) break;
+    const to2 = row.getByRole("button", { name: "Patient 2", exact: true });
+    if (await to2.count()) { await viewAfter(to2.click()); assigned++; continue; }
+    await viewAfter(row.getByRole("button", { name: "Confirm", exact: true }).click());
+    confirmed++;
+  }
+  const v2 = await get(`/api/sessions/${sid}`);
+  step("Confirm the vitals and findings", facts(v2).length > 0 && facts(v2).every((f) => f.status === "confirmed" && f.patient),
+       `${confirmed} confirmed (${assigned} of them put on patient 2 first): ${facts(v2).map((f) => `${f.patient}: ${f.display}`).join("; ")}`);
+  // 7c round 26: the handover screen of patient two, built from the confirmed record
+  await p.getByTestId("handover-button-P2").click();
+  const hv = p.getByTestId("handover-P2");
+  await hv.waitFor({ timeout: 10000 });
+  const h = await get(`/api/sessions/${sid}/patients/P2/handover`);
+  const lines = (letterIdx) => h.sections[letterIdx].lines.map((l) => l.text.toLowerCase());
+  // a line still unconfirmed has data-status="unconfirmed" (the note under the card names the word, so no text search)
+  const shown = (await hv.locator('[data-status="unconfirmed"]').count()) ? "unconfirmed" : "";
+  const fmt = (w) => `${w.value}${w.value2 != null ? `/${w.value2}` : ""}`;
+  const hOk = h.unconfirmed === 0 && !shown.includes("unconfirmed") && [a.described, a.second].every((d) => lines(5).some((t) => t.includes(d)))
+    && (a.vitals ?? []).filter((w) => w.patient === "P2").every((w) => lines(4).some((t) => t.includes(fmt(w))));
+  step("Handover screen", hOk, `A: ${lines(0).join(", ") || "—"} · M: ${lines(2).join(", ") || "—"} · I: ${lines(3).join(", ") || "—"} · S: ${lines(4).join(", ")} · T: ${lines(5).join(", ")}`);
+  await p.screenshot({ path: `${a.out}/7_handover.png`, fullPage: true });
   // 8 per-patient export
   const want = { P1: ["aspirin", "nitroglycerin"], P2: [a.described, a.second] }, out = [];
   let ok = true;

@@ -1,0 +1,88 @@
+Scribe108 demo pre-flight — Decision-support demo, not a clinical device.
+[32mPASS[0m  gpu      NVIDIA GeForce RTX 5060, 1583/8151 MiB used; torch CUDA True, CTranslate2 CUDA devices 1
+[32mPASS[0m  models   all present; lexicon 36 drugs
+[32mPASS[0m  config   extractor rules, LLM-only off, ASR cuda/int8_float16
+[32mPASS[0m  offline  HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1; ASR and voice checks run with outbound sockets blocked
+[32mPASS[0m  asr      cuda: “Gave 0.3 milligrams of adrenaline IM two minutes ago.” (2.0 s incl. load)
+[32mPASS[0m  voice    3.5 s of speech from en_US-lessac-medium.onnx
+[32mPASS[0m  audit    chain verified, 1 rows
+[32mPASS[0m  port     127.0.0.1:8031 free
+[32mPASS[0m  remote   no remote recording server or tunnel running
+[32mPre-flight passed.[0m
+INFO:     Started server process [2392409]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8031 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55790 - "GET /api/health HTTP/1.1" 200 OK
+Demo running at http://localhost:8031 (Ctrl-C to stop)
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/chunks/0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38158 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/chunks/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/chunks/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/end HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38158 - "GET /api/lexicon HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=574816&end=612960&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=574816&end=612960&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=254592&end=310656&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55798 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=254592&end=310656&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37142 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=112128&end=171264&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37142 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=112128&end=171264&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=798816&end=845152&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/audio?start=798816&end=845152&pad_s=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/entries/50f25faa3d9544e58c2555adec5bdb3d/accept_suggestion HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/entries/2a5c967bba754c2db9a3afa4d28dbab9/patient HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43904 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/incidents/10771c0b1b4e41529e6dd99891bf3845/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/incidents/10771c0b1b4e41529e6dd99891bf3845/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/incidents/10771c0b1b4e41529e6dd99891bf3845/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/incidents/10771c0b1b4e41529e6dd99891bf3845/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/cc506c9c76174f978d0eee2131c3c177%3Af0/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/81b85cc18eef4e768e2e4b646123aadf%3Af0/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/e1a541d8e7b245fd86f1e64c1bc8ee7e%3Af0/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/e1a541d8e7b245fd86f1e64c1bc8ee7e%3Af1/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/08bc8361ac7140379704b0e2ec03eb04%3Af0/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/08bc8361ac7140379704b0e2ec03eb04%3Af0/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/08bc8361ac7140379704b0e2ec03eb04%3Af1/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "POST /api/sessions/10771c0b1b4e41529e6dd99891bf3845/findings/08bc8361ac7140379704b0e2ec03eb04%3Af1/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/patients/P2/handover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/patients/P2/handover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/patients/P1/note.pdf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/patients/P1/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/patients/P2/note.pdf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/sessions/10771c0b1b4e41529e6dd99891bf3845/patients/P2/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37154 - "GET /api/audit/verify HTTP/1.1" 200 OK
