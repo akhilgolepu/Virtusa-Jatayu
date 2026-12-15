@@ -3,7 +3,8 @@
 
 One command for the demo: a PRE-FLIGHT that fails loudly, then the server, then the browser.
 Pre-flight (every item must pass; any FAIL prints in capitals and exits 1 without starting anything):
-  gpu      nvidia-smi answers, torch sees CUDA, CTranslate2 (Whisper) sees a CUDA device
+  gpu      nvidia-smi answers, torch sees CUDA, CTranslate2 (Whisper) sees a CUDA device. With under 4 GB of GPU memory
+           free (measured before Whisper loads) it prints a warning, and the demo starts only after the user types "yes"
   models   the Whisper model, the LLM file (hybrid), the read-back voice, the lexicon, the word list, the built UI
   config   default extractor on the demo path (rules or hybrid), LLM-only experimental switch OFF, ASR device cuda
   offline  HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE are 1, and the ASR + voice checks below run with outbound sockets blocked
@@ -35,8 +36,9 @@ from pathlib import Path
 
 from jatayu import config
 
+MIN_FREE_MIB = 4096  # round 27: below this, warn and ask before starting
 FIXTURE = config.ROOT / "tests/fixtures/adrenaline.wav"
-RED, GREEN, RESET = "\033[1;31m", "\033[32m", "\033[0m"
+RED, GREEN, YELLOW, RESET = "\033[1;31m", "\033[32m", "\033[1;33m", "\033[0m"
 
 
 @contextmanager
@@ -58,17 +60,35 @@ def no_network():
 def check_gpu() -> dict:
     if shutil.which("nvidia-smi") is None:
         return {"pass": False, "detail": "nvidia-smi not found: no NVIDIA driver visible"}
-    smi = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,memory.used", "--format=csv,noheader,nounits"],
+    smi = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,memory.used,memory.free", "--format=csv,noheader,nounits"],
                          capture_output=True, text=True, timeout=20)
     if smi.returncode != 0:
         return {"pass": False, "detail": f"nvidia-smi failed: {smi.stderr.strip()[:200]}"}
     import ctranslate2
     import torch
 
-    name, total, used = [x.strip() for x in smi.stdout.strip().splitlines()[0].split(",")]
+    name, total, used, free = [x.strip() for x in smi.stdout.strip().splitlines()[0].split(",")]
     ok = torch.cuda.is_available() and ctranslate2.get_cuda_device_count() > 0
-    return {"pass": ok, "detail": f"{name}, {used}/{total} MiB used; torch CUDA {torch.cuda.is_available()}, "
-                                  f"CTranslate2 CUDA devices {ctranslate2.get_cuda_device_count()}"}
+    result = {"pass": ok, "detail": f"{name}, {used}/{total} MiB used, {free} MiB free; torch CUDA {torch.cuda.is_available()}, "
+                                    f"CTranslate2 CUDA devices {ctranslate2.get_cuda_device_count()}"}
+    if int(free) < MIN_FREE_MIB:
+        result["warning"] = (f"LOW GPU MEMORY: {free} MiB free, under {MIN_FREE_MIB} MiB (4 GB). Speech recognition or the language "
+                             "model may not load, or may stop during the demo. Close other programs that use the GPU "
+                             "(games, animated wallpaper, browsers), then run this again.")
+    return result
+
+
+def confirm(warnings: list[str]) -> bool:
+    """Show the warnings again and start only if the user types yes. Without a terminal nobody can answer, so the answer is no."""
+    for w in warnings:
+        print(f"{YELLOW}WARNING  {w}{RESET}", flush=True)
+    if not sys.stdin.isatty():
+        print("No terminal to confirm in.", flush=True)
+        return False
+    try:
+        return input('Start the demo anyway? Type "yes" to start: ').strip().lower() in ("yes", "y")
+    except (EOFError, OSError):
+        return False
 
 
 def check_models() -> dict:
@@ -280,6 +300,8 @@ def preflight(port: int) -> dict:
         r = results[name]
         print(f"{GREEN}PASS{RESET}  {name:8s} {r['detail']}" if r["pass"] else
               f"{RED}FAIL  {name.upper():8s} {r['detail']}{RESET}", flush=True)
+        if r["pass"] and r.get("warning"):
+            print(f"{YELLOW}WARNING  {r['warning']}{RESET}", flush=True)
     return results
 
 
@@ -317,6 +339,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{GREEN}Pre-flight passed.{RESET}", flush=True)
     if args.check_only:
         return 0
+    warnings = [r["warning"] for r in results.values() if r.get("warning")]
+    if warnings and not confirm(warnings):
+        print(f"{YELLOW}Not confirmed. The demo was NOT started.{RESET}", flush=True)
+        return 1
     url = f"http://localhost:{args.port}"
     server = subprocess.Popen([sys.executable, "-m", "uvicorn", "jatayu.api:app", "--host", "127.0.0.1",
                                "--port", str(args.port)], cwd=config.ROOT)

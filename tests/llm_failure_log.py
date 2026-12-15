@@ -1,7 +1,9 @@
 """Round 22, part D2: what the language model was given and what it answered, written to a file when a test that used it fails.
 
-test_api.py::test_llm_only_needs_the_experimental_switch failed once in a full run in round 21 and passed in every run since. The cause is not
-known, so the next failure must leave enough to find it. conftest.py records the calls of every test and writes
+test_api.py::test_llm_only_needs_the_experimental_switch failed once in a full run in round 21; the cause was not known, so the next
+failure had to leave enough to find it. It did: on 14 December 2026 (round 27) the same test failed because the model could not load with the GPU
+nearly full (7692 to 7799 of 8151 MiB used by other programs). That test now uses a stub model; whether round 21 had the same cause cannot be
+checked. Other tests still load the real model, so the recorder stays. conftest.py records the calls of every test and writes
 out/test-failures/<time>-<test>.json (git-ignored) if the test fails. A test is never retried or excused because of this."""
 from __future__ import annotations
 

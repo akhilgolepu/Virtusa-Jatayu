@@ -86,4 +86,5 @@ Numbers from the 12 `V` scenes, final round 26 build: 51 of 68 vitals read, 45 w
 | About 13 reviewer actions per session, counted from saved sessions and not from people. | all |
 | The 139 procedure synonyms were written by the team and need a clinician's check. | none |
 | Every number on scenes is from synthetic voices. No real dev recordings exist, and no test with a real microphone or in Edge was run. The review screen was checked in headless Chromium only. | none |
-| One language-model test failed once in round 21 for an unknown reason. The next failure leaves a log in `out/test-failures/`. | `test_api.py::test_llm_only_needs_the_experimental_switch` |
+| The full test suite needs free GPU memory. On 14 December 2026 one language-model test failed because other programs had nearly filled the GPU (7.7 of 8 GB). That test now uses a stub model. Other tests still load the real speech and language models and can fail the same way. | `test_llm.py`, `test_llm_extractor.py`, `test_hybrid.py`, the speech tests |
+| With under 4 GB of GPU memory free, `start_demo.sh` warns and starts only after "yes" is typed. It measures the memory once, before the start; a program opened later can still fill it. | `tests/test_start_demo.py` |

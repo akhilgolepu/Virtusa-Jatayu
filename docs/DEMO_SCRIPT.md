@@ -22,7 +22,7 @@ One incident with two patients: a driver with chest pain, and a woman who is fir
 2. Microphone plugged in, about 50 cm from A and B.
 3. Turn Wi-Fi off, turn airplane mode on, unplug any network cable.
 4. Open two terminals, both in the project folder:
-   - **Terminal 1:** `export TZ=Asia/Kolkata && ./start_demo.sh`. Wait for nine PASS lines and "Demo running". It takes about 10 seconds. The browser opens.
+   - **Terminal 1:** `export TZ=Asia/Kolkata && ./start_demo.sh`. Wait for eleven PASS lines and "Demo running". If a yellow LOW GPU MEMORY warning appears, close games, animated wallpaper and browsers and run it again; it starts only if you type `yes`. It takes about 10 seconds. The browser opens.
    - **Terminal 2:** type the kill command and do not press Enter yet: `pkill -9 -f "uvicorn jatayu.api"`
 5. In the browser (Chrome) open **Hands-free** and allow the microphone once.
 
@@ -38,7 +38,7 @@ One incident with two patients: a driver with chest pain, and a woman who is fir
 | **+ 16 s** | **B** | | **"We gave patient one Nitrostat, four hundred micrograms, under the tongue."** | |
 | + 24 s | C | **Forced kill.** Terminal 2: press Enter on the kill command. | nothing | The timer goes on. At 30 s: "Upload is waiting for the local server. Audio is kept on this device." |
 | **+ 28 s** | **A** | | **"There is another woman in the car. She has a broken leg."** | |
-| + 31 s | C | Terminal 1: `./start_demo.sh --no-browser` | nothing | Nine PASS lines. After about 8 seconds the red message goes away and "1 chunk stored" appears |
+| + 31 s | C | Terminal 1: `./start_demo.sh --no-browser` | nothing | Eleven PASS lines. After about 8 seconds the red message goes away and "1 chunk stored" appears |
 | **+ 36 s** | **B** | | **"I gave morphine, five milligrams, intravenous."** | |
 | **+ 44 s** | **A** | | **"Patient two is the woman in the car."** | |
 | **+ 50 s** | **B** | | **"We gave patient two paracetamol, one gram, intravenous."** | |

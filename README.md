@@ -22,7 +22,7 @@ export TZ=Asia/Kolkata                   # WSL's clock is UTC; times are read re
 ```
 
 `./start_demo.sh --check-only` runs only the pre-flight. It checks:
-- the GPU;
+- the GPU (with under 4 GB of GPU memory free it warns, and the demo starts only after you type `yes`);
 - that the Whisper model, the LLM file and the read-back voice are present;
 - that Whisper transcribes a clip on the GPU and the voice speaks, both with the network blocked;
 - the offline variables;

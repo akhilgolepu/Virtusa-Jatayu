@@ -1,3 +1,4 @@
+import json
 import re
 
 import pytest
@@ -64,7 +65,18 @@ def test_extractor_choice(client):
 
 
 def test_llm_only_needs_the_experimental_switch(tmp_path, monkeypatch):
+    """The model is a stub (round 27): this test is about the switch and the path of an LLM-only request. With the real model it failed
+    whenever the GPU was nearly full. The real model is run by test_llm.py, test_llm_extractor.py and test_hybrid.py."""
     from jatayu import config
+    from jatayu.llm import LlmRunner
+    answer = {"entries": [{"context": "given", "drug": "aspirin", "dose": "300", "unit": "mg", "route": "PO"}]}
+
+    class Stub:
+        def create_chat_completion(self, **kw):
+            assert "aspirin 300 mg PO" in kw["messages"][1]["content"]
+            return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(answer)}}]}
+
+    monkeypatch.setattr(LlmRunner, "_load", lambda self: Stub())
     monkeypatch.setattr(config, "EXPERIMENTAL", True)
     c = TestClient(create_app(db_path=tmp_path / "t.sqlite", audio_dir=tmp_path / "audio"))
     assert c.get("/api/health").json()["experimental"] == ["llm"]
