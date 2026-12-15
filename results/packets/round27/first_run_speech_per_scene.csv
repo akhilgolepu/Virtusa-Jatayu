@@ -1,0 +1,10 @@
+scene,vitals_truth,vitals_found,vitals_correct,silent_wrong_vital,vital_wrong_patient_flagged,vital_wrong_patient_silent,vital_unassigned,injuries_truth,injuries_found,injuries_correct,false_entries_no_entry_lines,false_by_tag,truth_entries,entries_found,correct,right_but_incomplete,wrong_entries,missed,predicted,false_entries_headline,silent_dangerous_errors,entries_warned,vitals_warned,warnings_by_trigger
+V1_chest_pain_trend,5,3,1,2,0,0,2,0,0,0,0,,1,0,0,0,0,1,1,1,0,1,0,drug_not_in_lexicon 1
+V2_two_patients_vitals_switch,6,2,2,0,0,0,0,2,0,0,0,,0,0,0,0,0,0,1,1,0,1,1,ambiguous_dose 1; dose_without_unit 1; drug_not_in_lexicon 1; patient_assumed 1
+V3_glucose_units,2,1,0,1,0,0,1,0,0,0,1,historical_vital (vital) 1,1,1,0,0,1,0,1,0,0,1,0,ambiguous_dose 1; dose_without_unit 1
+V4_head_injury_gcs,4,1,1,0,0,0,1,1,0,0,1,oxygen_flow_in_vitals_line (drug) 1,0,0,0,0,0,0,1,1,0,1,0,ambiguous_dose 1; dose_without_unit 1; drug_not_in_lexicon 1
+V5_numbers_that_are_not_vitals,2,1,1,0,0,0,1,1,0,0,2,chatter (drug) 1; historical_mention (drug) 1,0,0,0,0,0,0,2,2,0,2,0,dose_without_unit 2; drug_not_in_lexicon 2; ambiguous_dose 1; possible_not_given 1
+V6_critical_values,5,2,2,0,0,0,0,0,0,0,0,,1,1,1,0,0,0,2,1,0,1,0,ambiguous_dose 1; dose_without_unit 1; drug_not_in_lexicon 1
+V7_burns_described_patients,3,3,3,0,0,0,0,2,1,1,0,,1,0,0,0,0,1,0,0,0,0,0,
+V8_corrections_and_sound_alikes,4,1,1,0,0,0,1,0,0,0,0,,1,1,1,0,0,0,1,0,0,0,0,
+TOTAL,31,14,11,3,0,0,6,6,1,1,4,,5,3,2,0,1,2,9,6,0,7,1,

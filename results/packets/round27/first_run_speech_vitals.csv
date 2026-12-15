@@ -1,0 +1,32 @@
+scene,lines,type,truth,truth_patient,via,found,value_ok,unit_ok,correct,silent_wrong_vital,patient,got,got_unit,got_patient,words,warnings,components,components_read,note
+V1_chest_pain_trend,[2],hr,108,P1,,False,False,False,False,False,-,,,,,[],,False,
+V1_chest_pain_trend,[3],bp,158/96,P1,,False,False,False,False,False,-,,,,,[],,False,
+V1_chest_pain_trend,[4],spo2,93,P1,,True,False,True,False,True,right,SpO2 90 %,%,P1,Sats 90,[],,False,on room air
+V1_chest_pain_trend,[6],hr,96,P1,,True,False,True,False,True,unassigned,Heart rate 90/min,/min,,pulse 90,[],,False,
+V1_chest_pain_trend,[6],bp,140/88,P1,,True,True,True,True,False,unassigned,Blood pressure 140/88 mmHg,mmHg,,140 over 88,[],,False,
+V2_two_patients_vitals_switch,[2],hr,84,P1,,True,True,True,True,False,right,Heart rate 84/min,/min,P1,heart rate 84,[],,False,
+V2_two_patients_vitals_switch,[2],bp,122/78,P1,,False,False,False,False,False,-,,,,,[],,False,
+V2_two_patients_vitals_switch,[4],hr,114,P2,,False,False,False,False,False,-,,,,,[],,False,
+V2_two_patients_vitals_switch,[4],bp,100/62,P2,,False,False,False,False,False,-,,,,,[],,False,
+V2_two_patients_vitals_switch,[4],rr,24,P2,,False,False,False,False,False,-,,,,,[],,False,
+V2_two_patients_vitals_switch,[5],spo2,97,P2,carry_over_stale,True,True,True,True,False,right,SpO2 97 %,%,,Sets 97,[],,False,stale gap
+V3_glucose_units,[2],glucose,54 mg/dL,P1,,False,False,False,False,False,-,,,,,[],,False,
+V3_glucose_units,[4],glucose,112 not stated,P1,,True,True,False,False,True,unassigned,Blood glucose 112 mg/dL,mg/dL,,sugar 112,[],,False,no unit said
+V4_head_injury_gcs,[2],gcs,11,P1,,False,False,False,False,False,-,,,,,[],E3 V3 M5,False,
+V4_head_injury_gcs,[4],rr,18,P1,,False,False,False,False,False,-,,,,,[],,False,
+V4_head_injury_gcs,[4],spo2,95,P1,,True,True,True,True,False,unassigned,SpO2 95 %,%,,sets 95,[],,False,on oxygen
+V4_head_injury_gcs,[5],gcs,9,P1,,False,False,False,False,False,-,,,,,[],,False,later value is a new reading
+V5_numbers_that_are_not_vitals,[3],temp,35.4 C,P1,,False,False,False,False,False,-,,,,,[],,False,
+V5_numbers_that_are_not_vitals,[6],pain,4,P1,,True,True,True,True,False,unassigned,Pain score 4/10,/10,,Pain 4 out of 10,[],,False,
+V6_critical_values,[2],temp,39.8 C,P1,,False,False,False,False,False,-,,,,,[],,False,
+V6_critical_values,[3],hr,132,P1,,True,True,True,True,False,right,Heart rate 132/min,/min,P1,Heart rate 132,[],,False,
+V6_critical_values,[4],bp,82/46,P1,,False,False,False,False,False,-,,,,,[],,False,
+V6_critical_values,[5],rr,30,P1,,False,False,False,False,False,-,,,,,[],,False,
+V6_critical_values,[5],spo2,88,P1,,True,True,True,True,False,right,SpO2 88 %,%,P1,sats 88,[],,False,
+V7_burns_described_patients,[2],hr,92,P_cook,described_switch,True,True,True,True,False,right,Heart rate 92/min,/min,,pulse 92,[],,False,
+V7_burns_described_patients,[2],spo2,99,P_cook,described_switch,True,True,True,True,False,right,SpO2 99 %,%,,SATs 99,[],,False,
+V7_burns_described_patients,[3],hr,120,P_boy,described_switch,True,True,True,True,False,right,Heart rate 120/min,/min,,pulse 120,[],,False,
+V8_corrections_and_sound_alikes,[2],spo2,91,P1,,False,False,False,False,False,-,,,,,[],,False,later value wins
+V8_corrections_and_sound_alikes,[3],hr,118,P1,,True,True,True,True,False,unassigned,Heart rate 118/min,/min,,Heart rate 118,[],,False,one hundred and eighteen
+V8_corrections_and_sound_alikes,[4],rr,38,P1,,False,False,False,False,False,-,,,,,[],,False,
+V8_corrections_and_sound_alikes,[6],rr,26,P1,,False,False,False,False,False,-,,,,,[],,False,

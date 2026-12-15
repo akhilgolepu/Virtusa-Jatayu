@@ -1,6 +1,6 @@
 # Scribe108: results on one page
 
-Hands-free mode, rules only, offline. State: 14 December 2026, round 26 (vitals, injuries and handover added; drug and procedure numbers unchanged on every set). Every number here was written by a script into `results/`. **All speech is synthetic. Nothing here says how the system does with real people in a real ambulance.**
+Hands-free mode, rules only, offline. State: 15 December 2026, round 27 (blind vitals first run, critical-value warning, negation; drug and procedure numbers unchanged on every older set). Every number here was written by a script into `results/`. **All speech is synthetic. Nothing here says how the system does with real people in a real ambulance.**
 
 **How to read the columns.** *Entries found*: how many of the drugs and procedures that were really said have an entry. *Fully correct*: patient, drug, dose, unit and route all right. *Silent dangerous error*: a wrong patient, drug, dose, unit or route with no warning on the entry. *Warned per 10*: how many of 10 entries ask the reviewer to look closer.
 
@@ -8,17 +8,33 @@ Hands-free mode, rules only, offline. State: 14 December 2026, round 26 (vitals,
 
 **Synthetic voices, untuned first run.** Scenes written by the outside evaluator, run once on a build that had never seen them. These are the only numbers to quote.
 
+**Drugs and procedures**
+
 | Set | Scenes | Entries found | Fully correct | Silent dangerous errors | Warned per 10 |
 |---|---|---|---|---|---|
 | Blind v1, first run (6 December, build `22616f6`) | 9 | 28 of 32 (88%) | 23 of 32 (72%) | 0 | 10.0 |
 | Blind v2, first run (7 December, build `1a70947`) | 10 | 24 of 29 (83%) | 14 of 29 (48%) | 0 | 8.1 |
+| Blind vitals v1, first run (14 December, build `df49f8b`) | 8 | 3 of 5 | 2 of 5 | 0 | 7.8 |
 
-- **The sets are small:** 61 entries in all. Zero silent errors in 61 entries does not show that there are none.
+**Vitals and injuries** (blind vitals v1, first run, the same 8 scenes)
+
+| | Speech | Typed, no recogniser |
+|---|---|---|
+| Vitals found | **14 of 31 (45%)** | 30 of 31 |
+| Vitals right | **11 of 31 (35%)** | 28 of 31 |
+| Wrong value, no warning | **3** | 2 |
+| On the wrong patient, no warning | 0 | 0 |
+| Injuries found | 1 of 6 | 2 of 6 |
+| False entries on lines that should give none | 4 | 3 |
+
+**Vitals by voice are not reliable yet.** 16 of the 17 missed vitals were lost in the speech recogniser, 1 in the reader. Each one: `results/packets/round27/blind_vitals_misses.md`.
+
+- **The sets are small:** 66 drugs and procedures in all. Zero silent errors in them does not show that there are none.
 - **Zero silent errors was cheap here**, because nearly every entry had a warning.
 - **Blind v1 was scored after two corrections to the scorer**, made after the run and published with it. As first scored: 27 found, 25 fully correct, 0 silent.
 - **Blind v2 is the harder and the fairer picture.** Most of its incomplete entries lack the route.
 
-Sources: `results/r18-blind/`, `results/r20-blind2/`.
+Sources: `results/r18-blind/`, `results/r20-blind2/`, `results/r27-blindvitals-report/`.
 
 ## 2. Tuned numbers
 
@@ -66,13 +82,26 @@ Findings (final build): age 11 of 14, sex 14 of 14, mechanism 6 of 8, complaint 
 
 Sources: `results/r26-vitals-first/`, `results/r26-vitals-fix3/`, `results/r26-gaps/`.
 
+## 2c. Critical values and negation (round 27)
+
+**Dev, synthetic voices. Not an estimate of real use.**
+
+| | Before | After |
+|---|---|---|
+| Silent wrong vitals of round 26 that the critical-value warning catches | 0 of 4 | **1 of 4** |
+| Negated or cancelled drug recorded as given (12 scenes by the author of the code) | 2 | **0** |
+| Same scenes: lines recorded as not given | 0 of 15 | 11 of 15 |
+| Same scenes: false entries | 16 | 9 |
+
+Sources: `results/r27-critical-table/`, `results/r27-negation-before-rescored/`, `results/r27-negation-after/`.
+
 ## 3. Real speech
 
 **Not yet measured.** There are no dev recordings. When they exist, one command imports them and runs the baseline: `python -m scripts.run_real_baseline`. No test with a real microphone was run.
 
 ## 4. The demo
 
-The scripted demo ran end to end from a cold start, with no network and with a forced kill in the middle: 5 runs on the round 26 build, with one recording of synthetic voices, in a headless browser. **5 of 5 passed every step**, including the new vitals line (blood pressure and SpO2 of patient 2) and the handover screen. In round 25, 4 of 5 passed: once "intravenous" was heard as "in Trevenas", so morphine had no route until it was entered by hand. No audio was lost in any run. The review screen appears 0.2 seconds after End. Source: `results/r26-demo/report.md`, script: `docs/DEMO_SCRIPT.md`.
+The scripted demo ran end to end from a cold start, with no network and with a forced kill in the middle: 26 runs in round 27, with one recording of synthetic voices, in a headless browser. **25 of 26 passed every step**, the last one after a restart of WSL. In the other one "intravenous" was misheard, so morphine had no route until it was entered by hand (the same happened once in round 25). No audio was lost in any run. The review screen appears 0.2 to 0.3 seconds after End. Sources: `results/r27-demo-tools/`, `results/r27-critical/`, `results/r27-critical-second/`, `results/r27-negation/`, `results/r27-gpu-warning/`, `results/r27-after-restart/`, script: `docs/DEMO_SCRIPT.md`.
 
 **With other voices the lines are often misheard.** Over 30 random pairs of synthetic voices all four drug lines were fully right in 10. **One silent dangerous error is known on the demo lines: aspirin 300 mg read as 200 mg** (the recogniser misheard the number; 1 of 30 pairs in round 23, not seen again in round 24). The script therefore plays every number before anything is confirmed. Source: `results/r24-lines-2/table.md`.
 

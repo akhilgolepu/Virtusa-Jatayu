@@ -1,6 +1,6 @@
-# Known limits (feature freeze `freeze-r22`, lifted for vitals, injuries and handover in round 26)
+# Known limits (feature freeze `freeze-r22`, lifted for vitals, injuries and handover in round 26, and for critical values and negation in round 27)
 
-One line per limit, with the scene that shows it. All scenes are dev scenes with synthetic voices: `dev-sc` (dev-A), `devb-sc` (dev-B), `B` (blind v1), `C` (blind v2), `N` and `K` (new person), `D` (out of range), `R` (return). "Silent" means no warning on the entry. Counts for drugs are from the round 24 build; rounds 25 and 26 did not change them on any set. `V` is the round 26 vitals set (12 dev scenes written by the same person who wrote the reader).
+One line per limit, with the scene that shows it. All scenes are dev scenes with synthetic voices: `dev-sc` (dev-A), `devb-sc` (dev-B), `B` (blind v1), `C` (blind v2), `N` and `K` (new person), `D` (out of range), `R` (return). "Silent" means no warning on the entry. Counts for drugs are from the round 24 build; rounds 25 to 27 did not change them on any set. `V` is the round 26 vitals set (12 dev scenes written by the same person who wrote the reader); `BV` is blind vitals v1 (8 scenes by the evaluator, one untuned run, dev since); `NG` is the round 27 negation set (12 dev scenes, same author as the code).
 
 ## Wrong with no warning
 
@@ -73,9 +73,28 @@ Numbers from the 12 `V` scenes, final round 26 build: 51 of 68 vitals read, 45 w
 | A vital with no patient name past 60 seconds after the last one stays Unassigned and must be given a patient: 10 of 51. | V02, V05, V06, V11 |
 | Injuries are read in five forms only ("cut to the thigh", "leg looks broken", "burns to both forearms", ...): 5 of 10. "Ankle swollen", "stabbed in the abdomen", "open fracture to the right shin", "abrasions to both knees" are not read. | V03, V08, V11 |
 | Complaint and mechanism words come from a short list: "sweating", "wheezing", "coughing", "post-ictal", "bee sting", "found on the floor" are not read. One mechanism can be two lines ("head-on", "collision"). | V04, V05, V06, V07, V09, V10, V01 |
+| **Vitals are weak in speech.** On the blind first run (BV) 14 of 31 were found and 11 were right; typed, 30 and 28. 16 of the 17 misses are the recogniser's. The list: `results/packets/round27/blind_vitals_misses.md`. | BV1 to BV6, BV8 |
+| **A glucose said with "milligrams per decilitre" or "mg/dL" is never read**: the number is taken for a drug dose. "Sugar is 54" is read. A real low sugar (54 mg/dL) was lost this way. Not fixed. | BV3 |
+| **A glucose said with no unit gets a guessed one, with no warning** ("sugar 112" becomes mg/dL). | BV3 |
+| **A corrected vital keeps the first number**: "sats 89, sorry, 91" reads 89. | BV8 |
+| **The critical-value warning does not find misheard numbers that still look normal.** It caught 1 of the 4 silent wrong vitals of round 26 (38.2 °C read as 30 °C); 88 as 80, 98 as 90 and 128 as 120 stay silent. | V02, V03, V05, V07 |
+| A vital somebody else measured earlier is read as a current one, with no word about it: "his sugar was 3.1 on their meter this morning". | BV3 |
+| Pain with a body site ("pain in the left hip") is not an injury form; of two sites only the first is kept ("burns to the left hand and forearm": hand); "laceration to the back of the head" gives the site "back". Blind first run: 1 of 6 injuries found. | BV2, BV4, BV5, BV7 |
 | Some ages are not read: "male 20s" with no comma, "a boy, about eight bones ...", "male, 70 central chest ...", "about 4 to 5" (45). | V11, V04, V06, V07 |
 | The time of the incident is never read. The handover says "Not stated" and gives the time the recording started. | all |
 | Every vital and finding stays "unconfirmed" until the reviewer confirms it; the handover marks each such line. Nothing is coded (no SNOMED for injuries). | all |
+
+## Negation and cancellation (round 27)
+
+Written and tested on our own 12 scenes: no blind test. Lines recorded as given: 2 before, 0 after. Recorded as not given: 11 of 15.
+
+| Limit | Scene |
+|---|---|
+| A cancellation is missed when its word is misheard: "Hold the ondansetron" heard as "All the ondansetron". The order stays, as an entry with unclear intent. | NG4 |
+| When the drug name is misheard nothing is recorded as not given ("Don't give him more things to see us" for morphine). | NG12, NG11, C6 |
+| A cancellation said on its own counts for the latest order only, at most two utterances and 30 seconds back, and never for a drug that was stated as given. | by the rule |
+| A drug taken at home ("on warfarin, five milligrams daily") is still an entry, with unclear intent. | C10 |
+| "Skip" is not a cancel word: "Let's give" is sometimes heard as "Let's skip", and a real order was lost. | devb-sc16 |
 
 ## Workload and evidence
 

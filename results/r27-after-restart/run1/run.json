@@ -1,0 +1,108 @@
+{
+ "run": 1,
+ "seconds": 103.3,
+ "steps": [
+  {
+   "step": "Network off",
+   "pass": true,
+   "detail": "only a loopback interface, no route; a connect to 1.1.1.1 fails (OSError)"
+  },
+  {
+   "step": "Cold start",
+   "pass": true,
+   "detail": "pre-flight and server in 6.2 s, 11 checks passed"
+  },
+  {
+   "step": "Mic check",
+   "pass": true,
+   "detail": "Level is fine. Peak -0 dBFS, average -19 dBFS over 5.0 s. Fake Default Audio Input: 16000 Hz context, browser converts from the 48000 Hz device, no conversion here."
+  },
+  {
+   "step": "Start",
+   "pass": true,
+   "detail": "consent accepted, recording"
+  },
+  {
+   "step": "Forced kill",
+   "pass": true,
+   "detail": "server process killed with SIGKILL at 24 s; the page goes on recording and says that the audio is kept"
+  },
+  {
+   "step": "Recovery",
+   "pass": true,
+   "detail": "server up again 12.1 s after the kill, buffered audio sent by 12.1 s"
+  },
+  {
+   "step": "End, review screen",
+   "pass": true,
+   "detail": "review screen after 0.23 s, every entry there after 2.24 s"
+  },
+  {
+   "step": "Hands-free capture, no audio lost",
+   "pass": true,
+   "detail": "63.8 s stored, timer 1:03; Unassigned: morphine 5 mg IV (unassigned, given); P1: nitrostat 400 mcg SL (explicit, given); P1: aspirin 300 mg PO (explicit, given); P2: paracetamol 1 g IV (explicit, given)"
+  },
+  {
+   "step": "Named switch",
+   "pass": true,
+   "detail": "aspirin on P1, paracetamol on P2, both named"
+  },
+  {
+   "step": "New person goes to Unassigned",
+   "pass": true,
+   "detail": "Somebody new was described (\"another woman\") after patient 1 was named: this may be for them. Assign it in review (never assigned automatically)."
+  },
+  {
+   "step": "\"Sounds like\" chip",
+   "pass": true,
+   "detail": "main text \"nitrostat\", chip \"sounds like nitroglycerin (nitro)\""
+  },
+  {
+   "step": "Check each number: play button on every entry",
+   "pass": true,
+   "detail": "4.4 + 5.5 + 5.7 + 4.9 s played to the end"
+  },
+  {
+   "step": "Review and confirm",
+   "pass": true,
+   "detail": "4 of 4 confirmed, 0 ticks, 0 routes entered by hand, 1 accepted suggestion"
+  },
+  {
+   "step": "Vitals line",
+   "pass": true,
+   "detail": "P2: Blood pressure 110/70 mmHg (\"pressure 110 over 70\", explicit); P2: SpO2 96 % (\"SATs 96\", explicit)"
+  },
+  {
+   "step": "Confirm the vitals and findings",
+   "pass": true,
+   "detail": "6 confirmed (2 of them put on patient 2 first): P1: chest pain; P2: female; P2: broken leg; P2: female; P2: Blood pressure 110/70 mmHg; P2: SpO2 96 %"
+  },
+  {
+   "step": "Handover screen",
+   "pass": true,
+   "detail": "A: sex: female \u00b7 M: \u2014 \u00b7 I: broken leg (site: leg) \u00b7 S: blood pressure 110/70 mmhg, spo2 96 % \u00b7 T: morphine 5 mg iv, paracetamol 1 g iv"
+  },
+  {
+   "step": "Per-patient export",
+   "pass": true,
+   "detail": "PDF and JSON, P1: aspirin + nitroglycerin ; P2: morphine + paracetamol "
+  },
+  {
+   "step": "Audit chain after the kill",
+   "pass": true,
+   "detail": "28 rows verified"
+  },
+  {
+   "step": "No request left the laptop",
+   "pass": true,
+   "detail": "0 requests to another host, 0 page errors "
+  }
+ ],
+ "times": {
+  "cold_start_s": 6.21,
+  "restart_s": 12.14,
+  "kill_to_recovered_s": 12.15,
+  "end_to_review_s": 0.23,
+  "end_to_all_entries_s": 2.24
+ }
+}

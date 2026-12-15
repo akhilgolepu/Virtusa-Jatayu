@@ -332,3 +332,5 @@
 {"timestamp": "2026-12-14T21:30:52.952847+05:30", "commit": "89fabbb", "dirty": false, "dirty_paths": [], "runner": "eval.r26_vitals", "split": "r26-vitals-dev", "part": "run", "tag": "r27-negation-r26vitals"}
 {"timestamp": "2026-12-14T21:31:08.216488+05:30", "commit": "89fabbb", "dirty": false, "dirty_paths": [], "runner": "eval.blind_vitals", "split": "blind-vitals-v1-speech", "part": "run", "tag": "r27-negation-bv-speech"}
 {"timestamp": "2026-12-14T21:31:22.558670+05:30", "commit": "89fabbb", "dirty": false, "dirty_paths": [], "runner": "eval.blind_vitals", "split": "blind-vitals-v1-typed", "part": "run", "tag": "r27-negation-bv-typed"}
+{"timestamp": "2026-12-15T15:54:25.771879+05:30", "commit": "d416a91", "dirty": false, "dirty_paths": [], "runner": "scripts.demo_dry_run", "split": "demo, synthetic", "tag": "r27-gpu-warning", "n": 5}
+{"timestamp": "2026-12-15T16:04:36.123437+05:30", "commit": "d416a91", "dirty": false, "dirty_paths": [], "runner": "scripts.demo_dry_run", "split": "demo, synthetic", "tag": "r27-after-restart", "n": 1}
