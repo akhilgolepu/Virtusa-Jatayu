@@ -1,0 +1,735 @@
+{
+ "session_id": "95774cd37dc94a00a9c89841a2a4b497",
+ "started_at": "2026-12-13T02:14:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "aa40f9b091d73b3a60e754178f59dad9f49886437f0479e522fb59bf8511453f",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-13T02:14:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "f6aaf6042e4f5bdc87a3913be0a9e83006b9ff8309fbfb1d972a14ed86997081",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-13T02:15:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "681145fe160dd666ed36ded46bd24654d6b9b00cebad5966dfc4e93210918b29",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-13T02:15:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "89a582c0fa2958a84c784838f79b88bf40d9eb5c3dab6afff285c9e91385e05d",
+   "samples": 93697,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-13T02:16:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.4456,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 99968,
+   "end_time": "2026-12-13T02:15:05.248000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-13T02:14:59.856000+05:30",
+   "utterance_id": "7e32520496a54695be2a481d732217e2",
+   "transcript": "Patient 1 house fire. Burns to both forearms. Alert. Saxman 2-2.",
+   "seq": 3,
+   "entry_ids": [
+    "031899a4a2a8409d89fc149f5838c94e"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3851,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 298752,
+   "end_time": "2026-12-13T02:15:17.672000+05:30",
+   "gap_before_s": 9.66,
+   "index": 1,
+   "start_sample": 254464,
+   "start_time": "2026-12-13T02:15:14.904000+05:30",
+   "utterance_id": "002b09d55bff47d8bab31d63c2021915",
+   "transcript": "Patient 2 coughing, sit around the mouse at 88.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.6515,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 527200,
+   "end_time": "2026-12-13T02:15:31.950000+05:30",
+   "gap_before_s": 10.26,
+   "index": 2,
+   "start_sample": 462944,
+   "start_time": "2026-12-13T02:15:27.934000+05:30",
+   "utterance_id": "1538bd6763c349c393bcdb30fd746826",
+   "transcript": "Oxygen, 15 liters, non-Rabidhar for patient too.",
+   "seq": 6,
+   "entry_ids": [
+    "82d221b6cc664a47b8dee26cd7e4bfbe"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4933,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 803808,
+   "end_time": "2026-12-13T02:15:49.238000+05:30",
+   "gap_before_s": 12.92,
+   "index": 3,
+   "start_sample": 733920,
+   "start_time": "2026-12-13T02:15:44.870000+05:30",
+   "utterance_id": "6623440061b94c979cdd90738db4767d",
+   "transcript": "Patient three is a boy, about eight bones to the right hand crying.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3888,
+   "beam": 5,
+   "chunks": [
+    1,
+    2
+   ],
+   "end_sample": 991296,
+   "end_time": "2026-12-13T02:16:00.956000+05:30",
+   "gap_before_s": 8.73,
+   "index": 4,
+   "start_sample": 943424,
+   "start_time": "2026-12-13T02:15:57.964000+05:30",
+   "utterance_id": "55bba1f6cc2b4e5884e65ffe7335b8db",
+   "transcript": "Patient 3. Pain 7 out of 10.",
+   "seq": 9,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4945,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1243840,
+   "end_time": "2026-12-13T02:16:16.740000+05:30",
+   "gap_before_s": 13.94,
+   "index": 5,
+   "start_sample": 1214400,
+   "start_time": "2026-12-13T02:16:14.900000+05:30",
+   "utterance_id": "620f279c0da446c197fde1b5a02611f4",
+   "transcript": "Patient 2, Respirate 28.",
+   "seq": 10,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.4499,
+   "beam": 5,
+   "chunks": [
+    3
+   ],
+   "end_sample": 1501952,
+   "end_time": "2026-12-13T02:16:32.872000+05:30",
+   "gap_before_s": 13.11,
+   "index": 6,
+   "start_sample": 1453568,
+   "start_time": "2026-12-13T02:16:29.848000+05:30",
+   "utterance_id": "ed23604879644480a7b1d3d62d9bc254",
+   "transcript": "Patient 1, temperature 36.4.",
+   "seq": 12,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 14,
+   "max_backlog_s": 31.31,
+   "segments": 7,
+   "type": "session_processed",
+   "upto_sample": 1533697
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "031899a4a2a8409d89fc149f5838c94e",
+      "drug": {
+       "value": "saxman",
+       "span": [
+        53,
+        59
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Saxman"
+      },
+      "dose_value": {
+       "value": 2.0,
+       "span": [
+        60,
+        61
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "2"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-13T02:14:59.856000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for saxman has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for saxman."
+       },
+       {
+        "code": "dose_range_stated",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "A range (2 to 2) was said for saxman, not one dose; enter the dose actually given."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near saxman and none has a unit; check the dose."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Saxman' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      3
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "unclear",
+     "time": "2026-12-13T02:14:59.856000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for saxman has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for saxman."
+      },
+      {
+       "code": "dose_range_stated",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "A range (2 to 2) was said for saxman, not one dose; enter the dose actually given."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near saxman and none has a unit; check the dose."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Saxman' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "dose_range_stated",
+      "ambiguous_dose",
+      "drug_not_in_lexicon",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 0,
+      "start_sample": 13696,
+      "end_sample": 99968,
+      "start_time": "2026-12-13T02:14:59.856000+05:30",
+      "transcript": "Patient 1 house fire. Burns to both forearms. Alert. Saxman 2-2.",
+      "utterance_id": "7e32520496a54695be2a481d732217e2"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "house fire",
+     "flags": [],
+     "id": "7e32520496a54695be2a481d732217e2:f0",
+     "kind": "mechanism",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      10,
+      20
+     ],
+     "text": "house fire",
+     "time": "2026-12-13T02:15:00.576000+05:30",
+     "type": "mechanism",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "house fire",
+     "transcript": "Patient 1 house fire. Burns to both forearms. Alert. Saxman 2-2.",
+     "utterance_id": "7e32520496a54695be2a481d732217e2",
+     "start_sample": 13696,
+     "end_sample": 99968,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Burns to both forearms",
+     "flags": [],
+     "id": "7e32520496a54695be2a481d732217e2:f1",
+     "kind": "injury",
+     "patient": "P1",
+     "segment": 0,
+     "site": "both forearms",
+     "span": [
+      22,
+      44
+     ],
+     "text": "Burns to both forearms",
+     "time": "2026-12-13T02:15:01.676000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "Burns to both forearms",
+     "transcript": "Patient 1 house fire. Burns to both forearms. Alert. Saxman 2-2.",
+     "utterance_id": "7e32520496a54695be2a481d732217e2",
+     "start_sample": 13696,
+     "end_sample": 99968,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Temperature 36.4 \u00b0C",
+     "flags": [],
+     "id": "ed23604879644480a7b1d3d62d9bc254:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 6,
+     "site": null,
+     "span": [
+      11,
+      27
+     ],
+     "text": null,
+     "time": "2026-12-13T02:16:30.928000+05:30",
+     "type": "temp",
+     "unit": "\u00b0C",
+     "unit_source": "standard",
+     "value": 36.4,
+     "value2": null,
+     "warnings": [],
+     "words": "temperature 36.4",
+     "transcript": "Patient 1, temperature 36.4.",
+     "utterance_id": "ed23604879644480a7b1d3d62d9bc254",
+     "start_sample": 1453568,
+     "end_sample": 1501952,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "82d221b6cc664a47b8dee26cd7e4bfbe",
+      "drug": {
+       "value": "oxygen",
+       "span": [
+        0,
+        6
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Oxygen"
+      },
+      "dose_value": {
+       "value": 15.0,
+       "span": [
+        8,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "15"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-13T02:15:27.934000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for oxygen has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for oxygen."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 2 was named 13 s earlier and nobody was named for this entry (confidence 78%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P2",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-13T02:15:27.934000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for oxygen has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for oxygen."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 2 was named 13 s earlier and nobody was named for this entry (confidence 78%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.78,
+      "gap_s": 13.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "patient_assumed",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 13.0,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 462944,
+      "end_sample": 527200,
+      "start_time": "2026-12-13T02:15:27.934000+05:30",
+      "transcript": "Oxygen, 15 liters, non-Rabidhar for patient too.",
+      "utterance_id": "1538bd6763c349c393bcdb30fd746826"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "Respiratory rate 28/min",
+     "flags": [],
+     "id": "620f279c0da446c197fde1b5a02611f4:f0",
+     "kind": "vital",
+     "patient": "P2",
+     "segment": 5,
+     "site": null,
+     "span": [
+      11,
+      23
+     ],
+     "text": null,
+     "time": "2026-12-13T02:16:15.740000+05:30",
+     "type": "rr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 28.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Respirate 28",
+     "transcript": "Patient 2, Respirate 28.",
+     "utterance_id": "620f279c0da446c197fde1b5a02611f4",
+     "start_sample": 1214400,
+     "end_sample": 1243840,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P3",
+   "label": "Unidentified patient 3",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "6623440061b94c979cdd90738db4767d:f0",
+     "kind": "sex",
+     "patient": "P3",
+     "segment": 3,
+     "site": null,
+     "span": [
+      19,
+      22
+     ],
+     "text": "male",
+     "time": "2026-12-13T02:15:46.170000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "boy",
+     "transcript": "Patient three is a boy, about eight bones to the right hand crying.",
+     "utterance_id": "6623440061b94c979cdd90738db4767d",
+     "start_sample": 733920,
+     "end_sample": 803808,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "Pain score 7/10",
+     "flags": [],
+     "id": "55bba1f6cc2b4e5884e65ffe7335b8db:f0",
+     "kind": "vital",
+     "patient": "P3",
+     "segment": 4,
+     "site": null,
+     "span": [
+      11,
+      27
+     ],
+     "text": null,
+     "time": "2026-12-13T02:15:59.444000+05:30",
+     "type": "pain",
+     "unit": "/10",
+     "unit_source": "spoken",
+     "value": 7.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Pain 7 out of 10",
+     "transcript": "Patient 3. Pain 7 out of 10.",
+     "utterance_id": "55bba1f6cc2b4e5884e65ffe7335b8db",
+     "start_sample": 943424,
+     "end_sample": 991296,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "not_given": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

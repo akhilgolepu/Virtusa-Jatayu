@@ -1,0 +1,653 @@
+{
+ "session_id": "aa9f03aa66b944e39ca0bd208d1e280e",
+ "started_at": "2026-12-14T08:09:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "3abb7a2a7c91329d651263849ddfe485f1c3bc61ca36d40a0e23c3db69f40831",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T08:09:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "e6c4ec991d9686c2508d7e487b3b080a4c468101d9612e5e66c1b0c9459c05ec",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T08:10:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "d836c6f62e7e33dc1bee42df8e9b9265075b0664ff8cef0a32e93916a34d9b02",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T08:10:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T08:11:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T08:11:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T08:12:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T08:12:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-14T08:13:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-14T08:13:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 9,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 4320000,
+   "started_at": "2026-12-14T08:14:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 10,
+   "sha256": "b60a84be4c851d4a98cd2e8d5e09b5dfedfd8689b170dd2b3b8828c6ae74fc60",
+   "samples": 110400,
+   "sample_offset": 4800000,
+   "started_at": "2026-12-14T08:14:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 91264,
+   "end_time": "2026-12-14T08:10:04.704000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T08:09:59.856000+05:30",
+   "utterance_id": "05d2577cb99c44519684a8cc631f0ab2",
+   "transcript": "Patient one, male, sixty-two, crushing chest pain for forty minutes.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 368896,
+   "end_time": "2026-12-14T08:10:22.056000+05:30",
+   "gap_before_s": 15.19,
+   "index": 1,
+   "start_sample": 334336,
+   "start_time": "2026-12-14T08:10:19.896000+05:30",
+   "utterance_id": "0fcdf9859925459e80d90eb889d423b8",
+   "transcript": "Pulse one hundred and eight, irregular.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 508768,
+   "end_time": "2026-12-14T08:10:30.798000+05:30",
+   "gap_before_s": 5.81,
+   "index": 2,
+   "start_sample": 461920,
+   "start_time": "2026-12-14T08:10:27.870000+05:30",
+   "utterance_id": "53b8c2e9ae3449ae8233ffec1aae9125",
+   "transcript": "BP one fifty-eight over ninety-six.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 617952,
+   "end_time": "2026-12-14T08:10:37.622000+05:30",
+   "gap_before_s": 4.06,
+   "index": 3,
+   "start_sample": 573664,
+   "start_time": "2026-12-14T08:10:34.854000+05:30",
+   "utterance_id": "00953b368b3640db9dbe04e9b658cc6d",
+   "transcript": "Sats ninety-three on room air.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1025536,
+   "end_time": "2026-12-14T08:11:03.096000+05:30",
+   "gap_before_s": 22.26,
+   "index": 4,
+   "start_sample": 974080,
+   "start_time": "2026-12-14T08:10:59.880000+05:30",
+   "utterance_id": "d6b62fdf1ccd40a2ac3e85cce9d64fd9",
+   "transcript": "Aspirin three hundred milligrams, chewed, given.",
+   "seq": 9,
+   "entry_ids": [
+    "92cc3ab978d041a09153c5565f32511b"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    10
+   ],
+   "end_sample": 4881920,
+   "end_time": "2026-12-14T08:15:04.120000+05:30",
+   "gap_before_s": 236.78,
+   "index": 5,
+   "start_sample": 4814080,
+   "start_time": "2026-12-14T08:14:59.880000+05:30",
+   "utterance_id": "962eabf27d6446cbb973b10453b6ca84",
+   "transcript": "Repeat obs, pulse ninety-six, BP one forty over eighty-eight.",
+   "seq": 18,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 20,
+   "max_backlog_s": 31.38,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 4910400
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "05d2577cb99c44519684a8cc631f0ab2:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      13,
+      17
+     ],
+     "text": "male",
+     "time": "2026-12-14T08:09:59.856000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient one, male, sixty-two, crushing chest pain for forty minutes.",
+     "utterance_id": "05d2577cb99c44519684a8cc631f0ab2",
+     "start_sample": 13696,
+     "end_sample": 91264,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "62 years",
+     "flags": [],
+     "id": "05d2577cb99c44519684a8cc631f0ab2:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      19,
+      28
+     ],
+     "text": "62 years",
+     "time": "2026-12-14T08:09:59.856000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 62.0,
+     "value2": null,
+     "warnings": [],
+     "words": "sixty-two",
+     "transcript": "Patient one, male, sixty-two, crushing chest pain for forty minutes.",
+     "utterance_id": "05d2577cb99c44519684a8cc631f0ab2",
+     "start_sample": 13696,
+     "end_sample": 91264,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "crushing chest pain",
+     "flags": [],
+     "id": "05d2577cb99c44519684a8cc631f0ab2:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      30,
+      49
+     ],
+     "text": "crushing chest pain",
+     "time": "2026-12-14T08:09:59.856000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "crushing chest pain",
+     "transcript": "Patient one, male, sixty-two, crushing chest pain for forty minutes.",
+     "utterance_id": "05d2577cb99c44519684a8cc631f0ab2",
+     "start_sample": 13696,
+     "end_sample": 91264,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.67,
+      "gap_s": 20.0
+     },
+     "display": "Heart rate 108/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "0fcdf9859925459e80d90eb889d423b8:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      27
+     ],
+     "text": null,
+     "time": "2026-12-14T08:10:19.896000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 108.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Pulse one hundred and eight",
+     "transcript": "Pulse one hundred and eight, irregular.",
+     "utterance_id": "0fcdf9859925459e80d90eb889d423b8",
+     "start_sample": 334336,
+     "end_sample": 368896,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.53,
+      "gap_s": 28.0
+     },
+     "display": "Blood pressure 158/96 mmHg",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 28 s earlier and nobody was named for this entry (confidence 53%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "53b8c2e9ae3449ae8233ffec1aae9125:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      0,
+      34
+     ],
+     "text": null,
+     "time": "2026-12-14T08:10:27.870000+05:30",
+     "type": "bp",
+     "unit": "mmHg",
+     "unit_source": "standard",
+     "value": 158.0,
+     "value2": 96.0,
+     "warnings": [],
+     "words": "BP one fifty-eight over ninety-six",
+     "transcript": "BP one fifty-eight over ninety-six.",
+     "utterance_id": "53b8c2e9ae3449ae8233ffec1aae9125",
+     "start_sample": 461920,
+     "end_sample": 508768,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.42,
+      "gap_s": 35.0
+     },
+     "display": "SpO2 93 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 35 s earlier and nobody was named for this entry (confidence 42%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "00953b368b3640db9dbe04e9b658cc6d:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      0,
+      17
+     ],
+     "text": null,
+     "time": "2026-12-14T08:10:34.854000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 93.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Sats ninety-three",
+     "transcript": "Sats ninety-three on room air.",
+     "utterance_id": "00953b368b3640db9dbe04e9b658cc6d",
+     "start_sample": 573664,
+     "end_sample": 617952,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [
+  {
+   "entry": {
+    "kind": "medication",
+    "id": "92cc3ab978d041a09153c5565f32511b",
+    "drug": {
+     "value": "aspirin",
+     "span": [
+      0,
+      7
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "Aspirin"
+    },
+    "dose_value": {
+     "value": 300.0,
+     "span": [
+      8,
+      21
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "three hundred"
+    },
+    "dose_unit": {
+     "value": "mg",
+     "span": [
+      22,
+      32
+     ],
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": "milligrams"
+    },
+    "route": {
+     "value": null,
+     "span": null,
+     "confidence": 0.0,
+     "source": "rules",
+     "raw": null
+    },
+    "time": {
+     "value": "2026-12-14T08:10:59.880000+05:30",
+     "span": null,
+     "confidence": 1.0,
+     "source": "rules",
+     "raw": null
+    },
+    "flags": [
+     {
+      "code": "time_not_stated",
+      "field": "time",
+      "severity": "low",
+      "message": "No time stated; using capture time."
+     },
+     {
+      "code": "field_missing",
+      "field": "route",
+      "severity": "medium",
+      "message": "No route stated for aspirin."
+     },
+     {
+      "code": "patient_unassigned",
+      "field": null,
+      "severity": "medium",
+      "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+     }
+    ],
+    "time_source": "device_clock"
+   },
+   "status": "draft",
+   "history": [
+    9
+   ],
+   "unknown": [],
+   "missing_required": [
+    "route"
+   ],
+   "patient": null,
+   "basis": "unassigned",
+   "intent": "given",
+   "time": "2026-12-14T08:10:59.880000+05:30",
+   "time_source": "recording_clock",
+   "flags": [
+    {
+     "code": "time_not_stated",
+     "field": "time",
+     "severity": "low",
+     "message": "No time stated; using capture time."
+    },
+    {
+     "code": "field_missing",
+     "field": "route",
+     "severity": "medium",
+     "message": "No route stated for aspirin."
+    },
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "severity": "medium",
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically)."
+    }
+   ],
+   "carry_over": null,
+   "added_by_reviewer": false,
+   "suggestion": null,
+   "accepted_suggestion": null,
+   "attention": [],
+   "info": {
+    "basis": "unassigned",
+    "named_s_ago": null,
+    "intent": "given",
+    "not_stated": [
+     "route"
+    ]
+   },
+   "unconfirmed": true,
+   "segment": {
+    "index": 4,
+    "start_sample": 974080,
+    "end_sample": 1025536,
+    "start_time": "2026-12-14T08:10:59.880000+05:30",
+    "transcript": "Aspirin three hundred milligrams, chewed, given.",
+    "utterance_id": "d6b62fdf1ccd40a2ac3e85cce9d64fd9"
+   },
+   "evidence": []
+  }
+ ],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 96/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "962eabf27d6446cbb973b10453b6ca84:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 5,
+   "site": null,
+   "span": [
+    12,
+    28
+   ],
+   "text": null,
+   "time": "2026-12-14T08:14:59.880000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 96.0,
+   "value2": null,
+   "warnings": [],
+   "words": "pulse ninety-six",
+   "transcript": "Repeat obs, pulse ninety-six, BP one forty over eighty-eight.",
+   "utterance_id": "962eabf27d6446cbb973b10453b6ca84",
+   "start_sample": 4814080,
+   "end_sample": 4881920,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Blood pressure 140/88 mmHg",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "962eabf27d6446cbb973b10453b6ca84:f1",
+   "kind": "vital",
+   "patient": null,
+   "segment": 5,
+   "site": null,
+   "span": [
+    30,
+    60
+   ],
+   "text": null,
+   "time": "2026-12-14T08:14:59.880000+05:30",
+   "type": "bp",
+   "unit": "mmHg",
+   "unit_source": "standard",
+   "value": 140.0,
+   "value2": 88.0,
+   "warnings": [],
+   "words": "BP one forty over eighty-eight",
+   "transcript": "Repeat obs, pulse ninety-six, BP one forty over eighty-eight.",
+   "utterance_id": "962eabf27d6446cbb973b10453b6ca84",
+   "start_sample": 4814080,
+   "end_sample": 4881920,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "not_given": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

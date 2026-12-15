@@ -1,0 +1,950 @@
+{
+ "session_id": "4f534f0f3dde4ec5b6bfeef60f30ace9",
+ "started_at": "2026-12-14T07:04:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "a0a1b87f423753868201ad840c25b7b45764fbe084eab95de5f48c42814466bd",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T07:04:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "ff91064650ab6125806395dad23776af52061c86fe25a96c18e2ce171acb7213",
+   "samples": 401437,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T07:05:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2861,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 95360,
+   "end_time": "2026-12-14T07:05:04.960000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 15744,
+   "start_time": "2026-12-14T07:04:59.984000+05:30",
+   "utterance_id": "abbdb2abead8428caecba53c2fcc6e9e",
+   "transcript": "Patient 1, female, 4-5, severe back pain after a fall.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1962,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 211200,
+   "end_time": "2026-12-14T07:05:12.200000+05:30",
+   "gap_before_s": 4.89,
+   "index": 1,
+   "start_sample": 173568,
+   "start_time": "2026-12-14T07:05:09.848000+05:30",
+   "utterance_id": "a83ab0eb87e84f0181ffec4916f30595",
+   "transcript": "Morphing five milligrams of ekiven.",
+   "seq": 4,
+   "entry_ids": [
+    "02122c029f3a47949c435a9331fa0214"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2352,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 544512,
+   "end_time": "2026-12-14T07:05:33.032000+05:30",
+   "gap_before_s": 17.68,
+   "index": 2,
+   "start_sample": 494080,
+   "start_time": "2026-12-14T07:05:29.880000+05:30",
+   "utterance_id": "d06706da246f4ef9ae09b9c3f5bd8a58",
+   "transcript": "No response to the morphine, pain still 9 out of 10.",
+   "seq": 6,
+   "entry_ids": [
+    "f3d1b62f29c94536a844ff5a047d7b3f"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2211,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 743296,
+   "end_time": "2026-12-14T07:05:45.456000+05:30",
+   "gap_before_s": 8.92,
+   "index": 3,
+   "start_sample": 687232,
+   "start_time": "2026-12-14T07:05:41.952000+05:30",
+   "utterance_id": "229d76a6e85348909c6be834efef9fb8",
+   "transcript": "No, give another morphine 5 milligrams IV.",
+   "seq": 7,
+   "entry_ids": [
+    "50fa987979ca49b0b6a44b735cd2343c"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1863,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 851968,
+   "end_time": "2026-12-14T07:05:52.248000+05:30",
+   "gap_before_s": 4.44,
+   "index": 4,
+   "start_sample": 814336,
+   "start_time": "2026-12-14T07:05:49.896000+05:30",
+   "utterance_id": "f79f6e4690374ed9b0e87f4f96ddbed5",
+   "transcript": "Second morphing five milligrams IV given.",
+   "seq": 8,
+   "entry_ids": [
+    "ff5adc9a237a46a8899a0794a2d7c0f2"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 30.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 881437
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "02122c029f3a47949c435a9331fa0214",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 0.8888888888888888,
+       "source": "rules",
+       "raw": "Morphing"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        9,
+        13
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "five"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        14,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T07:05:09.848000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for morphine."
+       },
+       {
+        "code": "sound_alike_drug",
+        "field": "drug",
+        "severity": "high",
+        "message": "Heard 'Morphing' \u2014 did you mean morphine? Matched by sound only (similarity 0.88). Confirm only if it is this drug; otherwise reject and re-dictate."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 84%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T07:05:09.848000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for morphine."
+      },
+      {
+       "code": "sound_alike_drug",
+       "field": "drug",
+       "severity": "high",
+       "message": "Heard 'Morphing' \u2014 did you mean morphine? Matched by sound only (similarity 0.88). Confirm only if it is this drug; otherwise reject and re-dictate."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 84%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.84,
+      "gap_s": 9.9
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "sound_alike_drug"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 9.9,
+      "intent": "unclear",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 173568,
+      "end_sample": 211200,
+      "start_time": "2026-12-14T07:05:09.848000+05:30",
+      "transcript": "Morphing five milligrams of ekiven.",
+      "utterance_id": "a83ab0eb87e84f0181ffec4916f30595"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "f3d1b62f29c94536a844ff5a047d7b3f",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        19,
+        27
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "morphine"
+      },
+      "dose_value": {
+       "value": 9.0,
+       "span": [
+        40,
+        41
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "9"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T07:05:29.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for morphine has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for morphine."
+       },
+       {
+        "code": "ambiguous_dose",
+        "field": "dose_value",
+        "severity": "high",
+        "message": "Several numbers near morphine and none has a unit; check the dose."
+       },
+       {
+        "code": "possible_not_given",
+        "field": "drug",
+        "severity": "high",
+        "message": "Context suggests morphine may not have been given now (negation, allergy or regular medication)."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 30 s earlier and nobody was named for this entry (confidence 50%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      6
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T07:05:29.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for morphine has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for morphine."
+      },
+      {
+       "code": "ambiguous_dose",
+       "field": "dose_value",
+       "severity": "high",
+       "message": "Several numbers near morphine and none has a unit; check the dose."
+      },
+      {
+       "code": "possible_not_given",
+       "field": "drug",
+       "severity": "high",
+       "message": "Context suggests morphine may not have been given now (negation, allergy or regular medication)."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 30 s earlier and nobody was named for this entry (confidence 50%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.5,
+      "gap_s": 29.9
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "ambiguous_dose",
+      "possible_not_given",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 29.9,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 494080,
+      "end_sample": 544512,
+      "start_time": "2026-12-14T07:05:29.880000+05:30",
+      "transcript": "No response to the morphine, pain still 9 out of 10.",
+      "utterance_id": "d06706da246f4ef9ae09b9c3f5bd8a58"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "50fa987979ca49b0b6a44b735cd2343c",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        17,
+        25
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "morphine"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        26,
+        27
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        28,
+        38
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        39,
+        41
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-14T07:05:41.952000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "possible_not_given",
+        "field": "drug",
+        "severity": "high",
+        "message": "Context suggests morphine may not have been given now (negation, allergy or regular medication)."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 42 s earlier and nobody was named for this entry (confidence 30%). Confirm the patient."
+       },
+       {
+        "code": "possible_duplicate",
+        "field": "drug",
+        "severity": "high",
+        "message": "The same drug or procedure was said within 20 s (entry f3d1b62f) and could not safely be merged: one dose or two?"
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "ordered",
+     "time": "2026-12-14T07:05:41.952000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "possible_not_given",
+       "field": "drug",
+       "severity": "high",
+       "message": "Context suggests morphine may not have been given now (negation, allergy or regular medication)."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 42 s earlier and nobody was named for this entry (confidence 30%). Confirm the patient."
+      },
+      {
+       "code": "possible_duplicate",
+       "field": "drug",
+       "severity": "high",
+       "message": "The same drug or procedure was said within 20 s (entry f3d1b62f) and could not safely be merged: one dose or two?"
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.3,
+      "gap_s": 42.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "possible_not_given",
+      "possible_duplicate"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 42.0,
+      "intent": "ordered",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 687232,
+      "end_sample": 743296,
+      "start_time": "2026-12-14T07:05:41.952000+05:30",
+      "transcript": "No, give another morphine 5 milligrams IV.",
+      "utterance_id": "229d76a6e85348909c6be834efef9fb8"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "ff5adc9a237a46a8899a0794a2d7c0f2",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        7,
+        15
+       ],
+       "confidence": 0.8888888888888888,
+       "source": "rules",
+       "raw": "morphing"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        16,
+        20
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "five"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        21,
+        31
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        32,
+        34
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-14T07:05:49.896000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "sound_alike_drug",
+        "field": "drug",
+        "severity": "high",
+        "message": "Heard 'morphing' \u2014 did you mean morphine? Matched by sound only (similarity 0.88). Confirm only if it is this drug; otherwise reject and re-dictate."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+       },
+       {
+        "code": "possible_duplicate",
+        "field": "drug",
+        "severity": "high",
+        "message": "The same drug or procedure was said within 20 s (entry 50fa9879) and could not safely be merged: one dose or two?"
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      8
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T07:05:49.896000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "sound_alike_drug",
+       "field": "drug",
+       "severity": "high",
+       "message": "Heard 'morphing' \u2014 did you mean morphine? Matched by sound only (similarity 0.88). Confirm only if it is this drug; otherwise reject and re-dictate."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+      },
+      {
+       "code": "possible_duplicate",
+       "field": "drug",
+       "severity": "high",
+       "message": "The same drug or procedure was said within 20 s (entry 50fa9879) and could not safely be merged: one dose or two?"
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 49.9
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "sound_alike_drug",
+      "possible_duplicate"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 49.9,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 814336,
+      "end_sample": 851968,
+      "start_time": "2026-12-14T07:05:49.896000+05:30",
+      "transcript": "Second morphing five milligrams IV given.",
+      "utterance_id": "f79f6e4690374ed9b0e87f4f96ddbed5"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "abbdb2abead8428caecba53c2fcc6e9e:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      17
+     ],
+     "text": "female",
+     "time": "2026-12-14T07:05:01.244000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "female",
+     "transcript": "Patient 1, female, 4-5, severe back pain after a fall.",
+     "utterance_id": "abbdb2abead8428caecba53c2fcc6e9e",
+     "start_sample": 15744,
+     "end_sample": 95360,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "5 years",
+     "flags": [],
+     "id": "abbdb2abead8428caecba53c2fcc6e9e:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      21,
+      22
+     ],
+     "text": "5 years",
+     "time": "2026-12-14T07:05:02.124000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 5.0,
+     "value2": null,
+     "warnings": [],
+     "words": "5",
+     "transcript": "Patient 1, female, 4-5, severe back pain after a fall.",
+     "utterance_id": "abbdb2abead8428caecba53c2fcc6e9e",
+     "start_sample": 15744,
+     "end_sample": 95360,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "severe back pain",
+     "flags": [],
+     "id": "abbdb2abead8428caecba53c2fcc6e9e:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      24,
+      40
+     ],
+     "text": "severe back pain",
+     "time": "2026-12-14T07:05:03.104000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "severe back pain",
+     "transcript": "Patient 1, female, 4-5, severe back pain after a fall.",
+     "utterance_id": "abbdb2abead8428caecba53c2fcc6e9e",
+     "start_sample": 15744,
+     "end_sample": 95360,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "after a fall",
+     "flags": [],
+     "id": "abbdb2abead8428caecba53c2fcc6e9e:f3",
+     "kind": "mechanism",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      41,
+      53
+     ],
+     "text": "after a fall",
+     "time": "2026-12-14T07:05:03.824000+05:30",
+     "type": "mechanism",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "after a fall",
+     "transcript": "Patient 1, female, 4-5, severe back pain after a fall.",
+     "utterance_id": "abbdb2abead8428caecba53c2fcc6e9e",
+     "start_sample": 15744,
+     "end_sample": 95360,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.5,
+      "gap_s": 29.9
+     },
+     "display": "Pain score 9/10",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 30 s earlier and nobody was named for this entry (confidence 50%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "d06706da246f4ef9ae09b9c3f5bd8a58:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      29,
+      51
+     ],
+     "text": null,
+     "time": "2026-12-14T07:05:31.640000+05:30",
+     "type": "pain",
+     "unit": "/10",
+     "unit_source": "spoken",
+     "value": 9.0,
+     "value2": null,
+     "warnings": [],
+     "words": "pain still 9 out of 10",
+     "transcript": "No response to the morphine, pain still 9 out of 10.",
+     "utterance_id": "d06706da246f4ef9ae09b9c3f5bd8a58",
+     "start_sample": 494080,
+     "end_sample": 544512,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": {
+  "patient": "P1",
+  "entry_ids": [
+   "02122c029f3a47949c435a9331fa0214",
+   "f3d1b62f29c94536a844ff5a047d7b3f",
+   "50fa987979ca49b0b6a44b735cd2343c",
+   "ff5adc9a237a46a8899a0794a2d7c0f2"
+  ]
+ },
+ "drug_mentions": [],
+ "not_given": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

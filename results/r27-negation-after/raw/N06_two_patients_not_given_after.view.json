@@ -1,0 +1,583 @@
+{
+ "session_id": "6bd0b30df4c24393935011bfbc268af5",
+ "started_at": "2026-12-14T16:29:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "c9137072cbca1ed842e3f17e2d55c0f766ded37599e6a3c695da0e780c18dade",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T16:29:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "9d92dd355d40b5bcd388dd284c4a40434a18bb8e1a5e457fcfad087105d4cbe2",
+   "samples": 336298,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T16:30:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2484,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 61056,
+   "end_time": "2026-12-14T16:30:02.816000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-14T16:29:59.888000+05:30",
+   "utterance_id": "c072ad531cd349fe96c4d43865ea8abc",
+   "transcript": "Patient 1 male, 40, closed fracture of the left leg.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2579,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 237312,
+   "end_time": "2026-12-14T16:30:13.832000+05:30",
+   "gap_before_s": 7.16,
+   "index": 1,
+   "start_sample": 175616,
+   "start_time": "2026-12-14T16:30:09.976000+05:30",
+   "utterance_id": "d991d30a781a460bbe4a85bbf9604577",
+   "transcript": "Patient 1, fentanyl 100 micrograms, intranasal given.",
+   "seq": 4,
+   "entry_ids": [
+    "6a55c92dc13d4b94ba82909c662c3f83"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1738,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 401792,
+   "end_time": "2026-12-14T16:30:24.112000+05:30",
+   "gap_before_s": 8.06,
+   "index": 2,
+   "start_sample": 366208,
+   "start_time": "2026-12-14T16:30:21.888000+05:30",
+   "utterance_id": "7e76f78eb89f4765a5d52d586a2e5fff",
+   "transcript": "Patient 2, female 60, chest pain.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2677,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 585472,
+   "end_time": "2026-12-14T16:30:35.592000+05:30",
+   "gap_before_s": 7.78,
+   "index": 3,
+   "start_sample": 526336,
+   "start_time": "2026-12-14T16:30:31.896000+05:30",
+   "utterance_id": "84ea18f8da4a4c13befbd0a2c5ba8ebb",
+   "transcript": "Patient 2, aspirin, 300 milligrams oral, not given. She took it at home.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2705,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 785792,
+   "end_time": "2026-12-14T16:30:48.112000+05:30",
+   "gap_before_s": 9.3,
+   "index": 4,
+   "start_sample": 734336,
+   "start_time": "2026-12-14T16:30:44.896000+05:30",
+   "utterance_id": "99d16d434ead47d58265252d6154de99",
+   "transcript": "Patient 2, GTN 400 microgram subling given.",
+   "seq": 8,
+   "entry_ids": [
+    "25af709e394b4ab8a82c2eb39b081156"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 30.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 816298
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "6a55c92dc13d4b94ba82909c662c3f83",
+      "drug": {
+       "value": "fentanyl",
+       "span": [
+        11,
+        19
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "fentanyl"
+      },
+      "dose_value": {
+       "value": 100.0,
+       "span": [
+        20,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "100"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        24,
+        34
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": "IN",
+       "span": [
+        36,
+        46
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "intranasal"
+      },
+      "time": {
+       "value": "2026-12-14T16:30:09.976000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "explicit",
+     "intent": "given",
+     "time": "2026-12-14T16:30:09.976000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 175616,
+      "end_sample": 237312,
+      "start_time": "2026-12-14T16:30:09.976000+05:30",
+      "transcript": "Patient 1, fentanyl 100 micrograms, intranasal given.",
+      "utterance_id": "d991d30a781a460bbe4a85bbf9604577"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "c072ad531cd349fe96c4d43865ea8abc:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      10,
+      14
+     ],
+     "text": "male",
+     "time": "2026-12-14T16:30:00.528000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1 male, 40, closed fracture of the left leg.",
+     "utterance_id": "c072ad531cd349fe96c4d43865ea8abc",
+     "start_sample": 14208,
+     "end_sample": 61056,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "40 years",
+     "flags": [],
+     "id": "c072ad531cd349fe96c4d43865ea8abc:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      16,
+      18
+     ],
+     "text": "40 years",
+     "time": "2026-12-14T16:30:01.068000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 40.0,
+     "value2": null,
+     "warnings": [],
+     "words": "40",
+     "transcript": "Patient 1 male, 40, closed fracture of the left leg.",
+     "utterance_id": "c072ad531cd349fe96c4d43865ea8abc",
+     "start_sample": 14208,
+     "end_sample": 61056,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "fracture of the left leg",
+     "flags": [],
+     "id": "c072ad531cd349fe96c4d43865ea8abc:f2",
+     "kind": "injury",
+     "patient": "P1",
+     "segment": 0,
+     "site": "left leg",
+     "span": [
+      27,
+      51
+     ],
+     "text": "fracture of the left leg",
+     "time": "2026-12-14T16:30:01.508000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "fracture of the left leg",
+     "transcript": "Patient 1 male, 40, closed fracture of the left leg.",
+     "utterance_id": "c072ad531cd349fe96c4d43865ea8abc",
+     "start_sample": 14208,
+     "end_sample": 61056,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  },
+  {
+   "patient": "P2",
+   "label": "Unidentified patient 2",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "25af709e394b4ab8a82c2eb39b081156",
+      "drug": {
+       "value": "nitroglycerin",
+       "span": [
+        11,
+        14
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "GTN"
+      },
+      "dose_value": {
+       "value": 400.0,
+       "span": [
+        15,
+        18
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "400"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        19,
+        28
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "microgram"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T16:30:44.896000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for nitroglycerin."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      8
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P2",
+     "basis": "explicit",
+     "intent": "given",
+     "time": "2026-12-14T16:30:44.896000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for nitroglycerin."
+      }
+     ],
+     "carry_over": null,
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "explicit",
+      "named_s_ago": null,
+      "intent": "given",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 734336,
+      "end_sample": 785792,
+      "start_time": "2026-12-14T16:30:44.896000+05:30",
+      "transcript": "Patient 2, GTN 400 microgram subling given.",
+      "utterance_id": "99d16d434ead47d58265252d6154de99"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "7e76f78eb89f4765a5d52d586a2e5fff:f0",
+     "kind": "sex",
+     "patient": "P2",
+     "segment": 2,
+     "site": null,
+     "span": [
+      11,
+      17
+     ],
+     "text": "female",
+     "time": "2026-12-14T16:30:22.748000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "female",
+     "transcript": "Patient 2, female 60, chest pain.",
+     "utterance_id": "7e76f78eb89f4765a5d52d586a2e5fff",
+     "start_sample": 366208,
+     "end_sample": 401792,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "60 years",
+     "flags": [],
+     "id": "7e76f78eb89f4765a5d52d586a2e5fff:f1",
+     "kind": "age",
+     "patient": "P2",
+     "segment": 2,
+     "site": null,
+     "span": [
+      18,
+      20
+     ],
+     "text": "60 years",
+     "time": "2026-12-14T16:30:22.748000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 60.0,
+     "value2": null,
+     "warnings": [],
+     "words": "60",
+     "transcript": "Patient 2, female 60, chest pain.",
+     "utterance_id": "7e76f78eb89f4765a5d52d586a2e5fff",
+     "start_sample": 366208,
+     "end_sample": 401792,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "chest pain",
+     "flags": [],
+     "id": "7e76f78eb89f4765a5d52d586a2e5fff:f2",
+     "kind": "complaint",
+     "patient": "P2",
+     "segment": 2,
+     "site": null,
+     "span": [
+      22,
+      32
+     ],
+     "text": "chest pain",
+     "time": "2026-12-14T16:30:23.308000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "chest pain",
+     "transcript": "Patient 2, female 60, chest pain.",
+     "utterance_id": "7e76f78eb89f4765a5d52d586a2e5fff",
+     "start_sample": 366208,
+     "end_sample": 401792,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "not_given": [
+  {
+   "id": "84ea18f8da4a4c13befbd0a2c5ba8ebb:ng0",
+   "reason": "negated",
+   "drug": "aspirin",
+   "raw": "aspirin",
+   "dose": 300.0,
+   "unit": "mg",
+   "route": "PO",
+   "cue": "not given",
+   "where": "after",
+   "patient": "P2",
+   "basis": "explicit",
+   "message": "Said as not given (\u201cnot given\u201d): recorded as not given, no entry.",
+   "entry_id": null,
+   "time": "2026-12-14T16:30:31.896000+05:30",
+   "utterance_id": "84ea18f8da4a4c13befbd0a2c5ba8ebb",
+   "segments": [
+    {
+     "segment": 3,
+     "start_sample": 526336,
+     "end_sample": 585472,
+     "start_time": "2026-12-14T16:30:31.896000+05:30",
+     "transcript": "Patient 2, aspirin, 300 milligrams oral, not given. She took it at home."
+    }
+   ]
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

@@ -1,0 +1,581 @@
+{
+ "session_id": "0b9100633bd94d27878d94bde64047f2",
+ "started_at": "2026-12-14T21:09:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "de50cfee0055f49cfb470906a242fc818586ba5ce3d0c84fccc3ead23e9aa3cc",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T21:09:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "6bbedbee1c02598e48e05f2742b2d908768022968129945be8aec741b2de930c",
+   "samples": 130761,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T21:10:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2534,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 79488,
+   "end_time": "2026-12-14T21:10:03.968000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T21:09:59.856000+05:30",
+   "utterance_id": "2ed1d5dbaf0f4196bc80fc0ce7f315ec",
+   "transcript": "Patient 1, male, 60, seizure, non-epileptic.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2649,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 221952,
+   "end_time": "2026-12-14T21:10:12.872000+05:30",
+   "gap_before_s": 5.88,
+   "index": 1,
+   "start_sample": 173568,
+   "start_time": "2026-12-14T21:10:09.848000+05:30",
+   "utterance_id": "4621a24045d049d59133e003b3afa27a",
+   "transcript": "White says he ideas up from 10 milligrams rectal an hour ago.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2471,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 431488,
+   "end_time": "2026-12-14T21:10:25.968000+05:30",
+   "gap_before_s": 9.11,
+   "index": 2,
+   "start_sample": 367744,
+   "start_time": "2026-12-14T21:10:21.984000+05:30",
+   "utterance_id": "bf6dde3344a94a4eb501c37e23c34f88",
+   "transcript": "Midazolam, 10mg buckle, do not give, he has stopped fitting.",
+   "seq": 5,
+   "entry_ids": [
+    "1f3ada926fce4a98b74879000b78b5c8"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1726,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 582912,
+   "end_time": "2026-12-14T21:10:35.432000+05:30",
+   "gap_before_s": 7.91,
+   "index": 3,
+   "start_sample": 558080,
+   "start_time": "2026-12-14T21:10:33.880000+05:30",
+   "utterance_id": "7169dc858190462887052578e6b6fb07",
+   "transcript": "Bloodsugar 4.8.",
+   "seq": 7,
+   "entry_ids": [
+    "25fec0eae553409487c87202cacc6ae9"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 9,
+   "max_backlog_s": 30.0,
+   "segments": 4,
+   "type": "session_processed",
+   "upto_sample": 610761
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "25fec0eae553409487c87202cacc6ae9",
+      "drug": {
+       "value": "bloodsugar",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Bloodsugar"
+      },
+      "dose_value": {
+       "value": 4.8,
+       "span": [
+        11,
+        14
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "4.8"
+      },
+      "dose_unit": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T21:10:33.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "dose_unit",
+        "severity": "high",
+        "message": "Dose for bloodsugar has no unit."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for bloodsugar."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Bloodsugar' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 34 s earlier and nobody was named for this entry (confidence 43%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [
+      "dose_unit",
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T21:10:33.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "dose_unit",
+       "severity": "high",
+       "message": "Dose for bloodsugar has no unit."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for bloodsugar."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Bloodsugar' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 34 s earlier and nobody was named for this entry (confidence 43%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.43,
+      "gap_s": 34.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "drug_not_in_lexicon",
+      "dose_without_unit"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 34.0,
+      "intent": "unclear",
+      "not_stated": [
+       "dose_unit",
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 558080,
+      "end_sample": 582912,
+      "start_time": "2026-12-14T21:10:33.880000+05:30",
+      "transcript": "Bloodsugar 4.8.",
+      "utterance_id": "7169dc858190462887052578e6b6fb07"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "1f3ada926fce4a98b74879000b78b5c8",
+      "drug": {
+       "value": "midazolam",
+       "span": [
+        0,
+        9
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Midazolam"
+      },
+      "dose_value": {
+       "value": 10.0,
+       "span": [
+        11,
+        13
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "10"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        13,
+        15
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T21:10:21.984000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for midazolam."
+       },
+       {
+        "code": "low_asr_confidence",
+        "field": "drug",
+        "severity": "low",
+        "message": "The speech recogniser was unsure of 'Midazolam,' (p = 0.16); check it against the audio."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 22 s earlier and nobody was named for this entry (confidence 63%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      5
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "ordered",
+     "time": "2026-12-14T21:10:21.984000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for midazolam."
+      },
+      {
+       "code": "low_asr_confidence",
+       "field": "drug",
+       "severity": "low",
+       "message": "The speech recogniser was unsure of 'Midazolam,' (p = 0.16); check it against the audio."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 22 s earlier and nobody was named for this entry (confidence 63%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.63,
+      "gap_s": 22.1
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 22.1,
+      "intent": "ordered",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 367744,
+      "end_sample": 431488,
+      "start_time": "2026-12-14T21:10:21.984000+05:30",
+      "transcript": "Midazolam, 10mg buckle, do not give, he has stopped fitting.",
+      "utterance_id": "bf6dde3344a94a4eb501c37e23c34f88"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "2ed1d5dbaf0f4196bc80fc0ce7f315ec:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-14T21:10:01.036000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, male, 60, seizure, non-epileptic.",
+     "utterance_id": "2ed1d5dbaf0f4196bc80fc0ce7f315ec",
+     "start_sample": 13696,
+     "end_sample": 79488,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "60 years",
+     "flags": [],
+     "id": "2ed1d5dbaf0f4196bc80fc0ce7f315ec:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      17,
+      19
+     ],
+     "text": "60 years",
+     "time": "2026-12-14T21:10:01.416000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 60.0,
+     "value2": null,
+     "warnings": [],
+     "words": "60",
+     "transcript": "Patient 1, male, 60, seizure, non-epileptic.",
+     "utterance_id": "2ed1d5dbaf0f4196bc80fc0ce7f315ec",
+     "start_sample": 13696,
+     "end_sample": 79488,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "seizure",
+     "flags": [],
+     "id": "2ed1d5dbaf0f4196bc80fc0ce7f315ec:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      21,
+      28
+     ],
+     "text": "seizure",
+     "time": "2026-12-14T21:10:02.236000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "seizure",
+     "transcript": "Patient 1, male, 60, seizure, non-epileptic.",
+     "utterance_id": "2ed1d5dbaf0f4196bc80fc0ce7f315ec",
+     "start_sample": 13696,
+     "end_sample": 79488,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.63,
+      "gap_s": 22.1
+     },
+     "display": "fitting",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 22 s earlier and nobody was named for this entry (confidence 63%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "bf6dde3344a94a4eb501c37e23c34f88:f0",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      52,
+      59
+     ],
+     "text": "fitting",
+     "time": "2026-12-14T21:10:25.224000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "fitting",
+     "transcript": "Midazolam, 10mg buckle, do not give, he has stopped fitting.",
+     "utterance_id": "bf6dde3344a94a4eb501c37e23c34f88",
+     "start_sample": 367744,
+     "end_sample": 431488,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": {
+  "patient": "P1",
+  "entry_ids": [
+   "1f3ada926fce4a98b74879000b78b5c8",
+   "25fec0eae553409487c87202cacc6ae9"
+  ]
+ },
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

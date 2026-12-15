@@ -1,0 +1,622 @@
+{
+ "session_id": "3ef8b6b65d2949ed8563378ea61e1e7c",
+ "started_at": "2026-12-14T11:39:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "d1562d77e7c74711e4964cb033421901be7ae47834de06530d697a70db72215a",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T11:39:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "a246300d658ac078f9e4e2f9ae6c8f232cf286b292676fcaa894414c0d9052d9",
+   "samples": 407939,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T11:40:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2421,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 71808,
+   "end_time": "2026-12-14T11:40:03.488000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T11:39:59.856000+05:30",
+   "utterance_id": "d5d2030774f445b59d7d5369634880cc",
+   "transcript": "Patient 1, male, 5-5, crushing chest pain.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1823,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 215296,
+   "end_time": "2026-12-14T11:40:12.456000+05:30",
+   "gap_before_s": 6.39,
+   "index": 1,
+   "start_sample": 174080,
+   "start_time": "2026-12-14T11:40:09.880000+05:30",
+   "utterance_id": "29196a7509fb42b39804474dbaf7dc71",
+   "transcript": "Give aspirin 300 milligrams whirl.",
+   "seq": 4,
+   "entry_ids": [
+    "5fce87cb7b9a4ecf840c9b7172255306"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.7017,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 352128,
+   "end_time": "2026-12-14T11:40:21.008000+05:30",
+   "gap_before_s": 5.5,
+   "index": 2,
+   "start_sample": 303232,
+   "start_time": "2026-12-14T11:40:17.952000+05:30",
+   "utterance_id": "6143f2112e1d48e48b346f4e8fce6396",
+   "transcript": "Aspirin, 300 milligrams oral given. you",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": [
+    "5fce87cb7b9a4ecf840c9b7172255306"
+   ]
+  },
+  {
+   "asr_latency_s": 0.2272,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 531200,
+   "end_time": "2026-12-14T11:40:32.200000+05:30",
+   "gap_before_s": 8.87,
+   "index": 3,
+   "start_sample": 494080,
+   "start_time": "2026-12-14T11:40:29.880000+05:30",
+   "utterance_id": "ac02e05ccee844e194826e3ae28dd2f2",
+   "transcript": "Draw up morphine five milligrams IV.",
+   "seq": 7,
+   "entry_ids": [
+    "c02b628e11a5427d8267fef1dd7fc9d4"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1928,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 678784,
+   "end_time": "2026-12-14T11:40:41.424000+05:30",
+   "gap_before_s": 5.78,
+   "index": 4,
+   "start_sample": 623744,
+   "start_time": "2026-12-14T11:40:37.984000+05:30",
+   "utterance_id": "daca051099bd4b5dad27f9bbc634a596",
+   "transcript": "Cancel that, he says he is allergic to morphine.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2134,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 858624,
+   "end_time": "2026-12-14T11:40:52.664000+05:30",
+   "gap_before_s": 8.44,
+   "index": 5,
+   "start_sample": 813824,
+   "start_time": "2026-12-14T11:40:49.864000+05:30",
+   "utterance_id": "fb80abada3424f5d94a87a2ae0a34a12",
+   "transcript": "Eating 400 micrograms subling will give him.",
+   "seq": 9,
+   "entry_ids": [
+    "475eb080442d46f989a1c7f067478a43"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 11,
+   "max_backlog_s": 30.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 887939
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "475eb080442d46f989a1c7f067478a43",
+      "drug": {
+       "value": "eating",
+       "span": [
+        0,
+        6
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Eating"
+      },
+      "dose_value": {
+       "value": 400.0,
+       "span": [
+        7,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "400"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        11,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T11:40:49.864000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for eating."
+       },
+       {
+        "code": "low_asr_confidence",
+        "field": "drug",
+        "severity": "low",
+        "message": "The speech recogniser was unsure of 'Eating' (p = 0.15); check it against the audio."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Eating' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      9
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "ordered",
+     "time": "2026-12-14T11:40:49.864000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for eating."
+      },
+      {
+       "code": "low_asr_confidence",
+       "field": "drug",
+       "severity": "low",
+       "message": "The speech recogniser was unsure of 'Eating' (p = 0.15); check it against the audio."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Eating' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 50.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "drug_not_in_lexicon"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 50.0,
+      "intent": "ordered",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 5,
+      "start_sample": 813824,
+      "end_sample": 858624,
+      "start_time": "2026-12-14T11:40:49.864000+05:30",
+      "transcript": "Eating 400 micrograms subling will give him.",
+      "utterance_id": "fb80abada3424f5d94a87a2ae0a34a12"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "5fce87cb7b9a4ecf840c9b7172255306",
+      "drug": {
+       "value": "aspirin",
+       "span": [
+        5,
+        12
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "aspirin"
+      },
+      "dose_value": {
+       "value": 300.0,
+       "span": [
+        13,
+        16
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "300"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        17,
+        27
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": null,
+       "span": null,
+       "confidence": 0.0,
+       "source": "rules",
+       "raw": null
+      },
+      "time": {
+       "value": "2026-12-14T11:40:09.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "field_missing",
+        "field": "route",
+        "severity": "medium",
+        "message": "No route stated for aspirin."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 83%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [
+      "route"
+     ],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T11:40:17.952000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "field_missing",
+       "field": "route",
+       "severity": "medium",
+       "message": "No route stated for aspirin."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 83%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.83,
+      "gap_s": 10.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 10.0,
+      "intent": "given",
+      "not_stated": [
+       "route"
+      ]
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 174080,
+      "end_sample": 215296,
+      "start_time": "2026-12-14T11:40:09.880000+05:30",
+      "transcript": "Give aspirin 300 milligrams whirl.",
+      "utterance_id": "29196a7509fb42b39804474dbaf7dc71"
+     },
+     "evidence": [
+      {
+       "utterance_id": "6143f2112e1d48e48b346f4e8fce6396",
+       "segment": 2,
+       "segment_time": "2026-12-14T11:40:17.952000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Aspirin, 300 milligrams oral given. you",
+       "start_sample": 303232,
+       "end_sample": 352128
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "d5d2030774f445b59d7d5369634880cc:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-14T11:40:00.996000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, male, 5-5, crushing chest pain.",
+     "utterance_id": "d5d2030774f445b59d7d5369634880cc",
+     "start_sample": 13696,
+     "end_sample": 71808,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "5 years",
+     "flags": [],
+     "id": "d5d2030774f445b59d7d5369634880cc:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      19,
+      20
+     ],
+     "text": "5 years",
+     "time": "2026-12-14T11:40:01.496000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 5.0,
+     "value2": null,
+     "warnings": [],
+     "words": "5",
+     "transcript": "Patient 1, male, 5-5, crushing chest pain.",
+     "utterance_id": "d5d2030774f445b59d7d5369634880cc",
+     "start_sample": 13696,
+     "end_sample": 71808,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "crushing chest pain",
+     "flags": [],
+     "id": "d5d2030774f445b59d7d5369634880cc:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      22,
+      41
+     ],
+     "text": "crushing chest pain",
+     "time": "2026-12-14T11:40:02.216000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "crushing chest pain",
+     "transcript": "Patient 1, male, 5-5, crushing chest pain.",
+     "utterance_id": "d5d2030774f445b59d7d5369634880cc",
+     "start_sample": 13696,
+     "end_sample": 71808,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": {
+  "patient": "P1",
+  "entry_ids": [
+   "5fce87cb7b9a4ecf840c9b7172255306",
+   "475eb080442d46f989a1c7f067478a43"
+  ]
+ },
+ "drug_mentions": [
+  {
+   "code": "mention_only",
+   "drug": "morphine",
+   "end_sample": 678784,
+   "id": "daca051099bd4b5dad27f9bbc634a596:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "morphine",
+   "segment": 4,
+   "span": [
+    39,
+    47
+   ],
+   "start_sample": 623744,
+   "start_time": "2026-12-14T11:40:37.984000+05:30",
+   "transcript": "Cancel that, he says he is allergic to morphine.",
+   "handled": false
+  }
+ ],
+ "not_given": [
+  {
+   "id": "c02b628e11a5427d8267fef1dd7fc9d4",
+   "reason": "cancelled",
+   "drug": "morphine",
+   "raw": "morphine",
+   "dose": 5.0,
+   "unit": "mg",
+   "route": "IV",
+   "cue": "Cancel that",
+   "where": "later",
+   "patient": "P1",
+   "basis": "carry_over",
+   "message": "Cancelled by \u201cCancel that, he says he is allergic to morphine.\u201d: recorded as not given, no entry.",
+   "entry_id": "c02b628e11a5427d8267fef1dd7fc9d4",
+   "time": "2026-12-14T11:40:29.880000+05:30",
+   "utterance_id": "ac02e05ccee844e194826e3ae28dd2f2",
+   "segments": [
+    {
+     "segment": 3,
+     "start_sample": 494080,
+     "end_sample": 531200,
+     "start_time": "2026-12-14T11:40:29.880000+05:30",
+     "transcript": "Draw up morphine five milligrams IV."
+    },
+    {
+     "segment": 4,
+     "start_sample": 623744,
+     "end_sample": 678784,
+     "start_time": "2026-12-14T11:40:37.984000+05:30",
+     "transcript": "Cancel that, he says he is allergic to morphine."
+    }
+   ]
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

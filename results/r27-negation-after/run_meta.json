@@ -1,0 +1,8 @@
+{
+ "commit": "89fabbb",
+ "device": "cuda",
+ "asr_cache": {
+  "hits": 56,
+  "misses": 0
+ }
+}

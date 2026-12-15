@@ -1,0 +1,540 @@
+{
+ "session_id": "6b0845dc90834a319dd1ffbb14110438",
+ "started_at": "2026-12-14T12:19:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "7e480428da342f2d23fc25b3a6c2eacd69bcaa7d8ab26fa79fdab877f2223bef",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T12:19:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "97d4cdea84b276607e32af1caecf203911652ef51e2fac30178375c80ef88a7f",
+   "samples": 219282,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T12:20:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2359,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 62592,
+   "end_time": "2026-12-14T12:20:02.912000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14720,
+   "start_time": "2026-12-14T12:19:59.920000+05:30",
+   "utterance_id": "32ac7298aef84cb0a35589c08a70f009",
+   "transcript": "Patient 1, male, 80, short of breath.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1681,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 186624,
+   "end_time": "2026-12-14T12:20:10.664000+05:30",
+   "gap_before_s": 6.07,
+   "index": 1,
+   "start_sample": 159744,
+   "start_time": "2026-12-14T12:20:08.984000+05:30",
+   "utterance_id": "3f44d355373e4b18af643ff53bec4394",
+   "transcript": "That's H is H.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2623,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 345984,
+   "end_time": "2026-12-14T12:20:20.624000+05:30",
+   "gap_before_s": 7.29,
+   "index": 2,
+   "start_sample": 303232,
+   "start_time": "2026-12-14T12:20:17.952000+05:30",
+   "utterance_id": "ef43467dafdc4951bfe62d5a2e52eab4",
+   "transcript": "Salbutamol 5 milligrams nebulized starting now.",
+   "seq": 5,
+   "entry_ids": [
+    "52c954558ca64faea9d3080160132473"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.239,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 503264,
+   "end_time": "2026-12-14T12:20:30.454000+05:30",
+   "gap_before_s": 7.32,
+   "index": 3,
+   "start_sample": 463072,
+   "start_time": "2026-12-14T12:20:27.942000+05:30",
+   "utterance_id": "762988fc6a6348d29c20ef18f3c50cd2",
+   "transcript": "Aspirin withheld, he is on war for him.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2542,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 668768,
+   "end_time": "2026-12-14T12:20:40.798000+05:30",
+   "gap_before_s": 7.58,
+   "index": 4,
+   "start_sample": 624480,
+   "start_time": "2026-12-14T12:20:38.030000+05:30",
+   "utterance_id": "123c41aaf0c64802a41785694f5394c5",
+   "transcript": "Salbutamol, five milligrams, nebulized, is in.",
+   "seq": 8,
+   "entry_ids": [
+    "8d363848d7824572b68abf84ae764746"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 30.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 699282
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "8d363848d7824572b68abf84ae764746",
+      "drug": {
+       "value": "salbutamol",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Salbutamol"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        12,
+        16
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "five"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        17,
+        27
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "NEB",
+       "span": [
+        29,
+        38
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "nebulized"
+      },
+      "time": {
+       "value": "2026-12-14T12:20:38.030000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "low_asr_confidence",
+        "field": "drug",
+        "severity": "low",
+        "message": "The speech recogniser was unsure of 'Salbutamol,' (p = 0.17); check it against the audio."
+       },
+       {
+        "code": "duplicate_dose",
+        "field": "drug",
+        "severity": "medium",
+        "message": "Same salbutamol dose recorded 20 s apart \u2014 possibly the same dose twice."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 38 s earlier and nobody was named for this entry (confidence 36%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      8
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T12:20:38.030000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "low_asr_confidence",
+       "field": "drug",
+       "severity": "low",
+       "message": "The speech recogniser was unsure of 'Salbutamol,' (p = 0.17); check it against the audio."
+      },
+      {
+       "code": "duplicate_dose",
+       "field": "drug",
+       "severity": "medium",
+       "message": "Same salbutamol dose recorded 20 s apart \u2014 possibly the same dose twice."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 38 s earlier and nobody was named for this entry (confidence 36%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.36,
+      "gap_s": 38.1
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [
+      "duplicate_dose"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 38.1,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 624480,
+      "end_sample": 668768,
+      "start_time": "2026-12-14T12:20:38.030000+05:30",
+      "transcript": "Salbutamol, five milligrams, nebulized, is in.",
+      "utterance_id": "123c41aaf0c64802a41785694f5394c5"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "52c954558ca64faea9d3080160132473",
+      "drug": {
+       "value": "salbutamol",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Salbutamol"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        11,
+        12
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        13,
+        23
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "NEB",
+       "span": [
+        24,
+        33
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "nebulized"
+      },
+      "time": {
+       "value": "2026-12-14T12:20:17.952000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 18 s earlier and nobody was named for this entry (confidence 70%). Confirm the patient."
+       },
+       {
+        "code": "intent_unclear",
+        "field": null,
+        "severity": "medium",
+        "message": "Not clear whether this was ordered or given: set it in review."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      5
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "unclear",
+     "time": "2026-12-14T12:20:17.952000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 18 s earlier and nobody was named for this entry (confidence 70%). Confirm the patient."
+      },
+      {
+       "code": "intent_unclear",
+       "field": null,
+       "severity": "medium",
+       "message": "Not clear whether this was ordered or given: set it in review."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.7,
+      "gap_s": 18.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 18.0,
+      "intent": "unclear",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 303232,
+      "end_sample": 345984,
+      "start_time": "2026-12-14T12:20:17.952000+05:30",
+      "transcript": "Salbutamol 5 milligrams nebulized starting now.",
+      "utterance_id": "ef43467dafdc4951bfe62d5a2e52eab4"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "32ac7298aef84cb0a35589c08a70f009:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-14T12:20:01.040000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, male, 80, short of breath.",
+     "utterance_id": "32ac7298aef84cb0a35589c08a70f009",
+     "start_sample": 14720,
+     "end_sample": 62592,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "80 years",
+     "flags": [],
+     "id": "32ac7298aef84cb0a35589c08a70f009:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      17,
+      19
+     ],
+     "text": "80 years",
+     "time": "2026-12-14T12:20:01.420000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 80.0,
+     "value2": null,
+     "warnings": [],
+     "words": "80",
+     "transcript": "Patient 1, male, 80, short of breath.",
+     "utterance_id": "32ac7298aef84cb0a35589c08a70f009",
+     "start_sample": 14720,
+     "end_sample": 62592,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "short of breath",
+     "flags": [],
+     "id": "32ac7298aef84cb0a35589c08a70f009:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      21,
+      36
+     ],
+     "text": "short of breath",
+     "time": "2026-12-14T12:20:01.860000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "short of breath",
+     "transcript": "Patient 1, male, 80, short of breath.",
+     "utterance_id": "32ac7298aef84cb0a35589c08a70f009",
+     "start_sample": 14720,
+     "end_sample": 62592,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": {
+  "patient": "P1",
+  "entry_ids": [
+   "52c954558ca64faea9d3080160132473",
+   "8d363848d7824572b68abf84ae764746"
+  ]
+ },
+ "drug_mentions": [
+  {
+   "code": "mention_only",
+   "drug": "aspirin",
+   "end_sample": 503264,
+   "id": "762988fc6a6348d29c20ef18f3c50cd2:0",
+   "message": "Named with no dose, route or action word: not recorded as given or ordered.",
+   "raw": "Aspirin",
+   "segment": 3,
+   "span": [
+    0,
+    7
+   ],
+   "start_sample": 463072,
+   "start_time": "2026-12-14T12:20:27.942000+05:30",
+   "transcript": "Aspirin withheld, he is on war for him.",
+   "handled": false
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

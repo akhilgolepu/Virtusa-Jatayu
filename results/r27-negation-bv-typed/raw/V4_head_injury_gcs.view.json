@@ -1,0 +1,423 @@
+{
+ "session_id": "ccdc7a8003db4f0c9104c0f81e4e5799",
+ "started_at": "2026-12-14T16:21:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "1d9f385d06af9c28bbfe95ec0aa8d0657866f33d54cde5b600b518da069db018",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T16:21:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "d894ce048bf73dcd03260fcec3492bcfe83cb63e55be84fbeb0dafccb94ba445",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T16:22:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T16:22:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T16:23:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T16:23:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T16:24:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T16:24:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-14T16:25:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "535c8c226408e98333356406efbeba69f545eb7b4f1ba71cfbc3d8ea34212e01",
+   "samples": 64000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-14T16:25:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 109696,
+   "end_time": "2026-12-14T16:22:05.856000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T16:21:59.856000+05:30",
+   "utterance_id": "b8c19af2b12a45969f79de1279e5b6dc",
+   "transcript": "Patient one, fell from a ladder, about three metres, laceration to the back of the head.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 385280,
+   "end_time": "2026-12-14T16:22:23.080000+05:30",
+   "gap_before_s": 14.04,
+   "index": 1,
+   "start_sample": 334336,
+   "start_time": "2026-12-14T16:22:19.896000+05:30",
+   "utterance_id": "1370787156f740f8942b8e4a5011963a",
+   "transcript": "GCS eleven, E three, V three, M five.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 601344,
+   "end_time": "2026-12-14T16:22:36.584000+05:30",
+   "gap_before_s": 11.79,
+   "index": 2,
+   "start_sample": 573952,
+   "start_time": "2026-12-14T16:22:34.872000+05:30",
+   "utterance_id": "8d2df8166c7842a7ac7e1e448080e668",
+   "transcript": "Pupils equal and reactive.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 871808,
+   "end_time": "2026-12-14T16:22:53.488000+05:30",
+   "gap_before_s": 13.3,
+   "index": 3,
+   "start_sample": 814208,
+   "start_time": "2026-12-14T16:22:49.888000+05:30",
+   "utterance_id": "5a2698f7fd5c4ca6ac86ffc6ef3352bf",
+   "transcript": "Resp rate eighteen, sats ninety-five on fifteen litres.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    8
+   ],
+   "end_sample": 3876352,
+   "end_time": "2026-12-14T16:26:01.272000+05:30",
+   "gap_before_s": 186.39,
+   "index": 4,
+   "start_sample": 3854080,
+   "start_time": "2026-12-14T16:25:59.880000+05:30",
+   "utterance_id": "b97ceb0ed0a54f4394580740b7b70c69",
+   "transcript": "GCS now nine.",
+   "seq": 15,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 17,
+   "max_backlog_s": 31.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 3904000
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "fell from a ladder",
+     "flags": [],
+     "id": "b8c19af2b12a45969f79de1279e5b6dc:f0",
+     "kind": "mechanism",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      13,
+      31
+     ],
+     "text": "fell from a ladder",
+     "time": "2026-12-14T16:21:59.856000+05:30",
+     "type": "mechanism",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "fell from a ladder",
+     "transcript": "Patient one, fell from a ladder, about three metres, laceration to the back of the head.",
+     "utterance_id": "b8c19af2b12a45969f79de1279e5b6dc",
+     "start_sample": 13696,
+     "end_sample": 109696,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "laceration to the back",
+     "flags": [],
+     "id": "b8c19af2b12a45969f79de1279e5b6dc:f1",
+     "kind": "injury",
+     "patient": "P1",
+     "segment": 0,
+     "site": "back",
+     "span": [
+      53,
+      75
+     ],
+     "text": "laceration to the back",
+     "time": "2026-12-14T16:21:59.856000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "laceration to the back",
+     "transcript": "Patient one, fell from a ladder, about three metres, laceration to the back of the head.",
+     "utterance_id": "b8c19af2b12a45969f79de1279e5b6dc",
+     "start_sample": 13696,
+     "end_sample": 109696,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.67,
+      "gap_s": 20.0
+     },
+     "display": "GCS 11/15",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 20 s earlier and nobody was named for this entry (confidence 67%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "1370787156f740f8942b8e4a5011963a:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      10
+     ],
+     "text": null,
+     "time": "2026-12-14T16:22:19.896000+05:30",
+     "type": "gcs",
+     "unit": "/15",
+     "unit_source": "standard",
+     "value": 11.0,
+     "value2": null,
+     "warnings": [],
+     "words": "GCS eleven",
+     "transcript": "GCS eleven, E three, V three, M five.",
+     "utterance_id": "1370787156f740f8942b8e4a5011963a",
+     "start_sample": 334336,
+     "end_sample": 385280,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 50.0
+     },
+     "display": "Respiratory rate 18/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "5a2698f7fd5c4ca6ac86ffc6ef3352bf:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      0,
+      18
+     ],
+     "text": null,
+     "time": "2026-12-14T16:22:49.888000+05:30",
+     "type": "rr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 18.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Resp rate eighteen",
+     "transcript": "Resp rate eighteen, sats ninety-five on fifteen litres.",
+     "utterance_id": "5a2698f7fd5c4ca6ac86ffc6ef3352bf",
+     "start_sample": 814208,
+     "end_sample": 871808,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 50.0
+     },
+     "display": "SpO2 95 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "5a2698f7fd5c4ca6ac86ffc6ef3352bf:f1",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      20,
+      36
+     ],
+     "text": null,
+     "time": "2026-12-14T16:22:49.888000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 95.0,
+     "value2": null,
+     "warnings": [],
+     "words": "sats ninety-five",
+     "transcript": "Resp rate eighteen, sats ninety-five on fifteen litres.",
+     "utterance_id": "5a2698f7fd5c4ca6ac86ffc6ef3352bf",
+     "start_sample": 814208,
+     "end_sample": 871808,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "GCS 9/15",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "b97ceb0ed0a54f4394580740b7b70c69:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 4,
+   "site": null,
+   "span": [
+    0,
+    12
+   ],
+   "text": null,
+   "time": "2026-12-14T16:25:59.880000+05:30",
+   "type": "gcs",
+   "unit": "/15",
+   "unit_source": "standard",
+   "value": 9.0,
+   "value2": null,
+   "warnings": [],
+   "words": "GCS now nine",
+   "transcript": "GCS now nine.",
+   "utterance_id": "b97ceb0ed0a54f4394580740b7b70c69",
+   "start_sample": 3854080,
+   "end_sample": 3876352,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "not_given": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

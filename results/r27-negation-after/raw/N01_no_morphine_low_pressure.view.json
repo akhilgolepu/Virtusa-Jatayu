@@ -1,0 +1,400 @@
+{
+ "session_id": "04f5d1c74ec643a5ac3102ae5ad2fff8",
+ "started_at": "2026-12-14T08:09:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "b6a63e366938f60bc9fd04da8a09e371fff7321b09af58b4fe458a968aba9dd4",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T08:09:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "31ce42c8220acf183334710ba5f99528c0cf581725f44e5eb067638637305ef1",
+   "samples": 269351,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T08:10:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2897,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 70784,
+   "end_time": "2026-12-14T08:10:03.424000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 15744,
+   "start_time": "2026-12-14T08:09:59.984000+05:30",
+   "utterance_id": "7b9702e70ec74cce91a475e58ef030c4",
+   "transcript": "Patient 1, male 70, fall at home, hip pain.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1769,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 210176,
+   "end_time": "2026-12-14T08:10:12.136000+05:30",
+   "gap_before_s": 6.49,
+   "index": 1,
+   "start_sample": 174592,
+   "start_time": "2026-12-14T08:10:09.912000+05:30",
+   "utterance_id": "e00c03e1d15349d6a83375d9681a0113",
+   "transcript": "Pressure is 80, 5 over 50.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.179,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 373120,
+   "end_time": "2026-12-14T08:10:22.320000+05:30",
+   "gap_before_s": 7.77,
+   "index": 2,
+   "start_sample": 334464,
+   "start_time": "2026-12-14T08:10:19.904000+05:30",
+   "utterance_id": "e2629eaf8afa4e32800864e2c8ce9a78",
+   "transcript": "No morphine, his pressure is too low.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2022,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 570624,
+   "end_time": "2026-12-14T08:10:34.664000+05:30",
+   "gap_before_s": 9.67,
+   "index": 3,
+   "start_sample": 527872,
+   "start_time": "2026-12-14T08:10:31.992000+05:30",
+   "utterance_id": "b421ce0c995d497f8b301415969b1d6d",
+   "transcript": "Paracetamol 1g IV, give it now.",
+   "seq": 7,
+   "entry_ids": [
+    "4009f9bfdd894548b1a4c3f5aa03920b"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1913,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 720256,
+   "end_time": "2026-12-14T08:10:44.016000+05:30",
+   "gap_before_s": 7.22,
+   "index": 4,
+   "start_sample": 686208,
+   "start_time": "2026-12-14T08:10:41.888000+05:30",
+   "utterance_id": "cc3cb36bcda646568176ccf320b41357",
+   "transcript": "Paracetamol-1 gram, IV given.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": [
+    "4009f9bfdd894548b1a4c3f5aa03920b"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 30.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 749351
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "4009f9bfdd894548b1a4c3f5aa03920b",
+      "drug": {
+       "value": "paracetamol",
+       "span": [
+        0,
+        11
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Paracetamol"
+      },
+      "dose_value": {
+       "value": 1.0,
+       "span": [
+        12,
+        13
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "1"
+      },
+      "dose_unit": {
+       "value": "g",
+       "span": [
+        13,
+        14
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "g"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        15,
+        17
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-14T08:10:31.992000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 32 s earlier and nobody was named for this entry (confidence 47%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T08:10:41.888000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 32 s earlier and nobody was named for this entry (confidence 47%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.47,
+      "gap_s": 32.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 32.0,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 527872,
+      "end_sample": 570624,
+      "start_time": "2026-12-14T08:10:31.992000+05:30",
+      "transcript": "Paracetamol 1g IV, give it now.",
+      "utterance_id": "b421ce0c995d497f8b301415969b1d6d"
+     },
+     "evidence": [
+      {
+       "utterance_id": "cc3cb36bcda646568176ccf320b41357",
+       "segment": 4,
+       "segment_time": "2026-12-14T08:10:41.888000+05:30",
+       "intent": "given",
+       "patient": "P1",
+       "basis": "carry_over",
+       "transcript": "Paracetamol-1 gram, IV given.",
+       "start_sample": 686208,
+       "end_sample": 720256
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "male",
+     "flags": [],
+     "id": "7b9702e70ec74cce91a475e58ef030c4:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      15
+     ],
+     "text": "male",
+     "time": "2026-12-14T08:10:01.024000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "male",
+     "transcript": "Patient 1, male 70, fall at home, hip pain.",
+     "utterance_id": "7b9702e70ec74cce91a475e58ef030c4",
+     "start_sample": 15744,
+     "end_sample": 70784,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "70 years",
+     "flags": [],
+     "id": "7b9702e70ec74cce91a475e58ef030c4:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      16,
+      18
+     ],
+     "text": "70 years",
+     "time": "2026-12-14T08:10:01.104000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 70.0,
+     "value2": null,
+     "warnings": [],
+     "words": "70",
+     "transcript": "Patient 1, male 70, fall at home, hip pain.",
+     "utterance_id": "7b9702e70ec74cce91a475e58ef030c4",
+     "start_sample": 15744,
+     "end_sample": 70784,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "hip pain",
+     "flags": [],
+     "id": "7b9702e70ec74cce91a475e58ef030c4:f2",
+     "kind": "complaint",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      34,
+      42
+     ],
+     "text": "hip pain",
+     "time": "2026-12-14T08:10:02.704000+05:30",
+     "type": "complaint",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "hip pain",
+     "transcript": "Patient 1, male 70, fall at home, hip pain.",
+     "utterance_id": "7b9702e70ec74cce91a475e58ef030c4",
+     "start_sample": 15744,
+     "end_sample": 70784,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "not_given": [
+  {
+   "id": "e2629eaf8afa4e32800864e2c8ce9a78:ng0",
+   "reason": "negated",
+   "drug": "morphine",
+   "raw": "morphine",
+   "dose": null,
+   "unit": null,
+   "route": null,
+   "cue": "No",
+   "where": "before",
+   "patient": "P1",
+   "basis": "carry_over",
+   "message": "Said as not given (\u201cNo\u201d): recorded as not given, no entry.",
+   "entry_id": null,
+   "time": "2026-12-14T08:10:19.904000+05:30",
+   "utterance_id": "e2629eaf8afa4e32800864e2c8ce9a78",
+   "segments": [
+    {
+     "segment": 2,
+     "start_sample": 334464,
+     "end_sample": 373120,
+     "start_time": "2026-12-14T08:10:19.904000+05:30",
+     "transcript": "No morphine, his pressure is too low."
+    }
+   ]
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

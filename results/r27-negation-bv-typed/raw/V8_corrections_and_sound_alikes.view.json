@@ -1,0 +1,570 @@
+{
+ "session_id": "3f0f935916fe4135837681529ac97251",
+ "started_at": "2026-12-14T09:57:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "5449e2b7edd18cdd9031abe1593a0c2e4960121dd47b2c3e09fb7f483bfb4d6b",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T09:57:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "f24fa7c678a06762f7b351c7ad05466d61bc944229eaf7acc56e5a84a5c5124f",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T09:58:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T09:58:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 3,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1440000,
+   "started_at": "2026-12-14T09:59:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 4,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 1920000,
+   "started_at": "2026-12-14T09:59:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 5,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 2400000,
+   "started_at": "2026-12-14T10:00:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 6,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 2880000,
+   "started_at": "2026-12-14T10:00:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 7,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 3360000,
+   "started_at": "2026-12-14T10:01:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 8,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 3840000,
+   "started_at": "2026-12-14T10:01:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 9,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 4320000,
+   "started_at": "2026-12-14T10:02:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 10,
+   "sha256": "40abc924dc63f75aafb2400bb99fd66741e22eb9ff2450973a18db53a06286ac",
+   "samples": 480000,
+   "sample_offset": 4800000,
+   "started_at": "2026-12-14T10:02:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 11,
+   "sha256": "8bc0b34cf9a037f6a5c05315ca8ff7751a2780c7931ee6509721ad2b70fcb3d4",
+   "samples": 89600,
+   "sample_offset": 5280000,
+   "started_at": "2026-12-14T10:03:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 62080,
+   "end_time": "2026-12-14T09:58:02.880000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T09:57:59.856000+05:30",
+   "utterance_id": "fea08ae6ee33478bb6512815b993b901",
+   "transcript": "Patient one, asthma attack, twenty-five years old.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 293632,
+   "end_time": "2026-12-14T09:58:17.352000+05:30",
+   "gap_before_s": 11.99,
+   "index": 1,
+   "start_sample": 253952,
+   "start_time": "2026-12-14T09:58:14.872000+05:30",
+   "utterance_id": "1ff0ae449f314fd4af9672c52a8d8f65",
+   "transcript": "Sats eighty-nine, sorry, ninety-one.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 453504,
+   "end_time": "2026-12-14T09:58:27.344000+05:30",
+   "gap_before_s": 7.54,
+   "index": 2,
+   "start_sample": 414336,
+   "start_time": "2026-12-14T09:58:24.896000+05:30",
+   "utterance_id": "2b30575b6f0547cca593b939cd0086a6",
+   "transcript": "Heart rate one hundred and eighteen.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 597760,
+   "end_time": "2026-12-14T09:58:36.360000+05:30",
+   "gap_before_s": 7.53,
+   "index": 3,
+   "start_sample": 573952,
+   "start_time": "2026-12-14T09:58:34.872000+05:30",
+   "utterance_id": "ceaa0a009538478b875f13681bf4a457",
+   "transcript": "Resps thirty-eight.",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 869760,
+   "end_time": "2026-12-14T09:58:53.360000+05:30",
+   "gap_before_s": 13.53,
+   "index": 4,
+   "start_sample": 814208,
+   "start_time": "2026-12-14T09:58:49.888000+05:30",
+   "utterance_id": "18861056cdc64eaa8b4177a66b33305b",
+   "transcript": "Salbutamol five milligrams nebulised, given.",
+   "seq": 8,
+   "entry_ids": [
+    "e0c5dd07eb394355aedddfa964af2ae9"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.0,
+   "beam": 5,
+   "chunks": [
+    11
+   ],
+   "end_sample": 5341440,
+   "end_time": "2026-12-14T10:03:32.840000+05:30",
+   "gap_before_s": 276.52,
+   "index": 5,
+   "start_sample": 5294080,
+   "start_time": "2026-12-14T10:03:29.880000+05:30",
+   "utterance_id": "5909bd2e8f5046f093491c298b731668",
+   "transcript": "Peak flow one eighty, resps now twenty-six.",
+   "seq": 19,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 21,
+   "max_backlog_s": 31.0,
+   "segments": 6,
+   "type": "session_processed",
+   "upto_sample": 5369600
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "e0c5dd07eb394355aedddfa964af2ae9",
+      "drug": {
+       "value": "salbutamol",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Salbutamol"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        11,
+        15
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "five"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        16,
+        26
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "NEB",
+       "span": [
+        27,
+        36
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "nebulised"
+      },
+      "time": {
+       "value": "2026-12-14T09:58:49.888000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      8
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T09:58:49.888000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 50 s earlier and nobody was named for this entry (confidence 17%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.17,
+      "gap_s": 50.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 50.0,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 4,
+      "start_sample": 814208,
+      "end_sample": 869760,
+      "start_time": "2026-12-14T09:58:49.888000+05:30",
+      "transcript": "Salbutamol five milligrams nebulised, given.",
+      "utterance_id": "18861056cdc64eaa8b4177a66b33305b"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "25 years",
+     "flags": [],
+     "id": "fea08ae6ee33478bb6512815b993b901:f0",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      28,
+      49
+     ],
+     "text": "25 years",
+     "time": "2026-12-14T09:57:59.856000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 25.0,
+     "value2": null,
+     "warnings": [],
+     "words": "twenty-five years old",
+     "transcript": "Patient one, asthma attack, twenty-five years old.",
+     "utterance_id": "fea08ae6ee33478bb6512815b993b901",
+     "start_sample": 13696,
+     "end_sample": 62080,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.75,
+      "gap_s": 15.0
+     },
+     "display": "SpO2 89 %",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 15 s earlier and nobody was named for this entry (confidence 75%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "1ff0ae449f314fd4af9672c52a8d8f65:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 1,
+     "site": null,
+     "span": [
+      0,
+      16
+     ],
+     "text": null,
+     "time": "2026-12-14T09:58:14.872000+05:30",
+     "type": "spo2",
+     "unit": "%",
+     "unit_source": "standard",
+     "value": 89.0,
+     "value2": null,
+     "warnings": [
+      {
+       "code": "vital_critical",
+       "message": "SpO2 89 % is in the critical band (below 90): check the number, then act on it (not changed)."
+      }
+     ],
+     "words": "Sats eighty-nine",
+     "transcript": "Sats eighty-nine, sorry, ninety-one.",
+     "utterance_id": "1ff0ae449f314fd4af9672c52a8d8f65",
+     "start_sample": 253952,
+     "end_sample": 293632,
+     "status": "unconfirmed",
+     "attention": [
+      "vital_critical"
+     ]
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.58,
+      "gap_s": 25.0
+     },
+     "display": "Heart rate 118/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 25 s earlier and nobody was named for this entry (confidence 58%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "2b30575b6f0547cca593b939cd0086a6:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 2,
+     "site": null,
+     "span": [
+      0,
+      35
+     ],
+     "text": null,
+     "time": "2026-12-14T09:58:24.896000+05:30",
+     "type": "hr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 118.0,
+     "value2": null,
+     "warnings": [],
+     "words": "Heart rate one hundred and eighteen",
+     "transcript": "Heart rate one hundred and eighteen.",
+     "utterance_id": "2b30575b6f0547cca593b939cd0086a6",
+     "start_sample": 414336,
+     "end_sample": 453504,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "carry_over",
+     "carry_over": {
+      "confidence": 0.42,
+      "gap_s": 35.0
+     },
+     "display": "Respiratory rate 38/min",
+     "flags": [
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "message": "Patient assumed: patient 1 was named 35 s earlier and nobody was named for this entry (confidence 42%). Confirm the patient.",
+       "severity": "medium"
+      }
+     ],
+     "id": "ceaa0a009538478b875f13681bf4a457:f0",
+     "kind": "vital",
+     "patient": "P1",
+     "segment": 3,
+     "site": null,
+     "span": [
+      0,
+      18
+     ],
+     "text": null,
+     "time": "2026-12-14T09:58:34.872000+05:30",
+     "type": "rr",
+     "unit": "/min",
+     "unit_source": "standard",
+     "value": 38.0,
+     "value2": null,
+     "warnings": [
+      {
+       "code": "vital_critical",
+       "message": "Respiratory rate 38 is in the critical band (below 8 or above 30): check the number, then act on it (not changed)."
+      }
+     ],
+     "words": "Resps thirty-eight",
+     "transcript": "Resps thirty-eight.",
+     "utterance_id": "ceaa0a009538478b875f13681bf4a457",
+     "start_sample": 573952,
+     "end_sample": 597760,
+     "status": "unconfirmed",
+     "attention": [
+      "vital_critical"
+     ]
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "Respiratory rate 26/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "A long pause since a patient was last named (a change of scene?): assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "5909bd2e8f5046f093491c298b731668:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 5,
+   "site": null,
+   "span": [
+    22,
+    42
+   ],
+   "text": null,
+   "time": "2026-12-14T10:03:29.880000+05:30",
+   "type": "rr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 26.0,
+   "value2": null,
+   "warnings": [],
+   "words": "resps now twenty-six",
+   "transcript": "Peak flow one eighty, resps now twenty-six.",
+   "utterance_id": "5909bd2e8f5046f093491c298b731668",
+   "start_sample": 5294080,
+   "end_sample": 5341440,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "not_given": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

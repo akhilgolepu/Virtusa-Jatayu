@@ -1,0 +1,11 @@
+{
+ "mode": "speech",
+ "commit": "89fabbb",
+ "yaml_sha256": "ef8aa4dbee306ca846dc5808f78f96f3fa676a043def0e5f84c067cabaaed173",
+ "device": "cuda",
+ "rtf": 0.005,
+ "asr_cache": {
+  "hits": 43,
+  "misses": 0
+ }
+}

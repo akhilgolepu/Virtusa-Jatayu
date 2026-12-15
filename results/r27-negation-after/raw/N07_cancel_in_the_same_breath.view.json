@@ -1,0 +1,424 @@
+{
+ "session_id": "b6ad40154a86421f86b72a9a92144947",
+ "started_at": "2026-12-14T18:49:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "d447f6cce7675c3eb8a1d79d8a8fe96561d973cd661120685c62805c52c20ab7",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T18:49:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "6f2010e5836972c7fbd9d1190faceab98ab5c335c5703f3f4a6ef25676d57211",
+   "samples": 191902,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T18:50:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2509,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 64640,
+   "end_time": "2026-12-14T18:50:03.040000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 13696,
+   "start_time": "2026-12-14T18:49:59.856000+05:30",
+   "utterance_id": "bfcc163e777b483cb444e4e3c371ec8a",
+   "transcript": "Patient 1, child 6, asthma attack.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2139,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 219904,
+   "end_time": "2026-12-14T18:50:12.744000+05:30",
+   "gap_before_s": 6.84,
+   "index": 1,
+   "start_sample": 174080,
+   "start_time": "2026-12-14T18:50:09.880000+05:30",
+   "utterance_id": "89efca834d8341e5bf0aa258fafc2944",
+   "transcript": "Salbutamol 5mg nebulized given.",
+   "seq": 4,
+   "entry_ids": [
+    "abed733995ce45e5863902eaa926000a"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.3004,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 459648,
+   "end_time": "2026-12-14T18:50:27.728000+05:30",
+   "gap_before_s": 8.18,
+   "index": 2,
+   "start_sample": 350848,
+   "start_time": "2026-12-14T18:50:20.928000+05:30",
+   "utterance_id": "640ffae8d2604d9c8d5ff9d3a0bb1ea5",
+   "transcript": "Adrenaline 0.15 milligrams, IM actually, cancel that, no rash, no swelling.",
+   "seq": 5,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2267,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 641280,
+   "end_time": "2026-12-14T18:50:39.080000+05:30",
+   "gap_before_s": 7.14,
+   "index": 3,
+   "start_sample": 573952,
+   "start_time": "2026-12-14T18:50:34.872000+05:30",
+   "utterance_id": "75dc357a9da148fea07b6150b4e22dba",
+   "transcript": "Epitropium 250 micrograms nebulize given.",
+   "seq": 7,
+   "entry_ids": [
+    "eea474422e7c4a9a996951974cedbd43"
+   ],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 9,
+   "max_backlog_s": 30.0,
+   "segments": 4,
+   "type": "session_processed",
+   "upto_sample": 671902
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "eea474422e7c4a9a996951974cedbd43",
+      "drug": {
+       "value": "epitropium",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Epitropium"
+      },
+      "dose_value": {
+       "value": 250.0,
+       "span": [
+        11,
+        14
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "250"
+      },
+      "dose_unit": {
+       "value": "mcg",
+       "span": [
+        15,
+        25
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "micrograms"
+      },
+      "route": {
+       "value": "NEB",
+       "span": [
+        26,
+        34
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "nebulize"
+      },
+      "time": {
+       "value": "2026-12-14T18:50:34.872000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "drug_not_in_lexicon",
+        "field": "drug",
+        "severity": "high",
+        "message": "'Epitropium' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 35 s earlier and nobody was named for this entry (confidence 42%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      7
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T18:50:34.872000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "drug_not_in_lexicon",
+       "field": "drug",
+       "severity": "high",
+       "message": "'Epitropium' is not in the drug list: nothing about it could be checked. Confirm the name, the dose and the route."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 35 s earlier and nobody was named for this entry (confidence 42%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.42,
+      "gap_s": 35.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": {
+      "drug": "ipratropium",
+      "heard": "Epitropium",
+      "name": "ipratropium",
+      "similarity": 76.2
+     },
+     "accepted_suggestion": null,
+     "attention": [
+      "drug_not_in_lexicon"
+     ],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 35.0,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 3,
+      "start_sample": 573952,
+      "end_sample": 641280,
+      "start_time": "2026-12-14T18:50:34.872000+05:30",
+      "transcript": "Epitropium 250 micrograms nebulize given.",
+      "utterance_id": "75dc357a9da148fea07b6150b4e22dba"
+     },
+     "evidence": []
+    },
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "abed733995ce45e5863902eaa926000a",
+      "drug": {
+       "value": "salbutamol",
+       "span": [
+        0,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Salbutamol"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        11,
+        12
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        12,
+        14
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "mg"
+      },
+      "route": {
+       "value": "NEB",
+       "span": [
+        15,
+        24
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "nebulized"
+      },
+      "time": {
+       "value": "2026-12-14T18:50:09.880000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 83%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      4
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T18:50:09.880000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 10 s earlier and nobody was named for this entry (confidence 83%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.83,
+      "gap_s": 10.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 10.0,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 1,
+      "start_sample": 174080,
+      "end_sample": 219904,
+      "start_time": "2026-12-14T18:50:09.880000+05:30",
+      "transcript": "Salbutamol 5mg nebulized given.",
+      "utterance_id": "89efca834d8341e5bf0aa258fafc2944"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": []
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": {
+  "patient": "P1",
+  "entry_ids": [
+   "abed733995ce45e5863902eaa926000a",
+   "eea474422e7c4a9a996951974cedbd43"
+  ]
+ },
+ "drug_mentions": [],
+ "not_given": [
+  {
+   "id": "640ffae8d2604d9c8d5ff9d3a0bb1ea5:ng0",
+   "reason": "cancelled",
+   "drug": "epinephrine",
+   "raw": "Adrenaline",
+   "dose": 0.15,
+   "unit": "mg",
+   "route": "IM",
+   "cue": "cancel that",
+   "where": "after",
+   "patient": "P1",
+   "basis": "carry_over",
+   "message": "Said as not given (\u201ccancel that\u201d): recorded as not given, no entry.",
+   "entry_id": null,
+   "time": "2026-12-14T18:50:20.928000+05:30",
+   "utterance_id": "640ffae8d2604d9c8d5ff9d3a0bb1ea5",
+   "segments": [
+    {
+     "segment": 2,
+     "start_sample": 350848,
+     "end_sample": 459648,
+     "start_time": "2026-12-14T18:50:20.928000+05:30",
+     "transcript": "Adrenaline 0.15 milligrams, IM actually, cancel that, no rash, no swelling."
+    }
+   ]
+  }
+ ],
+ "audio_deleted": false,
+ "review_complete": false
+}

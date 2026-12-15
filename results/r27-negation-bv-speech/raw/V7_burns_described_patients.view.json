@@ -1,0 +1,423 @@
+{
+ "session_id": "bb87f126cea140cd9dcb17f475040200",
+ "started_at": "2026-12-14T20:14:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "36654fea652ef9c77417d8260a65a94b1b5a2860ce1c133d32f0f33688b41054",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T20:14:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "09aa448083c01879744eb75c357e244bf0e783669e18152c8295f75e2aa88c84",
+   "samples": 480000,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T20:15:29+05:30",
+   "partial": false
+  },
+  {
+   "index": 2,
+   "sha256": "d8876502da271e8b993ca3a9bcb4f48e996a4d5f35f47176538f9de7e04e3cad",
+   "samples": 238094,
+   "sample_offset": 960000,
+   "started_at": "2026-12-14T20:15:59+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.3186,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 101504,
+   "end_time": "2026-12-14T20:15:05.344000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 14208,
+   "start_time": "2026-12-14T20:14:59.888000+05:30",
+   "utterance_id": "21332855950c4dfe838e2c7b7df2617e",
+   "transcript": "Two casualties. The cook has burns to the left hand and forearm. The boy has a burn on his right foot.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2228,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 463104,
+   "end_time": "2026-12-14T20:15:27.944000+05:30",
+   "gap_before_s": 19.54,
+   "index": 1,
+   "start_sample": 414208,
+   "start_time": "2026-12-14T20:15:24.888000+05:30",
+   "utterance_id": "61cc33dca756493797b75154702a3d1a",
+   "transcript": "For the cuck pulse 92, SATs 99.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2811,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 795904,
+   "end_time": "2026-12-14T20:15:48.744000+05:30",
+   "gap_before_s": 16.94,
+   "index": 2,
+   "start_sample": 734208,
+   "start_time": "2026-12-14T20:15:44.888000+05:30",
+   "utterance_id": "963fea95286b41f285ee6960cfa649e9",
+   "transcript": "For the boy, pulse 120, he is crying a lot.",
+   "seq": 6,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2293,
+   "beam": 5,
+   "chunks": [
+    2
+   ],
+   "end_sample": 1167360,
+   "end_time": "2026-12-14T20:16:11.960000+05:30",
+   "gap_before_s": 21.12,
+   "index": 3,
+   "start_sample": 1133824,
+   "start_time": "2026-12-14T20:16:09.864000+05:30",
+   "utterance_id": "288086ffae7340e2af0301bf139608b0",
+   "transcript": "Peel the boy's food with water.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 31.0,
+   "segments": 4,
+   "type": "session_processed",
+   "upto_sample": 1198094
+  }
+ ],
+ "patients": [],
+ "unassigned": [],
+ "unassigned_findings": [
+  {
+   "basis": "unassigned",
+   "display": "burns to the left hand",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "21332855950c4dfe838e2c7b7df2617e:f0",
+   "kind": "injury",
+   "patient": null,
+   "segment": 0,
+   "site": "left hand",
+   "span": [
+    29,
+    51
+   ],
+   "text": "burns to the left hand",
+   "time": "2026-12-14T20:15:01.528000+05:30",
+   "type": "injury",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "burns to the left hand",
+   "transcript": "Two casualties. The cook has burns to the left hand and forearm. The boy has a burn on his right foot.",
+   "utterance_id": "21332855950c4dfe838e2c7b7df2617e",
+   "start_sample": 14208,
+   "end_sample": 101504,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "male",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "21332855950c4dfe838e2c7b7df2617e:f1",
+   "kind": "sex",
+   "patient": null,
+   "segment": 0,
+   "site": null,
+   "span": [
+    69,
+    72
+   ],
+   "text": "male",
+   "time": "2026-12-14T20:15:03.508000+05:30",
+   "type": "sex",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "boy",
+   "transcript": "Two casualties. The cook has burns to the left hand and forearm. The boy has a burn on his right foot.",
+   "utterance_id": "21332855950c4dfe838e2c7b7df2617e",
+   "start_sample": 14208,
+   "end_sample": 101504,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "burn on his right foot",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "21332855950c4dfe838e2c7b7df2617e:f2",
+   "kind": "injury",
+   "patient": null,
+   "segment": 0,
+   "site": "right foot",
+   "span": [
+    79,
+    101
+   ],
+   "text": "burn on his right foot",
+   "time": "2026-12-14T20:15:03.928000+05:30",
+   "type": "injury",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "burn on his right foot",
+   "transcript": "Two casualties. The cook has burns to the left hand and forearm. The boy has a burn on his right foot.",
+   "utterance_id": "21332855950c4dfe838e2c7b7df2617e",
+   "start_sample": 14208,
+   "end_sample": 101504,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 92/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "61cc33dca756493797b75154702a3d1a:f0",
+   "kind": "vital",
+   "patient": null,
+   "segment": 1,
+   "site": null,
+   "span": [
+    13,
+    21
+   ],
+   "text": null,
+   "time": "2026-12-14T20:15:25.588000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 92.0,
+   "value2": null,
+   "warnings": [],
+   "words": "pulse 92",
+   "transcript": "For the cuck pulse 92, SATs 99.",
+   "utterance_id": "61cc33dca756493797b75154702a3d1a",
+   "start_sample": 414208,
+   "end_sample": 463104,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "SpO2 99 %",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "61cc33dca756493797b75154702a3d1a:f1",
+   "kind": "vital",
+   "patient": null,
+   "segment": 1,
+   "site": null,
+   "span": [
+    23,
+    30
+   ],
+   "text": null,
+   "time": "2026-12-14T20:15:26.808000+05:30",
+   "type": "spo2",
+   "unit": "%",
+   "unit_source": "standard",
+   "value": 99.0,
+   "value2": null,
+   "warnings": [],
+   "words": "SATs 99",
+   "transcript": "For the cuck pulse 92, SATs 99.",
+   "utterance_id": "61cc33dca756493797b75154702a3d1a",
+   "start_sample": 414208,
+   "end_sample": 463104,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "male",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "963fea95286b41f285ee6960cfa649e9:f0",
+   "kind": "sex",
+   "patient": null,
+   "segment": 2,
+   "site": null,
+   "span": [
+    8,
+    11
+   ],
+   "text": "male",
+   "time": "2026-12-14T20:15:45.288000+05:30",
+   "type": "sex",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "boy",
+   "transcript": "For the boy, pulse 120, he is crying a lot.",
+   "utterance_id": "963fea95286b41f285ee6960cfa649e9",
+   "start_sample": 734208,
+   "end_sample": 795904,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "Heart rate 120/min",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "963fea95286b41f285ee6960cfa649e9:f1",
+   "kind": "vital",
+   "patient": null,
+   "segment": 2,
+   "site": null,
+   "span": [
+    13,
+    22
+   ],
+   "text": null,
+   "time": "2026-12-14T20:15:46.108000+05:30",
+   "type": "hr",
+   "unit": "/min",
+   "unit_source": "standard",
+   "value": 120.0,
+   "value2": null,
+   "warnings": [],
+   "words": "pulse 120",
+   "transcript": "For the boy, pulse 120, he is crying a lot.",
+   "utterance_id": "963fea95286b41f285ee6960cfa649e9",
+   "start_sample": 734208,
+   "end_sample": 795904,
+   "status": "unconfirmed",
+   "attention": []
+  },
+  {
+   "basis": "unassigned",
+   "display": "male",
+   "flags": [
+    {
+     "code": "patient_unassigned",
+     "field": null,
+     "message": "No patient named in the last 60 s: assign it in review (never assigned automatically).",
+     "severity": "medium"
+    }
+   ],
+   "id": "288086ffae7340e2af0301bf139608b0:f0",
+   "kind": "sex",
+   "patient": null,
+   "segment": 3,
+   "site": null,
+   "span": [
+    9,
+    12
+   ],
+   "text": "male",
+   "time": "2026-12-14T20:16:10.324000+05:30",
+   "type": "sex",
+   "unit": null,
+   "unit_source": null,
+   "value": null,
+   "value2": null,
+   "warnings": [],
+   "words": "boy",
+   "transcript": "Peel the boy's food with water.",
+   "utterance_id": "288086ffae7340e2af0301bf139608b0",
+   "start_sample": 1133824,
+   "end_sample": 1167360,
+   "status": "unconfirmed",
+   "attention": []
+  }
+ ],
+ "one_patient": null,
+ "drug_mentions": [],
+ "not_given": [],
+ "audio_deleted": false,
+ "review_complete": false
+}

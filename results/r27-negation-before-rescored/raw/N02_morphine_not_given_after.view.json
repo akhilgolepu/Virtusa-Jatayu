@@ -1,0 +1,359 @@
+{
+ "session_id": "dd4a8e996f4143c7bd3c16bf4b4cd9ed",
+ "started_at": "2026-12-14T10:24:59+05:30",
+ "ended": true,
+ "settings": {
+  "carry_over_s": 60.0,
+  "merge_s": 20.0,
+  "pause_s": 30.0,
+  "retention": "keep",
+  "silent_dose_alert": false
+ },
+ "consent": {
+  "acknowledged": true,
+  "text": "Hands-free mode records everything said from Start until End. The audio and transcript stay on this device and are used only to draft the patient record for review. Nothing is sent anywhere.",
+  "version": "2026-12-04"
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "sha256": "36029748adabadc0b0da62416450a31d0a400446d7b043259c04ad28257caddd",
+   "samples": 480000,
+   "sample_offset": 0,
+   "started_at": "2026-12-14T10:24:59+05:30",
+   "partial": false
+  },
+  {
+   "index": 1,
+   "sha256": "96d1f00384d6f48c0cb68299c93131cb66db73064ef332e1b90060b6bc635e2b",
+   "samples": 132806,
+   "sample_offset": 480000,
+   "started_at": "2026-12-14T10:25:29+05:30",
+   "partial": true
+  }
+ ],
+ "segments": [
+  {
+   "asr_latency_s": 0.2154,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 82560,
+   "end_time": "2026-12-14T10:25:04.160000+05:30",
+   "gap_before_s": 0.0,
+   "index": 0,
+   "start_sample": 15744,
+   "start_time": "2026-12-14T10:24:59.984000+05:30",
+   "utterance_id": "5d19f93a5b4a470298d419064ebcf9aa",
+   "transcript": "Patient 1, female 30, burns to the right arm.",
+   "seq": 3,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1938,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 242432,
+   "end_time": "2026-12-14T10:25:14.152000+05:30",
+   "gap_before_s": 6.71,
+   "index": 1,
+   "start_sample": 189952,
+   "start_time": "2026-12-14T10:25:10.872000+05:30",
+   "utterance_id": "262602b44ab5457697a3579b1391f229",
+   "transcript": "Then to now 50 micrograms, intranasal given.",
+   "seq": 4,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.2247,
+   "beam": 5,
+   "chunks": [
+    0
+   ],
+   "end_sample": 434560,
+   "end_time": "2026-12-14T10:25:26.160000+05:30",
+   "gap_before_s": 7.8,
+   "index": 2,
+   "start_sample": 367232,
+   "start_time": "2026-12-14T10:25:21.952000+05:30",
+   "utterance_id": "025a83e774b54331be7b3eb30794e003",
+   "transcript": "Morphine 5 milligrams, IV not given, no access yet.",
+   "seq": 5,
+   "entry_ids": [
+    "6b98ea1011194bd2a9b16c3a038ae716"
+   ],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.002,
+   "beam": 5,
+   "chunks": [
+    0,
+    1
+   ],
+   "end_sample": 490240,
+   "end_time": "2026-12-14T10:25:29.640000+05:30",
+   "gap_before_s": 2.66,
+   "index": 3,
+   "start_sample": 477184,
+   "start_time": "2026-12-14T10:25:28.824000+05:30",
+   "utterance_id": "b1c00668edc7424a884a7a5fa826d521",
+   "transcript": "",
+   "seq": 7,
+   "entry_ids": [],
+   "merged_into": []
+  },
+  {
+   "asr_latency_s": 0.1772,
+   "beam": 5,
+   "chunks": [
+    1
+   ],
+   "end_sample": 584064,
+   "end_time": "2026-12-14T10:25:35.504000+05:30",
+   "gap_before_s": 4.22,
+   "index": 4,
+   "start_sample": 557696,
+   "start_time": "2026-12-14T10:25:33.856000+05:30",
+   "utterance_id": "db63de88766e4e3cb27a1ac1762e0ea4",
+   "transcript": "10 minutes to the burns unit.",
+   "seq": 8,
+   "entry_ids": [],
+   "merged_into": []
+  }
+ ],
+ "events": [
+  {
+   "seq": 10,
+   "max_backlog_s": 30.0,
+   "segments": 5,
+   "type": "session_processed",
+   "upto_sample": 612806
+  }
+ ],
+ "patients": [
+  {
+   "patient": "P1",
+   "label": "Unidentified patient 1",
+   "entries": [
+    {
+     "entry": {
+      "kind": "medication",
+      "id": "6b98ea1011194bd2a9b16c3a038ae716",
+      "drug": {
+       "value": "morphine",
+       "span": [
+        0,
+        8
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "Morphine"
+      },
+      "dose_value": {
+       "value": 5.0,
+       "span": [
+        9,
+        10
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "5"
+      },
+      "dose_unit": {
+       "value": "mg",
+       "span": [
+        11,
+        21
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "milligrams"
+      },
+      "route": {
+       "value": "IV",
+       "span": [
+        23,
+        25
+       ],
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": "IV"
+      },
+      "time": {
+       "value": "2026-12-14T10:25:21.952000+05:30",
+       "span": null,
+       "confidence": 1.0,
+       "source": "rules",
+       "raw": null
+      },
+      "flags": [
+       {
+        "code": "time_not_stated",
+        "field": "time",
+        "severity": "low",
+        "message": "No time stated; using capture time."
+       },
+       {
+        "code": "patient_assumed",
+        "field": null,
+        "severity": "medium",
+        "message": "Patient assumed: patient 1 was named 22 s earlier and nobody was named for this entry (confidence 63%). Confirm the patient."
+       }
+      ],
+      "time_source": "device_clock"
+     },
+     "status": "draft",
+     "history": [
+      5
+     ],
+     "unknown": [],
+     "missing_required": [],
+     "patient": "P1",
+     "basis": "carry_over",
+     "intent": "given",
+     "time": "2026-12-14T10:25:21.952000+05:30",
+     "time_source": "recording_clock",
+     "flags": [
+      {
+       "code": "time_not_stated",
+       "field": "time",
+       "severity": "low",
+       "message": "No time stated; using capture time."
+      },
+      {
+       "code": "patient_assumed",
+       "field": null,
+       "severity": "medium",
+       "message": "Patient assumed: patient 1 was named 22 s earlier and nobody was named for this entry (confidence 63%). Confirm the patient."
+      }
+     ],
+     "carry_over": {
+      "confidence": 0.63,
+      "gap_s": 22.0
+     },
+     "added_by_reviewer": false,
+     "suggestion": null,
+     "accepted_suggestion": null,
+     "attention": [],
+     "info": {
+      "basis": "carry_over",
+      "named_s_ago": 22.0,
+      "intent": "given",
+      "not_stated": []
+     },
+     "unconfirmed": true,
+     "segment": {
+      "index": 2,
+      "start_sample": 367232,
+      "end_sample": 434560,
+      "start_time": "2026-12-14T10:25:21.952000+05:30",
+      "transcript": "Morphine 5 milligrams, IV not given, no access yet.",
+      "utterance_id": "025a83e774b54331be7b3eb30794e003"
+     },
+     "evidence": []
+    }
+   ],
+   "findings": [
+    {
+     "basis": "explicit",
+     "display": "female",
+     "flags": [],
+     "id": "5d19f93a5b4a470298d419064ebcf9aa:f0",
+     "kind": "sex",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      11,
+      17
+     ],
+     "text": "female",
+     "time": "2026-12-14T10:25:01.164000+05:30",
+     "type": "sex",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "female",
+     "transcript": "Patient 1, female 30, burns to the right arm.",
+     "utterance_id": "5d19f93a5b4a470298d419064ebcf9aa",
+     "start_sample": 15744,
+     "end_sample": 82560,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "30 years",
+     "flags": [],
+     "id": "5d19f93a5b4a470298d419064ebcf9aa:f1",
+     "kind": "age",
+     "patient": "P1",
+     "segment": 0,
+     "site": null,
+     "span": [
+      18,
+      20
+     ],
+     "text": "30 years",
+     "time": "2026-12-14T10:25:01.424000+05:30",
+     "type": "age",
+     "unit": null,
+     "unit_source": null,
+     "value": 30.0,
+     "value2": null,
+     "warnings": [],
+     "words": "30",
+     "transcript": "Patient 1, female 30, burns to the right arm.",
+     "utterance_id": "5d19f93a5b4a470298d419064ebcf9aa",
+     "start_sample": 15744,
+     "end_sample": 82560,
+     "status": "unconfirmed",
+     "attention": []
+    },
+    {
+     "basis": "explicit",
+     "display": "burns to the right arm",
+     "flags": [],
+     "id": "5d19f93a5b4a470298d419064ebcf9aa:f2",
+     "kind": "injury",
+     "patient": "P1",
+     "segment": 0,
+     "site": "right arm",
+     "span": [
+      22,
+      44
+     ],
+     "text": "burns to the right arm",
+     "time": "2026-12-14T10:25:02.864000+05:30",
+     "type": "injury",
+     "unit": null,
+     "unit_source": null,
+     "value": null,
+     "value2": null,
+     "warnings": [],
+     "words": "burns to the right arm",
+     "transcript": "Patient 1, female 30, burns to the right arm.",
+     "utterance_id": "5d19f93a5b4a470298d419064ebcf9aa",
+     "start_sample": 15744,
+     "end_sample": 82560,
+     "status": "unconfirmed",
+     "attention": []
+    }
+   ]
+  }
+ ],
+ "unassigned": [],
+ "unassigned_findings": [],
+ "one_patient": null,
+ "drug_mentions": [],
+ "audio_deleted": false,
+ "review_complete": false
+}
